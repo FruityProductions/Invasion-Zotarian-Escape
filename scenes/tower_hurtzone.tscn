@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://ckrd1kt58si58"]
+
+[ext_resource type="Script" uid="uid://d2jo1p1qsitla" path="res://scripts/tower_hurtzone.gd" id="1_toyxq"]
+
+[node name="tower_hurtzone" type="Area2D"]
+script = ExtResource("1_toyxq")
