@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://bs420ru3dlebl"]
+
+[ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_a4q2m"]
+
+[node name="fighter" type="CharacterBody2D"]
+motion_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, 1)
+texture = ExtResource("1_a4q2m")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, 1)
+scale = Vector2(3.4574392, 3.2621949)
+build_mode = 1
+polygon = PackedVector2Array(7.520016, -0.91962624, 7.520016, 0.91962624, 1.25, 2, 0, 8.583178, -1.25, 2, -7.520016, 0.91962624, -7.520016, -0.91962624, -3, -2.25, 0, -8.5831785, 3, -2.25)
