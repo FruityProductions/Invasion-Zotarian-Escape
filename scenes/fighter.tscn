@@ -1,9 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://bs420ru3dlebl"]
+[gd_scene load_steps=3 format=3 uid="uid://bs420ru3dlebl"]
 
+[ext_resource type="Script" uid="uid://dkwicfqumb720" path="res://scripts/fighter.gd" id="1_1q4ya"]
 [ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_a4q2m"]
 
 [node name="fighter" type="CharacterBody2D"]
 motion_mode = 1
+script = ExtResource("1_1q4ya")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 1)

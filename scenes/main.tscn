@@ -1,7 +1,13 @@
-[gd_scene format=3 uid="uid://drjpihnjcfvg0"]
+[gd_scene load_steps=2 format=3 uid="uid://drjpihnjcfvg0"]
+
+[ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_o5qli"]
 
 [node name="main" type="Node2D"]
 
 [node name="TileMapLayer - Grid" type="TileMapLayer" parent="."]
 
 [node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Fighter" type="Sprite2D" parent="."]
+position = Vector2(-252, -102)
+texture = ExtResource("1_o5qli")
