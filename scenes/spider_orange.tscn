@@ -1,7 +1,6 @@
-[gd_scene load_steps=25 format=3 uid="uid://pbn261flokgo"]
+[gd_scene load_steps=24 format=3 uid="uid://pbn261flokgo"]
 
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/spidrbot-sheet-alpha.png" id="1_upgf8"]
-[ext_resource type="PackedScene" uid="uid://cgrgv7k6itvmv" path="res://scenes/player_hurtzone.tscn" id="2_3gqto"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ymtm"]
 atlas = ExtResource("1_upgf8")
@@ -162,7 +161,5 @@ animation = &"spider"
 autoplay = "spider"
 frame_progress = 0.76053035
 
-[node name="player_hurtzone" parent="." instance=ExtResource("2_3gqto")]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="player_hurtzone"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_7hmfj")

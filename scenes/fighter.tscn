@@ -1,7 +1,11 @@
-[gd_scene load_steps=3 format=3 uid="uid://bs420ru3dlebl"]
+[gd_scene load_steps=4 format=3 uid="uid://bs420ru3dlebl"]
 
-[ext_resource type="Script" path="res://scripts/fighter.gd" id="1_1q4ya"]
+[ext_resource type="Script" uid="uid://dkwicfqumb720" path="res://scripts/fighter.gd" id="1_1q4ya"]
 [ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_a4q2m"]
+
+[sub_resource type="GDScript" id="GDScript_1q4ya"]
+script/source = "extends Area2D
+"
 
 [node name="fighter" type="CharacterBody2D"]
 motion_mode = 1
@@ -11,10 +15,16 @@ script = ExtResource("1_1q4ya")
 position = Vector2(0, 1)
 texture = ExtResource("1_a4q2m")
 
+[node name="Camera2D" type="Camera2D" parent="."]
+
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 position = Vector2(0, 1)
 scale = Vector2(3.4574392, 3.2621949)
 build_mode = 1
 polygon = PackedVector2Array(7.520016, -0.91962624, 7.520016, 0.91962624, 1.25, 2, 0, 8.583178, -1.25, 2, -7.520016, 0.91962624, -7.520016, -0.91962624, -3, -2.25, 0, -8.5831785, 3, -2.25)
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="player_hurtzone" type="Area2D" parent="CollisionPolygon2D"]
+script = SubResource("GDScript_1q4ya")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="CollisionPolygon2D/player_hurtzone"]
+polygon = PackedVector2Array(-0.2892314, 4.2915893, 2.0246198, 1.8392524, 8.098479, 0.91962624, 8.098479, -0.61308414, 2.892314, -2.1457946, 1.1569256, -6.437383, 0, -8.276636, -0.86769414, -6.1308413, -2.892314, -2.1457946, -7.520016, -0.30654207, -7.520016, 0.91962624, -1.446157, 1.8392524)
