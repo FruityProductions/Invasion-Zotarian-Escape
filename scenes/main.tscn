@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://drjpihnjcfvg0"]
+[gd_scene load_steps=6 format=3 uid="uid://drjpihnjcfvg0"]
 
 [ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/fighter.tscn" id="1_o5qli"]
 [ext_resource type="Texture2D" uid="uid://c8newlcldlsq2" path="res://assets/background_temporary.jpg" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://diu3s833yv2ug" path="res://scenes/spawn_point.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/spider_orange.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/spider_purple.tscn" id="5_tbgi4"]
 
 [node name="main" type="Node2D"]
 
@@ -16,9 +17,10 @@ texture = ExtResource("2_0wfyh")
 [node name="fighter" parent="." instance=ExtResource("1_o5qli")]
 position = Vector2(596, 325)
 
-[node name="spawn_point" parent="." instance=ExtResource("3_jyhfs")]
-position = Vector2(538, 357)
+[node name="spawn_point_orange_spider" parent="." instance=ExtResource("3_jyhfs")]
+position = Vector2(278, 318)
+EnemyScene = ExtResource("4_tbgi4")
 
-[node name="spawn_point2" parent="." instance=ExtResource("3_jyhfs")]
-position = Vector2(655, 346)
-enemy_scene = ExtResource("4_tbgi4")
+[node name="spawn_point_purple_spider" parent="." instance=ExtResource("3_jyhfs")]
+position = Vector2(794, 334)
+EnemyScene = ExtResource("5_tbgi4")

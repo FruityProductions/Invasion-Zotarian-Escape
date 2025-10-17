@@ -1,25 +1,27 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 200.0
 
-func _ready() -> void:
-	pass
+func _physics_process(delta: float) -> void:
+	var input_vector = Vector2.ZERO
 
-func _process(dealta:float) -> void:
-	var direction := Vector2.ZERO
-	
-	if Input.is_action_pressed("up"):
-		direction.y = -1
-	if Input.is_action_pressed("down"):
-		direction.y = 1
-	if Input.is_action_pressed("left"):
-		direction.x = -1
-	if Input.is_action_pressed("right"):
-		direction.x = 1
-	
-	direction = direction.normalized()
-	
+	# Arrow keys input
+	if Input.is_action_pressed("ui_up"):
+		input_vector.y -= 1
+	if Input.is_action_pressed("ui_down"):
+		input_vector.y += 1
+	if Input.is_action_pressed("ui_left"):
+		input_vector.x -= 1
+	if Input.is_action_pressed("ui_right"):
+		input_vector.x += 1
+
+	# Normalize diagonal movement
+	input_vector = input_vector.normalized()
+
+	# Set the CharacterBody2D's velocity property
+	velocity = input_vector * SPEED
+
+	# Move the character
 	move_and_slide()
 
 

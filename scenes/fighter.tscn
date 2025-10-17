@@ -15,8 +15,6 @@ script = ExtResource("1_1q4ya")
 position = Vector2(0, 1)
 texture = ExtResource("1_a4q2m")
 
-[node name="Camera2D" type="Camera2D" parent="."]
-
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 position = Vector2(0, 1)
 scale = Vector2(3.4574392, 3.2621949)

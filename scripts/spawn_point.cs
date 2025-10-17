@@ -3,38 +3,52 @@ using System;
 
 public partial class spawn_point : Node2D
 {
-	// Assign the enemy scene in the Inspector. [Export] allows this to be seen in the inspector, so enemy scenes can be dragged onto the inspector property
+	// The enemy scene we want to spawn (assign in the Inspector)
 	[Export]
-	public PackedScene enemy_scene { get; set; }
+	public PackedScene EnemyScene { get; set; }
 
-	// Call this to spawn the enemy at this point
-	public void spawn_enemy()
-	{
-		if (enemy_scene != null)
-		{
-			// Instantiate the enemy
-			Node2D enemy_instance = (Node2D)enemy_scene.Instantiate();
-
-			// Set its position to this spawn point
-			enemy_instance.GlobalPosition = GlobalPosition;
-
-			// Add it to the current scene
-			GetTree().CurrentScene.AddChild(enemy_instance);
-			//Debug print AFTER instantiating
-			GD.Print("Spawning enemy at: " + enemy_instance.GlobalPosition);
-
-		}
-		else
-		{
-			GD.Print("No enemy scene assigned!");
-		}
-	}
+	// Godot Timer class to spawn enemies every 5 seconds
+	private Timer spawnTimer;
 
 	public override void _Ready()
-{
-	GD.Print("SpawnPoint ready!");
+	{
+		//print spawnpoint for debugging
+		GD.Print("SpawnPoint ready at " + GlobalPosition);
 
-	spawn_enemy();
-}
+		// Create a new Timer
+		spawnTimer = new Timer();
+		spawnTimer.WaitTime = 5;   // wait 5 seconds
+		spawnTimer.OneShot = false; // repeat forever
+		spawnTimer.Autostart = true; // start automatically
 
+		// Call the SpawnEnemy function each time the timer runs out
+		spawnTimer.Timeout += SpawnEnemy;
+
+		// Add the timer to the scene so it works
+		AddChild(spawnTimer);
+
+		// Spawn one enemy immediately
+		SpawnEnemy();
+	}
+
+	// Function to create an enemy at this spawn point
+	private void SpawnEnemy()
+	{
+		if (EnemyScene == null)
+		{
+			GD.Print("No enemy scene assigned!");
+			return;
+		}
+
+		// Make a new enemy instance
+		Node2D enemy = (Node2D)EnemyScene.Instantiate();
+
+		// Put the enemy at the spawn point
+		enemy.GlobalPosition = GlobalPosition;
+
+		// Add the enemy to the scene safely
+		GetTree().CurrentScene.CallDeferred("add_child", enemy);
+
+		GD.Print("Enemy spawned at " + GlobalPosition);
+	}
 }
