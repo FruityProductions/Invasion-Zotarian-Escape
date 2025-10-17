@@ -1,26 +1,26 @@
 extends CharacterBody2D
 
-const SPEED = 100.0
-const JUMP_VELOCITY = -400.0
+const SPEED = 300.0
+@export var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn"ullet.tscn")
 
-func _ready() -> void:
-	pass
-
-func _process(dealta:float) -> void:
-	var direction := Vector2.ZERO
-	
-	if Input.is_action_pressed("up"):
-		direction.y = -1
-	if Input.is_action_pressed("down"):
-		direction.y = 1
-	if Input.is_action_pressed("left"):
-		direction.x = -1
-	if Input.is_action_pressed("right"):
-		direction.x = 1
-	
-	direction = direction.normalized()
-	
+func _physics_process(delta: float) -> void:
+	# Player movement
+	var input_dir = Vector2(
+		Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left"),
+		Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+	)
+	velocity = input_dir.normalized() * SPEED
 	move_and_slide()
+
+	# Handle shooting
+	if Input.is_action_just_pressed("shoot"):
+		shoot()
+
+func shoot() -> void:
+	var bullet = bullet_scene.instantiate()
+	bullet.global_position = global_position
+	get_tree().current_scene.add_child(bullet)
+
 
 
 #func _physics_process(delta: float) -> void:
