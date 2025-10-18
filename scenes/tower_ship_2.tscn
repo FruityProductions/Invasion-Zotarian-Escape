@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhlble3wxrgg8"]
+
+[ext_resource type="Texture2D" uid="uid://c4fpoxam1n0sr" path="res://assets/tower_ship/Destroyer.png" id="1_ra31u"]
+
+[node name="tower_ship_2" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ra31u")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-161, -85, 2, -85, 2, -28, 99, -28, 101, -27, 187, -27, 200, -14, 200, 13, 187, 26, 101, 26, 99, 28, 2, 28, 2, 85, -161, 85, -161, 28, -187, 28, -203, 21, -203, -21, -189, -29, -161, -29)
