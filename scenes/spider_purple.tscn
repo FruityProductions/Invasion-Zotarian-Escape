@@ -161,4 +161,4 @@ animation = &"spider"
 autoplay = "spider"
 frame_progress = 0.2534859
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

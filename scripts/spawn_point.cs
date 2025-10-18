@@ -3,6 +3,7 @@ using System;
 
 public partial class spawn_point : Node2D
 {
+	int WAIT_TIME = 5; //wait time constant
 	// The enemy scene we want to spawn (assign in the Inspector)
 	[Export]
 	public PackedScene EnemyScene { get; set; }
@@ -17,7 +18,7 @@ public partial class spawn_point : Node2D
 
 		// Create a new Timer
 		spawnTimer = new Timer();
-		spawnTimer.WaitTime = 5;   // wait 5 seconds
+		spawnTimer.WaitTime = WAIT_TIME;   // wait
 		spawnTimer.OneShot = false; // repeat forever
 		spawnTimer.Autostart = true; // start automatically
 
