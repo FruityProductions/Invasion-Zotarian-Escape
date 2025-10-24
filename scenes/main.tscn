@@ -10,7 +10,7 @@
 [node name="main" type="Node2D"]
 
 [node name="background_temporary" type="Sprite2D" parent="."]
-position = Vector2(624, 323)
+position = Vector2(622, 322)
 texture = ExtResource("1_tbgi4")
 
 [node name="fighter" parent="." instance=ExtResource("1_o5qli")]
