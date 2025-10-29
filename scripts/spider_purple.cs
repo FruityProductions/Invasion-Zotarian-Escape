@@ -9,7 +9,7 @@ public partial class spider_purple : Node2D
 	
 	public override void _Ready()
 	{
-		player = GetTree().CurrentScene.GetNode<Node2D>("fighter");
+		player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
 		if (player == null)
 			GD.Print("Player node not found!");
 	}

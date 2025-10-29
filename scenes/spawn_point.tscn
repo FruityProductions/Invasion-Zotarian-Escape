@@ -1,8 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://diu3s833yv2ug"]
+[gd_scene load_steps=2 format=3 uid="uid://diu3s833yv2ug"]
 
 [ext_resource type="Script" uid="uid://1v1ky8jqjfr5" path="res://scripts/spawn_point.cs" id="1_c3ytd"]
-[ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/spider_purple.tscn" id="2_v26hd"]
 
 [node name="spawn_point" type="Node2D"]
 script = ExtResource("1_c3ytd")
-enemy_scene = ExtResource("2_v26hd")

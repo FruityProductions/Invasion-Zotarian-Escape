@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbbmyvhirg8eq"]
+
+[ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
+[ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/tower_ship_1.cs" id="1_m0c8v"]
+
+[node name="tower_ship_1" type="Area2D"]
+script = ExtResource("1_m0c8v")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_ek36n")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-152, -34, -152, -93, 0, -93, 66, -28, 134, -28, 151, -10, 151, 10, 134, 27, 66, 27, 1, 93, -152, 93, -152, 34, -53, 34, -53, -34)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -164,5 +164,5 @@ animation = &"spider"
 autoplay = "spider"
 frame_progress = 0.2534859
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_upgf8")
