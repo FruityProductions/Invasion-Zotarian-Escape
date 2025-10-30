@@ -1,28 +1,40 @@
 using Godot;
 using System;
 
-public partial class spider_orange : Node2D
+public partial class spider_orange : CharacterBody2D
 {
-	[Export] public float speed = 200f; // base speed
-	private Node2D spider;
+	[Export] 
+	public float speed = 150f; // base speed
+	private Node2D player;
 	
 	public override void _Ready()
 	{
+		AddToGroup("Enemies");
 		
-		spider = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
-		if (spider == null)
+		player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
+		if (player == null)
 			GD.Print("Player node not found!");
 	}
 	
-	public override void _PhysicsProcess(double delta)//This is called every frame
+	
+			//The game is still trying to detect player even after player is destroyed. This causes errors after the game is lost.
+	public override void _PhysicsProcess(double delta)
 	{
-		if (spider == null)//If spider is null return
+		if(player == null)
 			return;
-		
-		//subtrace our position from player to move toward player
-		Vector2 direction = (spider.GlobalPosition - GlobalPosition).Normalized();
-		
-		// Use GlobalPosition for movement
-		GlobalPosition += direction * speed * (float)delta;
+		try
+		{
+			if (player == null || !GodotObject.IsInstanceValid(player)){
+				player = null;
+				return;
+			}
+			Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
+			Velocity = direction * speed;
+			MoveAndSlide();
+		}
+		catch(Exception ex){
+			player = null;
+		}
+
 	}
 }

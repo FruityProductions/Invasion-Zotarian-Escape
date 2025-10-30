@@ -9,6 +9,8 @@ public partial class spider_purple : CharacterBody2D
 	
 	public override void _Ready()
 	{
+		AddToGroup("Enemies");
+		
 		player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
 		if (player == null)
 			GD.Print("Player node not found!");
@@ -19,7 +21,7 @@ public partial class spider_purple : CharacterBody2D
 	public override void _PhysicsProcess(double delta)
 	{
 		if(player == null)
-		return;
+			return;
 		try
 		{
 			if (player == null || !GodotObject.IsInstanceValid(player)){
