@@ -7,13 +7,16 @@ public partial class spider_purple : CharacterBody2D
 	public float speed = 150f; // base speed
 	private Node2D player;
 	
+	//Ready is called every time an enemy is spawned
 	public override void _Ready()
 	{
-		AddToGroup("Enemies");
+		try{
+			player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
+			AddToGroup("Enemeis");
+		}catch{
+			die();
+		}
 		
-		player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
-		if (player == null)
-			GD.Print("Player node not found!");
 	}
 	
 	
@@ -36,5 +39,8 @@ public partial class spider_purple : CharacterBody2D
 			player = null;
 		}
 
+	}
+	public void die(){
+		QueueFree();
 	}
 }

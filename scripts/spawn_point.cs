@@ -3,6 +3,7 @@ using System;
 
 public partial class spawn_point : Node2D
 {
+	public Node2D player;
 	int WAIT_TIME = 5; //wait time constant
 	// The enemy scene we want to spawn (assign in the Inspector)
 	[Export]
@@ -10,9 +11,10 @@ public partial class spawn_point : Node2D
 
 	// Godot Timer class to spawn enemies every 5 seconds
 	private Timer spawnTimer;
-
 	public override void _Ready()
 	{
+		player = GetTree().CurrentScene.GetNode<Node2D>("Root/Main/tower_ship_1");
+
 		//print spawnpoint for debugging
 		GD.Print("SpawnPoint ready at " + GlobalPosition);
 
