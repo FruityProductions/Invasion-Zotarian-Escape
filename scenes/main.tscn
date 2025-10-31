@@ -22,3 +22,6 @@ EnemyScene = ExtResource("5_tbgi4")
 
 [node name="tower_ship_1" parent="." instance=ExtResource("6_tefeu")]
 position = Vector2(560, 329)
+
+[node name="Camera2D" type="Camera2D" parent="tower_ship_1"]
+position = Vector2(-560, -329)
