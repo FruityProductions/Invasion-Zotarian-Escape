@@ -5,15 +5,14 @@ public partial class Fighter : Area2D
 {
 	
 	// Speed of the player (pixels/sec)
-
-	// Hit signal incase we want to use HP for the craft
-	[Signal]
-	public delegate void HitEventHandler();
-
 	[Export]
 	public int Speed {get; set;} = 400; 
 	public Vector2 ScreenSize; // size of the game window
-		
+	
+	// Hit signal incase we want to use HP for the craft
+	[Signal]
+	public delegate void HitEventHandler();
+	
 	public override void _Ready()
 	{
 		ScreenSize = GetViewportRect().Size; // Determining the screen size
@@ -21,6 +20,8 @@ public partial class Fighter : Area2D
 	
 	public override void _Process(double delta)
 	{
+		
+		// Movement input detection
 		var velocity = Vector2.Zero; // The fighter's movement vector.
 		
 		if (Input.IsActionPressed("MoveRight"))
@@ -43,8 +44,7 @@ public partial class Fighter : Area2D
 			velocity.Y -= 1;
 		}
 		
-		//var sprite = GetNode<Sprite2D>("Sprite2D");
-		
+		// var sprite = GetNode<Sprite2D>("Sprite2D");
 		
 		// Normalizing the velocity so diagonals aren't faster
 		if (velocity.Length() > 0)
@@ -58,6 +58,8 @@ public partial class Fighter : Area2D
 			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
 			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
 		);
+		
+		
 	}
 }
 
