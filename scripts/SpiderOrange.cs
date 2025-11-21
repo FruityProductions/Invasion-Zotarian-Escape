@@ -9,9 +9,9 @@ public partial class SpiderOrange : CharacterBody2D
 	
 	public override void _Ready()
 	{
-		AddToGroup("Enemies");
+		AddToGroup("Spiders");
 		
-		player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
+		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		if (player == null)
 			GD.Print("Player node not found!");
 	}

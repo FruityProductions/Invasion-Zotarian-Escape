@@ -4,6 +4,7 @@ using System;
 public partial class Fighter : Area2D
 {
 	
+	/*****************************Exports for interaction in Godot inspector **************************************/
 	// Speed of the player (pixels/sec)
 	[Export]
 	public int Speed {get; set;} = 400; 
@@ -24,20 +25,27 @@ public partial class Fighter : Area2D
 	[Export]
 	public StringName ProjectilesParentGroup {get; private set;} = "ProjectilesParent";
 	
+
+	/*************************************Global Variable Declarations ****************************************/
+	// projectile group variable
 	private Node _projectilesParent;
 	
 	public Vector2 ScreenSize; // size of the game window
 	
+
+	/**********************************Signals***********************************************/
 	// Hit signal incase we want to use HP for the craft
 	[Signal]
 	public delegate void HitEventHandler();
 	
+
+	/***************************************Override funcitons************************************************/
 	public override void _Ready()
 	{
 		ScreenSize = GetViewportRect().Size; // Determining the screen size
 		
 		// selecting all projectiles into one parent variable
-		_projectilesParent = GetTree().GetFirstNodeInGroup("ProjectilesParentGroup");
+		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 		
 		// Checking to see if the projectiles parent variable is null. If so, let the user know that the group is null
 		if (_projectilesParent == null)
@@ -56,31 +64,10 @@ public partial class Fighter : Area2D
 			ShootBullet(ProjectileScene);
 		}
 	}
-	
-	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
-	public void ShootBullet(PackedScene projectileToShoot)
-	{
-		// This instantiate creates an instance of a bullet object that is defined as it's created
-		var projectileInstance = projectileToShoot.Instantiate<Bullet>();
-		// Adding the projectile to shoot to the parent group of projecetiles
-		_projectilesParent.AddChild(projectileInstance);
 		
-		// Projectile Starts at the global position of the turret
-		projectileInstance.GlobalPosition = GlobalPosition;
-		
-	}
-	
 	public override void _Process(double delta)
 	{
-		// Bullet Firing
-		/*
-		if (Input.IsActionPressed(ShootAction))
-		{
-			ShootBullet(ProjectileScene);
-		}
-		*/
-		
-		//Turret aiming
+		/**************************** Aiming ************************************/
 		
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
@@ -89,7 +76,7 @@ public partial class Fighter : Area2D
 		Turret.Rotation = GetAngleTo(mousePosition);		
 		
 		
-		// Movement input detection
+		/***********************************Movement***********************************/
 		var velocity = Vector2.Zero; // The fighter's movement vector.
 		
 		if (Input.IsActionPressed("MoveRight"))
@@ -111,9 +98,7 @@ public partial class Fighter : Area2D
 		{
 			velocity.Y -= 1;
 		}
-		
-		// var sprite = GetNode<Sprite2D>("Sprite2D");
-		
+				
 		// Normalizing the velocity so diagonals aren't faster
 		if (velocity.Length() > 0)
 		{
@@ -126,9 +111,23 @@ public partial class Fighter : Area2D
 			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
 			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
 		);
+	}
 
 
 
+	/************************************************Functions********************************************/
+	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
+	public void ShootBullet(PackedScene projectileToShoot)
+	{
+		// This instantiate creates an instance of a bullet object that is defined as it's created
+		Bullet projectileInstance = projectileToShoot.Instantiate<Bullet>();
+		
+		// Adding the projectile to shoot to the parent group of projecetiles
+		_projectilesParent.AddChild(projectileInstance);
+		
+		// Projectile Starts at the global position of the turret
+		projectileInstance.GlobalPosition = GlobalPosition;
+		
 	}
 }
 

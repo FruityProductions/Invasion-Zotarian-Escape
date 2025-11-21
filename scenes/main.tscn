@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://drjpihnjcfvg0"]
+[gd_scene load_steps=7 format=3 uid="uid://drjpihnjcfvg0"]
 
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="1_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://diu3s833yv2ug" path="res://scenes/SpawnPoint.tscn" id="2_jlsqs"]
@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="4_lhr70"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
 [ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/Fighter.tscn" id="6_bjd11"]
-[ext_resource type="PackedScene" uid="uid://nhxqjhd5h2f7" path="res://scenes/Bullet.tscn" id="7_qmy6f"]
 
 [node name="main" type="Node"]
 
@@ -14,15 +13,15 @@
 position = Vector2(622, 322)
 texture = ExtResource("1_nxtc6")
 
-[node name="spawn_point_orange_spider" parent="." instance=ExtResource("2_jlsqs")]
+[node name="SpawnPointOrangeSpider" parent="." instance=ExtResource("2_jlsqs")]
 position = Vector2(278, 318)
 EnemyScene = ExtResource("3_q8u5g")
 
-[node name="spawn_point_purple_spider" parent="." instance=ExtResource("2_jlsqs")]
+[node name="SpawnPointPurpleSpider" parent="." instance=ExtResource("2_jlsqs")]
 position = Vector2(794, 334)
 EnemyScene = ExtResource("4_lhr70")
 
-[node name="tower_ship_1" parent="." instance=ExtResource("5_wp0k4")]
+[node name="TowerShip1" parent="." instance=ExtResource("5_wp0k4")]
 position = Vector2(560, 329)
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
@@ -30,4 +29,4 @@ position = Vector2(218, 209)
 
 [node name="Projectiles" type="Node2D" parent="." groups=["ProjectilesParent"]]
 
-[node name="Bullet" parent="Projectiles" groups=["ProjectilesParent"] instance=ExtResource("7_qmy6f")]
+[node name="Spiders" type="Node2D" parent="." groups=["Spiders"]]

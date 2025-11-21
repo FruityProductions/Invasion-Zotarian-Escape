@@ -11,8 +11,8 @@ public partial class SpiderPurple : CharacterBody2D
 	public override void _Ready()
 	{
 		try{
-			player = GetTree().CurrentScene.GetNode<Node2D>("tower_ship_1");
-			AddToGroup("Enemeis");
+			player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
+			AddToGroup("Spiders");
 		}catch{
 			die();
 		}

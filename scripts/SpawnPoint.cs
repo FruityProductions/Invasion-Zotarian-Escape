@@ -13,7 +13,7 @@ public partial class SpawnPoint : Node2D
 	private Timer spawnTimer;
 	public override void _Ready()
 	{
-		player = GetTree().CurrentScene.GetNode<Node2D>("Root/Main/tower_ship_1");
+		player = GetTree().CurrentScene.GetNode<Node2D>("Root/Main/TowerShip1");
 
 		//print spawnpoint for debugging
 		//GD.Print("SpawnPoint ready at " + GlobalPosition);
