@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class spawn_point : Node2D
+public partial class SpawnPoint : Node2D
 {
 	public Node2D player;
 	int WAIT_TIME = 5; //wait time constant

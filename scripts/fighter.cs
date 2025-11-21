@@ -12,14 +12,15 @@ public partial class Fighter : Area2D
 	[Export]
 	public Node2D Turret {get; private set;}
 
-	// Packed Projectile scene selectable from client
+	// Packed Projectile scene variable selectable from client
 	[Export]
 	public PackedScene ProjectileScene {get; private set;}
 	
 	// String name shoot action to be called from project settings.
 	[Export]
-	public StringName ShootAction {get; private set;} = "Shoot";
+	public string ShootAction {get; private set;} = "Shoot";
 	
+	// String name of group for projectiles
 	[Export]
 	public StringName ProjectilesParentGroup {get; private set;} = "ProjectilesParent";
 	
@@ -49,8 +50,9 @@ public partial class Fighter : Area2D
 	public override void _Input(InputEvent @event)
 	{
 		// If the shoot action is pressed, call ShootBullet funciton
-		if (@event.IsActionPressed(ShootAction))
+		if (@event.IsActionPressed("Shoot"))
 		{
+			//GD.Print("Shoot Registered");d
 			ShootBullet(ProjectileScene);
 		}
 	}
@@ -59,8 +61,7 @@ public partial class Fighter : Area2D
 	public void ShootBullet(PackedScene projectileToShoot)
 	{
 		// This instantiate creates an instance of a bullet object that is defined as it's created
-		Bullet projectileInstance = projectileToShoot.Instantiate<Bullet>();
-		
+		var projectileInstance = projectileToShoot.Instantiate<Bullet>();
 		// Adding the projectile to shoot to the parent group of projecetiles
 		_projectilesParent.AddChild(projectileInstance);
 		
@@ -71,6 +72,14 @@ public partial class Fighter : Area2D
 	
 	public override void _Process(double delta)
 	{
+		// Bullet Firing
+		/*
+		if (Input.IsActionPressed(ShootAction))
+		{
+			ShootBullet(ProjectileScene);
+		}
+		*/
+		
 		//Turret aiming
 		
 		// setting the vector of the mouse position vairable to the global mouse position method from godot

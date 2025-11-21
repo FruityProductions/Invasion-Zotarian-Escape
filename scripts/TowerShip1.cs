@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class tower_ship_1 : Area2D
+public partial class TowerShip1 : Area2D
 {
 	[Export] public int MaxHealth = 500; // towers usually have more health
 	private int currentHealth;

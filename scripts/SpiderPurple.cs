@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class spider_purple : CharacterBody2D
+public partial class SpiderPurple : CharacterBody2D
 {
 	[Export] 
 	public float speed = 150f; // base speed
