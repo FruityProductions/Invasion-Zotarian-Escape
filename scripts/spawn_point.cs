@@ -16,7 +16,7 @@ public partial class spawn_point : Node2D
 		player = GetTree().CurrentScene.GetNode<Node2D>("Root/Main/tower_ship_1");
 
 		//print spawnpoint for debugging
-		GD.Print("SpawnPoint ready at " + GlobalPosition);
+		//GD.Print("SpawnPoint ready at " + GlobalPosition);
 
 		// Create a new Timer
 		spawnTimer = new Timer();
@@ -52,6 +52,6 @@ public partial class spawn_point : Node2D
 		// Add the enemy to the scene safely
 		GetTree().CurrentScene.CallDeferred("add_child", enemy);
 
-		GD.Print("Enemy spawned at " + GlobalPosition);
+		//GD.Print("Enemy spawned at " + GlobalPosition);
 	}
 }

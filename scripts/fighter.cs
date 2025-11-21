@@ -1,8 +1,72 @@
 using Godot;
 using System;
 
-public partial class fighter : Area2D
+public partial class Fighter : Area2D
 {
+	
+	// Speed of the player (pixels/sec)
+
+	// Hit signal incase we want to use HP for the craft
+	[Signal]
+	public delegate void HitEventHandler();
+
+	[Export]
+	public int Speed {get; set;} = 400; 
+	public Vector2 ScreenSize; // size of the game window
+		
+	public override void _Ready()
+	{
+		ScreenSize = GetViewportRect().Size; // Determining the screen size
+	}
+	
+	public override void _Process(double delta)
+	{
+		var velocity = Vector2.Zero; // The fighter's movement vector.
+		
+		if (Input.IsActionPressed("MoveRight"))
+		{
+			velocity.X += 1;
+		}
+		
+		if (Input.IsActionPressed("MoveLeft"))
+		{
+			velocity.X -= 1;
+		}
+		
+		if (Input.IsActionPressed("MoveDown"))
+		{
+			velocity.Y += 1;
+		}
+		
+		if (Input.IsActionPressed("MoveUp"))
+		{
+			velocity.Y -= 1;
+		}
+		
+		//var sprite = GetNode<Sprite2D>("Sprite2D");
+		
+		
+		// Normalizing the velocity so diagonals aren't faster
+		if (velocity.Length() > 0)
+		{
+			velocity = velocity.Normalized() * Speed;
+		}
+		
+		// Preventing the fighter from going off screen
+		Position += velocity * (float)delta;
+		Position = new Vector2(
+			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
+			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
+		);
+	}
+}
+
+
+
+
+
+	// Old code previously built for the player
+	/*
 	[Export] public int MaxHealth = 100;
 	
 	private int currentHealth;
@@ -36,6 +100,4 @@ public partial class fighter : Area2D
 		GD.Print("Ship destroyed!");
 		QueueFree();//remove the ship from the scene
 	}
-
-}
-	
+	*/

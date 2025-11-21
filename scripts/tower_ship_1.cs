@@ -3,7 +3,7 @@ using System;
 
 public partial class tower_ship_1 : Area2D
 {
-	[Export] public int MaxHealth = 10; // towers usually have more health
+	[Export] public int MaxHealth = 500; // towers usually have more health
 	private int currentHealth;
 	private ProgressBar healthBar; //reference to UI bar
 
