@@ -14,11 +14,6 @@ public partial class SpiderOrange : CharacterBody2D
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		if (player == null)
 			GD.Print("Player node not found!");
-			
-		// Getting a random animation for orange or purple spiders
-		var animatedSprite2D = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
-		string[] spiderTypes = animatedSprite2D.SpriteFrames.GetAnimationNames();
-		animatedSprite2D.Play(spiderTypes[GD.Randi() % spiderTypes.Length]);
 	}
 	
 	
