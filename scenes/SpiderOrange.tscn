@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://pbn261flokgo"]
+[gd_scene load_steps=45 format=3 uid="uid://pbn261flokgo"]
 
 [ext_resource type="Script" uid="uid://dog8uruycg0c2" path="res://scripts/SpiderOrange.cs" id="1_8ymtm"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/spidrbot-sheet-alpha.png" id="1_upgf8"]
@@ -83,6 +83,86 @@ region = Rect2(132, 310, 44, 42)
 atlas = ExtResource("1_upgf8")
 region = Rect2(176, 310, 44, 42)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdnuv"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(0, 0, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l7dlg"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(44, 0, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6bblw"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(88, 0, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qs2jk"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(132, 0, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_15ngd"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(176, 0, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_152cq"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(0, 42, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ox6yn"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(44, 42, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e46nq"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(88, 42, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jlcfi"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(132, 42, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pla0n"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(176, 42, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cgemg"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(0, 84, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tce54"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(44, 84, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t0eeu"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(88, 84, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0vbby"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(132, 84, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4c5w"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(176, 84, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l26lc"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(0, 126, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkc4w"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(44, 126, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7t13i"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(88, 126, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1vcel"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(132, 126, 44, 42)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mh644"]
+atlas = ExtResource("1_upgf8")
+region = Rect2(176, 126, 44, 42)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_2pdqk"]
 animations = [{
 "frames": [{
@@ -147,23 +227,90 @@ animations = [{
 "texture": SubResource("AtlasTexture_kcgfs")
 }],
 "loop": true,
-"name": &"spider",
+"name": &"orange",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdnuv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l7dlg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6bblw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qs2jk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_15ngd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_152cq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ox6yn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e46nq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jlcfi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pla0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cgemg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tce54")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t0eeu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0vbby")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d4c5w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l26lc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkc4w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7t13i")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1vcel")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mh644")
+}],
+"loop": true,
+"name": &"purple",
 "speed": 10.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hmfj"]
 radius = 18.027756
 
-[node name="spider_orange" type="CharacterBody2D" groups=["Enemies"]]
+[node name="Spider" type="RigidBody2D" groups=["Enemies"]]
 collision_mask = 0
+gravity_scale = 0.0
 script = ExtResource("1_8ymtm")
 speed = 100.0
+metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_2pdqk")
-animation = &"spider"
-autoplay = "spider"
-frame_progress = 0.76053035
+animation = &"orange"
+autoplay = "orange"
+frame_progress = 0.6039473
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_7hmfj")
