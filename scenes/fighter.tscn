@@ -32,6 +32,7 @@ collision_mask = 0
 script = ExtResource("1_1q4ya")
 Turret = NodePath("Turret")
 ProjectileScene = ExtResource("2_rsphg")
+LaunchPower = 40000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 1)

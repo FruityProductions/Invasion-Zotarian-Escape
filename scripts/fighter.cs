@@ -25,10 +25,15 @@ public partial class Fighter : Area2D
 	[Export]
 	public StringName ProjectilesParentGroup {get; private set;} = "ProjectilesParent";
 	
-
-	/*************************************Global Variable Declarations ****************************************/
+	// Launch power variable exported to godot client
+	[Export]
+	public float LaunchPower {get; set; } = 40000f;
+	/*************************************Variable Declarations ****************************************/
 	// projectile group variable
 	private Node _projectilesParent;
+
+	// Angle vector for where bullet will go. Mimics turret
+	private Vector2 _aimDirection;
 	
 	public Vector2 ScreenSize; // size of the game window
 	
@@ -75,10 +80,12 @@ public partial class Fighter : Area2D
 		// the turret rotation is equal to the angle of where the mouse position is
 		Turret.Rotation = GetAngleTo(mousePosition);		
 		
+		// the aim direciton for the bullet
+		_aimDirection = GlobalPosition.DirectionTo(mousePosition);
 		
 		/***********************************Movement***********************************/
 		var velocity = Vector2.Zero; // The fighter's movement vector.
-		
+
 		if (Input.IsActionPressed("MoveRight"))
 		{
 			velocity.X += 1;
@@ -127,7 +134,12 @@ public partial class Fighter : Area2D
 		
 		// Projectile Starts at the global position of the turret
 		projectileInstance.GlobalPosition = GlobalPosition;
-		
+
+		// launch vector with the force of the launch
+		Vector2 launchVector = _aimDirection * LaunchPower;
+
+		// applying the force with the vector to the projectile
+		projectileInstance.ApplyForce(launchVector);
 	}
 }
 
