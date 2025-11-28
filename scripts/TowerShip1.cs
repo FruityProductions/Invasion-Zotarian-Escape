@@ -18,8 +18,6 @@ public partial class TowerShip1 : StaticBody2D
 		
 		UpdateHealthBar();
 
-		// ❌ Removed: StaticBody2D cannot have BodyEntered
-		// this.BodyEntered += _on_body_entered;
 	}
 
 	// You can still keep this method for debugging if you call it manually from spiders
