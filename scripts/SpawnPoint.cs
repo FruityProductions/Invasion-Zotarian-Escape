@@ -13,12 +13,10 @@ public partial class SpawnPoint : Node2D
 	private Timer spawnTimer;
 	public override void _Ready()
 	{
-var tower = GetNodeOrNull<TowerShip1>("../TowerShip1");
-if (tower == null)
-{
-	GD.PrintErr("TowerShip1 not found! Check path or node name.");
-	return; // prevent further errors
-}
+		player = GetTree().CurrentScene.GetNode<Node2D>("Root/Main/TowerShip1");
+
+		//print spawnpoint for debugging
+		//GD.Print("SpawnPoint ready at " + GlobalPosition);
 
 		// Create a new Timer
 		spawnTimer = new Timer();

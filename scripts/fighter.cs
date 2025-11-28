@@ -88,7 +88,7 @@ public partial class Fighter : Area2D
 
 		if (Input.IsActionPressed("MoveRight"))
 		{
-			velocity.X += 100;
+			velocity.X += 1;
 		}
 		
 		if (Input.IsActionPressed("MoveLeft"))

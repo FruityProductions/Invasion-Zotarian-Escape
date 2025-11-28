@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://bs420ru3dlebl"]
+[gd_scene load_steps=6 format=3 uid="uid://bs420ru3dlebl"]
 
 [ext_resource type="Script" uid="uid://btq6t08ma2yl6" path="res://scripts/Fighter.cs" id="1_1q4ya"]
 [ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_a4q2m"]
+[ext_resource type="PackedScene" uid="uid://nhxqjhd5h2f7" path="res://scenes/Bullet.tscn" id="2_rsphg"]
 [ext_resource type="Texture2D" uid="uid://bc2468hlav2xs" path="res://icon.svg" id="4_rsphg"]
 
 [sub_resource type="CSharpScript" id="CSharpScript_38ety"]
@@ -30,6 +31,8 @@ public partial class Turret : Node2D
 collision_mask = 0
 script = ExtResource("1_1q4ya")
 Turret = NodePath("Turret")
+ProjectileScene = ExtResource("2_rsphg")
+LaunchPower = 40000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 1)
