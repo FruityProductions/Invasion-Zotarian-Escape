@@ -3,14 +3,16 @@ using System;
 
 public partial class SpiderOrange : Area2D
 {
-	[Export] 
+	[Export]
 	public float speed = 150f; // base speed
 	private Node2D player;
 
 	public override void _Ready()
 	{
-		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
+		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
+
+		// Connect the body_entered signal
 		this.BodyEntered += _on_body_entered;
 	}
 
@@ -27,29 +29,26 @@ public partial class SpiderOrange : Area2D
 	private void _on_body_entered(Node body)
 	{
 		GD.Print("SpiderOrange collided with: ", body.Name);
+		GD.Print("Groups: ", string.Join(", ", body.GetGroups()));
+
+		// Destroy when hit by a bullet
+		if (body.IsInGroup("PlayerBullets"))
+		{
+			GD.Print("SpiderOrange hit by bullet!");
+			body.QueueFree(); // destroy the bullet
+			QueueFree();      // destroy the spider
+		}
 
 		// Destroy if it touches the TowerShip1
 		if (body.Name == "TowerShip1")
 		{
-			GD.Print("SpiderPurple hit the tower!");
+			GD.Print("SpiderOrange hit the tower!");
 			// Call TakeDamage on the tower
 			if (body is TowerShip1 tower)
 				tower.TakeDamage(tower.SpiderDamage);
 
 			QueueFree();
 		}
-
-		// Destroy when hit by a bullet
-		if (body.IsInGroup("PlayerBullets"))
-		{
-			GD.Print("SpiderPurple hit by bullet!");
-			body.QueueFree();
-			QueueFree();
-		}
-	}
-
-	public void die()
-	{
-		QueueFree();
 	}
 }
+ 
