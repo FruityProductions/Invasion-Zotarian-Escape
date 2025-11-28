@@ -1,7 +1,8 @@
-[gd_scene load_steps=25 format=3 uid="uid://pbn261flokgo"]
+[gd_scene load_steps=26 format=3 uid="uid://pbn261flokgo"]
 
 [ext_resource type="Script" uid="uid://dog8uruycg0c2" path="res://scripts/SpiderOrange.cs" id="1_8ymtm"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/spidrbot-sheet-alpha.png" id="1_upgf8"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="2_ajci1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ymtm"]
 atlas = ExtResource("1_upgf8")
@@ -156,6 +157,7 @@ radius = 18.027756
 
 [node name="spider_orange" type="Area2D" groups=["Enemies"]]
 script = ExtResource("1_8ymtm")
+ExplosionScene = ExtResource("2_ajci1")
 speed = 100.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -166,3 +168,5 @@ frame_progress = 0.76053035
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_7hmfj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

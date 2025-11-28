@@ -3,52 +3,66 @@ using System;
 
 public partial class SpiderPurple : Area2D
 {
-	[Export] 
-	public float speed = 150f; // base speed
+	[Export] public PackedScene ExplosionScene;
+	[Export] public float speed = 150f;
+
 	private Node2D player;
 
 	public override void _Ready()
 	{
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
-		this.BodyEntered += _on_body_entered;
+
+		// Proper C# signal connection
+		Connect("body_entered", new Callable(this, nameof(_on_body_entered)));
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (player == null)
-			return;
+		if (player == null) return;
 
-		// Move manually toward the player
 		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
 		GlobalPosition += direction * speed * (float)delta;
 	}
 
-	private void _on_body_entered(Node body)
+private void _on_body_entered(Node body)
+{
+	
+	if (body.Name == "TowerShip1")
 	{
-		GD.Print("SpiderPurple collided with: ", body.Name);
-
-		// Destroy if it touches the TowerShip1
-		if (body.Name == "TowerShip1")
+		if (body is TowerShip1 tower)
 		{
-			GD.Print("SpiderPurple hit the tower!");
-			// Call TakeDamage on the tower
-			if (body is TowerShip1 tower)
-				tower.TakeDamage(tower.SpiderDamage);
-
-			QueueFree();
+			SpawnExplosion();
+			tower.TakeDamage(tower.SpiderDamage);
 		}
+		Die();
+	}
+	
+	if (body.IsInGroup("PlayerBullets"))
+	{
+		SpawnExplosion();
+		body.QueueFree();
+		Die();
+	}
+}
 
-		// Destroy when hit by a bullet
-		if (body.IsInGroup("PlayerBullets"))
-		{
-			GD.Print("SpiderPurple hit by bullet!");
-			body.QueueFree();
-			QueueFree();
-		}
+private void SpawnExplosion()
+{
+
+	if (ExplosionScene == null)
+	{
+		GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
+		return;
 	}
 
-	public void die()
+		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+		
+		explosion.GlobalPosition = GlobalPosition;
+		
+		GetTree().Root.AddChild(explosion);
+
+}
+	public void Die()
 	{
 		QueueFree();
 	}

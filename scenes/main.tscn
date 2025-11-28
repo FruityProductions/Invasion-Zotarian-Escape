@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="4_lhr70"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
-[ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/fighter.tscn" id="6_bjd11"]
+[ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/Fighter.tscn" id="6_bjd11"]
 
 [node name="main" type="Node"]
 
@@ -21,7 +21,7 @@ EnemyScene = ExtResource("3_q8u5g")
 position = Vector2(794, 334)
 EnemyScene = ExtResource("4_lhr70")
 
-[node name="TowerShip1" parent="." instance=ExtResource("5_wp0k4")]
+[node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(560, 329)
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]

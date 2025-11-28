@@ -3,52 +3,67 @@ using System;
 
 public partial class SpiderOrange : Area2D
 {
-	[Export]
-	public float speed = 150f; // base speed
+	[Export] public PackedScene ExplosionScene;
+	[Export] public float speed = 150f;
+
 	private Node2D player;
 
 	public override void _Ready()
 	{
-		AddToGroup("Spiders");
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
+		AddToGroup("Spiders");
 
-		// Connect the body_entered signal
-		this.BodyEntered += _on_body_entered;
+		// Proper C# signal connection
+		Connect("body_entered", new Callable(this, nameof(_on_body_entered)));
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		if (player == null)
-			return;
+		if (player == null) return;
 
-		// Move manually toward the player
 		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
 		GlobalPosition += direction * speed * (float)delta;
 	}
 
-	private void _on_body_entered(Node body)
+private void _on_body_entered(Node body)
+{
+	
+	if (body.Name == "TowerShip1")
 	{
-		GD.Print("SpiderOrange collided with: ", body.Name);
-		GD.Print("Groups: ", string.Join(", ", body.GetGroups()));
-
-		// Destroy when hit by a bullet
-		if (body.IsInGroup("PlayerBullets"))
+		if (body is TowerShip1 tower)
 		{
-			GD.Print("SpiderOrange hit by bullet!");
-			body.QueueFree(); // destroy the bullet
-			QueueFree();      // destroy the spider
+			SpawnExplosion();
+			tower.TakeDamage(tower.SpiderDamage);
 		}
-
-		// Destroy if it touches the TowerShip1
-		if (body.Name == "TowerShip1")
-		{
-			GD.Print("SpiderOrange hit the tower!");
-			// Call TakeDamage on the tower
-			if (body is TowerShip1 tower)
-				tower.TakeDamage(tower.SpiderDamage);
-
-			QueueFree();
-		}
+		Die();
+	}
+	
+	if (body.IsInGroup("PlayerBullets"))
+	{
+		SpawnExplosion();
+		body.QueueFree();
+		Die();
 	}
 }
- 
+
+private void SpawnExplosion()
+{
+
+	if (ExplosionScene == null)
+	{
+		GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
+		return;
+	}
+
+		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+		
+		explosion.GlobalPosition = GlobalPosition;
+		
+		GetTree().Root.AddChild(explosion);
+
+}
+	public void Die()
+	{
+		QueueFree();
+	}
+}
