@@ -1,40 +1,54 @@
 using Godot;
 using System;
 
-public partial class SpiderOrange : CharacterBody2D
+public partial class SpiderOrange : Area2D
 {
-	[Export] 
+	[Export]
 	public float speed = 150f; // base speed
 	private Node2D player;
-	
+
 	public override void _Ready()
 	{
 		AddToGroup("Spiders");
-		
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
-		if (player == null)
-			GD.Print("Player node not found!");
+
+		// Connect the body_entered signal
+		this.BodyEntered += _on_body_entered;
 	}
-	
-	
-			//The game is still trying to detect player even after player is destroyed. This causes errors after the game is lost.
+
 	public override void _PhysicsProcess(double delta)
 	{
-		if(player == null)
+		if (player == null)
 			return;
-		try
+
+		// Move manually toward the player
+		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
+		GlobalPosition += direction * speed * (float)delta;
+	}
+
+	private void _on_body_entered(Node body)
+	{
+		GD.Print("SpiderOrange collided with: ", body.Name);
+		GD.Print("Groups: ", string.Join(", ", body.GetGroups()));
+
+		// Destroy when hit by a bullet
+		if (body.IsInGroup("PlayerBullets"))
 		{
-			if (player == null || !GodotObject.IsInstanceValid(player)){
-				player = null;
-				return;
-			}
-			Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
-			Velocity = direction * speed;
-			MoveAndSlide();
-		}
-		catch(Exception ex){
-			player = null;
+			GD.Print("SpiderOrange hit by bullet!");
+			body.QueueFree(); // destroy the bullet
+			QueueFree();      // destroy the spider
 		}
 
+		// Destroy if it touches the TowerShip1
+		if (body.Name == "TowerShip1")
+		{
+			GD.Print("SpiderOrange hit the tower!");
+			// Call TakeDamage on the tower
+			if (body is TowerShip1 tower)
+				tower.TakeDamage(tower.SpiderDamage);
+
+			QueueFree();
+		}
 	}
 }
+ 

@@ -154,8 +154,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hmfj"]
 radius = 18.027756
 
-[node name="spider_orange" type="CharacterBody2D" groups=["Enemies"]]
-collision_mask = 0
+[node name="spider_orange" type="Area2D" groups=["Enemies"]]
 script = ExtResource("1_8ymtm")
 speed = 100.0
 
@@ -165,5 +164,5 @@ animation = &"spider"
 autoplay = "spider"
 frame_progress = 0.76053035
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_7hmfj")

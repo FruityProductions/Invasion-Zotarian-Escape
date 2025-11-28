@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
 [ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/TowerShip1.cs" id="1_m0c8v"]
 
-[node name="tower_ship_1" type="Area2D"]
+[node name="tower_ship_1" type="StaticBody2D"]
 script = ExtResource("1_m0c8v")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
