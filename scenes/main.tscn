@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://drjpihnjcfvg0"]
+[gd_scene load_steps=7 format=3 uid="uid://cxloecqmimplw"]
 
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="1_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://diu3s833yv2ug" path="res://scenes/SpawnPoint.tscn" id="2_jlsqs"]

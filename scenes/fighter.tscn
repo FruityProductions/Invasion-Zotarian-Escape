@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://bs420ru3dlebl"]
+[gd_scene load_steps=6 format=3 uid="uid://dk4r0ahp7m3ec"]
 
 [ext_resource type="Script" uid="uid://cit53wkwqpd7j" path="res://scripts/Fighter.cs" id="1_38ety"]
 [ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_a4q2m"]
