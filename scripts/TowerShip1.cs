@@ -1,9 +1,10 @@
 using Godot;
 using System;
 
-public partial class TowerShip1 : Area2D
+public partial class TowerShip1 : StaticBody2D
 {
 	[Export] public int MaxHealth = 500; // towers usually have more health
+	[Export] public int SpiderDamage { get; set; } = 10;
 	private int currentHealth;
 	private ProgressBar healthBar; //reference to UI bar
 
@@ -17,15 +18,27 @@ public partial class TowerShip1 : Area2D
 		
 		UpdateHealthBar();
 
-		// Connect signal if not connected in the editor
-		this.BodyEntered += _on_body_entered;
+		// ❌ Removed: StaticBody2D cannot have BodyEntered
+		// this.BodyEntered += _on_body_entered;
 	}
 
+	// You can still keep this method for debugging if you call it manually from spiders
 	private void _on_body_entered(Node2D body)
 	{
 		GD.Print("Collision detected with: " + body.Name);
-		if (body.IsInGroup("Enemies"))
-			TakeDamage(10);
+		if(body.IsInGroup("Enemies"))
+		{
+			GD.Print(body.Name + " disappeared!");
+			currentHealth -= SpiderDamage;
+			
+			if(currentHealth < 0)
+				currentHealth = 0;
+			
+			if(healthBar != null)
+				healthBar.Value = currentHealth;
+			
+			body.QueueFree();
+		}
 	}
 
 	public void TakeDamage(int amount)
@@ -33,9 +46,7 @@ public partial class TowerShip1 : Area2D
 		currentHealth -= amount;
 		if (currentHealth <= 0)
 		{
-			//If current health is below 0, set it to 0.
 			currentHealth = 0;
-			//Update HealthBar to match currentHealth
 			UpdateHealthBar();
 			Die();
 		}
@@ -54,6 +65,7 @@ public partial class TowerShip1 : Area2D
 			healthBar.Value = currentHealth;
 		}
 	}
+
 	private void Die()
 	{
 		GD.Print("Tower destroyed!");

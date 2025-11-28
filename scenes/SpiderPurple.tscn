@@ -154,7 +154,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_upgf8"]
 radius = 17.029387
 
-[node name="spider_purple" type="CharacterBody2D" groups=["Enemies"]]
+[node name="spider_purple" type="Area2D" groups=["Enemies"]]
 script = ExtResource("1_3gqto")
 speed = 100.0
 
