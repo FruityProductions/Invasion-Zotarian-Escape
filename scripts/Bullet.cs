@@ -8,4 +8,9 @@ public partial class Bullet : RigidBody2D
 		AddToGroup("PlayerBullets");
 
 	}
+
+	public void OnBodyEntered(Node2D body)
+	{
+		Hide();
+	}
 }
