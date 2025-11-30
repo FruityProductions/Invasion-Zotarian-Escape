@@ -6,7 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="3_tefeu"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
 [ext_resource type="PackedScene" uid="uid://dk4r0ahp7m3ec" path="res://scenes/Fighter.tscn" id="6_bjd11"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://b6pd3djbb3muq" path="res://scenes/SkeletonMon.tscn" id="7_o6xl0"]
+=======
+>>>>>>> Stashed changes
 
 [sub_resource type="Curve2D" id="Curve2D_rarhs"]
 _data = {
@@ -20,14 +23,17 @@ Enemy1 = ExtResource("3_q8u5g")
 Enemy2 = ExtResource("3_tefeu")
 
 [node name="background_temporary" type="Sprite2D" parent="."]
-position = Vector2(622, 322)
+position = Vector2(647, 373)
 texture = ExtResource("1_nxtc6")
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(321, 364)
+
+[node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
+position = Vector2(653, 371)
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
 position = Vector2(235.99998, 192.00002)
-
-[node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
-position = Vector2(674, 385)
 
 [node name="Projectiles" type="Node2D" parent="." groups=["ProjectilesParent"]]
 
@@ -40,7 +46,14 @@ curve = SubResource("Curve2D_rarhs")
 
 [node name="SpiderTimer" type="Timer" parent="."]
 
+<<<<<<< Updated upstream
 [node name="SpiderMon" parent="." instance=ExtResource("7_o6xl0")]
 position = Vector2(308, 530)
+=======
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+>>>>>>> Stashed changes
 
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
+[connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]

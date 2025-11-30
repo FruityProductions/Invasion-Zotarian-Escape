@@ -1,20 +1,53 @@
 using Godot;
 using System;
+using System.Security.Cryptography.X509Certificates;
 
 public partial class Main : Node
 {
 	[Export]
+<<<<<<< Updated upstream
 	public PackedScene Enemy1;
 	[Export] 
 	public PackedScene Enemy2;
+=======
+	public PackedScene SpiderScene {get; set;}
+	private int _score;
+>>>>>>> Stashed changes
 
 	public override void _Ready()
+	{
+
+	}
+
+	public void ScorePoint()
+	{
+		_score += 10;
+	}
+	public void GameOver()
+	{
+		GetNode<Timer>("SpiderTimer").Stop();
+		GetNode<Timer>("ScoreTimer").Stop();
+	}
+
+	public void NewGame()
+	{
+		_score = 0;
+
+		var fighter = GetNode<Fighter>("Fighter");
+		var startPosition = GetNode<Marker2D>("StartPosition");
+		//fighter.Start(startPosition.Position);
+
+		GetNode<Timer>("StartTimer").Start();
+	}
+
+	private void OnStartTimerTimeout()
 	{
 		GetNode<Timer>("SpiderTimer").Start();
 	}
 
 
-// We also specified this function name in PascalCase in the editor's connection window.
+
+	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnSpiderTimerTimeout()
 	{
 		float random = GD.Randf();
