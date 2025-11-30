@@ -39,7 +39,6 @@ private void _on_body_entered(Node body)
 	if (body.IsInGroup("PlayerBullets"))
 	{
 		SpawnExplosion();
-		//ScorePoint(); Trying to figure out how to add score when player kills enemy
 		body.QueueFree();
 		Die();
 	}
