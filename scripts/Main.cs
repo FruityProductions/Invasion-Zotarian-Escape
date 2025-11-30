@@ -6,14 +6,9 @@ public partial class Main : Node
 {
 	[Export]
 <<<<<<< Updated upstream
-<<<<<<< Updated upstream
 	public PackedScene Enemy1;
 	[Export] 
 	public PackedScene Enemy2;
-=======
-	public PackedScene SpiderScene {get; set;}
-	private int _score;
->>>>>>> Stashed changes
 =======
 	public PackedScene SpiderScene {get; set;}
 	private int _score;
