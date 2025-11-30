@@ -4,13 +4,35 @@ using System;
 public partial class Main : Node
 {
 	[Export]
-	public PackedScene Enemy1;
+	public PackedScene Enemy1 {get; set;}
 	[Export] 
-	public PackedScene Enemy2;
+	public PackedScene Enemy2 {get; set;}
 
+	private int _score;
 	public override void _Ready()
 	{
-		GetNode<Timer>("SpiderTimer").Start();
+
+	}
+
+	public void ScorePoint()
+	{
+		_score += 10;
+	}
+	public void GameOver()
+	{
+		GetNode<Timer>("SpiderTimer").Stop();
+		GetNode<Timer>("ScoreTimer").Stop();
+	}
+
+	public void NewGame()
+	{
+		_score = 0;
+
+		var fighter = GetNode<Fighter>("Fighter");
+		var startPosition = GetNode<Marker2D>("StartPosition");
+		//fighter.Start(startPosition.Position);
+
+		GetNode<Timer>("StartTimer").Start();
 	}
 
 
