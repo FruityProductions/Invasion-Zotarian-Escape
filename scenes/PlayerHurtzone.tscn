@@ -1,7 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://cgrgv7k6itvmv"]
-
-[ext_resource type="Script" uid="uid://dhpbk1voqi52q" path="res://scripts/PlayerHurtzone.gd" id="1_5cj5v"]
-
-[node name="player_hurtzone" type="Area2D"]
-collision_mask = 2
-script = ExtResource("1_5cj5v")

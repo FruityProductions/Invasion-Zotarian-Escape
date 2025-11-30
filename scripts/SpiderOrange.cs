@@ -13,8 +13,6 @@ public partial class SpiderOrange : Area2D
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
 
-		// Proper C# signal connection
-		Connect("body_entered", new Callable(this, nameof(_on_body_entered)));
 	}
 
 	public override void _PhysicsProcess(double delta)
