@@ -21,6 +21,7 @@ public partial class TowerShip1 : StaticBody2D
 	}
 
 	// You can still keep this method for debugging if you call it manually from spiders
+	/*
 	private void _on_body_entered(Node2D body)
 	{
 		GD.Print("Collision detected with: " + body.Name);
@@ -38,6 +39,7 @@ public partial class TowerShip1 : StaticBody2D
 			body.QueueFree();
 		}
 	}
+	*/
 
 	public void TakeDamage(int amount)
 	{

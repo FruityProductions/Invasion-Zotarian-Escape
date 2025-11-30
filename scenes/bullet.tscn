@@ -19,4 +19,9 @@ shape = SubResource("CircleShape2D_p1sfj")
 position = Vector2(0, 1)
 texture = ExtResource("2_p1sfj")
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(8, 8)
+rect = Rect2(-8, -8, 0, 0)
+
 [connection signal="body_entered" from="." to="." method="OnBodyEntered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]

@@ -13,4 +13,10 @@ public partial class Bullet : RigidBody2D
 	{
 		Hide();
 	}
+	
+	// We also specified this function name in PascalCase in the editor's connection window.
+	private void OnVisibleOnScreenNotifier2DScreenExited()
+	{
+		QueueFree();
+	}
 }

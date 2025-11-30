@@ -66,4 +66,9 @@ private void SpawnExplosion()
 	{
 		QueueFree();
 	}
+
+	private void OnVisibleOnScreenNotifier2DScreenExited()
+	{
+		QueueFree();
+	}
 }
