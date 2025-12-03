@@ -21,15 +21,31 @@ public partial class Main : Node
 	{
 		GetNode<Timer>("SpiderTimer").Stop();
 		GetNode<Timer>("ScoreTimer").Stop();
+
+		GetNode<BasicUi>("BasicUI").ShowGameOver();
 	}
 
 	public void NewGame()
 	{
+		// Note that for calling Godot-provided methods with strings,
+		// we have to use the original Godot snake_case name.
+		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+
 		_score = 0;
 
 		//fighter.Start(startPosition.Position);
 
 		GetNode<Timer>("StartTimer").Start();
+
+		var hud = GetNode<BasicUi>("BasicUI");
+		hud.UpdateScore(_score);
+		hud.ShowMessage("Get Ready!");
+	}
+
+	private void OnScoreTimerTimeout()
+	{
+		_score += 1;
+		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
 	}
 
 	private void OnStartTimerTimeout()
