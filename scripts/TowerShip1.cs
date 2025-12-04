@@ -5,6 +5,7 @@ public partial class TowerShip1 : StaticBody2D
 {
 	[Export] public int MaxHealth = 500; // towers usually have more health
 	[Export] public int SpiderDamage { get; set; } = 10;
+	[Signal] public delegate void GameOverTriggerEventHandler();
 	private int currentHealth;
 	private ProgressBar healthBar; //reference to UI bar
 
@@ -69,6 +70,8 @@ public partial class TowerShip1 : StaticBody2D
 	private void Die()
 	{
 		GD.Print("Tower destroyed!");
+		// Signals to other scrips that the Game Over function should be called
+		EmitSignal(SignalName.GameOverTrigger);
 		QueueFree(); 
 	}
 }

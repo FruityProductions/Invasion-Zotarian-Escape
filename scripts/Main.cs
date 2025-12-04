@@ -8,10 +8,7 @@ public partial class Main : Node
 	[Export] 
 
 	private int _score;
-	public override void _Ready()
-	{
-		NewGame();
-	}
+
 
 	public void ScorePoint()
 	{
@@ -22,6 +19,7 @@ public partial class Main : Node
 		GetNode<Timer>("SpiderTimer").Stop();
 		GetNode<Timer>("ScoreTimer").Stop();
 
+		// UI method being called
 		GetNode<BasicUi>("BasicUI").ShowGameOver();
 	}
 
@@ -33,19 +31,19 @@ public partial class Main : Node
 
 		_score = 0;
 
-		//fighter.Start(startPosition.Position);
+		//find the fighter node and assign it a start position
 
+		var fighter = GetNode<Fighter>("Fighter");
+		var startPosition = GetNode<Marker2D>("StartPosition");
+		fighter.Start(startPosition.Position);
+
+		// Start the game
 		GetNode<Timer>("StartTimer").Start();
 
+		// UI hookup
 		var hud = GetNode<BasicUi>("BasicUI");
 		hud.UpdateScore(_score);
 		hud.ShowMessage("Get Ready!");
-	}
-
-	private void OnScoreTimerTimeout()
-	{
-		_score += 1;
-		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
 	}
 
 	private void OnStartTimerTimeout()
@@ -53,8 +51,14 @@ public partial class Main : Node
 		GetNode<Timer>("SpiderTimer").Start();
 	}
 
+	private void OnSpiderDeath()
+	{
+		// Currently using this signal to update the score when a spider dies
+		_score += 10;
+		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
+	}
 // We also specified this function name in PascalCase in the editor's connection window.
-		private void OnSpiderTimerTimeout()
+	private void OnSpiderTimerTimeout()
 	{
 		// Create a new instance of the spider scene.
 		SpiderOrange spider = SpiderScene.Instantiate<SpiderOrange>();
@@ -63,21 +67,19 @@ public partial class Main : Node
 		var spiderSpawnLocation = GetNode<PathFollow2D>("SpiderPath/SpiderSpawnLocation");
 		spiderSpawnLocation.ProgressRatio = GD.Randf();
 
-		float direction = spiderSpawnLocation.Rotation + Mathf.Pi / 2;
-	
-		spider.Position = spiderSpawnLocation.Position;
+		// These lines not needed Immediately, but could be used to have spiders face towards tower in future
+		// float direction = spiderSpawnLocation.Rotation + Mathf.Pi / 2;
+		// direction += (float)GD.RandRange(-Mathf.Pi / 4, Mathf.Pi / 4);
+		// spider.Rotation = direction;
 
-		// Add some randomness to the direction.
-		direction += (float)GD.RandRange(-Mathf.Pi / 4, Mathf.Pi / 4);
-		spider.Rotation = direction;
-		// Set the spider's direction perpendicular to the path direction.
-		//float direction = spiderSpawnLocation.Rotation + Mathf.Pi / 2;
+		spider.Position = spiderSpawnLocation.Position;
 
 		// Set the spider's position to a random location.
 		spider.Position = spiderSpawnLocation.Position;
 
-		// Spawn the mob by adding it to the Main scene.
 		// Spawn the spider by adding it to the Main scene.
 		AddChild(spider);
 	}
+
+
 }

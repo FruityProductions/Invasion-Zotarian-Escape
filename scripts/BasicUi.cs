@@ -22,12 +22,6 @@ public partial class BasicUi : CanvasLayer
 		var messageTimer = GetNode<Timer>("MessageTimer");
 		await ToSignal(messageTimer, Timer.SignalName.Timeout);
 
-		// Trying to show multiple messages after game over signal
-		// ShowMessage("Good Try");
-
-		// messageTimer.Start();
-		// await ToSignal(messageTimer, Timer.SignalName.Timeout);
-
 		var message = GetNode<Label>("Message");
 		message.Text = "Zotarian Escape";
 		message.Show();

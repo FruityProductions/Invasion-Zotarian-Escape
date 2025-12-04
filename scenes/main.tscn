@@ -49,6 +49,10 @@ one_shot = true
 stream = ExtResource("7_o6xl0")
 autoplay = true
 
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(306, 395)
+
+[connection signal="GameOverTrigger" from="TowerShip1" to="." method="GameOver"]
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
 [connection signal="StartGame" from="BasicUI" to="." method="NewGame"]
