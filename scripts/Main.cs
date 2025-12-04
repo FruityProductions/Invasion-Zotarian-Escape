@@ -16,18 +16,25 @@ public partial class Main : Node
 	}
 	public void GameOver()
 	{
+		// Stop all timers in scene
 		GetNode<Timer>("SpiderTimer").Stop();
-		GetNode<Timer>("ScoreTimer").Stop();
 
 		// UI method being called
 		GetNode<BasicUi>("BasicUI").ShowGameOver();
+
+		GetNode<Fighter>("Fighter").SpawnExplosion();
 	}
 
 	public void NewGame()
 	{
 		// Note that for calling Godot-provided methods with strings,
 		// we have to use the original Godot snake_case name.
+		// Remove the remaining enemies from previous game from the scene
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+
+		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
+		tower.Show();
+		tower.currentHealth = 500;
 
 		_score = 0;
 
@@ -37,13 +44,15 @@ public partial class Main : Node
 		var startPosition = GetNode<Marker2D>("StartPosition");
 		fighter.Start(startPosition.Position);
 
-		// Start the game
+		// Start the OnStartTimerTimeout() method after "StartTimer" timesout
 		GetNode<Timer>("StartTimer").Start();
 
 		// UI hookup
 		var hud = GetNode<BasicUi>("BasicUI");
 		hud.UpdateScore(_score);
 		hud.ShowMessage("Get Ready!");
+		
+		//GD.Print("NewGame method hit");
 	}
 
 	private void OnStartTimerTimeout()
@@ -79,6 +88,9 @@ public partial class Main : Node
 
 		// Spawn the spider by adding it to the Main scene.
 		AddChild(spider);
+
+		// Make the instance's SpiderDeath method callable from OnSpiderDeath in Main. This allows for points to be tracked
+		spider.Connect(SpiderOrange.SignalName.SpiderDeath, Callable.From(OnSpiderDeath));
 	}
 
 

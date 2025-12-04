@@ -39,12 +39,14 @@ public partial class BasicUi : CanvasLayer
 	{
 		GetNode<Button>("StartButton").Hide();
 		EmitSignal(SignalName.StartGame);
+		GD.Print("Start Button pressed event hit");
 	}
 
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnMessageTimerTimeout()
 	{
 		GetNode<Label>("Message").Hide();
+		GD.Print("Message timer hit");
 	}
 
 	

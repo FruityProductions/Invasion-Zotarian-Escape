@@ -5,12 +5,16 @@ public partial class TowerShip1 : StaticBody2D
 {
 	[Export] public int MaxHealth = 500; // towers usually have more health
 	[Export] public int SpiderDamage { get; set; } = 10;
+	[Export] public PackedScene ExplosionScene;
+
 	[Signal] public delegate void GameOverTriggerEventHandler();
-	private int currentHealth;
+	public int currentHealth;
 	private ProgressBar healthBar; //reference to UI bar
 
 	public override void _Ready()
 	{
+		// Hide tower ship until NewGame is pressed.
+		Hide();
 		currentHealth = MaxHealth;
 		//Get the ProgressBar
 		//The Bar is a child of this node. If Bar is moved, update the path to the correct node
@@ -72,6 +76,24 @@ public partial class TowerShip1 : StaticBody2D
 		GD.Print("Tower destroyed!");
 		// Signals to other scrips that the Game Over function should be called
 		EmitSignal(SignalName.GameOverTrigger);
-		QueueFree(); 
+		SpawnExplosion();
+		Hide(); 
+	}
+
+	private void SpawnExplosion()
+	{
+
+		if (ExplosionScene == null)
+		{
+			GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
+			return;
+		}
+
+			Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+			
+			explosion.GlobalPosition = GlobalPosition;
+			
+			GetTree().Root.AddChild(explosion);
+
 	}
 }

@@ -28,6 +28,12 @@ public partial class Fighter : Area2D
 	// Launch power variable exported to godot client
 	[Export]
 	public float LaunchPower {get; set; } = 40000f;
+	
+	// Explosion scene
+	[Export] 
+	public PackedScene ExplosionScene;
+
+	
 	/*************************************Variable Declarations ****************************************/
 	// projectile group variable
 	private Node _projectilesParent;
@@ -50,9 +56,8 @@ public partial class Fighter : Area2D
 		ScreenSize = GetViewportRect().Size; // Determining the screen size
 		
 		// Here so the player is hidden at the beginning of the game
-		// Player is revealed when Start() function is accessed below
 		Hide();
-
+		// Player is revealed when Start() function is accessed below
 
 		// selecting all projectiles into one parent variable
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
@@ -60,7 +65,7 @@ public partial class Fighter : Area2D
 		// Checking to see if the projectiles parent variable is null. If so, let the user know that the group is null
 		if (_projectilesParent == null)
 		{
-			GD.PushWarning("No projectiles parent found in projectiles group" + ProjectilesParentGroup);
+			GD.PushWarning("No projectiles parent found in projectiles group " + ProjectilesParentGroup);
 		}
 	}
 	
@@ -148,10 +153,26 @@ public partial class Fighter : Area2D
 	}
 
 	public void Start(Vector2 position)
-    {
-        Position = position;
-
+	{
 		// Reveals the player when the game is started
 		Show();
-    }
+		Position = position;
+	}
+
+	public void SpawnExplosion()
+	{
+
+		if (ExplosionScene == null)
+		{
+			GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
+			return;
+		}
+
+		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+			
+		explosion.GlobalPosition = GlobalPosition;
+			
+		GetTree().Root.AddChild(explosion);
+
+	}
 }

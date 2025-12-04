@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="1_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
-[ext_resource type="PackedScene" uid="uid://dk4r0ahp7m3ec" path="res://scenes/Fighter.tscn" id="6_bjd11"]
+[ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 
@@ -19,16 +19,18 @@ script = ExtResource("1_jlsqs")
 SpiderScene = ExtResource("3_q8u5g")
 
 [node name="background_temporary" type="Sprite2D" parent="."]
-position = Vector2(622, 322)
+position = Vector2(620, 260)
 texture = ExtResource("1_nxtc6")
 
-[node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
-position = Vector2(235.99998, 192.00002)
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(306, 395)
 
 [node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(674, 385)
 
-[node name="Projectiles" type="Node2D" parent="." groups=["ProjectilesParent"]]
+[node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
+
+[node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 
 [node name="Spiders" type="Node2D" parent="." groups=["Spiders"]]
 
@@ -41,16 +43,14 @@ curve = SubResource("Curve2D_rarhs")
 wait_time = 0.5
 
 [node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
 one_shot = true
-
-[node name="BasicUI" parent="." instance=ExtResource("6_tefeu")]
 
 [node name="Music" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("7_o6xl0")
 autoplay = true
 
-[node name="StartPosition" type="Marker2D" parent="."]
-position = Vector2(306, 395)
+[node name="BasicUI" parent="." instance=ExtResource("6_tefeu")]
 
 [connection signal="GameOverTrigger" from="TowerShip1" to="." method="GameOver"]
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]

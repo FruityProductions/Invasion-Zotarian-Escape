@@ -169,5 +169,4 @@ frame_progress = 0.76053035
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_7hmfj")
 
-[connection signal="SpiderDeath" from="." to="." method="OnSpiderDeath"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

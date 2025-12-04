@@ -1,50 +1,30 @@
-[gd_scene load_steps=6 format=3 uid="uid://dk4r0ahp7m3ec"]
+[gd_scene load_steps=6 format=3 uid="uid://bs420ru3dlebl"]
 
-[ext_resource type="Script" uid="uid://cit53wkwqpd7j" path="res://scripts/Fighter.cs" id="1_38ety"]
-[ext_resource type="Texture2D" uid="uid://xkuxf3qkjqal" path="res://assets/fighter.png" id="1_a4q2m"]
-[ext_resource type="PackedScene" uid="uid://nhxqjhd5h2f7" path="res://scenes/bullet.tscn" id="2_rsphg"]
-[ext_resource type="Texture2D" uid="uid://bc2468hlav2xs" path="res://icon.svg" id="4_rsphg"]
-
-[sub_resource type="CSharpScript" id="CSharpScript_38ety"]
-script/source = "using Godot;
-using System;
-
-public partial class Turret : Node2D
-{
-	[Export]
-	public Node2D Turret {get; private set;}
-	
-	// Called when the node enters the scene tree for the first time.
-	public override void _Ready(){
-		
-	}
-
-	public override void _Process(double delta)
-	{
-		Vector2 mousePosition = GetGlobalMousePosition();
-		Turret.Rotation = GetAngleTo(mousePosition);
-	}
-}
-"
+[ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
+[ext_resource type="Script" uid="uid://cd45fq5jv3ttp" path="res://scripts/Fighter.cs" id="1_rsphg"]
+[ext_resource type="PackedScene" uid="uid://b0wmuy1sasm16" path="res://scenes/Bullet.tscn" id="2_tlqsq"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_tlqsq"]
+[ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/tower_ship/Turret02.png" id="4_eelhu"]
 
 [node name="Fighter" type="Area2D" node_paths=PackedStringArray("Turret")]
-collision_mask = 0
-script = ExtResource("1_38ety")
+position = Vector2(-0.99999994, -10)
+scale = Vector2(1.75, 1.75)
+script = ExtResource("1_rsphg")
 Turret = NodePath("Turret")
-ProjectileScene = ExtResource("2_rsphg")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(0, 1)
-texture = ExtResource("1_a4q2m")
+ProjectileScene = ExtResource("2_tlqsq")
+ExplosionScene = ExtResource("3_tlqsq")
+metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(0, -27, -11, -7, -26, -2, -26, 4, -5, 8, 0, 29, 5, 8, 26, 4, 26, -2, 11, -7)
+polygon = PackedVector2Array(-3, -22, -5, -18, -7, -14, -7, -7, -7, -4, -16, 2, -16, 19, -9, 23, 10, 23, 17, 19, 17, 2, 8, -4, 8, -14, 4, -22)
+
+[node name="Sprite2D" type="Sprite2D" parent="CollisionPolygon2D"]
+texture = ExtResource("1_a4q2m")
 
 [node name="Turret" type="Node2D" parent="."]
-script = SubResource("CSharpScript_38ety")
+position = Vector2(0.57142854, 5.7142854)
 
-[node name="Sprite2D2" type="Sprite2D" parent="Turret"]
-position = Vector2(10.999999, -9.536743e-07)
-rotation = 1.5707964
-scale = Vector2(0.046875, 0.15820314)
-texture = ExtResource("4_rsphg")
+[node name="Sprite2D" type="Sprite2D" parent="Turret"]
+position = Vector2(5.714286, 9.536743e-07)
+scale = Vector2(0.34375, 0.34375)
+texture = ExtResource("4_eelhu")
