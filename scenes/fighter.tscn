@@ -7,7 +7,6 @@
 [ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/tower_ship/Turret02.png" id="4_eelhu"]
 
 [node name="Fighter" type="Area2D" node_paths=PackedStringArray("Turret")]
-position = Vector2(-0.99999994, -10)
 scale = Vector2(1.75, 1.75)
 script = ExtResource("1_rsphg")
 Turret = NodePath("Turret")
@@ -18,7 +17,8 @@ metadata/_edit_group_ = true
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(-3, -22, -5, -18, -7, -14, -7, -7, -7, -4, -16, 2, -16, 19, -9, 23, 10, 23, 17, 19, 17, 2, 8, -4, 8, -14, 4, -22)
 
-[node name="Sprite2D" type="Sprite2D" parent="CollisionPolygon2D"]
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("1_a4q2m")
 
 [node name="Turret" type="Node2D" parent="."]

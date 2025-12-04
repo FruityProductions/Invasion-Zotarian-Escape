@@ -57,6 +57,7 @@ public partial class Fighter : Area2D
 		
 		// Here so the player is hidden at the beginning of the game
 		Hide();
+		GetTree().CallGroup("ProjectilesParent", "Hide");
 		// Player is revealed when Start() function is accessed below
 
 		// selecting all projectiles into one parent variable

@@ -3,7 +3,7 @@ using System;
 
 public partial class TowerShip1 : StaticBody2D
 {
-	[Export] public int MaxHealth = 500; // towers usually have more health
+	[Export] public int MaxHealth = 100; // towers usually have more health
 	[Export] public int SpiderDamage { get; set; } = 10;
 	[Export] public PackedScene ExplosionScene;
 

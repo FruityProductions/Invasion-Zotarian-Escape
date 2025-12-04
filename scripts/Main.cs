@@ -22,7 +22,10 @@ public partial class Main : Node
 		// UI method being called
 		GetNode<BasicUi>("BasicUI").ShowGameOver();
 
-		GetNode<Fighter>("Fighter").SpawnExplosion();
+		// On game over, fighter explodes
+		Fighter fighter = GetNode<Fighter>("Fighter");
+		fighter.SpawnExplosion();
+		fighter.Hide();
 	}
 
 	public void NewGame()
@@ -90,7 +93,7 @@ public partial class Main : Node
 		AddChild(spider);
 
 		// Make the instance's SpiderDeath method callable from OnSpiderDeath in Main. This allows for points to be tracked
-		spider.Connect(SpiderOrange.SignalName.SpiderDeath, Callable.From(OnSpiderDeath));
+		spider.Connect(SpiderOrange.SignalName.SpiderDeathPoint, Callable.From(OnSpiderDeath));
 	}
 
 

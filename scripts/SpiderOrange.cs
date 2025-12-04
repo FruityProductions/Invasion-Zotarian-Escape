@@ -5,7 +5,7 @@ public partial class SpiderOrange : Area2D
 {
 	[Export] public PackedScene ExplosionScene;
 	[Export] public float speed = 150f;
-	[Signal] public delegate void SpiderDeathEventHandler();
+	[Signal] public delegate void SpiderDeathPointEventHandler();
 
 	private Node2D player;
 
@@ -42,6 +42,7 @@ private void _on_body_entered(Node body)
 		SpawnExplosion();
 		body.QueueFree();
 		Die();
+		EmitSignal(SignalName.SpiderDeathPoint);
 	}
 }
 
@@ -64,7 +65,6 @@ private void SpawnExplosion()
 	public void Die()
 	{
 		// The signal for Main script to see when a spider dies
-		EmitSignal(SignalName.SpiderDeath);
 		QueueFree();
 	}
 
