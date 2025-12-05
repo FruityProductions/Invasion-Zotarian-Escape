@@ -17,10 +17,16 @@ public partial class BasicUi : CanvasLayer
 
 	async public void ShowGameOver()
 	{
+		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
 		ShowMessage("So close...");
 
 		var messageTimer = GetNode<Timer>("MessageTimer");
 		await ToSignal(messageTimer, Timer.SignalName.Timeout);
+
+		ShowMessage("Game Over");
+		messageTimer = GetNode<Timer>("MessageTimer");
+		await ToSignal(messageTimer, Timer.SignalName.Timeout);
+
 
 		var message = GetNode<Label>("Message");
 		message.Text = "Zotarian Escape";

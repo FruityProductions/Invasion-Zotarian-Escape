@@ -16,7 +16,7 @@ public partial class Explosion : Node2D
 	
 	private void _on_animated_sprite_2d_animation_finished()
 	{
-		GD.Print("Animation finished - destroying explosion");
+		//GD.Print("Animation finished - destroying explosion");
 		QueueFree();
 	}
 }

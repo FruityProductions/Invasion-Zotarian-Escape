@@ -5,19 +5,27 @@ public partial class Main : Node
 {
 	[Export]
 	public PackedScene SpiderScene {get; set;}
-	[Export] 
+	[Export]
+	public int SpiderScoreAmount {get; set;} = 25;
 
 	private int _score;
-
 
 	public void ScorePoint()
 	{
 		_score += 10;
 	}
+
 	public void GameOver()
 	{
+		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		menuMusic.Play();
+
+		var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
+		fightMusic.Stop();
+
 		// Stop all timers in scene
 		GetNode<Timer>("SpiderTimer").Stop();
+		GetNode<Timer>("DifficultyTimer").Stop();
 
 		// UI method being called
 		GetNode<BasicUi>("BasicUI").ShowGameOver();
@@ -26,6 +34,8 @@ public partial class Main : Node
 		Fighter fighter = GetNode<Fighter>("Fighter");
 		fighter.SpawnExplosion();
 		fighter.Hide();
+
+		GetTree().CallGroup("Spiders", Node.MethodName.QueueFree);
 	}
 
 	public void NewGame()
@@ -33,6 +43,17 @@ public partial class Main : Node
 		// Note that for calling Godot-provided methods with strings,
 		// we have to use the original Godot snake_case name.
 		// Remove the remaining enemies from previous game from the scene
+		GetNode<Timer>("SpiderTimer").WaitTime = 1;
+		GetNode<Timer>("DifficultyTimer").Start();
+
+
+		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		menuMusic.Stop();
+
+		var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
+		fightMusic.Play();
+
+
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
 
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
@@ -58,17 +79,29 @@ public partial class Main : Node
 		//GD.Print("NewGame method hit");
 	}
 
+	private void OnSpiderDeath()
+	{
+		// Currently using this signal to update the score when a spider dies
+		_score += SpiderScoreAmount;
+		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
+	}
 	private void OnStartTimerTimeout()
 	{
 		GetNode<Timer>("SpiderTimer").Start();
 	}
 
-	private void OnSpiderDeath()
+	private void OnDifficultyTimerTimerout()
 	{
-		// Currently using this signal to update the score when a spider dies
-		_score += 10;
-		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
+		var spiderTimer = GetNode<Timer>("SpiderTimer");
+
+		spiderTimer.WaitTime -= 0.1;
+
+		if (spiderTimer.WaitTime == 0.1)
+		{
+			spiderTimer.WaitTime = 0.2;
+		}
 	}
+
 // We also specified this function name in PascalCase in the editor's connection window.
 	private void OnSpiderTimerTimeout()
 	{
@@ -96,5 +129,16 @@ public partial class Main : Node
 		spider.Connect(SpiderOrange.SignalName.SpiderDeathPoint, Callable.From(OnSpiderDeath));
 	}
 
+	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////
+	private void OnMenuMusicFinished()
+    {
+        var music = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		music.Play();
+    }
+		private void OnFightMusicFinished()
+    {
+        var music = GetNode<AudioStreamPlayer2D>("FightMusic");
+		music.Play();
+    }
 
 }

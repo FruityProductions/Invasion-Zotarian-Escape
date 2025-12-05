@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
 [ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/TowerShip1.cs" id="1_m0c8v"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="2_qmdnp"]
+[ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="2_qmdnp"]
 
 [node name="tower_ship_1" type="StaticBody2D"]
 script = ExtResource("1_m0c8v")

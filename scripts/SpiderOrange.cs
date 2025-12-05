@@ -64,6 +64,22 @@ private void SpawnExplosion()
 }
 	public void Die()
 	{
+		// Giving bots a random death sound
+		// AudioStreamPlayer2D deathSound = GetNode<AudioStreamPlayer2D>("DeathSound1");
+
+
+		// int randomNumber = GD.RandRange(1,2);
+
+		// if (randomNumber == 1)
+		// {
+		// 	deathSound = GetNode<AudioStreamPlayer2D>("DeathSound1");
+		// }
+		// else
+		// {
+		// 	deathSound = GetNode<AudioStreamPlayer2D>("DeathSound2");
+		// }
+		
+		// deathSound.Play();
 		// The signal for Main script to see when a spider dies
 		QueueFree();
 	}
