@@ -28,6 +28,14 @@ public partial class Fighter : Area2D
 	// Launch power variable exported to godot client
 	[Export]
 	public float LaunchPower {get; set; } = 40000f;
+	//Dash variables are float to use fractions of seconds for precision
+	//DashTime controls duration of the dash action 
+	[Export]
+	public float DashTime { get; set; } = .3f;
+	
+	//DashSpeed controls the speed of the dash
+	[Export]
+	public float DashSpeed { get; set; } =  1200f;
 	
 	// Explosion scene
 	[Export] 
@@ -42,6 +50,9 @@ public partial class Fighter : Area2D
 	private Vector2 _aimDirection;
 	
 	public Vector2 ScreenSize; // size of the game window
+	
+	private bool _isDashing = false; //set dathing to false
+	private float _dashTimeLeft = 0f;
 	
 
 	/**********************************Signals***********************************************/
@@ -79,6 +90,11 @@ public partial class Fighter : Area2D
 			//GD.Print("Shoot Registered");d
 			ShootBullet(ProjectileScene);
 		}
+				// Check for right mouse button click to trigger dash
+		if (@event.IsActionPressed("Dash"))
+		{
+			StartDash();
+		}
 	}
 		
 	public override void _Process(double delta)
@@ -93,6 +109,16 @@ public partial class Fighter : Area2D
 		
 		// the aim direciton for the bullet
 		_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+		//**/*********************************Dash Timer **********************************/
+		if(_isDashing)
+		{
+			_dashTimeLeft -= (float)delta;
+			
+			if(_dashTimeLeft <= 0)
+			{
+				EndDash();
+			}
+		}
 		
 		/***********************************Movement***********************************/
 		var velocity = Vector2.Zero; // The fighter's movement vector.
@@ -120,7 +146,7 @@ public partial class Fighter : Area2D
 		// Normalizing the velocity so diagonals aren't faster
 		if (velocity.Length() > 0)
 		{
-			velocity = velocity.Normalized() * Speed;
+			velocity = velocity.Normalized() * (_isDashing ? DashSpeed : Speed);
 		}
 		
 		// Preventing the fighter from going off screen
@@ -151,6 +177,18 @@ public partial class Fighter : Area2D
 
 		// applying the force with the vector to the projectile
 		projectileInstance.ApplyForce(launchVector);
+	}
+	private void StartDash()
+	{
+		_isDashing = true;
+		_dashTimeLeft = DashTime;
+		GD.Print("Dash Started");
+	}
+	private void EndDash()
+	{
+		_isDashing = false;
+		_dashTimeLeft = 0f;
+		GD.Print("Dash Ended");
 	}
 
 	public void Start(Vector2 position)

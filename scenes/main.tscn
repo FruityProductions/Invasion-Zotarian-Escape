@@ -29,8 +29,11 @@ position = Vector2(306, 395)
 [node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(674, 385)
 scale = Vector2(1.039684, 1.0009035)
+ExplosionScene = null
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
+DashTime = 0.3
+DashSpeed = 1200.0
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 
@@ -59,9 +62,8 @@ volume_db = 12.0
 autoplay = true
 
 [node name="DifficultyTimer" type="Timer" parent="."]
-wait_time = 20.0
+wait_time = 7.510000000000001
 
-[connection signal="GameOverTrigger" from="TowerShip1" to="." method="GameOver"]
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]
