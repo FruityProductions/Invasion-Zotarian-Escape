@@ -191,6 +191,15 @@ public partial class Fighter : Area2D
 		GD.Print("Dash Ended");
 	}
 
+	private void OnAreaEntered(Area2D area)
+	{
+		if(_isDashing && area.IsInGroup("Enemies"))
+		{
+			GD.Print("Enemy destroyed by Dash");
+			SpawnExplosion();
+			area.QueueFree();
+		}
+	}
 	public void Start(Vector2 position)
 	{
 		// Reveals the player when the game is started
