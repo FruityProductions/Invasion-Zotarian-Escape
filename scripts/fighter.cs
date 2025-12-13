@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Fighter : Area2D
+public partial class Fighter : CharacterBody2D
 {
 	
 	/*****************************Exports for interaction in Godot inspector **************************************/
@@ -68,7 +68,8 @@ public partial class Fighter : Area2D
 	public override void _Ready()
 	{
 		ScreenSize = GetViewportRect().Size; // Determining the screen size
-		
+
+		GetNode<AudioListener2D>("AudioListener2D").MakeCurrent();		
 		// Here so the player is hidden at the beginning of the game
 		Hide();
 		GetTree().CallGroup("ProjectilesParent", "Hide");
@@ -100,7 +101,7 @@ public partial class Fighter : Area2D
 		}
 	}
 		
-	public override void _Process(double delta)
+	public override void _PhysicsProcess(double delta)
 	{
 		/**************************** Aiming ************************************/
 		
@@ -124,47 +125,25 @@ public partial class Fighter : Area2D
 		}
 		
 		/***********************************Movement***********************************/
-		var velocity = Vector2.Zero; // The fighter's movement vector.
+		Vector2 inputDir = Vector2.Zero;
 
-		if (Input.IsActionPressed("MoveRight"))
+		if (Input.IsActionPressed("MoveRight")) inputDir.X += 1;
+		if (Input.IsActionPressed("MoveLeft"))  inputDir.X -= 1;
+		if (Input.IsActionPressed("MoveDown"))  inputDir.Y += 1;
+		if (Input.IsActionPressed("MoveUp"))    inputDir.Y -= 1;
+
+		if (inputDir.Length() > 0)
 		{
-			velocity.X += 1;
+			inputDir = inputDir.Normalized();
 		}
-		
-		if (Input.IsActionPressed("MoveLeft"))
-		{
-			velocity.X -= 1;
-		}
-		
-		if (Input.IsActionPressed("MoveDown"))
-		{
-			velocity.Y += 1;
-		}
-		
-		if (Input.IsActionPressed("MoveUp"))
-		{
-			velocity.Y -= 1;
-		}
-				
-		// Normalizing the velocity so diagonals aren't faster
-		if (velocity.Length() > 0)
-		{
-			//toggle between dash speed or normal speed
-			velocity = velocity.Normalized() * (_isDashing ? DashSpeed : Speed);
-		}
-		//Save current position, so if area is inside of ship we can return to previous position. 
-		//This will prevent overlap with ship
-		Vector2 previousPosition = Position;
-		
-		// Preventing the fighter from going off screen
-		Position += velocity * (float)delta;
-		
-		//If not dashing AND touching tower. Stay at previous position instead of overlapping with TowerShip
-		//IsTouchingTower returns bool
-		if(!_isDashing && IsTouchingTower())
-		{
-			Position = previousPosition;
-		}
+
+		float moveSpeed = _isDashing ? DashSpeed : Speed;
+
+		Velocity = inputDir * moveSpeed;
+
+		// This resolves collisions automatically
+		MoveAndSlide();
+
 
 		Position = new Vector2(
 			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
@@ -196,61 +175,33 @@ public partial class Fighter : Area2D
 	private void StartDash()
 	{
 		_isDashing = true;
+		CollisionLayer = 0;
+		CollisionMask = 0;
 		_dashTimeLeft = DashTime;
 		GD.Print("Dash Started");
 	}
 	private void EndDash()
 	{
 		_isDashing = false;
+		CollisionLayer = 1;
+		CollisionMask = 1;
 		_dashTimeLeft = 0f;
 		GD.Print("Dash Ended");
-		
-		if(IsTouchingTower())
-		{
-			PushOutOfTower();
-		}
 	}
-// Push the fighter out of the tower collision area
-	private void PushOutOfTower()
+
+	private void OnDashHitboxAreaEntered(Area2D area)
 	{
-		int pushDistance = 100; // How far to push each step
-		//find center of screen to continue 
-		Vector2 screenCenter = ScreenSize / 2;
-		//subtract screenCenter from Position to set Vector direction
-		Vector2 awayFromCenter = (Position - screenCenter).Normalized();
-		Position += awayFromCenter * pushDistance;
-		if (!IsTouchingTower())
-		{
-			GD.Print("Pushed out of tower (fallback method)");
-			return;
-		}
-	}
-	private void OnAreaEntered(Area2D area)
-	{
+		if(!_isDashing) return;
 		if(_isDashing && area.IsInGroup("Enemies"))
 		{
 			GD.Print("Enemy destroyed by Dash");
 			SpawnExplosion();
+			//remove the area2D from scene
 			area.QueueFree();
 		}
 	}
 	//Check if fighter is overlapping with the tower ship
-	private bool IsTouchingTower()
-	{
-		//TowerShip is StaticBody so I will check for overlapping bodiew
-		var overlappingBodies = GetOverlappingBodies();
-		//For each active body in overlappingBodies, we will check if it is in group "TowerShipGroup"
-		foreach (var body in overlappingBodies)
-		{
-			if (body.IsInGroup(TowerShipGroup))
-			{
-				return true;
-			}
-		}
-		
-		return false;
 
-	}
 	public void Start(Vector2 position)
 	{
 		// Reveals the player when the game is started

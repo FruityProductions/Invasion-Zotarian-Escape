@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_tlqsq"]
 [ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/tower_ship/Turret02.png" id="4_eelhu"]
 
-[node name="Fighter" type="Area2D" node_paths=PackedStringArray("Turret")]
+[node name="Fighter" type="CharacterBody2D" node_paths=PackedStringArray("Turret")]
 scale = Vector2(1.75, 1.75)
 script = ExtResource("1_rsphg")
 Turret = NodePath("Turret")
@@ -21,6 +21,12 @@ polygon = PackedVector2Array(-3, -22, -5, -18, -7, -14, -7, -7, -7, -4, -16, 2, 
 scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("1_a4q2m")
 
+[node name="DashHitbox" type="Area2D" parent="."]
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DashHitbox"]
+polygon = PackedVector2Array(-2.8571427, -22.285713, 3.4285712, -22.285713, 7.9999995, -14.285713, 7.9999995, -4.5714283, 17.142857, 1.7142856, 17.142857, 18.857141, 9.714285, 23.42857, -9.142857, 23.42857, -15.999999, 18.857141, -15.999999, 2.2857141, -6.8571424, -3.9999998, -6.8571424, -14.285713)
+
 [node name="Turret" type="Node2D" parent="."]
 position = Vector2(0.57142854, 5.7142854)
 
@@ -28,3 +34,7 @@ position = Vector2(0.57142854, 5.7142854)
 position = Vector2(5.714286, 9.536743e-07)
 scale = Vector2(0.34375, 0.34375)
 texture = ExtResource("4_eelhu")
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+
+[connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]
