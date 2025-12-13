@@ -40,6 +40,7 @@ public partial class Fighter : Area2D
 	// Explosion scene
 	[Export] 
 	public PackedScene ExplosionScene;
+	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
 
 	
 	/*************************************Variable Declarations ****************************************/
@@ -148,9 +149,19 @@ public partial class Fighter : Area2D
 		{
 			velocity = velocity.Normalized() * (_isDashing ? DashSpeed : Speed);
 		}
+		//Save current position, so if area is inside of ship we can return to previous position. 
+		//This will prevent overlap with ship
+		Vector2 previousPosition = Position;
 		
 		// Preventing the fighter from going off screen
 		Position += velocity * (float)delta;
+		
+		//If not dashing AND touching tower. Stay at previous position instead of overlapping with TowerShip
+		//IsTouchingTower returns bool
+		if(!_isDashing && IsTouchingTower())
+		{
+			Position = previousPosition;
+		}
 		Position = new Vector2(
 			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
 			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
@@ -199,6 +210,30 @@ public partial class Fighter : Area2D
 			SpawnExplosion();
 			area.QueueFree();
 		}
+	}
+	//Check if fighter is overlapping with the tower ship
+	private bool IsTouchingTower()
+	{
+		////Get overlapping areas as var overlappingAreas
+		//var overlappingAreas = GetOverlappingAreas();
+		////set true or false if overlapping
+		//foreach(var area in overlappingAreas){
+			//if(area.IsInGroup(TowerShipGroup))
+			//{
+				//return true;
+			//}
+		//}
+		var overlappingBodies = GetOverlappingBodies();
+		foreach (var body in overlappingBodies)
+		{
+			if (body.IsInGroup(TowerShipGroup))
+			{
+				return true;
+			}
+		}
+		
+		return false;
+
 	}
 	public void Start(Vector2 position)
 	{
