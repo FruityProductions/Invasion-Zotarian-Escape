@@ -54,6 +54,8 @@ public partial class Fighter : Area2D
 	
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
+	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
+	
 	
 
 	/**********************************Signals***********************************************/
@@ -147,6 +149,7 @@ public partial class Fighter : Area2D
 		// Normalizing the velocity so diagonals aren't faster
 		if (velocity.Length() > 0)
 		{
+			//toggle between dash speed or normal speed
 			velocity = velocity.Normalized() * (_isDashing ? DashSpeed : Speed);
 		}
 		//Save current position, so if area is inside of ship we can return to previous position. 
@@ -162,6 +165,7 @@ public partial class Fighter : Area2D
 		{
 			Position = previousPosition;
 		}
+
 		Position = new Vector2(
 			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
 			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
@@ -200,8 +204,27 @@ public partial class Fighter : Area2D
 		_isDashing = false;
 		_dashTimeLeft = 0f;
 		GD.Print("Dash Ended");
+		
+		if(IsTouchingTower())
+		{
+			PushOutOfTower();
+		}
 	}
-
+// Push the fighter out of the tower collision area
+	private void PushOutOfTower()
+	{
+		int pushDistance = 100; // How far to push each step
+		//find center of screen to continue 
+		Vector2 screenCenter = ScreenSize / 2;
+		//subtract screenCenter from Position to set Vector direction
+		Vector2 awayFromCenter = (Position - screenCenter).Normalized();
+		Position += awayFromCenter * pushDistance;
+		if (!IsTouchingTower())
+		{
+			GD.Print("Pushed out of tower (fallback method)");
+			return;
+		}
+	}
 	private void OnAreaEntered(Area2D area)
 	{
 		if(_isDashing && area.IsInGroup("Enemies"))
@@ -214,16 +237,9 @@ public partial class Fighter : Area2D
 	//Check if fighter is overlapping with the tower ship
 	private bool IsTouchingTower()
 	{
-		////Get overlapping areas as var overlappingAreas
-		//var overlappingAreas = GetOverlappingAreas();
-		////set true or false if overlapping
-		//foreach(var area in overlappingAreas){
-			//if(area.IsInGroup(TowerShipGroup))
-			//{
-				//return true;
-			//}
-		//}
+		//TowerShip is StaticBody so I will check for overlapping bodiew
 		var overlappingBodies = GetOverlappingBodies();
+		//For each active body in overlappingBodies, we will check if it is in group "TowerShipGroup"
 		foreach (var body in overlappingBodies)
 		{
 			if (body.IsInGroup(TowerShipGroup))
