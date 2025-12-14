@@ -137,7 +137,7 @@ public partial class Fighter : CharacterBody2D
 			inputDir = inputDir.Normalized();
 		}
 
-		float moveSpeed = _isDashing ? DashSpeed : Speed;
+		float moveSpeed = _isDashing ? 1200f : Speed;
 
 		Velocity = inputDir * moveSpeed;
 
@@ -163,8 +163,11 @@ public partial class Fighter : CharacterBody2D
 		// Adding the projectile to shoot to the parent group of projecetiles
 		_projectilesParent.AddChild(projectileInstance);
 		
+		//Spawn bullet in front of teh ship (offset in pixels)
+		float spawnOffset = 50f;
+		
 		// Projectile Starts at the global position of the turret
-		projectileInstance.GlobalPosition = GlobalPosition;
+		projectileInstance.GlobalPosition = GlobalPosition + (_aimDirection * spawnOffset);
 
 		// launch vector with the force of the launch
 		Vector2 launchVector = _aimDirection * LaunchPower;

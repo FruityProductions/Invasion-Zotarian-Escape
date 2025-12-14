@@ -1,8 +1,8 @@
 [gd_scene load_steps=10 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
-[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="1_nxtc6"]
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
+[ext_resource type="Texture2D" uid="uid://dtlxs4nnr0iy8" path="res://assets/pixel-art.png" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
 [ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
@@ -21,7 +21,7 @@ SpiderScene = ExtResource("3_q8u5g")
 
 [node name="background_temporary" type="Sprite2D" parent="."]
 position = Vector2(620, 260)
-texture = ExtResource("1_nxtc6")
+texture = ExtResource("3_tipki")
 
 [node name="StartPosition" type="Marker2D" parent="."]
 position = Vector2(306, 395)
@@ -32,8 +32,7 @@ scale = Vector2(1.039684, 1.0009035)
 ExplosionScene = null
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
-DashTime = 0.3
-DashSpeed = 1200.0
+DashSpeed = 999999.0
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 
@@ -64,7 +63,6 @@ autoplay = true
 [node name="DifficultyTimer" type="Timer" parent="."]
 wait_time = 7.510000000000001
 
-[connection signal="area_entered" from="Fighter" to="Fighter" method="OnAreaEntered"]
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]

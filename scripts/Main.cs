@@ -131,14 +131,14 @@ public partial class Main : Node
 
 	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////
 	private void OnMenuMusicFinished()
-    {
-        var music = GetNode<AudioStreamPlayer2D>("MenuMusic");
+	{
+		var music = GetNode<AudioStreamPlayer2D>("MenuMusic");
 		music.Play();
-    }
+	}
 		private void OnFightMusicFinished()
-    {
-        var music = GetNode<AudioStreamPlayer2D>("FightMusic");
+	{
+		var music = GetNode<AudioStreamPlayer2D>("FightMusic");
 		music.Play();
-    }
+	}
 
 }
