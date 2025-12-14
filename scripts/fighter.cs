@@ -3,7 +3,7 @@ using System;
 
 public partial class Fighter : CharacterBody2D
 {
-	
+	/* Adding a fire rate and fire timer can help implement auto fire when left mouse button is held. */
 	/*****************************Exports for interaction in Godot inspector **************************************/
 	// Speed of the player (pixels/sec)
 	[Export]
@@ -113,9 +113,11 @@ public partial class Fighter : CharacterBody2D
 		
 		// the aim direciton for the bullet
 		_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+		
 		//**/*********************************Dash Timer **********************************/
 		if(_isDashing)
 		{
+			//subtract a constant amount for dash timer
 			_dashTimeLeft -= (float)delta;
 			
 			if(_dashTimeLeft <= 0)
@@ -151,6 +153,7 @@ public partial class Fighter : CharacterBody2D
 	// inputDir.Angle() is 90 degrees off. Godot uses radians. 180 degrees = 3.14 radians. The angle is 90 degrees off so add Pi / 2 to compensate for angle
 	Rotation = inputDir.Angle() + Mathf.Pi / 2;
 }
+//CollisionShape2D uses MoveAndSlide();
 		MoveAndSlide();
 
 
@@ -172,6 +175,7 @@ public partial class Fighter : CharacterBody2D
 		// Adding the projectile to shoot to the parent group of projecetiles
 		_projectilesParent.AddChild(projectileInstance);
 		
+		//The bullet was pushing the ship so bullet needs spawned outside of fighter's body
 		//Spawn bullet in front of teh ship (offset in pixels)
 		float spawnOffset = 50f;
 		
