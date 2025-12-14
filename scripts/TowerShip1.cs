@@ -6,6 +6,8 @@ public partial class TowerShip1 : StaticBody2D
 	[Export] public int MaxHealth = 500; // towers usually have more health
 	[Export] public int SpiderDamage { get; set; } = 15;
 	[Export] public PackedScene ExplosionScene;
+		// Turret node, exported to be selectable in the client
+	[Export] public Node2D Turret {get; private set;}
 
 	[Signal] public delegate void GameOverTriggerEventHandler();
 	public int currentHealth;

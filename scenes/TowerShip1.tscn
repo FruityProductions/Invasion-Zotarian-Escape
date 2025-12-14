@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dbbmyvhirg8eq"]
+[gd_scene load_steps=5 format=3 uid="uid://dbbmyvhirg8eq"]
 
 [ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
 [ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/TowerShip1.cs" id="1_m0c8v"]
 [ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="2_qmdnp"]
+[ext_resource type="Texture2D" uid="uid://c3jarnaex35rr" path="res://assets/tower_ship/Turret01.png" id="4_0igm6"]
 
 [node name="tower_ship_1" type="StaticBody2D" groups=["TowerShipGroup"]]
 script = ExtResource("1_m0c8v")
@@ -19,3 +20,8 @@ offset_bottom = -103.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 polygon = PackedVector2Array(-152, -34, -152, -93, 0, -93, 66, -28, 134, -28, 151, -10, 151, 10, 134, 27, 66, 27, 1, 93, -152, 93, -152, 34, -53, 34, -53, -34)
+
+[node name="Turret" type="Area2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Turret"]
+texture = ExtResource("4_0igm6")

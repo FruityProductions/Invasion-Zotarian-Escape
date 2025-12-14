@@ -141,7 +141,16 @@ public partial class Fighter : CharacterBody2D
 
 		Velocity = inputDir * moveSpeed;
 
-		// This resolves collisions automatically
+		Rotation = inputDir.Angle();
+		
+		if (inputDir.Length() > 0)
+{
+	inputDir = inputDir.Normalized();
+	
+	// Rotate ship to face movement direction
+	// inputDir.Angle() is 90 degrees off. Godot uses radians. 180 degrees = 3.14 radians. The angle is 90 degrees off so add Pi / 2 to compensate for angle
+	Rotation = inputDir.Angle() + Mathf.Pi / 2;
+}
 		MoveAndSlide();
 
 
