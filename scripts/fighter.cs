@@ -50,7 +50,7 @@ public partial class Fighter : CharacterBody2D
 	// Angle vector for where bullet will go. Mimics turret
 	private Vector2 _aimDirection;
 	
-	public Vector2 ScreenSize; // size of the game window
+	public Vector2 ScreenSize; // size of the game window 
 	
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=12 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://7v6s85c17csx" path="res://scenes/Asteroid.tscn" id="10_choun"]
+[ext_resource type="PackedScene" uid="uid://0va4bn37uat" path="res://scenes/AsteroidPixelated.tscn" id="10_ya4ey"]
 
 [sub_resource type="Curve2D" id="Curve2D_rarhs"]
 _data = {
@@ -62,6 +64,12 @@ autoplay = true
 
 [node name="DifficultyTimer" type="Timer" parent="."]
 wait_time = 7.510000000000001
+
+[node name="Asteroid" parent="." instance=ExtResource("10_choun")]
+position = Vector2(167, 427)
+
+[node name="Asteroid2" parent="." instance=ExtResource("10_ya4ey")]
+position = Vector2(127, 272)
 
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
