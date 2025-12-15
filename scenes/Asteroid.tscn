@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://7v6s85c17csx"]
+[gd_scene load_steps=36 format=3 uid="uid://7v6s85c17csx"]
 
 [ext_resource type="Texture2D" uid="uid://bptxx1sdvj7bh" path="res://assets/Enemies/animated_asteroid.png" id="1_f35hr"]
 
@@ -234,9 +234,15 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_f35hr"]
+radius = 29.068884
+
 [node name="Asteroid" type="CharacterBody2D"]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_67c1o")
 autoplay = "default"
 frame_progress = 0.09748962
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_f35hr")
