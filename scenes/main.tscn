@@ -64,7 +64,7 @@ autoplay = true
 [node name="DifficultyTimer" type="Timer" parent="."]
 wait_time = 7.510000000000001
 
-[node name="Asteroid" parent="." groups=["Enemy", "Spiders"] instance=ExtResource("10_choun")]
+[node name="Asteroid" parent="." groups=["Enemy"] instance=ExtResource("10_choun")]
 position = Vector2(90, 485)
 
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]

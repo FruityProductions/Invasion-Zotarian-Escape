@@ -4,7 +4,7 @@ using System;
 public partial class SpiderOrange : Area2D
 {
 	[Export] public PackedScene ExplosionScene;
-	[Export] public AudioStream ExplosionSound; // Add this
+	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;
 	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
@@ -58,7 +58,6 @@ public partial class SpiderOrange : Area2D
 		GetTree().Root.AddChild(explosion);
 	}
 	
-	// New method to play explosion sound
 	private void PlayExplosionSound()
 	{
 		//Create AudioStreamPlayer to play sound
@@ -80,12 +79,7 @@ public partial class SpiderOrange : Area2D
 	
 	public void Die()
 	{
-		PlayExplosionSound(); // Add this line
-		QueueFree();
-	}
-	
-	private void OnVisibleOnScreenNotifier2DScreenExited()
-	{
+		PlayExplosionSound(); 
 		QueueFree();
 	}
 }
