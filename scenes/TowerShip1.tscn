@@ -2,12 +2,15 @@
 
 [ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
 [ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/TowerShip1.cs" id="1_m0c8v"]
-[ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="2_qmdnp"]
+[ext_resource type="PackedScene" uid="uid://b0wmuy1sasm16" path="res://scenes/bullet.tscn" id="2_0igm6"]
 [ext_resource type="Texture2D" uid="uid://c3jarnaex35rr" path="res://assets/tower_ship/Turret01.png" id="4_0igm6"]
 
-[node name="tower_ship_1" type="StaticBody2D" groups=["TowerShipGroup"]]
+[node name="tower_ship_1" type="StaticBody2D" node_paths=PackedStringArray("Turret") groups=["TowerShipGroup"]]
 script = ExtResource("1_m0c8v")
-ExplosionScene = ExtResource("2_qmdnp")
+currentHealth = 22
+Turret = NodePath("Turret")
+ProjectileScene = ExtResource("2_0igm6")
+DetectionRange = 100000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_ek36n")

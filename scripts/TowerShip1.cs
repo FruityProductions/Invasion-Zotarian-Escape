@@ -3,15 +3,52 @@ using System;
 
 public partial class TowerShip1 : StaticBody2D
 {
-	[Export] public int MaxHealth = 500; // towers usually have more health
-	[Export] public int SpiderDamage { get; set; } = 15;
-	[Export] public PackedScene ExplosionScene;
+	[Export] 
+	public int MaxHealth = 500; 
+	
+	[Export] 
+	public int SpiderDamage { get; set; } = 15;
+	
+	//Fire rate in seconds
+	[Export] 
+	public float FireRate { get; set; } = 0.5f;
+	
+	[Export] 
+	public PackedScene ExplosionScene;
+	
 		// Turret node, exported to be selectable in the client
-	[Export] public Node2D Turret {get; private set;}
+	[Export] 
+	public Node2D Turret {get; private set;}
+	
+	[Export]
+	public PackedScene ProjectileScene {get; private set;}
+	
+	//Launch power for bullets
+	[Export]
+	public float LaunchPower {get; private set;} = 4000f;
+	
+	//Group name for projectiles parent
+	[Export]
+	public StringName ProjectilesParentGroup {get; private set;} = "ProjectilesParent";
+	
+	[Export]
+	public float DetectionRange {get; set;} = 1000f;
 
-	[Signal] public delegate void GameOverTriggerEventHandler();
+	[Signal] 
+	public delegate void GameOverTriggerEventHandler();
+	
+	[Signal]
+	public delegate void TowerDestroyedEventHandler();
+	
 	public int currentHealth;
-	private ProgressBar healthBar; //reference to UI bar
+	
+	/********************************************** private variables *****************************************************************/
+	//reference to UI bar
+	private ProgressBar healthBar; 
+	private Vector2 _aimDirection;
+	private Timer _fireTimer;
+	private Node _projectilesParent;
+	private Area2D _closestEnemy;
 
 	public override void _Ready()
 	{
@@ -24,30 +61,30 @@ public partial class TowerShip1 : StaticBody2D
 		healthBar = GetNode<ProgressBar>("health_bar");
 		
 		UpdateHealthBar();
-
+		
+		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
+		//Create and set up fire timer
+		_fireTimer = new Timer();
+		_fireTimer.WaitTime = FireRate;
+		//_fireTimer.AutoStart = false;
+		_fireTimer.OneShot = false; //Repeating = true
+		AddChild(_fireTimer);
+		
+		//Connect timer to fire method
+		//Every time timeout happens we fire a bullet
+		_fireTimer.Timeout += OnFireTimerTimeout;
 	}
 
-	// You can still keep this method for debugging if you call it manually from spiders
-	/*
-	private void _on_body_entered(Node2D body)
+	public void StartFiring()
 	{
-		GD.Print("Collision detected with: " + body.Name);
-		if(body.IsInGroup("Enemies"))
-		{
-			GD.Print(body.Name + " disappeared!");
-			currentHealth -= SpiderDamage;
-			
-			if(currentHealth < 0)
-				currentHealth = 0;
-			
-			if(healthBar != null)
-				healthBar.Value = currentHealth;
-			
-			body.QueueFree();
-		}
+		_fireTimer.Start();
+		GD.Print("Tower started Firing");
 	}
-	*/
-
+	public void StopFiring()
+	{
+		_fireTimer.Stop();
+		GD.Print("Tower stopped firing");
+	}
 	public void TakeDamage(int amount)
 	{
 		currentHealth -= amount;
@@ -64,6 +101,27 @@ public partial class TowerShip1 : StaticBody2D
 		}
 	}
 
+	private void OnFireTimerTimeout()
+	{
+		ShootBullet();
+	}
+	private void ShootBullet(){
+		//instantiate bullet
+		Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
+		
+		//Add to projectiles parent
+		_projectilesParent.AddChild(projectileInstance);
+		
+		//Need offset so bullet doesn't push tower, just like with fighter or any object with collision 
+		float spawnOffset = 50f;
+		projectileInstance.GlobalPosition = GlobalPosition + (_aimDirection * spawnOffset);
+
+		//Apply force to the bullet
+		Vector2 launchVector = _aimDirection * LaunchPower;
+		projectileInstance.ApplyForce(launchVector);
+		
+		
+	}
 	private void UpdateHealthBar()
 	{
 		if(healthBar != null)

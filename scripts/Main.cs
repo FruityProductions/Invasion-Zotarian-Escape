@@ -16,6 +16,12 @@ public partial class Main : Node
 
 	private int _score;
 
+public override void _Ready()
+{
+	var tower = GetNode<TowerShip1>("TowerShip1");
+	tower.GameOverTrigger += GameOver;
+}
+
 	public void ScorePoint()
 	{
 		_score += 10;
@@ -65,6 +71,7 @@ public partial class Main : Node
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.Show();
 		tower.currentHealth = 500;
+		tower.StartFiring();
 
 		_score = 0;
 

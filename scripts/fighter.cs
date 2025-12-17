@@ -77,6 +77,7 @@ public partial class Fighter : CharacterBody2D
 
 		// selecting all projectiles into one parent variable
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
+
 		
 		// Checking to see if the projectiles parent variable is null. If so, let the user know that the group is null
 		if (_projectilesParent == null)

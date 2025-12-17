@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=13 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="3_choun"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
 [ext_resource type="PackedScene" uid="uid://bs420ru3dlebl" path="res://scenes/fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
+[ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="6_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://7v6s85c17csx" path="res://scenes/Asteroid.tscn" id="10_choun"]
@@ -32,7 +33,8 @@ position = Vector2(306, 395)
 [node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(674, 385)
 scale = Vector2(1.039684, 1.0009035)
-ExplosionScene = null
+MaxHealth = 50
+ExplosionScene = ExtResource("6_ya4ey")
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
 DashSpeed = 999999.0
