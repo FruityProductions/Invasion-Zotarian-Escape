@@ -1,6 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=12 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
+[ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
 [ext_resource type="Texture2D" uid="uid://dtlxs4nnr0iy8" path="res://assets/pixel-art.png" id="3_tipki"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
@@ -19,6 +20,7 @@ point_count = 5
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
 SpiderScene = ExtResource("3_q8u5g")
+SpiderScenePurple = ExtResource("3_choun")
 
 [node name="background_temporary" type="Sprite2D" parent="."]
 position = Vector2(620, 260)
@@ -45,6 +47,7 @@ curve = SubResource("Curve2D_rarhs")
 [node name="SpiderSpawnLocation" type="PathFollow2D" parent="SpiderPath"]
 
 [node name="SpiderTimer" type="Timer" parent="."]
+wait_time = 0.2
 
 [node name="StartTimer" type="Timer" parent="."]
 wait_time = 2.0
@@ -62,10 +65,13 @@ volume_db = 12.0
 autoplay = true
 
 [node name="DifficultyTimer" type="Timer" parent="."]
-wait_time = 7.510000000000001
+wait_time = 1.412
 
 [node name="Asteroid" parent="." groups=["Enemy"] instance=ExtResource("10_choun")]
 position = Vector2(90, 485)
+
+[node name="WaveTimer" type="Timer" parent="."]
+wait_time = 30.0
 
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
