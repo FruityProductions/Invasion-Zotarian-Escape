@@ -19,13 +19,17 @@ public partial class SpiderOrange : Area2D
 	
 	public override void _PhysicsProcess(double delta)
 	{
+		//if TowerShip is destroyed, return
 		if (player == null) return;
+		//point Vector2 direction towards Towership
 		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
+		//Add movement to spider
 		GlobalPosition += direction * speed * (float)delta;
 	}
 	
 	private void _on_body_entered(Node body)
 	{
+		//If spider collides with TowerShip1 then spawn explosion and add damage to healthbar
 		if (body.Name == "TowerShip1")
 		{
 			if (body is TowerShip1 tower)
@@ -35,7 +39,7 @@ public partial class SpiderOrange : Area2D
 			}
 			Die();
 		}
-		
+		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			SpawnExplosion();
@@ -52,9 +56,11 @@ public partial class SpiderOrange : Area2D
 			GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
 			return;
 		}
-		
+		//Instantiate the explosion scene
 		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+		//set explosion to current location
 		explosion.GlobalPosition = GlobalPosition;
+		//Add explosion to scene tree
 		GetTree().Root.AddChild(explosion);
 	}
 	

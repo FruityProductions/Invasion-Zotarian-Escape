@@ -15,11 +15,17 @@ public partial class Main : Node
 	public int SpiderScoreAmount {get; set;} = 25;
 
 	private int _score;
-
+	//3 waves per level
+	private int _currentWave;
+	private float _waveSpawnDuration = 10f;
+/*///////////////////////////////////////////// Public Game Methods ////////////////////////////////////////////////////////////////*/
 public override void _Ready()
 {
 	var tower = GetNode<TowerShip1>("TowerShip1");
 	tower.GameOverTrigger += GameOver;
+	
+	var waveTimer = GetNode<Timer>("WaveTimer");
+	waveTimer.Timeout += OnWaveTimerTimeout;
 }
 
 	public void ScorePoint()
@@ -52,9 +58,7 @@ public override void _Ready()
 
 	public void NewGame()
 	{
-		// Note that for calling Godot-provided methods with strings,
-		// we have to use the original Godot snake_case name.
-		// Remove the remaining enemies from previous game from the scene
+		//start spider spawn timer
 		GetNode<Timer>("SpiderTimer").WaitTime = 1;
 		GetNode<Timer>("DifficultyTimer").Start();
 
@@ -69,12 +73,18 @@ public override void _Ready()
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
 
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
+		//show the tower after game is started
 		tower.Show();
+		//set current health
 		tower.currentHealth = 500;
+		//set max health
 		tower.MaxHealth = 500;
+		//startFiring() method from Tower. Starts automatic fire.
 		tower.StartFiring();
 
 		_score = 0;
+		//Reset wave counter
+		_currentWave = 0;
 
 		//find the fighter node and assign it a start position
 
@@ -92,18 +102,72 @@ public override void _Ready()
 		
 		//GD.Print("NewGame method hit");
 	}
-
+/*//////////////////////////////////////// Private Methods /////////////////////////////////////////////////////////*/
 	private void OnSpiderDeath()
 	{
-		// Currently using this signal to update the score when a spider dies
+		//add score from the amount set in SpiderScoreAmount
 		_score += SpiderScoreAmount;
+		//Update score on BasicUI
 		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
 	}
 	private void OnStartTimerTimeout()
 	{
-		GetNode<Timer>("SpiderTimer").Start();
+		//Start first wave
+		StartWave(1);
 	}
-
+private void StartWave(int waveNumber)
+{
+	//set current wave to first or next number
+	_currentWave = waveNumber;
+	
+	// Show wave message
+	GetNode<BasicUi>("BasicUI").ShowMessage($"Wave {waveNumber}!");
+	GD.Print($"Starting Wave {waveNumber}");
+	
+	// Reset spawn timer
+	GetNode<Timer>("SpiderTimer").WaitTime = 1.0f;
+	GetNode<Timer>("SpiderTimer").Start();
+	
+	// Set how long this wave lasts
+	var waveTimer = GetNode<Timer>("WaveTimer");
+	//Set timer to _waveSpawnDuration variable
+	waveTimer.WaitTime = _waveSpawnDuration;
+	//Start the timer
+	waveTimer.Start();
+}
+/* ///////////////////////////////////////// Timer Methods //////////////////////////////////////////////////////////////*/
+	private void OnWaveTimerTimeout()
+	{
+		// Stop spawning enemies
+		GetNode<Timer>("SpiderTimer").Stop();
+		
+		// Check if there are more waves
+		if (_currentWave < 3)
+		{
+			// Start break timer (reuse WaveTimer)
+			var waveTimer = GetNode<Timer>("WaveTimer");
+			waveTimer.WaitTime = 5f; // 5 second break
+			waveTimer.Start();
+			waveTimer.Timeout -= OnWaveTimerTimeout;
+			waveTimer.Timeout += OnBreakTimerTimeout; 
+		}
+		else
+		{
+			// All 3 waves complete
+			GetNode<BasicUi>("BasicUI").ShowMessage("Victory!");
+			GD.Print("All waves complete!");
+		}
+	}
+	private void OnBreakTimerTimeout()
+	{
+		// Switch back to wave handler
+		var waveTimer = GetNode<Timer>("WaveTimer");
+		waveTimer.Timeout -= OnBreakTimerTimeout;
+		waveTimer.Timeout += OnWaveTimerTimeout;
+		
+		// Start next wave
+		StartWave(_currentWave + 1);
+	}
 	private void OnDifficultyTimerTimerout()
 	{
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
@@ -136,20 +200,13 @@ public override void _Ready()
 		var spiderSpawnLocation = GetNode<PathFollow2D>("SpiderPath/SpiderSpawnLocation");
 		spiderSpawnLocation.ProgressRatio = GD.Randf();
 
-		// These lines not needed Immediately, but could be used to have spiders face towards tower in future
-		// float direction = spiderSpawnLocation.Rotation + Mathf.Pi / 2;
-		// direction += (float)GD.RandRange(-Mathf.Pi / 4, Mathf.Pi / 4);
-		// spider.Rotation = direction;
-
 		// Set the spider's position to a random location.
 		spider.Position = spiderSpawnLocation.Position;
 
 		// Spawn the spider by adding it to the Main scene.
 		AddChild(spider);
-
-		// Make the instance's SpiderDeath method callable from OnSpiderDeath in Main. This allows for points to be tracked
-		//Need to add if/else for purple/orange signal
-		//spider.Connect(SpiderOrange.SignalName.SpiderDeathPoint, Callable.From(OnSpiderDeath));
+		//Call signal from SpiderOrange or SpiderPurple 
+		spider.Connect("SpiderDeathPoint", Callable.From(OnSpiderDeath));
 	}
 
 	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////
