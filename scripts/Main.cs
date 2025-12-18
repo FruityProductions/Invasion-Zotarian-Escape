@@ -144,10 +144,11 @@ private void StartWave(int waveNumber)
 		// Check if there are more waves
 		if (_currentWave < 3)
 		{
-			// Start break timer (reuse WaveTimer)
+			// Start break timer (reuse WaveTimer). This creates 5 second break between waves
 			var waveTimer = GetNode<Timer>("WaveTimer");
 			waveTimer.WaitTime = 5f; // 5 second break
 			waveTimer.Start();
+			//Switch to Break timer
 			waveTimer.Timeout -= OnWaveTimerTimeout;
 			waveTimer.Timeout += OnBreakTimerTimeout; 
 		}
@@ -160,7 +161,7 @@ private void StartWave(int waveNumber)
 	}
 	private void OnBreakTimerTimeout()
 	{
-		// Switch back to wave handler
+		// Switch back to wave timer
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout -= OnBreakTimerTimeout;
 		waveTimer.Timeout += OnWaveTimerTimeout;
@@ -170,10 +171,12 @@ private void StartWave(int waveNumber)
 	}
 	private void OnDifficultyTimerTimerout()
 	{
+		//Get timer node that triggers spiders to spawn on timeout
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
-
+		//decrease timer to create more timeout for more spawning
 		spiderTimer.WaitTime -= 0.11;
-
+		
+		//set the maximum amount of spiders to spawn during spawn cycle
 		if (spiderTimer.WaitTime <= 0.15)
 		{
 			spiderTimer.WaitTime = 0.15;
