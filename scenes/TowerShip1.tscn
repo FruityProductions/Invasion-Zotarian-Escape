@@ -7,7 +7,7 @@
 
 [node name="tower_ship_1" type="StaticBody2D" node_paths=PackedStringArray("Turret") groups=["TowerShipGroup"]]
 script = ExtResource("1_m0c8v")
-currentHealth = 22
+FireRate = 2.0
 Turret = NodePath("Turret")
 ProjectileScene = ExtResource("2_0igm6")
 DetectionRange = 100000.0

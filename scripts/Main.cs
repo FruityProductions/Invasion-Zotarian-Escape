@@ -71,6 +71,7 @@ public override void _Ready()
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.Show();
 		tower.currentHealth = 500;
+		tower.MaxHealth = 500;
 		tower.StartFiring();
 
 		_score = 0;

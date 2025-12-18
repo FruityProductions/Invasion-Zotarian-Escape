@@ -11,7 +11,7 @@ public partial class TowerShip1 : StaticBody2D
 	
 	//Fire rate in seconds
 	[Export] 
-	public float FireRate { get; set; } = 0.5f;
+	public float FireRate { get; private set; } = .3f;
 	
 	[Export] 
 	public PackedScene ExplosionScene;
@@ -25,7 +25,7 @@ public partial class TowerShip1 : StaticBody2D
 	
 	//Launch power for bullets
 	[Export]
-	public float LaunchPower {get; private set;} = 4000f;
+	public float LaunchPower {get;  set;} = 9999;
 	
 	//Group name for projectiles parent
 	[Export]
@@ -73,6 +73,40 @@ public partial class TowerShip1 : StaticBody2D
 		//Connect timer to fire method
 		//Every time timeout happens we fire a bullet
 		_fireTimer.Timeout += OnFireTimerTimeout;
+	}
+	public override void _PhysicsProcess(double delta)
+	{
+		var enemies = GetTree().GetNodesInGroup("Enemies");
+		
+		//Variables to track the closest enemy
+		Area2D closestEnemy = null;
+		float shortestDistance = 10000000000;
+		
+		//Loop through enemies on screen
+		foreach(Node enemy in enemies)
+		{
+			if(enemy is Area2D enemyArea)
+			{
+				//Subtract tower position from enemy position to get distance vector
+				Vector2 distanceVector = enemyArea.GlobalPosition - GlobalPosition;
+				float distance = distanceVector.Length();
+			
+				//If the next enemy is closer, update shortest distance
+				if(distance < shortestDistance)
+				{
+					shortestDistance = distance;
+					closestEnemy = enemyArea;
+				}
+			}
+		}
+		if(closestEnemy != null)
+		{
+			//set vector to point at nearest enemy
+			Turret.Rotation = GlobalPosition.AngleTo(closestEnemy.GlobalPosition);
+			
+			//Calculate aim direction for bullets
+			_aimDirection = GlobalPosition.DirectionTo(closestEnemy.GlobalPosition);
+		}
 	}
 
 	public void StartFiring()
@@ -122,14 +156,19 @@ public partial class TowerShip1 : StaticBody2D
 		
 		
 	}
-	private void UpdateHealthBar()
+private void UpdateHealthBar()
+{
+	if(healthBar != null)
 	{
-		if(healthBar != null)
-		{
-			healthBar.MaxValue = MaxHealth;
-			healthBar.Value = currentHealth;
-		}
+		healthBar.MaxValue = MaxHealth;
+		healthBar.Value = currentHealth;
+		GD.Print($"Health Bar Updated - Max: {MaxHealth}, Current: {currentHealth}, Bar Value: {healthBar.Value}");
 	}
+	else
+	{
+		GD.PrintErr("ERROR: healthBar is NULL!");
+	}
+}
 
 	private void Die()
 	{

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=12 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="3_choun"]
@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="6_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
-[ext_resource type="PackedScene" uid="uid://7v6s85c17csx" path="res://scenes/Asteroid.tscn" id="10_choun"]
 
 [sub_resource type="Curve2D" id="Curve2D_rarhs"]
 _data = {
@@ -35,6 +34,8 @@ position = Vector2(674, 385)
 scale = Vector2(1.039684, 1.0009035)
 MaxHealth = 50
 ExplosionScene = ExtResource("6_ya4ey")
+LaunchPower = 100000.0
+DetectionRange = 100.0
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
 DashSpeed = 999999.0
@@ -68,9 +69,6 @@ autoplay = true
 
 [node name="DifficultyTimer" type="Timer" parent="."]
 wait_time = 1.412
-
-[node name="Asteroid" parent="." groups=["Enemy"] instance=ExtResource("10_choun")]
-position = Vector2(90, 485)
 
 [node name="WaveTimer" type="Timer" parent="."]
 wait_time = 30.0
