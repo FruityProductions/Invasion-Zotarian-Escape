@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class Fighter : CharacterBody2D
 {
@@ -40,6 +41,9 @@ public partial class Fighter : CharacterBody2D
 	// Explosion scene
 	[Export] 
 	public PackedScene ExplosionScene;
+
+	[Export]
+	public float FireRate {get; set;} = 0.2f;
 	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
 
 	
@@ -55,6 +59,8 @@ public partial class Fighter : CharacterBody2D
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
+
+	private bool CanFire = true;
 	
 	
 
@@ -78,7 +84,6 @@ public partial class Fighter : CharacterBody2D
 		// selecting all projectiles into one parent variable
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 
-		
 		// Checking to see if the projectiles parent variable is null. If so, let the user know that the group is null
 		if (_projectilesParent == null)
 		{
@@ -87,13 +92,22 @@ public partial class Fighter : CharacterBody2D
 	}
 	
 	// Looking for an input that matches the godot project settings input mapping
-	public override void _Input(InputEvent @event)
+	public override async void _Input(InputEvent @event)
 	{
 		// If the shoot action is pressed, call ShootBullet funciton
-		if (@event.IsActionPressed("Shoot"))
+		if (@event.IsActionPressed("Shoot") && CanFire == true)
 		{
-			//GD.Print("Shoot Registered");d
-			ShootBullet(ProjectileScene);
+			do
+			{
+				//GD.Print("Shoot Registered");
+				ShootBullet(ProjectileScene);
+				CanFire = false;
+				// Making a timer, using the fire-rate variable to set the time it takes to time out, then fires again.
+				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				GD.Print("Timer create method hit");
+				CanFire = true;
+			} while (@event.IsActionPressed("Shoot") == true);
+
 		}
 				// Check for right mouse button click to trigger dash
 		if (@event.IsActionPressed("Dash"))
@@ -102,16 +116,16 @@ public partial class Fighter : CharacterBody2D
 		}
 	}
 		
-	public override void _PhysicsProcess(double delta)
+	public override void _Process(double delta)
 	{
 		/**************************** Aiming ************************************/
 		
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
-		
+
 		// the turret rotation is equal to the angle of where the mouse position is
-		Turret.Rotation = GetAngleTo(mousePosition);		
-		
+		Turret.Rotation = GetAngleTo(mousePosition);
+
 		// the aim direciton for the bullet
 		_aimDirection = GlobalPosition.DirectionTo(mousePosition);
 		
@@ -147,14 +161,14 @@ public partial class Fighter : CharacterBody2D
 		Rotation = inputDir.Angle();
 		
 		if (inputDir.Length() > 0)
-{
-	inputDir = inputDir.Normalized();
-	
-	// Rotate ship to face movement direction
-	// inputDir.Angle() is 90 degrees off. Godot uses radians. 180 degrees = 3.14 radians. The angle is 90 degrees off so add Pi / 2 to compensate for angle
-	Rotation = inputDir.Angle() + Mathf.Pi / 2;
-}
-//CollisionShape2D uses MoveAndSlide();
+		{
+			inputDir = inputDir.Normalized();
+			
+			// Rotate ship to face movement direction
+			// inputDir.Angle() is 90 degrees off. Godot uses radians. 180 degrees = 3.14 radians. The angle is 90 degrees off so add Pi / 2 to compensate for angle
+			Rotation = inputDir.Angle() + Mathf.Pi / 2;
+		}
+		//CollisionShape2D uses MoveAndSlide();
 		MoveAndSlide();
 
 
@@ -167,6 +181,14 @@ public partial class Fighter : CharacterBody2D
 
 
 	/************************************************Functions********************************************/
+	// Firerate timer timeout function
+	public void OnFireRateTimerTimeout()
+	{
+		ShootBullet(ProjectileScene);
+	}
+
+
+
 	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
 	public void ShootBullet(PackedScene projectileToShoot)
 	{
@@ -182,6 +204,8 @@ public partial class Fighter : CharacterBody2D
 		
 		// Projectile Starts at the global position of the turret
 		projectileInstance.GlobalPosition = GlobalPosition + (_aimDirection * spawnOffset);
+
+		projectileInstance.Rotation = Rotation;
 
 		// launch vector with the force of the launch
 		Vector2 launchVector = _aimDirection * LaunchPower;
@@ -201,7 +225,7 @@ public partial class Fighter : CharacterBody2D
 	{
 		_isDashing = false;
 		CollisionLayer = 1;
-		CollisionMask = 1;
+		CollisionMask = 2;
 		_dashTimeLeft = 0f;
 		GD.Print("Dash Ended");
 	}

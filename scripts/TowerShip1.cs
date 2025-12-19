@@ -8,11 +8,7 @@ public partial class TowerShip1 : StaticBody2D
 	
 	[Export] 
 	public int SpiderDamage { get; set; } = 15;
-	
-	//Fire rate in seconds
-	[Export] 
-	public float FireRate { get; private set; } = .3f;
-	
+
 	[Export] 
 	public PackedScene ExplosionScene;
 	
@@ -42,13 +38,13 @@ public partial class TowerShip1 : StaticBody2D
 	
 	public int currentHealth;
 	
-	/********************************************** private variables *****************************************************************/
+	/********************************************** private global variables *****************************************************************/
 	//reference to UI bar
 	private ProgressBar healthBar; 
 	private Vector2 _aimDirection;
-	private Timer _fireTimer;
 	private Node _projectilesParent;
 	private Area2D _closestEnemy;
+	private Timer FireRateTimer;
 
 	public override void _Ready()
 	{
@@ -63,19 +59,29 @@ public partial class TowerShip1 : StaticBody2D
 		UpdateHealthBar();
 		
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
+
+		FireRateTimer = GetNode<Timer>("FireRateTimer");
+
+
+
+		// Removing this so a permanent fire timer can exist in the inspector
 		//Create and set up fire timer
-		_fireTimer = new Timer();
-		_fireTimer.WaitTime = FireRate;
+		//_fireTimer = new Timer();
+		//_fireTimer.WaitTime = FireRate;
+
 		//_fireTimer.AutoStart = false;
-		_fireTimer.OneShot = false; //Repeating = true
-		AddChild(_fireTimer);
+		//_fireTimer.OneShot = false; //Repeating = true
+		//AddChild(_fireTimer);
 		
 		//Connect timer to fire method
 		//Every time timeout happens we fire a bullet
-		_fireTimer.Timeout += OnFireTimerTimeout;
+		//_fireTimer.Timeout += OnFireTimerTimeout;
 	}
-	public override void _PhysicsProcess(double delta)
+	public override void _Process(double delta)
 	{
+
+		/*********************************************** Turret Aiming ***********************************************/
+		// Getting the enemy node tree
 		var enemies = GetTree().GetNodesInGroup("Enemies");
 		
 		//Variables to track the closest enemy
@@ -109,14 +115,15 @@ public partial class TowerShip1 : StaticBody2D
 		}
 	}
 
+	/********************************************** Turret Firing *******************************************/
 	public void StartFiring()
 	{
-		_fireTimer.Start();
+		FireRateTimer.Start();
 		GD.Print("Tower started Firing");
 	}
 	public void StopFiring()
 	{
-		_fireTimer.Stop();
+		FireRateTimer.Stop();
 		GD.Print("Tower stopped firing");
 	}
 	public void TakeDamage(int amount)
@@ -135,7 +142,7 @@ public partial class TowerShip1 : StaticBody2D
 		}
 	}
 
-	private void OnFireTimerTimeout()
+	private void OnFireRateTimerTimeout()
 	{
 		ShootBullet();
 	}
