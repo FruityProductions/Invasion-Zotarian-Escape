@@ -32,7 +32,7 @@ public partial class Fighter : CharacterBody2D
 	//Dash variables are float to use fractions of seconds for precision
 	//DashTime controls duration of the dash action 
 	[Export]
-	public float DashTime { get; set; } = .3f;
+	public float DashTime { get; set; } = 1f;
 	
 	//DashSpeed controls the speed of the dash
 	[Export]
@@ -60,7 +60,7 @@ public partial class Fighter : CharacterBody2D
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
 
-	private bool CanFire = true;
+	private bool CanShoot = true;
 	
 	
 
@@ -96,22 +96,7 @@ public partial class Fighter : CharacterBody2D
 	// Looking for an input that matches the godot project settings input mapping
 	public override async void _Input(InputEvent @event)
 	{
-		// If the shoot action is pressed, call ShootBullet funciton
-		if (@event.IsActionPressed("Shoot") && CanFire == true)
-		{
-			do
-			{
-				//GD.Print("Shoot Registered");
-				ShootBullet(ProjectileScene);
-				CanFire = false;
-				// Making a timer, using the fire-rate variable to set the time it takes to time out, then fires again.
-				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
-				GD.Print("Timer create method hit");
-				CanFire = true;
-			} while (@event.IsActionPressed("Shoot") == true);
-
-		}
-				// Check for right mouse button click to trigger dash
+		// Check for right mouse button click to trigger dash
 		if (@event.IsActionPressed("Dash"))
 		{
 			StartDash();
@@ -130,6 +115,15 @@ public partial class Fighter : CharacterBody2D
 
 		// the aim direciton for the bullet
 		_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+
+		/******************************************** Auto-Shoot functionality ****************************/
+		if (Input.IsActionPressed("Shoot") && CanShoot == true)
+		{
+			ShootBullet(ProjectileScene);
+			CanShoot = false;
+			ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+			CanShoot = true;
+		}	
 		
 		//**/*********************************Dash Timer **********************************/
 		if(_isDashing)
@@ -183,14 +177,6 @@ public partial class Fighter : CharacterBody2D
 
 
 	/************************************************Functions********************************************/
-	// Firerate timer timeout function
-	public void OnFireRateTimerTimeout()
-	{
-		ShootBullet(ProjectileScene);
-	}
-
-
-
 	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
 	public void ShootBullet(PackedScene projectileToShoot)
 	{

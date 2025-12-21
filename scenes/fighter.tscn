@@ -41,4 +41,7 @@ texture = ExtResource("4_eelhu")
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 
+[node name="FireRateTimer" type="Timer" parent="."]
+
 [connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]
+[connection signal="timeout" from="FireRateTimer" to="." method="OnFireRateTimerTimeout"]
