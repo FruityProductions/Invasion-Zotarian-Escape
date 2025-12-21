@@ -91,6 +91,8 @@ public partial class Fighter : CharacterBody2D
 		}
 	}
 	
+	/* event.IsActionReleased can help the shooting stop when mouse button is released. This will make dash more responsive
+	because we will not be inside of the firing loop when dash is clickes.*/
 	// Looking for an input that matches the godot project settings input mapping
 	public override async void _Input(InputEvent @event)
 	{
