@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b05r1d8ayaghk"
-path="res://.godot/imported/bullet2.png-b08e8337d8845e0c7a5c41b625a3851a.ctex"
+uid="uid://dc1xx522cvlg0"
+path="res://.godot/imported/lazers.png-8df6331cb61bc71adf5a9825feec765f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bullet2.png"
-dest_files=["res://.godot/imported/bullet2.png-b08e8337d8845e0c7a5c41b625a3851a.ctex"]
+source_file="res://assets/Weapons/lazers.png"
+dest_files=["res://.godot/imported/lazers.png-8df6331cb61bc71adf5a9825feec765f.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2v725drhja36"
-path="res://.godot/imported/bullet.png-c68d06721d4ad8b0013707b0a51654af.ctex"
+uid="uid://cg4xlb6wotx5"
+path="res://.godot/imported/green_lazer_light.png-c1b598e6da8542910270decfa0c34c84.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bullet.png"
-dest_files=["res://.godot/imported/bullet.png-c68d06721d4ad8b0013707b0a51654af.ctex"]
+source_file="res://assets/Weapons/green_lazer_light.png"
+dest_files=["res://.godot/imported/green_lazer_light.png-c1b598e6da8542910270decfa0c34c84.ctex"]
 
 [params]
 

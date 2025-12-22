@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://d4ipaf7txalff"]
+
+[ext_resource type="Texture2D" uid="uid://cg4xlb6wotx5" path="res://assets/Weapons/green_lazer_light.png" id="1_4xmag"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xufg3"]
+atlas = ExtResource("1_4xmag")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3gpk"]
+atlas = ExtResource("1_4xmag")
+region = Rect2(0, 34, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3giv5"]
+atlas = ExtResource("1_4xmag")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e03wm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xufg3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3gpk")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 13.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3giv5")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="LazerCannon" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_e03wm")
+animation = &"idle"

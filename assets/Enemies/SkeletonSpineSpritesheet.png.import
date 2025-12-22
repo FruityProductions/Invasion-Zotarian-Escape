@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://di1uduwgkf6x"
-path="res://.godot/imported/SkeletonSpineBone.png-fe86aa6b0b81c059f84e601865f8e19c.ctex"
+uid="uid://bvba5tjqbnqcx"
+path="res://.godot/imported/SkeletonSpineSpritesheet.png-b2b025336a10cb9ee81c0744b4d611c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/SkeletonSpineBone.png"
-dest_files=["res://.godot/imported/SkeletonSpineBone.png-fe86aa6b0b81c059f84e601865f8e19c.ctex"]
+source_file="res://assets/Enemies/SkeletonSpineSpritesheet.png"
+dest_files=["res://.godot/imported/SkeletonSpineSpritesheet.png-b2b025336a10cb9ee81c0744b4d611c7.ctex"]
 
 [params]
 

@@ -34,7 +34,6 @@ scale = Vector2(1.039684, 1.0009035)
 MaxHealth = 50
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
-DashSpeed = 999999.0
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=26 format=3 uid="uid://b476jvstp7rie"]
 
 [ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/SpiderPurple.cs" id="1_3gqto"]
-[ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/spidrbot-sheet-alpha.png" id="1_upgf8"]
+[ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/Enemies/spidrbot-sheet-alpha.png" id="1_upgf8"]
 [ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="2_1xhnr"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eotwe"]

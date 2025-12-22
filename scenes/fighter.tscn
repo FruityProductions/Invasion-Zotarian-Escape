@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
 [ext_resource type="Script" uid="uid://bq7vkx6a0pakh" path="res://scripts/Fighter.cs" id="1_un5nr"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="2_stky8"]
 [ext_resource type="PackedScene" uid="uid://b0wmuy1sasm16" path="res://scenes/bullet.tscn" id="2_w2163"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_65vn2"]
 [ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/tower_ship/Turret02.png" id="4_eelhu"]
 
 [node name="Fighter" type="CharacterBody2D" node_paths=PackedStringArray("Turret")]
@@ -12,7 +12,7 @@ collision_mask = 2
 script = ExtResource("1_un5nr")
 Turret = NodePath("Turret")
 ProjectileScene = ExtResource("2_w2163")
-ExplosionScene = ExtResource("2_stky8")
+ExplosionScene = ExtResource("3_65vn2")
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]

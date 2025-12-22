@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpu7n2tgoigf5"
-path="res://.godot/imported/Enemies.png-55ca8af828dd65605757cb856e6dd44e.ctex"
+uid="uid://b2fap4k1q6dkt"
+path="res://.godot/imported/red_lazer_light.png-bb24ad0fbe02f2aa4e0440c01aafb319.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Enemies.png"
-dest_files=["res://.godot/imported/Enemies.png-55ca8af828dd65605757cb856e6dd44e.ctex"]
+source_file="res://assets/Weapons/red_lazer_light.png"
+dest_files=["res://.godot/imported/red_lazer_light.png-bb24ad0fbe02f2aa4e0440c01aafb319.ctex"]
 
 [params]
 
