@@ -9,16 +9,20 @@ public partial class Main : Node
 {
 	[Export]
 	public PackedScene SpiderScene {get; set;}
+	
 	[Export]
 	public PackedScene SpiderScenePurple { get; set; }
+	
 	[Export]
 	public int SpiderScoreAmount {get; set;} = 25;
 
 	private int _score;
+	
 	//3 waves per level
 	private int _currentWave;
+	
 	private float _waveSpawnDuration = 10f;
-/*///////////////////////////////////////////// Public Game Methods ////////////////////////////////////////////////////////////////*/
+	//*******************************************Readu****************************************************************/
 public override void _Ready()
 {
 	var tower = GetNode<TowerShip1>("TowerShip1");
@@ -28,11 +32,13 @@ public override void _Ready()
 	waveTimer.Timeout += OnWaveTimerTimeout;
 }
 
+//*********************************************ScorePoint****************************************************************/
 	public void ScorePoint()
 	{
 		_score += 10;
 	}
-
+	
+//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
 	{
 		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
@@ -55,7 +61,8 @@ public override void _Ready()
 
 		GetTree().CallGroup("Spiders", Node.MethodName.QueueFree);
 	}
-
+	
+//**/*******************************************New Game****************************************************************/
 	public void NewGame()
 	{
 		//start spider spawn timer
@@ -80,14 +87,17 @@ public override void _Ready()
 		//set max health
 		tower.MaxHealth = 500;
 		//startFiring() method from Tower. Starts automatic fire.
-		tower.StartFiring();
+		if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
+		{
+			//call StartFiring method from weapon scene
+			tower.Weapon.Call("StartFiring");
+		}
 
 		_score = 0;
 		//Reset wave counter
 		_currentWave = 0;
 
 		//find the fighter node and assign it a start position
-
 		var fighter = GetNode<Fighter>("Fighter");
 		var startPosition = GetNode<Marker2D>("StartPosition");
 		fighter.Start(startPosition.Position);
@@ -99,10 +109,10 @@ public override void _Ready()
 		var hud = GetNode<BasicUi>("BasicUI");
 		hud.UpdateScore(_score);
 		hud.ShowMessage("Get Ready!");
-		
-		//GD.Print("NewGame method hit");
 	}
-/*//////////////////////////////////////// Private Methods /////////////////////////////////////////////////////////*/
+//*//////////////////////////////////////// Private Methods /////////////////////////////////////////////////////////*/
+
+//**/*******************************************OnSpiderDeath****************************************************************/
 	private void OnSpiderDeath()
 	{
 		//add score from the amount set in SpiderScoreAmount
@@ -110,11 +120,15 @@ public override void _Ready()
 		//Update score on BasicUI
 		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
 	}
+	
+	//**/*******************************************OnStartTimerTimeout****************************************************************/
 	private void OnStartTimerTimeout()
 	{
 		//Start first wave
 		StartWave(1);
 	}
+	
+	//**/*******************************************Start Wave****************************************************************/
 private void StartWave(int waveNumber)
 {
 	//set current wave to first or next number
@@ -135,7 +149,7 @@ private void StartWave(int waveNumber)
 	//Start the timer
 	waveTimer.Start();
 }
-/* ///////////////////////////////////////// Timer Methods //////////////////////////////////////////////////////////////*/
+//*******************************************OnWaveTimerTimeout****************************************************************/
 	private void OnWaveTimerTimeout()
 	{
 		// Stop spawning enemies
@@ -159,6 +173,8 @@ private void StartWave(int waveNumber)
 			GD.Print("All waves complete!");
 		}
 	}
+	
+	//*******************************************OnBreakTimerTimeout****************************************************************/
 	private void OnBreakTimerTimeout()
 	{
 		// Switch back to wave timer
@@ -169,6 +185,8 @@ private void StartWave(int waveNumber)
 		// Start next wave
 		StartWave(_currentWave + 1);
 	}
+	
+	//*******************************************OnDifficultyTimerTimeout****************************************************************/
 	private void OnDifficultyTimerTimerout()
 	{
 		//Get timer node that triggers spiders to spawn on timeout
@@ -183,7 +201,7 @@ private void StartWave(int waveNumber)
 		}
 	}
 
-// We also specified this function name in PascalCase in the editor's connection window.
+//*/*******************************************OnSpiderTimerTimeout****************************************************************/
 	private void OnSpiderTimerTimeout()
 	{
 		//Randomly choose which spider to spawn
@@ -213,6 +231,8 @@ private void StartWave(int waveNumber)
 	}
 
 	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////
+	
+	//**/*******************************************OnMenuMusicFinished****************************************************************/
 	private void OnMenuMusicFinished()
 	{
 		var music = GetNode<AudioStreamPlayer2D>("MenuMusic");

@@ -41,3 +41,5 @@ animations = [{
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_e03wm")
 animation = &"idle"
+
+[node name="FireTimer" type="Timer" parent="."]

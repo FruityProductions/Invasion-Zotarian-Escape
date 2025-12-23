@@ -12,23 +12,12 @@ public partial class TowerShip1 : StaticBody2D
 	[Export] 
 	public PackedScene ExplosionScene;
 	
-		// Turret node, exported to be selectable in the client
+	//Weapon scene
 	[Export] 
-	public Node2D Turret {get; private set;}
+	public PackedScene WeaponScene;
 	
-	[Export]
-	public PackedScene ProjectileScene {get; private set;}
-	
-	//Launch power for bullets
-	[Export]
-	public float LaunchPower {get;  set;} = 9999;
-	
-	//Group name for projectiles parent
-	[Export]
-	public StringName ProjectilesParentGroup {get; private set;} = "ProjectilesParent";
-	
-	[Export]
-	public float DetectionRange {get; set;} = 1000f;
+	//Node to hold the weapon
+	public Node2D Weapon { get; set; }
 
 	[Signal] 
 	public delegate void GameOverTriggerEventHandler();
@@ -42,12 +31,13 @@ public partial class TowerShip1 : StaticBody2D
 	//reference to UI bar
 	private ProgressBar healthBar; 
 	private Vector2 _aimDirection;
-	private Node _projectilesParent;
-	private Area2D _closestEnemy;
-	private Timer FireRateTimer;
 
 	public override void _Ready()
 	{
+		//Instantiate weapon node
+		Weapon = WeaponScene.Instantiate<Node2D>();
+		AddChild(Weapon);
+
 		// Hide tower ship until NewGame is pressed.
 		Hide();
 		currentHealth = MaxHealth;
@@ -57,30 +47,10 @@ public partial class TowerShip1 : StaticBody2D
 		healthBar = GetNode<ProgressBar>("health_bar");
 		
 		UpdateHealthBar();
-		
-		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
-
-		FireRateTimer = GetNode<Timer>("FireRateTimer");
-
-
-
-		// Removing this so a permanent fire timer can exist in the inspector
-		//Create and set up fire timer
-		//_fireTimer = new Timer();
-		//_fireTimer.WaitTime = FireRate;
-
-		//_fireTimer.AutoStart = false;
-		//_fireTimer.OneShot = false; //Repeating = true
-		//AddChild(_fireTimer);
-		
-		//Connect timer to fire method
-		//Every time timeout happens we fire a bullet
-		//_fireTimer.Timeout += OnFireTimerTimeout;
 	}
+	/******************************************************Process*******************************************************************************************/
 	public override void _Process(double delta)
 	{
-
-		/*********************************************** Turret Aiming ***********************************************/
 		// Getting the enemy node tree
 		var enemies = GetTree().GetNodesInGroup("Enemies");
 		
@@ -108,24 +78,18 @@ public partial class TowerShip1 : StaticBody2D
 		if(closestEnemy != null)
 		{
 			//set vector to point at nearest enemy
-			Turret.Rotation = GlobalPosition.AngleTo(closestEnemy.GlobalPosition);
+			Weapon.Rotation = GlobalPosition.AngleTo(closestEnemy.GlobalPosition);
 			
 			//Calculate aim direction for bullets
 			_aimDirection = GlobalPosition.DirectionTo(closestEnemy.GlobalPosition);
+			
+			if(Weapon.HasMethod("SetAimDirection"))
+			{
+			Weapon.Call("SetAimDirection", _aimDirection);
+			}
 		}
 	}
 
-	/********************************************** Turret Firing *******************************************/
-	public void StartFiring()
-	{
-		FireRateTimer.Start();
-		GD.Print("Tower started Firing");
-	}
-	public void StopFiring()
-	{
-		FireRateTimer.Stop();
-		GD.Print("Tower stopped firing");
-	}
 	public void TakeDamage(int amount)
 	{
 		currentHealth -= amount;
@@ -142,27 +106,6 @@ public partial class TowerShip1 : StaticBody2D
 		}
 	}
 
-	private void OnFireRateTimerTimeout()
-	{
-		ShootBullet();
-	}
-	private void ShootBullet(){
-		//instantiate bullet
-		Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
-		
-		//Add to projectiles parent
-		_projectilesParent.AddChild(projectileInstance);
-		
-		//Need offset so bullet doesn't push tower, just like with fighter or any object with collision 
-		float spawnOffset = 50f;
-		projectileInstance.GlobalPosition = GlobalPosition + (_aimDirection * spawnOffset);
-
-		//Apply force to the bullet
-		Vector2 launchVector = _aimDirection * LaunchPower;
-		projectileInstance.ApplyForce(launchVector);
-		
-		
-	}
 private void UpdateHealthBar()
 {
 	if(healthBar != null)
