@@ -42,7 +42,7 @@ public partial class Fighter : CharacterBody2D
 	
 	public Vector2 ScreenSize; // size of the game window 
 	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
-	public Node2D FighterTurret {get; set;}
+	public Turret FighterTurret {get; set;}
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
@@ -66,7 +66,8 @@ public partial class Fighter : CharacterBody2D
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
 		// Instantiating the Turret Scene
-		FighterTurret = TurretScene.Instantiate<Node2D>();
+		FighterTurret = TurretScene.Instantiate<Turret>();
+		AddChild(FighterTurret);
 
 		// Turret position is the marker position
 		FighterTurret.Position = turretSpawnPoint.Position;
@@ -77,10 +78,6 @@ public partial class Fighter : CharacterBody2D
 		GetTree().CallGroup("ProjectilesParent", "Hide");
 
 		// Checking to see if the projectiles parent variable is null. If so, let the user know that the group is null
-		if (ProjectilesParentGroup == null)
-		{
-			GD.PushWarning("No projectiles parent found in projectiles group " + ProjectilesParentGroup);
-		}
 	}
 	
 	/* event.IsActionReleased can help the shooting stop when mouse button is released. This will make dash more responsive
@@ -93,10 +90,22 @@ public partial class Fighter : CharacterBody2D
 		{
 			StartDash();
 		}
+		if (@event.IsActionPressed("Shoot"))
+		{
+			FighterTurret.Shoot();
+		}
 	}
 		
 	public override void _Process(double delta)
 	{
+
+		/**************************** Turret Aiming ************************************/
+		// setting the vector of the mouse position vairable to the global mouse position method from godot
+		Vector2 mousePosition = GetGlobalMousePosition();
+
+		// the turret rotation is equal to the angle of where the mouse position is
+		FighterTurret.Rotation = GetAngleTo(mousePosition);
+
 		
 		//**/*********************************Dash Timer **********************************/
 		if(_isDashing)
@@ -185,7 +194,6 @@ public partial class Fighter : CharacterBody2D
 	{
 		// Reveals the player when the game is started
 		Show();
-		FighterTurret.Show();
 		Position = position;
 	}
 

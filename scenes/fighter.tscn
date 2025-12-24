@@ -1,16 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://ce3bcf46j2w5d"]
+[gd_scene load_steps=5 format=3 uid="uid://ce3bcf46j2w5d"]
 
 [ext_resource type="Script" uid="uid://bq7vkx6a0pakh" path="res://scripts/Fighter.cs" id="1_38ety"]
 [ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="2_un5nr"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_65vn2"]
 
 [node name="Fighter" type="CharacterBody2D"]
-position = Vector2(0, -9.536743e-07)
+position = Vector2(0, -5.684342e-14)
 scale = Vector2(1.75, 1.75)
 collision_mask = 2
 script = ExtResource("1_38ety")
 TurretScene = ExtResource("2_un5nr")
 DashTime = 0.4
+ExplosionScene = ExtResource("3_65vn2")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
@@ -30,10 +32,7 @@ polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 
-[node name="FireRateTimer" type="Timer" parent="."]
-
 [node name="TurretSpawn" type="Marker2D" parent="."]
 position = Vector2(5.9604645e-08, 5.1428576)
 
 [connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]
-[connection signal="timeout" from="FireRateTimer" to="." method="OnFireRateTimerTimeout"]

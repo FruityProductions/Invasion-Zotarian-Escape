@@ -3,7 +3,7 @@ using System;
 
 
 /*We are using timers in the main scene. These timers are not saved in scenes folder. is this an issue?*/
-
+// Not an issue. Timers in main are useful for staging. Eventually, they'll belong to level scenes.
 
 public partial class Main : Node
 {

@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class AutoCannon : Node2D
+public partial class AutoCannon : Turret
 {
 	/************************************************ Variable Exports ***********************************/
 	// Projectile Parent Group name 
@@ -9,8 +9,6 @@ public partial class AutoCannon : Node2D
 	public StringName ProjectilesParentGroup {get; private set;} = "ProjectilesParent";
 
 	// Packed Projectile scene variable selectable from client
-	[Export]
-	public PackedScene ProjectileScene {get; private set;}
 
 	// Launch power variable exported to godot client
 	[Export]
@@ -21,34 +19,52 @@ public partial class AutoCannon : Node2D
 	public string ShootAction {get; private set;} = "Shoot";
 
 	/***************************************************Private Variable Declaration*************************/
-	private Vector2 _aimDirection;
 
+	public PackedScene ProjectileScene {get; set;} = GD.Load<PackedScene>("res://scenes/Bullet.tscn");
+	
+	// Private fields have _ leading their name GDScript naming convention
+	private Vector2 _aimDirection;
+	private Node _projectilesParent;
+
+
+	/*************************************************** Ready ***********************************************/
+	public override void _Ready()
+	{
+		// Assigning the first node in the tree that matches the group name to a variable
+		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
+		
+		// Checking to see if projectile parent group is empty
+		if(_projectilesParent == null) GD.PushWarning("No projectiles parent found in projectiles group " + ProjectilesParentGroup);
+	
+	}
+
+	/***************************************************Process***********************************************/
 	public override void _Process(double delta)
 	{
-		/**************************** Aiming ************************************/
-		// setting the vector of the mouse position vairable to the global mouse position method from godot
-		Vector2 mousePosition = GetGlobalMousePosition();
-
-		// the turret rotation is equal to the angle of where the mouse position is
-		Rotation = GetAngleTo(mousePosition);
-
-
 		/******************** Auto-Shoot functionality ****************************/
-		if (Input.IsActionPressed("Shoot"))
+		// if (Input.IsActionPressed("Shoot"))
+		// {
+		// 	ShootBullet(ProjectileScene);
+		// }	
+	}
+
+	public override void _Input(InputEvent @event)
+	{
+		if (@event.IsActionPressed("Shoot"))
 		{
-			ShootBullet(ProjectileScene);
-		}	
+			Shoot();
+		}
 	}
 
 	/************************************************Functions********************************************/
 	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
-	public void ShootBullet(PackedScene projectileToShoot)
+	public void Shoot()
 	{
 		// This instantiate creates an instance of a bullet object that is defined as it's created
-		Bullet projectileInstance = projectileToShoot.Instantiate<Bullet>();
+		Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
 		
 		// Adding the projectile to shoot to the parent group of projecetiles
-		AddChild(projectileInstance);
+		GetTree().Root.AddChild(projectileInstance);
 		
 		// Projectile Starts at the global position of the bullet spawn point
 		projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
