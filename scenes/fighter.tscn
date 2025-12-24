@@ -1,47 +1,39 @@
-[gd_scene load_steps=6 format=3 uid="uid://bl1kkfb7ab4wx"]
+[gd_scene load_steps=4 format=3 uid="uid://ce3bcf46j2w5d"]
 
+[ext_resource type="Script" uid="uid://bq7vkx6a0pakh" path="res://scripts/Fighter.cs" id="1_38ety"]
 [ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
-[ext_resource type="Script" uid="uid://bq7vkx6a0pakh" path="res://scripts/Fighter.cs" id="1_un5nr"]
-[ext_resource type="PackedScene" uid="uid://b0wmuy1sasm16" path="res://scenes/bullet.tscn" id="2_w2163"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_65vn2"]
-[ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/tower_ship/Turret02.png" id="4_eelhu"]
+[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="2_un5nr"]
 
-[node name="Fighter" type="CharacterBody2D" node_paths=PackedStringArray("Turret")]
+[node name="Fighter" type="CharacterBody2D"]
+position = Vector2(0, -9.536743e-07)
 scale = Vector2(1.75, 1.75)
 collision_mask = 2
-script = ExtResource("1_un5nr")
-Turret = NodePath("Turret")
-ProjectileScene = ExtResource("2_w2163")
-ExplosionScene = ExtResource("3_65vn2")
+script = ExtResource("1_38ety")
+TurretScene = ExtResource("2_un5nr")
+DashTime = 0.4
 metadata/_edit_group_ = true
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2(6.811958e-08, 5.4495666e-07)
-scale = Vector2(0.9999998, 0.9999998)
-polygon = PackedVector2Array(-3, -22, -5, -18, -7, -14, -7, -7, -7, -4, -16, 2, -16, 19, -9, 23, 10, 23, 17, 19, 17, 2, 8, -4, 8, -14, 4, -22)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.9999999, 0.9999999)
 texture = ExtResource("1_a4q2m")
 
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+scale = Vector2(0.9999999, 0.9999999)
+polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.4285717, -7.4285717, -4.571429, -4.5714283, -7.4285717, -4.5714283, -16.57143, 1.7142859, -16.57143, 18.285715, -9.142858, 22.285717, 9.142858, 22.285717, 16.57143, 18.285715, 16.57143, 1.7142859, 7.4285717, -4.5714283, 4.571429, -4.5714283, 7.4285717, -7.4285717, 7.4285717, -14.285714, 3.4285717, -22.285717)
+
 [node name="DashHitbox" type="Area2D" parent="."]
 scale = Vector2(0.99999994, 0.99999994)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DashHitbox"]
-position = Vector2(6.81196e-08, 5.449568e-07)
-polygon = PackedVector2Array(-3, -22, -5, -18, -7, -14, -7, -7, -7, -4, -16, 2, -16, 19, -9, 23, 10, 23, 17, 19, 17, 2, 8, -4, 8, -14, 4, -22)
-
-[node name="Turret" type="Node2D" parent="."]
-position = Vector2(0.57142854, 5.7142854)
-
-[node name="Sprite2D" type="Sprite2D" parent="Turret"]
-position = Vector2(5.714286, 9.536743e-07)
-scale = Vector2(0.34375, 0.34375)
-texture = ExtResource("4_eelhu")
+scale = Vector2(0.99999976, 0.99999976)
+polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.4285717, -7.4285717, -4.571429, -4.5714283, -7.4285717, -4.5714283, -16.57143, 1.7142859, -16.57143, 18.285715, -9.142858, 22.285717, 9.142858, 22.285717, 16.57143, 18.285715, 16.57143, 1.7142859, 7.4285717, -4.5714283, 4.571429, -4.5714283, 7.4285717, -7.4285717, 7.4285717, -14.285714, 3.4285717, -22.285717)
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 
 [node name="FireRateTimer" type="Timer" parent="."]
+
+[node name="TurretSpawn" type="Marker2D" parent="."]
+position = Vector2(5.9604645e-08, 5.1428576)
 
 [connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]
 [connection signal="timeout" from="FireRateTimer" to="." method="OnFireRateTimerTimeout"]
