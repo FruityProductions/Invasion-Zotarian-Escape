@@ -90,10 +90,6 @@ public partial class Fighter : CharacterBody2D
 		{
 			StartDash();
 		}
-		if (@event.IsActionPressed("Shoot"))
-		{
-			FighterTurret.Shoot();
-		}
 	}
 		
 	public override void _Process(double delta)

@@ -20,7 +20,7 @@ public partial class AutoCannon : Turret
 
 	/***************************************************Private Variable Declaration*************************/
 
-	public PackedScene ProjectileScene {get; set;} = GD.Load<PackedScene>("res://scenes/Bullet.tscn");
+	public PackedScene ProjectileScene {get; set;} = GD.Load<PackedScene>("res://scenes/AutoCannonBullet.tscn");
 	
 	// Private fields have _ leading their name GDScript naming convention
 	private Vector2 _aimDirection;

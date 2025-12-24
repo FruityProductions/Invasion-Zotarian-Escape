@@ -5,7 +5,6 @@
 
 [node name="AutoCannon" type="Node2D"]
 script = ExtResource("1_anj47")
-LaunchPower = 10000.0
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
