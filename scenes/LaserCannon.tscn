@@ -1,0 +1,54 @@
+[gd_scene load_steps=8 format=3 uid="uid://d4ipaf7txalff"]
+
+[ext_resource type="Script" uid="uid://c17r3uxx7lmo8" path="res://scripts/LaserCannon.cs" id="1_b3gpk"]
+[ext_resource type="Texture2D" uid="uid://b2fap4k1q6dkt" path="res://assets/Weapons/red_lazer_light.png" id="1_xufg3"]
+[ext_resource type="PackedScene" uid="uid://d22b7spkf47cs" path="res://scenes/LaserBeam.tscn" id="2_krwi2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3giv5"]
+atlas = ExtResource("1_xufg3")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e03wm"]
+atlas = ExtResource("1_xufg3")
+region = Rect2(0, 34, 32, 34)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irv6y"]
+atlas = ExtResource("1_xufg3")
+region = Rect2(0, 0, 32, 34)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e03wm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3giv5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e03wm")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_irv6y")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="LaserCannon" type="Node2D"]
+script = ExtResource("1_b3gpk")
+LaserScene = ExtResource("2_krwi2")
+MaxLaserDistance = 180.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_e03wm")
+animation = &"fire"
+frame = 1
+frame_progress = 0.49688748
+
+[node name="FireTimer" type="Timer" parent="."]
+
+[node name="Muzzle" type="Marker2D" parent="."]

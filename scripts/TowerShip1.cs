@@ -85,6 +85,7 @@ public partial class TowerShip1 : StaticBody2D
 			
 			if(Weapon.HasMethod("SetAimDirection"))
 			{
+				//Call SetAimDirection From weapon class and pass in parameter _aimDirection
 			Weapon.Call("SetAimDirection", _aimDirection);
 			}
 		}

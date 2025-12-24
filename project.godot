@@ -28,6 +28,7 @@ project/assembly_name="Zotarian Escape"
 [global_group]
 
 ProjectilesParent="Group for all projectiles on screen"
+LasersParent=""
 
 [input]
 

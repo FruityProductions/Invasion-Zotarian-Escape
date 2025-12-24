@@ -82,16 +82,16 @@ public override void _Ready()
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		//show the tower after game is started
 		tower.Show();
+		GetTree().CreateTimer(0.1).Timeout += () => {
+		if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
+		{
+			tower.Weapon.Call("StartFiring");
+		}
+		};
 		//set current health
 		tower.currentHealth = 500;
 		//set max health
 		tower.MaxHealth = 500;
-		//startFiring() method from Tower. Starts automatic fire.
-		if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
-		{
-			//call StartFiring method from weapon scene
-			tower.Weapon.Call("StartFiring");
-		}
 
 		_score = 0;
 		//Reset wave counter
