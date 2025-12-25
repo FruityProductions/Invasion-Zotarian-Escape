@@ -58,8 +58,11 @@ public override void _Ready()
 		Fighter fighter = GetNode<Fighter>("Fighter");
 		fighter.SpawnExplosion();
 		fighter.Hide();
+		// prevents shoot input in fighter class
+		fighter.Started = false;
 
 		GetTree().CallGroup("Spiders", Node.MethodName.QueueFree);
+
 	}
 	
 //**/*******************************************New Game****************************************************************/

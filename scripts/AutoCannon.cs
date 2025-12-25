@@ -48,17 +48,11 @@ public partial class AutoCannon : Turret
 		// }	
 	}
 
-	public override void _Input(InputEvent @event)
-	{
-		if (@event.IsActionPressed("Shoot"))
-		{
-			Shoot();
-		}
-	}
 
 	/************************************************Functions********************************************/
 	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
-	public void Shoot()
+	// Using new keyword to hide the previous method
+	public new void Shoot()
 	{
 		// This instantiate creates an instance of a bullet object that is defined as it's created
 		Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();

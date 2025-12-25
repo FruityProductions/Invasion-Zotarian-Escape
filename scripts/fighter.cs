@@ -46,7 +46,9 @@ public partial class Fighter : CharacterBody2D
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
-
+	
+	// Variable to disable bullets until game is started, referenced here and in main
+	public bool Started = false;
 	
 
 	/**********************************Signals***********************************************/
@@ -64,9 +66,22 @@ public partial class Fighter : CharacterBody2D
 
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
+		
+		// Instantiating the temporary Scene
+		var temp = TurretScene.Instantiate();
 
-		// Instantiating the Turret Scene
-		FighterTurret = TurretScene.Instantiate<Turret>();
+		// Conversion IF statement to allow for different turret placements while preserving aiming in the fighter script
+		// Checking the type of the instantiated scene and converting it to a string
+		if (temp.GetType().ToString() == "AutoCannon")
+		{
+			FighterTurret = TurretScene.Instantiate<AutoCannon>();
+		}
+
+		else if (temp.GetType().ToString() == "MachineGun")
+		{
+			FighterTurret = TurretScene.Instantiate<MachineGun>();
+		}
+
 		AddChild(FighterTurret);
 
 		// Turret position is the marker position
@@ -83,12 +98,17 @@ public partial class Fighter : CharacterBody2D
 	/* event.IsActionReleased can help the shooting stop when mouse button is released. This will make dash more responsive
 	because we will not be inside of the firing loop when dash is clickes.*/
 	// Looking for an input that matches the godot project settings input mapping
-	public override async void _Input(InputEvent @event)
+	public override void _Input(InputEvent @event)
 	{
 		// Check for right mouse button click to trigger dash
 		if (@event.IsActionPressed("Dash"))
 		{
 			StartDash();
+		}
+
+		if (@event.IsActionPressed("Shoot") && Started == true)
+		{
+			FighterTurret.Shoot();
 		}
 	}
 		
@@ -189,6 +209,7 @@ public partial class Fighter : CharacterBody2D
 	public void Start(Vector2 position)
 	{
 		// Reveals the player when the game is started
+		Started = true;
 		Show();
 		Position = position;
 	}
