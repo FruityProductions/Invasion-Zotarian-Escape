@@ -9,6 +9,7 @@ public override void _Ready()
 		var sprite = GetNode<Sprite2D>("LaserSprite");
 
 		sprite.Modulate = new Color(1, 0, 0);
-		sprite.Centered = false; // <-- FIX
+		//If centered, the laser extends in both directions from muzzle
+		sprite.Centered = false; 
 	}
 }
