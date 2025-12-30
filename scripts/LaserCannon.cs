@@ -19,7 +19,7 @@ public partial class LaserCannon : Node2D
 	[Export] 
 	public StringName LasersParentGroup { get; set; } = "LasersParent";
 	
-	
+
 	private RayCast2D _laserBeam; 
 	
 	private LaserBeam _activeLaser;
@@ -42,8 +42,12 @@ public partial class LaserCannon : Node2D
 		};
 		AddChild(_fireTimer);
 		_fireTimer.Timeout += OnFireTimerTimeout;
+		
+		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
+		laserBlink.Play("idle");
 
-	}
+		}
+	
 	/******************************* Process *******************************************************************************************/
 	public override void _Process(double delta)
 	{
@@ -73,6 +77,8 @@ public partial class LaserCannon : Node2D
 		{
 			_fireTimer.Start();
 		}
+
+	
 	}
 	
 	public void StopFiring()
@@ -120,11 +126,21 @@ public partial class LaserCannon : Node2D
 
 	public void Shoot()
 	{
+		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
+		laserBlink.Play("fire");
+
+		//After animation finishes, change back to idle
+		laserBlink.AnimationFinished += () =>
+		{
+			if (IsInstanceValid(laserBlink))
+				laserBlink.Play("idle");
+		};
+		//Instantiate LaserBeam for the LaserScene in the inspector
 		var laser = LaserScene.Instantiate<LaserBeam>();
+		//set LaserBeam scene to _activeLaser
 		_activeLaser = laser;
 
-		if (_lasersParent != null) _lasersParent.AddChild(laser);
-		else AddChild(laser);
+		AddChild(laser);
 
 		//Aim from muzzle so the laser spawns at the correct position every time
 		var muzzle = GetNode<Marker2D>("Muzzle");
@@ -134,7 +150,10 @@ public partial class LaserCannon : Node2D
 		var target = FindClosestEnemy();
 		if (target == null) return;
 
+		//create vector to point to target
 		_aimDirection = (target.GlobalPosition - muzzle.GlobalPosition).Normalized();
+		
+		//create angle for the angle of the lazer from the muzzle
 		float angle = _aimDirection.Angle();
 
 		//put laser at eh positon of muzzle
@@ -142,19 +161,6 @@ public partial class LaserCannon : Node2D
 
 		//set the loaction of laser to the corret angle
 		laser.GlobalRotation = angle;
-
-		GD.Print(_aimDirection);
-
-
-		//// Keep laser alive for LaserDuration (not 0.08)
-		//var lifeTimer = new Timer { WaitTime = LaserDuration, OneShot = true, Autostart = true };
-		//laser.AddChild(lifeTimer);
-//
-		//lifeTimer.Timeout += () =>
-		//{
-			//if (IsInstanceValid(laser)) laser.QueueFree();
-			//if (_activeLaser == laser) _activeLaser = null;
-		//};
 	}
 
 }
