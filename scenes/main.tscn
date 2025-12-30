@@ -1,13 +1,15 @@
-[gd_scene load_steps=11 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=13 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="4_choun"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
-[ext_resource type="PackedScene" uid="uid://bl1kkfb7ab4wx" path="res://scenes/Fighter.tscn" id="6_bjd11"]
+[ext_resource type="PackedScene" uid="uid://7stclihlg50y" path="res://scenes/Fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://cyp8d1c02ehl4" path="res://scenes/Turret.tscn" id="7_ya4ey"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="8_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 
 [sub_resource type="Curve2D" id="Curve2D_rarhs"]
@@ -34,6 +36,8 @@ scale = Vector2(1.039684, 1.0009035)
 MaxHealth = 50
 
 [node name="Fighter" parent="." instance=ExtResource("6_bjd11")]
+TurretScene = ExtResource("7_ya4ey")
+ExplosionScene = ExtResource("8_eb6dy")
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 

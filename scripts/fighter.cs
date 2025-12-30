@@ -11,7 +11,7 @@ public partial class Fighter : CharacterBody2D
 	
 	// Turret node, exported to be selectable in the client
 	[Export]
-	public PackedScene TurretScene {get; private set;}
+	public PackedScene TurretScene {get; set;}
 	
 	// String name shoot action to be called from project settings.
 	[Export]
@@ -59,62 +59,60 @@ public partial class Fighter : CharacterBody2D
 
 	/***************************************Override funcitons************************************************/
 	public override void _Ready()
+{
+	ScreenSize = GetViewportRect().Size; // Determining the screen size
+
+	GetNode<AudioListener2D>("AudioListener2D").MakeCurrent();
+
+	// Get the turret spawn point
+	Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
+	
+	// Instantiating the temporary Scene
+	var temp = TurretScene.Instantiate();
+
+	// DEBUG: Print the actual type name
+	string typeName = temp.GetType().ToString();
+	GD.Print("Turret type is: " + typeName);
+
+	// Conversion IF statement to allow for different turret placements while preserving aiming in the fighter script
+	// Checking the type of the instantiated scene and converting it to a string
+	if (typeName == "AutoCannon")
 	{
-		ScreenSize = GetViewportRect().Size; // Determining the screen size
+		FighterTurret = TurretScene.Instantiate<AutoCannon>();
+	}
+	else if (typeName == "MachineGun")
+	{
+		FighterTurret = TurretScene.Instantiate<MachineGun>();
+	}
+	else
+	{
+		GD.PrintErr("ERROR: Unknown turret type: " + typeName);
+		GD.PrintErr("Make sure your turret script class is named 'AutoCannon' or 'MachineGun'");
+	}
 
-		GetNode<AudioListener2D>("AudioListener2D").MakeCurrent();
+	// Free the temporary instance
+	temp.QueueFree();
 
-		// Get the turret spawn point
-		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
-		
-		// Instantiating the temporary Scene
-		var temp = TurretScene.Instantiate();
-
-		// Conversion IF statement to allow for different turret placements while preserving aiming in the fighter script
-		// Checking the type of the instantiated scene and converting it to a string
-		if (temp.GetType().ToString() == "AutoCannon")
-		{
-			FighterTurret = TurretScene.Instantiate<AutoCannon>();
-		}
-
-		else if (temp.GetType().ToString() == "MachineGun")
-		{
-			FighterTurret = TurretScene.Instantiate<MachineGun>();
-		}
-
+	if (FighterTurret != null)
+	{
 		AddChild(FighterTurret);
-
 		// Turret position is the marker position
 		FighterTurret.Position = turretSpawnPoint.Position;
-		
-		// Here so the player is hidden at the beginning of the game
-		// Player is revealed when Start() function is accessed below
-		Hide();
-		GetTree().CallGroup("ProjectilesParent", "Hide");
-
-		// Checking to see if the projectiles parent variable is null. If so, let the user know that the group is null
 	}
 	
-	/* event.IsActionReleased can help the shooting stop when mouse button is released. This will make dash more responsive
-	because we will not be inside of the firing loop when dash is clickes.*/
-	// Looking for an input that matches the godot project settings input mapping
-	public override void _Input(InputEvent @event)
-	{
-		// Check for right mouse button click to trigger dash
-		if (@event.IsActionPressed("Dash"))
-		{
-			StartDash();
-		}
-
-		if (@event.IsActionPressed("Shoot") && Started == true)
-		{
-			FighterTurret.Shoot();
-		}
-	}
-		
+	// Here so the player is hidden at the beginning of the game
+	// Player is revealed when Start() function is accessed below
+	Hide();
+	GetTree().CallGroup("ProjectilesParent", "Hide");
+}
+/* *****************************************Process ***********************************************************/
 	public override void _Process(double delta)
 	{
-
+	if (FighterTurret == null)
+	{
+		GD.PrintErr("FighterTurret is null! Check _Ready() for instantiation errors.");
+		return;
+	}
 		/**************************** Turret Aiming ************************************/
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();

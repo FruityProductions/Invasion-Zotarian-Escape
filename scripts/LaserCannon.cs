@@ -19,15 +19,15 @@ public partial class LaserCannon : Node2D
 	[Export] 
 	public StringName LasersParentGroup { get; set; } = "LasersParent";
 	
-	private RayCast2D _laserRay;
 	
-	private LaserBeam _activeLaser; 
+	private RayCast2D _laserBeam; 
+	
+	private LaserBeam _activeLaser;
 
 	private Node _lasersParent;
 
 	private Timer _fireTimer;
 	
-	private RayCast2D _laserRaycast;
 	
 	private Vector2 _aimDirection;
 	
@@ -49,9 +49,7 @@ public partial class LaserCannon : Node2D
 		};
 		AddChild(_fireTimer);
 		_fireTimer.Timeout += OnFireTimerTimeout;
-		_laserRay = GetNode<RayCast2D>("LaserRay");
-		//laser Ray is disabled until fired.
-		//_laserRay.Enabled = false;
+
 	}
 	public void SetAimDirection(Vector2 direction)
 	{
@@ -82,13 +80,6 @@ public partial class LaserCannon : Node2D
 
 	public void Shoot()
 	{
-		//// Ensure only ONE laser exists
-		//if (_activeLaser != null && IsInstanceValid(_activeLaser))
-		//{
-			//_activeLaser.QueueFree();
-			//_activeLaser = null;
-		//}
-
 		var laser = LaserScene.Instantiate<LaserBeam>();
 		_activeLaser = laser;
 
@@ -105,13 +96,11 @@ public partial class LaserCannon : Node2D
 		// Aim
 		laser.Rotation = _aimDirection.Angle();
 
-		// Stretch beam
-		//laser.Scale = new Vector2(MaxLaserDistance / 100f, 1f);
 
-		// Flash duration (VERY short)
+
 		Timer flashTimer = new Timer
 		{
-			WaitTime = 0.08f, // tweak: 0.05–0.12 feels good
+			WaitTime = 0.08f, 
 			OneShot = true,
 			Autostart = true
 		};
