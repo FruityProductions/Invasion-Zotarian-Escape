@@ -42,7 +42,7 @@ public partial class Fighter : CharacterBody2D
 	
 	public Vector2 ScreenSize; // size of the game window 
 	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
-	public Turret FighterTurret {get; set;}
+	public AutoCannon FighterTurret {get; set;}
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
@@ -76,22 +76,8 @@ public partial class Fighter : CharacterBody2D
 
 	// Conversion IF statement to allow for different turret placements while preserving aiming in the fighter script
 	// Checking the type of the instantiated scene and converting it to a string
-	if (typeName == "AutoCannon")
-	{
-		FighterTurret = TurretScene.Instantiate<AutoCannon>();
-	}
-	else if (typeName == "MachineGun")
-	{
-		FighterTurret = TurretScene.Instantiate<MachineGun>();
-	}
-	else
-	{
-		GD.PrintErr("ERROR: Unknown turret type: " + typeName);
-		GD.PrintErr("Make sure your turret script class is named 'AutoCannon' or 'MachineGun'");
-	}
-
+	FighterTurret = TurretScene.Instantiate<AutoCannon>();
 	// Free the temporary instance
-	temp.QueueFree();
 
 	if (FighterTurret != null)
 	{
@@ -121,6 +107,8 @@ public partial class Fighter : CharacterBody2D
 		FighterTurret.Rotation = GetAngleTo(mousePosition);
 
 		
+
+		
 		//**/*********************************Dash Timer **********************************/
 		if(_isDashing)
 		{
@@ -133,7 +121,10 @@ public partial class Fighter : CharacterBody2D
 			}
 		}
 		
-		/***********************************Movement***********************************/
+		/*********************************** Process Inputs ***********************************/
+
+		/************************ Movement + Dash *************************/
+
 		Vector2 inputDir = Vector2.Zero;
 
 		if (Input.IsActionPressed("MoveRight")) inputDir.X += 1;
@@ -168,8 +159,23 @@ public partial class Fighter : CharacterBody2D
 			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
 			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
 		);
-	}
 
+
+		/************************ Shooting *************************/
+
+		if (Input.IsActionPressed("Shoot") && Started == true)
+		{
+			FighterTurret.Shoot();
+		}
+	}
+	/************************************************ Input ********************************************/
+	public override void _Input(InputEvent @event)
+	{
+		if (@event.IsActionPressed("Dash"))
+		{
+			StartDash();
+		}
+	}
 
 
 	/************************************************Functions********************************************/

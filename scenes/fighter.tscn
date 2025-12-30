@@ -1,13 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://c74hd4q2ugc1b"]
+[gd_scene load_steps=5 format=3 uid="uid://dd48o7dcqa6nw"]
 
-[ext_resource type="Script" uid="uid://bq7vkx6a0pakh" path="res://scripts/Fighter.cs" id="1_38ety"]
+[ext_resource type="Script" uid="uid://ds4lw2fgo6i3p" path="res://scripts/Fighter.cs" id="1_38ety"]
 [ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
+[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="2_stky8"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_w2163"]
 
 [node name="Fighter" type="CharacterBody2D"]
 position = Vector2(0, -5.684342e-14)
 scale = Vector2(1.75, 1.75)
 collision_mask = 2
 script = ExtResource("1_38ety")
+TurretScene = ExtResource("2_stky8")
+ExplosionScene = ExtResource("3_w2163")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
