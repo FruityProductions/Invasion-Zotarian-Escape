@@ -19,7 +19,11 @@ public partial class LaserCannon : Node2D
 	[Export] 
 	public StringName LasersParentGroup { get; set; } = "LasersParent";
 	
+	[Export]
+	public AudioStream _laserSound;
 
+	
+	private AudioStreamPlayer2D _laserSoundPlayer;
 	private RayCast2D _laserBeam; 
 	
 	private LaserBeam _activeLaser;
@@ -46,6 +50,9 @@ public partial class LaserCannon : Node2D
 		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
 		laserBlink.Play("idle");
 
+		//Get laserSound
+		_laserSoundPlayer = GetNode<AudioStreamPlayer2D>("LaserSoundPlayer");
+		_laserSoundPlayer.Stream = _laserSound;
 		}
 	
 	/******************************* Process *******************************************************************************************/
@@ -128,6 +135,8 @@ public partial class LaserCannon : Node2D
 	{
 		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
 		laserBlink.Play("fire");
+		
+		_laserSoundPlayer?.Play();
 
 		//After animation finishes, change back to idle
 		laserBlink.AnimationFinished += () =>
@@ -148,6 +157,7 @@ public partial class LaserCannon : Node2D
 		Vector2 muzzlePos = muzzle.GlobalPosition;
 
 		var target = FindClosestEnemy();
+		
 		if (target == null) return;
 
 		//create vector to point to target
