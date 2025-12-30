@@ -1,19 +1,20 @@
-[gd_scene load_steps=3 format=3 uid="uid://d22b7spkf47cs"]
+[gd_scene load_steps=4 format=3 uid="uid://d22b7spkf47cs"]
 
 [ext_resource type="Script" uid="uid://dirj7g00nbwe2" path="res://scripts/LaserBeam.cs" id="1_tuomb"]
 [ext_resource type="Texture2D" uid="uid://cy57r028qsp0p" path="res://assets/Weapons/Lazer.png" id="2_h8430"]
 
-[node name="LaserBeam" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h8430"]
+size = Vector2(1808.5, 11)
+
+[node name="LaserBeam" type="Area2D" groups=["PlayerLasers"]]
 script = ExtResource("1_tuomb")
 
 [node name="LaserSprite" type="Sprite2D" parent="."]
 position = Vector2(0, -52)
 scale = Vector2(14.109375, 1)
 texture = ExtResource("2_h8430")
+centered = false
 
-[node name="LaserRay" type="RayCast2D" parent="."]
-position = Vector2(0, -1)
-enabled = false
-target_position = Vector2(1805, 5)
-collide_with_areas = true
-collide_with_bodies = false
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["PlayerLasers"]]
+position = Vector2(906, 0)
+shape = SubResource("RectangleShape2D_h8430")

@@ -34,7 +34,6 @@ public partial class SpiderOrange : Area2D
 		{
 			if (body is TowerShip1 tower)
 			{
-				SpawnExplosion();
 				tower.TakeDamage(tower.SpiderDamage);
 			}
 			Die();
@@ -42,7 +41,6 @@ public partial class SpiderOrange : Area2D
 		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			SpawnExplosion();
 			body.QueueFree();
 			Die();
 			EmitSignal(SignalName.SpiderDeathPoint);
@@ -85,6 +83,7 @@ public partial class SpiderOrange : Area2D
 	
 	public void Die()
 	{
+		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();
 	}

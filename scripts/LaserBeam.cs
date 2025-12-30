@@ -1,15 +1,27 @@
 using Godot;
 using System;
-public partial class LaserBeam : Node2D
+
+public partial class LaserBeam : Area2D
 {
-public override void _Ready()
+	public override void _Ready()
 	{
 		AddToGroup("PlayerLasers");
 
-		var sprite = GetNode<Sprite2D>("LaserSprite");
+		// These are needed for Area2D collisions
+		Monitoring = true;
+		Monitorable = true;
 
-		sprite.Modulate = new Color(1, 0, 0);
-		//If centered, the laser extends in both directions from muzzle
-		sprite.Centered = false; 
+		//use OnAreaEntered Method
+		AreaEntered += OnAreaEntered;
+	}
+
+	private void OnAreaEntered(Area2D area)
+	{
+		//if area entered is spiders, call Die() method
+		if (area.IsInGroup("Spiders"))
+		{
+			area.Call("Die");
+			return;
+		}
 	}
 }

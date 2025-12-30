@@ -5,7 +5,7 @@ public partial class LaserCannon : Node2D
 {
 	[Export] public PackedScene LaserScene;
 	
-	[Export] public float FireRate { get; set; } = 0.6f;
+	[Export] public float FireRate { get; set; }
 	
 	[Export]
 	public float MaxLaserDistance { get; set; }
@@ -33,13 +33,6 @@ public partial class LaserCannon : Node2D
 	
 	//************************************************************** Ready **********************************************************/
 	public override void _Ready(){
-		//setup raycast
-		_lasersParent = GetTree().GetFirstNodeInGroup(LasersParentGroup);
-		if (LaserScene == null)
-		{
-			GD.PrintErr("ERROR: LaserScene is NOT assigned in the inspector!");
-		}
-		
 		// Setup firing timer
 		_fireTimer = new Timer
 		{
@@ -51,11 +44,28 @@ public partial class LaserCannon : Node2D
 		_fireTimer.Timeout += OnFireTimerTimeout;
 
 	}
+	/******************************* Process *******************************************************************************************/
+	public override void _Process(double delta)
+	{
+
+		var target = FindClosestEnemy();
+
+	//If enemy is destroyed stop firing. 
+		if (target == null)
+		{
+			StopFiring();
+			return; 
+		}
+		_aimDirection = (target.GlobalPosition - GlobalPosition).Normalized();
+		Rotation = _aimDirection.Angle();
+
+		StartFiring();
+	}
+
 	public void SetAimDirection(Vector2 direction)
 	{
 		//from TowerShip script, SetAimDirection is called, passing parameter: _aimDirection. _aimDirection is direction in this method
 		_aimDirection = direction.Normalized();
-		GD.Print($"_aimDirection: {_aimDirection}");
 	}
 	public void StartFiring()
 	{
@@ -71,11 +81,41 @@ public partial class LaserCannon : Node2D
 		{
 			_fireTimer.Stop();
 		}
+		if (_activeLaser != null && IsInstanceValid(_activeLaser))
+		{
+			//
+			_activeLaser.QueueFree();
+			_activeLaser = null;
+		}
 	}
 	
 	private void OnFireTimerTimeout()
 	{
 		Shoot();
+	}
+	private Node2D FindClosestEnemy()
+	{
+		//closest will loop through every spider and end with the closest
+		Node2D closest = null;
+		float minDist = 999999999;
+
+		// Loop through all nodes in the "Spiders" group
+		foreach (Node node in GetTree().GetNodesInGroup("Spiders"))
+		{
+			
+			if (node is Node2D enemy)
+			{
+				float dist = enemy.GlobalPosition.DistanceTo(GlobalPosition);
+				//if new spider distance is less than current spider distance than switch them
+				if (dist < minDist)
+				{
+					minDist = dist;
+					closest = enemy;
+				}
+			}
+		}
+
+		return closest;
 	}
 
 	public void Shoot()
@@ -83,37 +123,38 @@ public partial class LaserCannon : Node2D
 		var laser = LaserScene.Instantiate<LaserBeam>();
 		_activeLaser = laser;
 
-		// Add to scene
-		if (_lasersParent != null)
-			_lasersParent.AddChild(laser);
-		else
-			AddChild(laser);
+		if (_lasersParent != null) _lasersParent.AddChild(laser);
+		else AddChild(laser);
 
-		// Spawn from muzzle so laser starts at muzzle
+		//Aim from muzzle so the laser spawns at the correct position every time
 		var muzzle = GetNode<Marker2D>("Muzzle");
-		laser.GlobalPosition = muzzle.GlobalPosition;
+		//locate position of muzzle
+		Vector2 muzzlePos = muzzle.GlobalPosition;
 
-		// Aim
-		laser.Rotation = _aimDirection.Angle();
+		var target = FindClosestEnemy();
+		if (target == null) return;
+
+		_aimDirection = (target.GlobalPosition - muzzle.GlobalPosition).Normalized();
+		float angle = _aimDirection.Angle();
+
+		//put laser at eh positon of muzzle
+		laser.GlobalPosition = muzzlePos;
+
+		//set the loaction of laser to the corret angle
+		laser.GlobalRotation = angle;
+
+		GD.Print(_aimDirection);
 
 
-
-		Timer flashTimer = new Timer
-		{
-			WaitTime = 0.08f, 
-			OneShot = true,
-			Autostart = true
-		};
-
-		laser.AddChild(flashTimer);
-
-		flashTimer.Timeout += () =>
-		{
-			if (IsInstanceValid(laser))
-				laser.QueueFree();
-
-			if (_activeLaser == laser)
-				_activeLaser = null;
-		};
+		//// Keep laser alive for LaserDuration (not 0.08)
+		//var lifeTimer = new Timer { WaitTime = LaserDuration, OneShot = true, Autostart = true };
+		//laser.AddChild(lifeTimer);
+//
+		//lifeTimer.Timeout += () =>
+		//{
+			//if (IsInstanceValid(laser)) laser.QueueFree();
+			//if (_activeLaser == laser) _activeLaser = null;
+		//};
 	}
+
 }
