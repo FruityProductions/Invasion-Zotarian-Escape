@@ -50,8 +50,9 @@ public partial class LaserCannon : Node2D
 		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
 		laserBlink.Play("idle");
 
-		//Get laserSound
+		//Get audioStreamPlayer2D as LaserSoundPlayer from scene
 		_laserSoundPlayer = GetNode<AudioStreamPlayer2D>("LaserSoundPlayer");
+		//assign audio sound to player
 		_laserSoundPlayer.Stream = _laserSound;
 		
 		}
@@ -59,7 +60,7 @@ public partial class LaserCannon : Node2D
 	/******************************* Process *******************************************************************************************/
 	public override void _Process(double delta)
 	{
-
+		//every frame we want to know the closest enemy
 		var target = FindClosestEnemy();
 		
 
@@ -69,7 +70,9 @@ public partial class LaserCannon : Node2D
 			StopFiring();
 			return; 
 		}
+		//_aimDirection is a vector pointing to target
 		_aimDirection = (target.GlobalPosition - GlobalPosition).Normalized();
+		//Rotation is _aimDirection angle
 		Rotation = _aimDirection.Angle();
 
 		StartFiring();
@@ -126,12 +129,14 @@ public partial class LaserCannon : Node2D
 				//if new spider distance is less than current spider distance than switch them
 				if (dist < minDist)
 				{
+					//set minDist to dist if dist is smaller
 					minDist = dist;
+					//closest = the enemy Node
 					closest = enemy;
 				}
 			}
 		}
-		GD.Print(closest);
+		//return closest because it is now the closest enemy node
 		return closest;
 	}
 
@@ -139,10 +144,12 @@ public partial class LaserCannon : Node2D
 	{
 		//how many times is shoot being called?
 		GD.Print($"Shoot() called at {Time.GetTicksMsec()}");
-
+		//Get LaserSpriteNode for animation
 		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
+		//play fire animation
 		laserBlink.Play("fire");
 		
+		//Play laserSound 
 		_laserSoundPlayer?.Play();
 
 

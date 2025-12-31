@@ -3,6 +3,7 @@ using System;
 
 public partial class LaserBeam : Area2D
 {
+	//Only spawn one laser
 	private bool _hasHit = false;
 	public override void _Ready()
 	{
@@ -12,18 +13,21 @@ public partial class LaserBeam : Area2D
 		Monitoring = true;
 		Monitorable = true;
 
-		//use OnAreaEntered Method
 		AreaEntered += OnAreaEntered;
 	}
-
+//Every enemy is in area, so I need to return after one spider is hit
 	private void OnAreaEntered(Area2D area)
 	{
+		//
 		if(_hasHit) return;
 		//if area entered is spiders, call Die() method
 		if (area.IsInGroup("Spiders"))
 		{
+			//set _hasHit to true because we successfully targeted one enemy
 			_hasHit = true;
+			//spider's die() method
 			area.Call("Die");
+			//destroy laser
 			QueueFree();
 			return;
 		}
