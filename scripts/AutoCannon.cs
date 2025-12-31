@@ -19,7 +19,7 @@ public partial class AutoCannon : Turret
 	public string ShootAction { get; private set; } = "Shoot";
 
 	[Export]
-	public float FireRate { get; private set; } = 0.25f;
+	public float FireRate { get; private set; } = 0.2f;
 
 	/***************************************************Private Variable Declaration*************************/
 
@@ -44,17 +44,6 @@ public partial class AutoCannon : Turret
 
 	}
 
-	/***************************************************Process***********************************************/
-	public override void _Process(double delta)
-	{
-		/******************** Auto-Shoot functionality ****************************/
-		// if (Input.IsActionPressed("Shoot"))
-		// {
-		// 	ShootBullet(ProjectileScene);
-		// }	
-	}
-
-
 	/************************************************Functions********************************************/
 	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
 	// Using new keyword to hide the previous method
@@ -72,11 +61,12 @@ public partial class AutoCannon : Turret
 			// Projectile Starts at the global position of the bullet spawn point
 			projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
 
-			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
-			projectileInstance.Rotation = Rotation;
-
 			// Getting the global mouse position for use in bullet Direction calculation
 			Vector2 mousePosition = GetGlobalMousePosition();
+
+
+			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
+			projectileInstance.Rotation = GetAngleTo(Vector2.Right.Rotated(GlobalRotation)) * -1;
 
 			// Getting the direction to the global mouse position for bullet direction
 			_aimDirection = GlobalPosition.DirectionTo(mousePosition);
@@ -87,9 +77,8 @@ public partial class AutoCannon : Turret
 			// applying the force with the vector to the projectile
 			projectileInstance.ApplyForce(launchVector);
 
-			// This one line should create a timer and wait for it to time out. This allows for auto-shooting.
+			// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
 			await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
-			
 			
 			canShoot = true;
 		}
