@@ -53,6 +53,7 @@ public partial class LaserCannon : Node2D
 		//Get laserSound
 		_laserSoundPlayer = GetNode<AudioStreamPlayer2D>("LaserSoundPlayer");
 		_laserSoundPlayer.Stream = _laserSound;
+		
 		}
 	
 	/******************************* Process *******************************************************************************************/
@@ -60,6 +61,7 @@ public partial class LaserCannon : Node2D
 	{
 
 		var target = FindClosestEnemy();
+		
 
 	//If enemy is destroyed stop firing. 
 		if (target == null)
@@ -71,6 +73,8 @@ public partial class LaserCannon : Node2D
 		Rotation = _aimDirection.Angle();
 
 		StartFiring();
+		
+		
 	}
 
 	public void SetAimDirection(Vector2 direction)
@@ -127,16 +131,20 @@ public partial class LaserCannon : Node2D
 				}
 			}
 		}
-
+		GD.Print(closest);
 		return closest;
 	}
 
 	public void Shoot()
 	{
+		//how many times is shoot being called?
+		GD.Print($"Shoot() called at {Time.GetTicksMsec()}");
+
 		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
 		laserBlink.Play("fire");
 		
 		_laserSoundPlayer?.Play();
+
 
 		//After animation finishes, change back to idle
 		laserBlink.AnimationFinished += () =>

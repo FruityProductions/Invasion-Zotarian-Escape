@@ -44,7 +44,7 @@ animation = &"fire"
 
 [node name="FireTimer" type="Timer" parent="."]
 
-[node name="Muzzle" type="Marker2D" parent="."]
-
 [node name="LaserSoundPlayer" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("4_7a0u3")
+
+[node name="Muzzle" type="Marker2D" parent="."]

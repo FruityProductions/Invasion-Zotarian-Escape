@@ -3,6 +3,7 @@ using System;
 
 public partial class LaserBeam : Area2D
 {
+	private bool _hasHit = false;
 	public override void _Ready()
 	{
 		AddToGroup("PlayerLasers");
@@ -17,10 +18,13 @@ public partial class LaserBeam : Area2D
 
 	private void OnAreaEntered(Area2D area)
 	{
+		if(_hasHit) return;
 		//if area entered is spiders, call Die() method
 		if (area.IsInGroup("Spiders"))
 		{
+			_hasHit = true;
 			area.Call("Die");
+			QueueFree();
 			return;
 		}
 	}
