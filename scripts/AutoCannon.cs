@@ -66,7 +66,7 @@ public partial class AutoCannon : Turret
 
 
 			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
-			projectileInstance.Rotation = GetAngleTo(Vector2.Right.Rotated(GlobalRotation)) * -1;
+			projectileInstance.Rotation = GlobalRotation;
 
 			// Getting the direction to the global mouse position for bullet direction
 			_aimDirection = GlobalPosition.DirectionTo(mousePosition);

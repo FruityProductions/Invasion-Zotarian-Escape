@@ -15,11 +15,13 @@ script = ExtResource("1_4aa34")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(0, 1)
+rotation = 1.5707964
 scale = Vector2(1.7252853, 1.7252853)
 texture = ExtResource("2_4aa34")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(4.371139e-08, 0.9999998)
+rotation = 1.5707964
 scale = Vector2(0.2555131, 0.7097198)
 shape = SubResource("RectangleShape2D_lbutp")
 
