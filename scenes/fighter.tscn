@@ -11,6 +11,7 @@ scale = Vector2(1.75, 1.75)
 collision_mask = 2
 script = ExtResource("1_38ety")
 TurretScene = ExtResource("2_stky8")
+DashTime = 0.25
 ExplosionScene = ExtResource("3_w2163")
 metadata/_edit_group_ = true
 

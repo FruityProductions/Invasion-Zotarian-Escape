@@ -25,11 +25,15 @@ public partial class Fighter : CharacterBody2D
 	//Dash variables are float to use fractions of seconds for precision
 	//DashTime controls duration of the dash action 
 	[Export]
-	public float DashTime { get; set; } = 1;
+	public float DashTime { get; set; } = 0.25f;
 
 	//DashSpeed controls the speed of the dash
 	[Export]
 	public float DashSpeed { get; set; } = 1200f;
+	
+	// Dash Cooldown for game balance
+	[Export]
+	public double DashCooldownTime {get; set;} = 0.25;
 
 	// Explosion scene
 	[Export]
@@ -50,6 +54,8 @@ public partial class Fighter : CharacterBody2D
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
+	// Variable to prevent dashing during dash cooldown
+	private bool _canDash = true;
 
 	// Variable to disable bullets until game is started, referenced here and in main
 	public bool Started = false;
@@ -207,9 +213,11 @@ public partial class Fighter : CharacterBody2D
 	/************************************************ Input ********************************************/
 	public override void _Input(InputEvent @event)
 	{
-		if (@event.IsActionPressed("Dash"))
+		// Checking the input and making sure the dash isn't cooling down.
+		if (@event.IsActionPressed("Dash") && _canDash == true)
 		{
 			StartDash();
+			DashCooldown();
 		}
 	}
 
@@ -245,7 +253,12 @@ public partial class Fighter : CharacterBody2D
 		}
 	}
 	//Check if fighter is overlapping with the tower ship
-
+	public async void DashCooldown()
+	{
+		_canDash = false;
+		await ToSignal(GetTree().CreateTimer(DashCooldownTime + DashTime), SceneTreeTimer.SignalName.Timeout);
+		_canDash = true;
+	}
 	public void Start(Vector2 position)
 	{
 		// Reveals the player when the game is started
@@ -253,6 +266,9 @@ public partial class Fighter : CharacterBody2D
 		Show();
 		Position = position;
 	}
+
+
+
 
 	public void SpawnExplosion()
 	{
