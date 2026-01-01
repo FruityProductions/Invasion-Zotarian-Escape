@@ -30,6 +30,9 @@ public partial class Fighter : CharacterBody2D
 	//DashSpeed controls the speed of the dash
 	[Export]
 	public float DashSpeed { get; set; } = 1200f;
+
+	// Amount of Dashes available before cooldown
+	public int DashCountMax {get; set;} = 2;
 	
 	// Dash Cooldown for game balance
 	[Export]
@@ -56,6 +59,9 @@ public partial class Fighter : CharacterBody2D
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
 	// Variable to prevent dashing during dash cooldown
 	private bool _canDash = true;
+
+	// Variable representing the amount of dashes left
+	private int _dashCount = 2;
 
 	// Variable to disable bullets until game is started, referenced here and in main
 	public bool Started = false;
@@ -213,8 +219,8 @@ public partial class Fighter : CharacterBody2D
 	/************************************************ Input ********************************************/
 	public override void _Input(InputEvent @event)
 	{
-		// Checking the input and making sure the dash isn't cooling down.
-		if (@event.IsActionPressed("Dash") && _canDash == true)
+		// Checking the input, making sure the dash isn't cooling down, and making sure there are dashes available still.
+		if (@event.IsActionPressed("Dash") && _canDash == true && _dashCount > 0)
 		{
 			StartDash();
 			DashCooldown();
@@ -226,18 +232,35 @@ public partial class Fighter : CharacterBody2D
 
 	private void StartDash()
 	{
+		// set dashing variable to true
 		_isDashing = true;
+
+		// fix collision
 		CollisionLayer = 0;
 		CollisionMask = 0;
+
+		// subtract one dash
+		_dashCount -= 1;
+
+		// Assign timer
 		_dashTimeLeft = DashTime;
-		GD.Print("Dash Started");
+		
+		// Print statement for debugging
+		//GD.Print("Dash Started");
 	}
 	private void EndDash()
 	{
+		// set dashing variable to false
 		_isDashing = false;
+
+		// fix collision
 		CollisionLayer = 1;
 		CollisionMask = 2;
+
+		// finish timer
 		_dashTimeLeft = 0f;
+
+		// Print statement for debugging
 		GD.Print("Dash Ended");
 	}
 
@@ -252,13 +275,23 @@ public partial class Fighter : CharacterBody2D
 			area.QueueFree();
 		}
 	}
-	//Check if fighter is overlapping with the tower ship
 	public async void DashCooldown()
 	{
 		_canDash = false;
 		await ToSignal(GetTree().CreateTimer(DashCooldownTime + DashTime), SceneTreeTimer.SignalName.Timeout);
+		// Add a dash after cooldown happens
+		_dashCount += 1;
+
+		// Set dash count to max if too many dashes
+		if (_dashCount > DashCountMax)
+		{
+			_dashCount = DashCountMax;
+		}
+		
 		_canDash = true;
 	}
+	
+	//Check if fighter is overlapping with the tower ship
 	public void Start(Vector2 position)
 	{
 		// Reveals the player when the game is started
