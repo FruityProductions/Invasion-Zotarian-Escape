@@ -50,10 +50,10 @@ public partial class Fighter : CharacterBody2D
 
 	public Vector2 ScreenSize; // size of the game window 
 	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
-	//public AutoCannon AutoCannonFighterTurret { get; set; }
-	//public MachineGun MachineGunFighterTurret {get; set;}
-	//public LaserCannon LaserCannonFighterTurret {get; set;}
-	public AutoCannon FighterTurret;
+	public AutoCannon AutoCannonFighterTurret { get; set; }
+	public MachineGun MachineGunFighterTurret {get; set;}
+	public LaserCannon LaserCannonFighterTurret {get; set;}
+	//public AutoCannon FighterTurret;
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
@@ -95,25 +95,27 @@ public partial class Fighter : CharacterBody2D
 
 
 		// Using the resource loader to load the packed scene into the game
-		//var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
+		var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
 
-		// string type = FighterTurret.GetType().ToString();
-		// if (type == "AutoCannon")
-		// {
-		// 	FighterTurret = FighterTurret as AutoCannon;
-		// 	AddChild(FighterTurret);
-		// }
-		// else if (type == "LaserCannon")
-		// {
-		// 	FighterTurret = FighterTurret as LaserCannon;
-		// 	AddChild(FighterTurret);
-		// }
-		// else if (type == "MachineGun")
-		// {
-		// 	//MachineGun FighterTurret = TurretScene.Instantiate<MachineGun>();
-		// 	MachineGun FighterTurret = FighterTurret as MachineGun;
-		// 	AddChild(FighterTurret);
-		// }
+		string type = TurretInstance.GetType().ToString();
+		if (type == "AutoCannon")
+		{
+			AutoCannonFighterTurret = TurretInstance as AutoCannon;
+			AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
+			AddChild(AutoCannonFighterTurret);
+			
+		}
+		else if (type == "LaserCannon")
+		{
+			LaserCannon LaserCannonFighterTurret = TurretInstance as LaserCannon;
+			AddChild(LaserCannonFighterTurret);
+		}
+		else if (type == "MachineGun")
+		{
+			//MachineGun FighterTurret = TurretScene.Instantiate<MachineGun>();
+			MachineGun MachineGunFighterTurret = TurretInstance as MachineGun;
+			AddChild(MachineGunFighterTurret);
+		}
 
 
 		// Debugging to see what type the scene is
@@ -123,16 +125,16 @@ public partial class Fighter : CharacterBody2D
 		// Checking the type of the instantiated scene and converting it to a string
 
 
-		FighterTurret = TurretScene.Instantiate<AutoCannon>();
+		//FighterTurret = TurretScene.Instantiate<AutoCannon>();
 
 
-		if (FighterTurret != null)
-		{
-			// Turret position is the marker position
-			AddChild(FighterTurret);
-		}
+		// if (FighterTurret != null)
+		// {
+		// 	// Turret position is the marker position
+		// 	AddChild(FighterTurret);
+		// }
 
-		FighterTurret.Position = turretSpawnPoint.Position;
+		//FighterTurret.Position = turretSpawnPoint.Position;
 
 		// Here so the player is hidden at the beginning of the game
 		// Player is revealed when Start() function is accessed below
@@ -142,7 +144,7 @@ public partial class Fighter : CharacterBody2D
 	/* *****************************************Process ***********************************************************/
 	public override void _Process(double delta)
 	{
-		if (FighterTurret == null)
+		if (AutoCannonFighterTurret == null)
 		{
 			GD.PrintErr("FighterTurret is null! Check _Ready() for instantiation errors.");
 			return;
@@ -152,7 +154,7 @@ public partial class Fighter : CharacterBody2D
 		Vector2 mousePosition = GetGlobalMousePosition();
 
 		// the turret rotation is equal to the angle of where the mouse position is
-		FighterTurret.Rotation = GetAngleTo(mousePosition);
+		AutoCannonFighterTurret.Rotation = GetAngleTo(mousePosition);
 
 
 
@@ -213,7 +215,7 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			FighterTurret.Shoot();
+			AutoCannonFighterTurret.Shoot();
 		}
 	}
 	/************************************************ Input ********************************************/
