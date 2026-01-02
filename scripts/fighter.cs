@@ -32,11 +32,11 @@ public partial class Fighter : CharacterBody2D
 	public float DashSpeed { get; set; } = 1200f;
 
 	// Amount of Dashes available before cooldown
-	public int DashCountMax {get; set;} = 2;
-	
+	public int DashCountMax { get; set; } = 2;
+
 	// Dash Cooldown for game balance
 	[Export]
-	public double DashCooldownTime {get; set;} = 0.25;
+	public double DashCooldownTime { get; set; } = 0.25;
 
 	// Explosion scene
 	[Export]
@@ -51,13 +51,13 @@ public partial class Fighter : CharacterBody2D
 	public Vector2 ScreenSize; // size of the game window 
 	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
 	public AutoCannon AutoCannonFighterTurret { get; set; }
-	public MachineGun MachineGunFighterTurret {get; set;}
-	public LaserCannon LaserCannonFighterTurret {get; set;}
-	//public AutoCannon FighterTurret;
+	public MachineGun MachineGunFighterTurret { get; set; }
+	public LaserCannon LaserCannonFighterTurret { get; set; }
+	//public Turret FighterTurret;
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
-	// Variable to prevent dashing during dash cooldown
+												   // Variable to prevent dashing during dash cooldown
 	private bool _canDash = true;
 
 	// Variable representing the amount of dashes left
@@ -65,6 +65,7 @@ public partial class Fighter : CharacterBody2D
 
 	// Variable to disable bullets until game is started, referenced here and in main
 	public bool Started = false;
+	private string _turretType;
 
 
 	/**********************************Signals***********************************************/
@@ -97,23 +98,27 @@ public partial class Fighter : CharacterBody2D
 		// Using the resource loader to load the packed scene into the game
 		var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
 
-		string type = TurretInstance.GetType().ToString();
-		if (type == "AutoCannon")
+		_turretType = TurretInstance.GetType().ToString();
+		if (_turretType == "AutoCannon")
 		{
 			AutoCannonFighterTurret = TurretInstance as AutoCannon;
 			AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
 			AddChild(AutoCannonFighterTurret);
-			
+
+			//FighterTurret = TurretInstance as AutoCannon;
+			//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
 		}
-		else if (type == "LaserCannon")
+		else if (_turretType == "LaserCannon")
 		{
-			LaserCannon LaserCannonFighterTurret = TurretInstance as LaserCannon;
+			LaserCannonFighterTurret = TurretInstance as LaserCannon;
+			LaserCannonFighterTurret.Position = turretSpawnPoint.Position;
 			AddChild(LaserCannonFighterTurret);
+
 		}
-		else if (type == "MachineGun")
+		else if (_turretType == "MachineGun")
 		{
-			//MachineGun FighterTurret = TurretScene.Instantiate<MachineGun>();
-			MachineGun MachineGunFighterTurret = TurretInstance as MachineGun;
+			MachineGunFighterTurret = TurretInstance as MachineGun;
+			MachineGunFighterTurret.Position = turretSpawnPoint.Position;
 			AddChild(MachineGunFighterTurret);
 		}
 
@@ -154,7 +159,9 @@ public partial class Fighter : CharacterBody2D
 		Vector2 mousePosition = GetGlobalMousePosition();
 
 		// the turret rotation is equal to the angle of where the mouse position is
-		AutoCannonFighterTurret.Rotation = GetAngleTo(mousePosition);
+
+		var turret = GetTurret();
+		turret.Rotation = GetAngleTo(mousePosition);
 
 
 
@@ -215,7 +222,7 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			AutoCannonFighterTurret.Shoot();
+			turret.Shoot();
 		}
 	}
 	/************************************************ Input ********************************************/
@@ -246,7 +253,7 @@ public partial class Fighter : CharacterBody2D
 
 		// Assign timer
 		_dashTimeLeft = DashTime;
-		
+
 		// Print statement for debugging
 		//GD.Print("Dash Started");
 	}
@@ -289,10 +296,10 @@ public partial class Fighter : CharacterBody2D
 		{
 			_dashCount = DashCountMax;
 		}
-		
+
 		_canDash = true;
 	}
-	
+
 	//Check if fighter is overlapping with the tower ship
 	public void Start(Vector2 position)
 	{
@@ -302,8 +309,25 @@ public partial class Fighter : CharacterBody2D
 		Position = position;
 	}
 
-
-
+	public Turret GetTurret()
+	{
+		if (_turretType == "AutoCannon")
+		{
+			return AutoCannonFighterTurret;
+		}
+		if (_turretType == "LaserCannon")
+		{
+			return LaserCannonFighterTurret;
+		}
+		if (_turretType == "MachineGun")
+		{
+			return MachineGunFighterTurret;
+		}
+		else
+		{
+			return null;
+		}
+	}
 
 	public void SpawnExplosion()
 	{

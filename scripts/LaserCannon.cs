@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class LaserCannon : Node2D
+public partial class LaserCannon : Turret
 {
 	[Export] public PackedScene LaserScene;
 	
