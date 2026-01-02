@@ -16,9 +16,6 @@ public partial class AutoCannon : Turret
 
 	// String name shoot action to be called from project settings.
 	[Export]
-	public string ShootAction { get; private set; } = "Shoot";
-
-	[Export]
 	public float FireRate { get; private set; } = 0.2f;
 
 	/***************************************************Private Variable Declaration*************************/
@@ -30,7 +27,7 @@ public partial class AutoCannon : Turret
 	private Node _projectilesParent;
 
 	// private variable to prevent multiple shots while awaiting fireRateTimer
-	private bool canShoot = true;
+	private bool _canShoot = true;
 
 
 	/*************************************************** Ready ***********************************************/
@@ -49,9 +46,9 @@ public partial class AutoCannon : Turret
 	// Using new keyword to hide the previous method
 	async public new void Shoot()
 	{
-		if (canShoot == true)
+		if (_canShoot == true)
 		{
-			canShoot = false;
+			_canShoot = false;
 			// This instantiate creates an instance of a bullet object that is defined as it's created
 			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
 
@@ -80,7 +77,7 @@ public partial class AutoCannon : Turret
 			// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
 			await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
 			
-			canShoot = true;
+			_canShoot = true;
 		}
 	}
 }
