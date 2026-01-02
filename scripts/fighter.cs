@@ -57,7 +57,7 @@ public partial class Fighter : CharacterBody2D
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
-												   // Variable to prevent dashing during dash cooldown
+	// Variable to prevent dashing during dash cooldown
 	private bool _canDash = true;
 
 	// Variable representing the amount of dashes left
@@ -76,8 +76,8 @@ public partial class Fighter : CharacterBody2D
 
 	/***************************************Override funcitons************************************************/
 
+	#region Ready
 	/*************************************** Ready ************************************************/
-
 	public override void _Ready()
 	{
 		// Determining the screen size
@@ -146,7 +146,9 @@ public partial class Fighter : CharacterBody2D
 		Hide();
 		GetTree().CallGroup("ProjectilesParent", "Hide");
 	}
-	/* *****************************************Process ***********************************************************/
+	#endregion
+	#region Process
+	/* ***************************************** Process ***********************************************************/
 	public override void _Process(double delta)
 	{
 		if (AutoCannonFighterTurret == null)
@@ -158,15 +160,16 @@ public partial class Fighter : CharacterBody2D
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
 
-		// the turret rotation is equal to the angle of where the mouse position is
-
+		// Getting the turret that was Instantiated during _Ready
 		var turret = GetTurret();
+
+		// the turret rotation is equal to the angle of where the mouse position is
 		turret.Rotation = GetAngleTo(mousePosition);
 
 
 
 
-		//**/*********************************Dash Timer **********************************/
+		//**/********************************* Dash Timer **********************************/
 		if (_isDashing)
 		{
 			//subtract a constant amount for dash timer
@@ -177,7 +180,7 @@ public partial class Fighter : CharacterBody2D
 				EndDash();
 			}
 		}
-
+		
 		/*********************************** Process Inputs ***********************************/
 
 		/************************ Movement + Dash *************************/
@@ -222,9 +225,13 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
+			// Turret was previously assigned earlier in the process method
 			turret.Shoot();
 		}
 	}
+	#endregion
+
+	#region Input
 	/************************************************ Input ********************************************/
 	public override void _Input(InputEvent @event)
 	{
@@ -235,10 +242,9 @@ public partial class Fighter : CharacterBody2D
 			DashCooldown();
 		}
 	}
-
-
+	#endregion
+	#region Functions
 	/************************************************Functions********************************************/
-
 	private void StartDash()
 	{
 		// set dashing variable to true
@@ -309,7 +315,9 @@ public partial class Fighter : CharacterBody2D
 		Position = position;
 	}
 
-	public Turret GetTurret()
+
+	// Dynamic method so we can return the correct turret object
+	public dynamic GetTurret()
 	{
 		if (_turretType == "AutoCannon")
 		{
@@ -345,4 +353,5 @@ public partial class Fighter : CharacterBody2D
 		GetTree().Root.AddChild(explosion);
 
 	}
+	#endregion
 }
