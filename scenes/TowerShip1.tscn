@@ -26,4 +26,13 @@ polygon = PackedVector2Array(-152, -34, -152, -93, 0, -93, 66, -28, 134, -28, 15
 [node name="FireRateTimer" type="Timer" parent="."]
 wait_time = 0.3
 
+[node name="TurretSpawnPoint1" type="Marker2D" parent="."]
+position = Vector2(-19, 0)
+
+[node name="TurretSpawnPoint2" type="Marker2D" parent="."]
+position = Vector2(42, 0)
+
+[node name="TurretSpawnPoint3" type="Marker2D" parent="."]
+position = Vector2(102, 0)
+
 [connection signal="timeout" from="FireRateTimer" to="." method="OnFireRateTimerTimeout"]
