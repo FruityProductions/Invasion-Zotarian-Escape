@@ -5,10 +5,7 @@ public partial class LaserCannon : Turret
 {
 	[Export] public PackedScene LaserScene;
 	
-	[Export] public float FireRate { get; set; }
-	
-	[Export]
-	public float MaxLaserDistance { get; set; }
+	[Export] public float FireRate { get; set; } 
 	
 	[Export]
 	public float LaserDuration { get; set; } = 15f;

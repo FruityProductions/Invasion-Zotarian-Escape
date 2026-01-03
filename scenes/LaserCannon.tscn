@@ -32,7 +32,7 @@ animations = [{
 "speed": 50.0
 }]
 
-[node name="LaserCannon" type="Node2D"]
+[node name="LaserCannon" type="Node2D" groups=["LasersParent"]]
 script = ExtResource("1_b3gpk")
 LaserScene = ExtResource("2_krwi2")
 FireRate = 0.6
