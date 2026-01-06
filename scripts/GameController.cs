@@ -34,6 +34,11 @@ public partial class GameController : Node
 	//Send in the index of the array corresponding to the level being loaded
 private void LoadLevel(int levelIndex)
 {
+	/*
+	Right now the level nodes are children of LevelRoot. 
+	Nodes that need to stay persistent across levels are outside of the LevelRoot
+	LevelRoot nodes are cleared and loaded for the next level
+	We are always inside of main, so we call new levels GameController.LoadLevel so GameController does not have to be global*/
 	// Level 1 is already in main, so reload the scene instead of instancing from the array.
 	if (levelIndex == 1)
 	{

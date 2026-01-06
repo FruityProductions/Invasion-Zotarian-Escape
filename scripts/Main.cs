@@ -137,7 +137,7 @@ private void StartWave(int waveNumber)
 {
 	//set current wave to first or next number
 	_currentWave = waveNumber;
-	
+
 	// Show wave message
 	GetNode<BasicUi>("BasicUI").ShowMessage($"Wave {waveNumber}!");
 	GD.Print($"Starting Wave {waveNumber}");
@@ -175,6 +175,12 @@ private void StartWave(int waveNumber)
 			// All 3 waves complete
 			GetNode<BasicUi>("BasicUI").ShowMessage("Victory!");
 			GD.Print("All waves complete!");
+			var gameController = GetNode<GameController>("GameController");
+			//Call GameController's LoadNextLevel() method
+			gameController.LoadNextLevel();
+			
+			//Start GamePlay on new level
+			NewGame();
 		}
 	}
 	
