@@ -28,7 +28,7 @@ public override void _Ready()
 	var tower = GetNode<TowerShip1>("TowerShip1");
 	tower.GameOverTrigger += GameOver;
 	
-	var waveTimer = GetNode<Timer>("WaveTimer");
+	var waveTimer = GetNode<Timer>("LevelRoot/WaveTimer");
 	waveTimer.Timeout += OnWaveTimerTimeout;
 }
 
@@ -48,8 +48,8 @@ public override void _Ready()
 		fightMusic.Stop();
 
 		// Stop all timers in scene
-		GetNode<Timer>("SpiderTimer").Stop();
-		GetNode<Timer>("DifficultyTimer").Stop();
+		GetNode<Timer>("LevelRoot/SpiderTimer").Stop();
+		GetNode<Timer>("LevelRoot/DifficultyTimer").Stop();
 
 		// UI method being called
 		GetNode<BasicUi>("BasicUI").ShowGameOver();
@@ -69,8 +69,8 @@ public override void _Ready()
 	public void NewGame()
 	{
 		//start spider spawn timer
-		GetNode<Timer>("SpiderTimer").WaitTime = 1;
-		GetNode<Timer>("DifficultyTimer").Start();
+		GetNode<Timer>("LevelRoot/SpiderTimer").WaitTime = 1;
+		GetNode<Timer>("LevelRoot/DifficultyTimer").Start();
 
 
 		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
@@ -102,11 +102,12 @@ public override void _Ready()
 
 		//find the fighter node and assign it a start position
 		var fighter = GetNode<Fighter>("Fighter");
-		var startPosition = GetNode<Marker2D>("StartPosition");
+
+		var startPosition = GetNode<Marker2D>("LevelRoot/StartPosition");
 		fighter.Start(startPosition.Position);
 
 		// Start the OnStartTimerTimeout() method after "StartTimer" timesout
-		GetNode<Timer>("StartTimer").Start();
+		GetNode<Timer>("LevelRoot/StartTimer").Start();
 
 		// UI hookup
 		var hud = GetNode<BasicUi>("BasicUI");
@@ -142,11 +143,11 @@ private void StartWave(int waveNumber)
 	GD.Print($"Starting Wave {waveNumber}");
 	
 	// Reset spawn timer
-	GetNode<Timer>("SpiderTimer").WaitTime = 1.0f;
-	GetNode<Timer>("SpiderTimer").Start();
+	GetNode<Timer>("LevelRoot/SpiderTimer").WaitTime = 1.0f;
+	GetNode<Timer>("LevelRoot/SpiderTimer").Start();
 	
 	// Set how long this wave lasts
-	var waveTimer = GetNode<Timer>("WaveTimer");
+	var waveTimer = GetNode<Timer>("LevelRoot/WaveTimer");
 	//Set timer to _waveSpawnDuration variable
 	waveTimer.WaitTime = _waveSpawnDuration;
 	//Start the timer
@@ -156,13 +157,13 @@ private void StartWave(int waveNumber)
 	private void OnWaveTimerTimeout()
 	{
 		// Stop spawning enemies
-		GetNode<Timer>("SpiderTimer").Stop();
+		GetNode<Timer>("LevelRoot/SpiderTimer").Stop();
 		
 		// Check if there are more waves
 		if (_currentWave < 3)
 		{
 			// Start break timer (reuse WaveTimer). This creates 5 second break between waves
-			var waveTimer = GetNode<Timer>("WaveTimer");
+			var waveTimer = GetNode<Timer>("LevelRoot/WaveTimer");
 			waveTimer.WaitTime = 5f; // 5 second break
 			waveTimer.Start();
 			//Switch to Break timer
@@ -181,7 +182,7 @@ private void StartWave(int waveNumber)
 	private void OnBreakTimerTimeout()
 	{
 		// Switch back to wave timer
-		var waveTimer = GetNode<Timer>("WaveTimer");
+		var waveTimer = GetNode<Timer>("LevelRoot/WaveTimer");
 		waveTimer.Timeout -= OnBreakTimerTimeout;
 		waveTimer.Timeout += OnWaveTimerTimeout;
 		
@@ -193,7 +194,7 @@ private void StartWave(int waveNumber)
 	private void OnDifficultyTimerTimerout()
 	{
 		//Get timer node that triggers spiders to spawn on timeout
-		var spiderTimer = GetNode<Timer>("SpiderTimer");
+		var spiderTimer = GetNode<Timer>("LevelRoot/SpiderTimer");
 		//decrease timer to create more timeout for more spawning
 		spiderTimer.WaitTime -= 0.11;
 		
@@ -221,7 +222,7 @@ private void StartWave(int waveNumber)
 		}
 
 		// Choose a random location on Path2D.
-		var spiderSpawnLocation = GetNode<PathFollow2D>("SpiderPath/SpiderSpawnLocation");
+		var spiderSpawnLocation = GetNode<PathFollow2D>("LevelRoot/SpiderPath/SpiderSpawnLocation");
 		spiderSpawnLocation.ProgressRatio = GD.Randf();
 
 		// Set the spider's position to a random location.

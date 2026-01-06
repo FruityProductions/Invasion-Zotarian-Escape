@@ -151,11 +151,7 @@ public partial class Fighter : CharacterBody2D
 	/* ***************************************** Process ***********************************************************/
 	public override void _Process(double delta)
 	{
-		if (AutoCannonFighterTurret == null)
-		{
-			GD.PrintErr("FighterTurret is null! Check _Ready() for instantiation errors.");
-			return;
-		}
+	
 		/**************************** Turret Aiming ************************************/
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
@@ -233,6 +229,7 @@ public partial class Fighter : CharacterBody2D
 
 	#region Input
 	/************************************************ Input ********************************************/
+
 	public override void _Input(InputEvent @event)
 	{
 		// Checking the input, making sure the dash isn't cooling down, and making sure there are dashes available still.
