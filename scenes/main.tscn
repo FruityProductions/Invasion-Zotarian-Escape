@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=17 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="3_choun"]
@@ -7,13 +7,14 @@
 [ext_resource type="Script" uid="uid://d3hq44axfa07x" path="res://scripts/GameController.cs" id="4_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://crqo5tvqgxxlx" path="res://scenes/Levels/Level02.tscn" id="5_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
-[ext_resource type="PackedScene" path="res://scenes/fighter.tscn" id="6_bjd11"]
+[ext_resource type="PackedScene" uid="uid://b2xrpala70nwc" path="res://scenes/fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://bel8tbwpibt1t" path="res://scenes/Levels/Level03.tscn" id="6_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/MachineGun.tscn" id="6_ya4ey"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="11_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="12_jkv2x"]
 
 [sub_resource type="Curve2D" id="Curve2D_rarhs"]
 _data = {
@@ -71,6 +72,7 @@ WeaponScene = ExtResource("6_ya4ey")
 
 [node name="Fighter" parent="." groups=["PlayerBullets"] instance=ExtResource("6_bjd11")]
 TurretScene = ExtResource("11_a8y0u")
+ExplosionScene = ExtResource("12_jkv2x")
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 
