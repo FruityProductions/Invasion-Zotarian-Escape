@@ -168,8 +168,6 @@ public partial class Fighter : CharacterBody2D
 		turret.Rotation = GetAngleTo(mousePosition);
 
 
-
-
 		//**/********************************* Dash Timer **********************************/
 		if (_isDashing)
 		{
@@ -278,7 +276,7 @@ public partial class Fighter : CharacterBody2D
 		_dashTimeLeft = 0f;
 
 		// Print statement for debugging
-		GD.Print("Dash Ended");
+		//GD.Print("Dash Ended");
 	}
 
 	private void OnDashHitboxAreaEntered(Area2D area)

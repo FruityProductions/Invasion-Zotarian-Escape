@@ -87,11 +87,13 @@ public partial class SpiderPurple : Area2D
 		Scrap scrap = ScrapScene.Instantiate<Scrap>();
 		GetTree().Root.AddChild(scrap);
 		scrap.GlobalPosition = Position;
+		//GD.Print("Spawn XP method hit");
 	}
 	
 	public void Die()
 	{
-		SpawnXP();
+		// Spawn XP call deferred so that it doesn't interfer with physics rendering
+		CallDeferred(nameof(SpawnXP));
 		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();

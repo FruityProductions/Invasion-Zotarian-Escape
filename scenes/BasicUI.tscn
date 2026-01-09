@@ -1,26 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://xkguhpba8chr"]
+[gd_scene load_steps=5 format=3 uid="uid://xkguhpba8chr"]
 
 [ext_resource type="Script" uid="uid://cbrf8j55alps6" path="res://scripts/BasicUi.cs" id="1_vplww"]
-[ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_jwvhw"]
 [ext_resource type="FontFile" uid="uid://dlvy73ah41pis" path="res://assets/Fonts/Pixel12x10Mono-v1.1.0.ttf" id="3_mcfdn"]
+[ext_resource type="Texture2D" uid="uid://b82vn5k24f1ps" path="res://assets/XPBar.png" id="3_vplww"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwvhw"]
+texture = ExtResource("3_vplww")
+region_rect = Rect2(2, 19, 124, 5)
 
 [node name="BasicUI" type="CanvasLayer"]
 script = ExtResource("1_vplww")
-
-[node name="ScoreLabel" type="Label" parent="."]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -85.0
-offset_top = 25.0
-offset_right = 85.0
-offset_bottom = 89.0
-grow_horizontal = 2
-theme_override_fonts/font = ExtResource("2_jwvhw")
-theme_override_font_sizes/font_size = 64
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Message" type="Label" parent="."]
 anchors_preset = 8
@@ -60,6 +49,19 @@ text = "Start"
 [node name="MessageTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
+
+[node name="XPBar" type="ProgressBar" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -610.0
+offset_top = 30.0
+offset_right = 610.0
+offset_bottom = 60.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_styles/fill = SubResource("StyleBoxTexture_jwvhw")
+show_percentage = false
 
 [connection signal="pressed" from="StartButton" to="." method="OnStartButtonPressed"]
 [connection signal="timeout" from="MessageTimer" to="." method="OnMessageTimerTimeout"]

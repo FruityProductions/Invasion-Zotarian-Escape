@@ -13,10 +13,8 @@ public partial class Main : Node
 	[Export]
 	public PackedScene SpiderScenePurple { get; set; }
 	
-	[Export]
-	public int SpiderScoreAmount {get; set;} = 25;
 
-	private int _score;
+	private int _XP;
 	
 	//3 waves per level
 	private int _currentWave;
@@ -32,11 +30,6 @@ public override void _Ready()
 	waveTimer.Timeout += OnWaveTimerTimeout;
 }
 
-//*********************************************ScorePoint****************************************************************/
-	public void ScorePoint()
-	{
-		_score += 10;
-	}
 	
 //**/*******************************************Game Over****************************************************************/
 	public void GameOver()
@@ -96,7 +89,7 @@ public override void _Ready()
 		//set max health
 		tower.MaxHealth = 500;
 
-		_score = 0;
+		_XP = 0;
 		//Reset wave counter
 		_currentWave = 0;
 
@@ -111,7 +104,7 @@ public override void _Ready()
 
 		// UI hookup
 		var hud = GetNode<BasicUi>("BasicUI");
-		hud.UpdateScore(_score);
+		hud.UpdateXP(_XP);
 		hud.ShowMessage("Get Ready!");
 	}
 //*//////////////////////////////////////// Private Methods /////////////////////////////////////////////////////////*/
@@ -119,10 +112,6 @@ public override void _Ready()
 //**/*******************************************OnSpiderDeath****************************************************************/
 	private void OnSpiderDeath()
 	{
-		//add score from the amount set in SpiderScoreAmount
-		_score += SpiderScoreAmount;
-		//Update score on BasicUI
-		GetNode<BasicUi>("BasicUI").UpdateScore(_score);
 	}
 	
 	//**/*******************************************OnStartTimerTimeout****************************************************************/

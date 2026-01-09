@@ -35,9 +35,9 @@ public partial class BasicUi : CanvasLayer
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
 		GetNode<Button>("StartButton").Show();
 	}
-	public void UpdateScore(int score)
+	public void UpdateXP(int XP)
 	{
-		GetNode<Label>("ScoreLabel").Text = score.ToString();
+		GetNode<ProgressBar>("XPBar").Value = XP;
 	}
 
 	// We also specified this function name in PascalCase in the editor's connection window.
