@@ -1,13 +1,17 @@
-[gd_scene load_steps=3 format=3 uid="uid://b2xrpala70nwc"]
+[gd_scene load_steps=5 format=3 uid="uid://drgygg2xeddit"]
 
-[ext_resource type="Script" uid="uid://cov125to31nxv" path="res://scripts/Fighter.cs" id="1_38ety"]
+[ext_resource type="Script" uid="uid://d3et53fkg110p" path="res://scripts/Fighter.cs" id="1_38ety"]
 [ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
+[ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/MachineGun.tscn" id="2_stky8"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_w2163"]
 
-[node name="Fighter2" type="CharacterBody2D"]
+[node name="Fighter" type="CharacterBody2D"]
 position = Vector2(0, -5.684342e-14)
 scale = Vector2(1.75, 1.75)
 collision_mask = 2
 script = ExtResource("1_38ety")
+TurretScene = ExtResource("2_stky8")
+ExplosionScene = ExtResource("3_w2163")
 metadata/_edit_group_ = true
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]

@@ -140,7 +140,7 @@ public partial class LaserCannon : Turret
 	public void Shoot()
 	{
 		//how many times is shoot being called?
-		GD.Print($"Shoot() called at {Time.GetTicksMsec()}");
+		//GD.Print($"Shoot() called at {Time.GetTicksMsec()}");
 		//Get LaserSpriteNode for animation
 		var laserBlink = GetNode<AnimatedSprite2D>("LaserSprite");
 		//play fire animation

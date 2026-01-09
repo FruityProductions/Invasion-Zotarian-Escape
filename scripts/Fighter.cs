@@ -53,7 +53,11 @@ public partial class Fighter : CharacterBody2D
 	public AutoCannon AutoCannonFighterTurret { get; set; }
 	public MachineGun MachineGunFighterTurret { get; set; }
 	public LaserCannon LaserCannonFighterTurret { get; set; }
+	public int Experience {get; set;}
 	//public Turret FighterTurret;
+
+
+
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
@@ -104,6 +108,7 @@ public partial class Fighter : CharacterBody2D
 			AutoCannonFighterTurret = TurretInstance as AutoCannon;
 			AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
 			AddChild(AutoCannonFighterTurret);
+			GD.Print(_turretType);
 
 			//FighterTurret = TurretInstance as AutoCannon;
 			//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
@@ -332,6 +337,12 @@ public partial class Fighter : CharacterBody2D
 		{
 			return null;
 		}
+	}
+
+	public void AddXP()
+	{
+		Experience += 1;
+		GD.Print("XP added!");
 	}
 
 	public void SpawnExplosion()

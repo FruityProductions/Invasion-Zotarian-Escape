@@ -10,7 +10,8 @@ public partial class SpiderPurple : Area2D
 	[Signal] public delegate void SpiderDeathPointEventHandler();
 	
 	private Node2D player;
-	
+
+	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Scrap.tscn");
 	public override void _Ready()
 	{
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
@@ -80,9 +81,17 @@ public partial class SpiderPurple : Area2D
 		// Delete the player after sound finishes
 		soundPlayer.Finished += () => soundPlayer.QueueFree();
 	}
+
+	private void SpawnXP()
+	{
+		Scrap scrap = ScrapScene.Instantiate<Scrap>();
+		GetTree().Root.AddChild(scrap);
+		scrap.GlobalPosition = Position;
+	}
 	
 	public void Die()
 	{
+		SpawnXP();
 		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();

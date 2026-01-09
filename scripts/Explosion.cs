@@ -5,7 +5,7 @@ public partial class Explosion : Node2D
 {
 	public override void _Ready()
 	{
-		GD.Print("********** Explosion _Ready called *********************");
+		//GD.Print("********** Explosion _Ready called *********************");
 		
 		var sprite = GetNode<AnimatedSprite2D>("AnimatedSprite2D");
 		sprite.Play("Explode");

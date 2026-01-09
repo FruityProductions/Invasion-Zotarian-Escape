@@ -59,7 +59,7 @@ public partial class MachineGun : Turret
 		}
 	}
 	
-	public void Shoot()
+	public new void Shoot()
 	{
 		if (ProjectileScene == null) return;
 		
