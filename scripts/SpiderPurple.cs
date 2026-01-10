@@ -43,6 +43,7 @@ public partial class SpiderPurple : Area2D
 			Die();
 			EmitSignal(SignalName.SpiderDeathPoint);
 		}
+		// If the node body is the player and the player is dashing, then the spiderbot dies.
 		if (body is Fighter fighter && fighter._isDashing)
 		{
 			Die();
@@ -83,10 +84,15 @@ public partial class SpiderPurple : Area2D
 		soundPlayer.Finished += () => soundPlayer.QueueFree();
 	}
 
-	private void SpawnXP()
+	private void SpawnScrap()
 	{
+		// instantiate a new scrap node from packed scene
 		Scrap scrap = ScrapScene.Instantiate<Scrap>();
+		
+		// Add the scrap to the main scene
 		GetTree().Root.AddChild(scrap);
+
+		// The position of the scrap is where the spider died
 		scrap.GlobalPosition = Position;
 		//GD.Print("Spawn XP method hit");
 	}
@@ -94,7 +100,7 @@ public partial class SpiderPurple : Area2D
 	public void Die()
 	{
 		// Spawn XP call deferred so that it doesn't interfer with physics rendering
-		CallDeferred(nameof(SpawnXP));
+		CallDeferred(nameof(SpawnScrap));
 		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();

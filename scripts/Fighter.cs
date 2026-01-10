@@ -1,6 +1,7 @@
 using Godot;
 using System;
 using System.Reflection.PortableExecutable;
+using System.Threading;
 using System.Threading.Tasks;
 
 public partial class Fighter : CharacterBody2D
@@ -32,7 +33,7 @@ public partial class Fighter : CharacterBody2D
 	public float DashSpeed { get; set; } = 1200f;
 
 	// Amount of Dashes available before cooldown
-	public int DashCountMax { get; set; } = 2;
+	public int DashCountMax { get; set; } = 3;
 
 	// Dash Cooldown for game balance
 	[Export]
@@ -69,6 +70,9 @@ public partial class Fighter : CharacterBody2D
 	// Variable to disable bullets until game is started, referenced here and in main
 	public bool Started = false;
 	private string _turretType;
+
+	// boolean variable for dash smootheness
+	private bool _timerStarted = false;
 
 
 	/**********************************Signals***********************************************/
@@ -164,19 +168,6 @@ public partial class Fighter : CharacterBody2D
 
 		// the turret rotation is equal to the angle of where the mouse position is
 		turret.Rotation = GetAngleTo(mousePosition);
-
-
-		//**/********************************* Dash Timer **********************************/
-		if (_isDashing)
-		{
-			//subtract a constant amount for dash timer
-			_dashTimeLeft -= (float)delta;
-
-			if (_dashTimeLeft <= 0)
-			{
-				EndDash();
-			}
-		}
 		
 		/*********************************** Process Inputs ***********************************/
 
@@ -234,40 +225,73 @@ public partial class Fighter : CharacterBody2D
 	public override void _Input(InputEvent @event)
 	{
 		// Checking the input, making sure the dash isn't cooling down, and making sure there are dashes available still.
-		if (@event.IsActionPressed("Dash") && _canDash == true && _dashCount > 0)
+		if (@event.IsActionPressed("Dash") && _canDash == true)
 		{
 			StartDash();
-			DashCooldown();
 		}
 	}
 	#endregion
 	#region Functions
 	/************************************************Functions********************************************/
-	private void StartDash()
+	// Async function to allow for awaiting the timer timeout
+	private async void StartDash()
 	{
-		// set dashing variable to true
-		_isDashing = true;
 
 		// subtract one dash
 		_dashCount -= 1;
 
-		// Assign timer
-		_dashTimeLeft = DashTime;
+		// if out of dash charges, can't start a dash until cooldown happens
+		if (_dashCount == 0)
+		{
+		_canDash = false;
+		}
 
 
-		// Print statement for debugging
-		//GD.Print("Dash Started");
-	}
-	private void EndDash()
-	{
+		// set dashing variable to true
+		_isDashing = true;
+
+		// Try to grab the dash timer. If it's null, instantiate a new one
+		Godot.Timer dashTimer = GetNode<Godot.Timer>("dashTimer");
+		if (dashTimer == null)
+		{
+			dashTimer = new Godot.Timer();
+			AddChild(dashTimer);			
+		}
+
+		// The dash time is equal to the set dash time plus any other dashes that have been performed
+		dashTimer.WaitTime += DashTime;
+
+		// if the timer isn't started, start the timer. If it is already, then we just add to the wait time.
+		if (!_timerStarted)
+		{
+			// Start the timer
+			dashTimer.Start();
+			_timerStarted = true;
+
+			// wait for the timer to timeout
+			await ToSignal(dashTimer, "timeout");
+			_timerStarted = false;
+		}
+
+		// if there are no dashes left when timeout occurs, remove the timer from the tree
+		if (_dashCount == 0)
+		{
+			dashTimer.QueueFree();
+		}
+
 		// set dashing variable to false
 		_isDashing = false;
 
-		// finish timer
-		_dashTimeLeft = 0f;
+		// If the player isn't actively dashing, wait for the dash to cooldown, and refresh all expended uses.
+		if (!_isDashing)
+		{
+			// Create an anonymous timer and wait for it to timeout. Waiting for "DashCooldownTime" amount of seconds
+			await ToSignal(GetTree().CreateTimer(DashCooldownTime), SceneTreeTimer.SignalName.Timeout);
 
-		// Print statement for debugging
-		//GD.Print("Dash Ended");
+			// Dash refresh
+			_dashCount = DashCountMax;
+		}
+		_canDash = true;
 	}
 
 	private void OnDashHitboxAreaEntered(Area2D area)
@@ -280,16 +304,6 @@ public partial class Fighter : CharacterBody2D
 			//remove the area2D from scene
 			area.QueueFree();
 		}
-	}
-	public async void DashCooldown()
-	{
-		_canDash = false;
-		await ToSignal(GetTree().CreateTimer(DashCooldownTime + DashTime), SceneTreeTimer.SignalName.Timeout);
-		// Add a dash after cooldown happens
-		_dashCount = DashCountMax;
-
-
-		_canDash = true;
 	}
 
 	//Check if fighter is overlapping with the tower ship
