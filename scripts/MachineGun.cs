@@ -4,8 +4,8 @@ using System;
 public partial class MachineGun : Turret
 {
 	[Export] public PackedScene ProjectileScene;
-	[Export] public float LaunchPower { get; set; } = 10000f;
-	[Export] public float FireRate { get; set; } = 0.1f;
+	[Export] public float LaunchPower { get; set; } = 5000f;
+	[Export] public float FireRate { get; set; } = 0.5f;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 	
 	private Timer FireTimer;
