@@ -108,7 +108,6 @@ public override void _Ready()
 
 		// UI hookup
 		var hud = GetNode<BasicUi>("BasicUI");
-		hud.UpdateXP(_XP);
 		hud.ShowMessage("Get Ready!");
 	}
 //*//////////////////////////////////////// Private Methods /////////////////////////////////////////////////////////*/

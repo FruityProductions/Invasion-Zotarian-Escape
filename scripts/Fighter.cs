@@ -57,7 +57,7 @@ public partial class Fighter : CharacterBody2D
 
 
 
-	private bool _isDashing = false; //set dathing to false
+	public bool _isDashing {get; set;}= false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
 	// Variable to prevent dashing during dash cooldown
@@ -248,15 +248,12 @@ public partial class Fighter : CharacterBody2D
 		// set dashing variable to true
 		_isDashing = true;
 
-		// fix collision
-		CollisionLayer = 0;
-		CollisionMask = 0;
-
 		// subtract one dash
 		_dashCount -= 1;
 
 		// Assign timer
 		_dashTimeLeft = DashTime;
+
 
 		// Print statement for debugging
 		//GD.Print("Dash Started");
@@ -265,10 +262,6 @@ public partial class Fighter : CharacterBody2D
 	{
 		// set dashing variable to false
 		_isDashing = false;
-
-		// fix collision
-		CollisionLayer = 1;
-		CollisionMask = 2;
 
 		// finish timer
 		_dashTimeLeft = 0f;
@@ -293,13 +286,8 @@ public partial class Fighter : CharacterBody2D
 		_canDash = false;
 		await ToSignal(GetTree().CreateTimer(DashCooldownTime + DashTime), SceneTreeTimer.SignalName.Timeout);
 		// Add a dash after cooldown happens
-		_dashCount += 1;
+		_dashCount = DashCountMax;
 
-		// Set dash count to max if too many dashes
-		if (_dashCount > DashCountMax)
-		{
-			_dashCount = DashCountMax;
-		}
 
 		_canDash = true;
 	}

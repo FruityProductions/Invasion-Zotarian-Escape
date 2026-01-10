@@ -1,8 +1,9 @@
 using Godot;
 using System;
 
-public partial class SpiderOrange : Area2D
+public partial class SpiderOrange : SpiderPurple
 {
+	/*
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;
@@ -10,7 +11,6 @@ public partial class SpiderOrange : Area2D
 	[Signal] public delegate void SpiderDeathPointEventHandler();
 	
 	private Node2D player;
-	
 	public override void _Ready()
 	{
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
@@ -87,4 +87,5 @@ public partial class SpiderOrange : Area2D
 		PlayExplosionSound(); 
 		QueueFree();
 	}
+	*/
 }

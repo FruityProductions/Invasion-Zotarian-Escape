@@ -35,9 +35,10 @@ public partial class BasicUi : CanvasLayer
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
 		GetNode<Button>("StartButton").Show();
 	}
-	public void UpdateXP(int XP)
+	public void UpdateXP()
 	{
-		GetNode<ProgressBar>("XPBar").Value = Global.Instance.XPCurrent/Global.Instance.XPMaxForLevelUp * 100;
+		float percentage = Global.Instance.XPCurrent/Global.Instance.XPMaxForLevelUp * 100;
+		GetNode<ProgressBar>("XPBar").Value = percentage;
 	}
 
 	// We also specified this function name in PascalCase in the editor's connection window.

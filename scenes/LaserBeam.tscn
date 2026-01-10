@@ -6,7 +6,9 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8430"]
 size = Vector2(3614.25, 11)
 
-[node name="LaserBeam" type="Area2D" groups=["PlayerLasers"]]
+[node name="LaserBeam" type="Area2D" groups=["PlayerLasers", "ProjectilesParent"]]
+collision_layer = 8
+collision_mask = 2
 script = ExtResource("1_tuomb")
 
 [node name="LaserSprite" type="Sprite2D" parent="."]

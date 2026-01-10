@@ -31,20 +31,21 @@ public partial class SpiderPurple : Area2D
 	private void _on_body_entered(Node body)
 	{
 		//If spider collides with TowerShip1 then spawn explosion and add damage to healthbar
-		if (body.Name == "TowerShip1")
+		if (body is TowerShip1 tower)
 		{
-			if (body is TowerShip1 tower)
-			{
-				tower.TakeDamage(tower.SpiderDamage);
-			}
+			tower.TakeDamage(tower.SpiderDamage);
 			Die();
 		}
 		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
-		if (body.IsInGroup("PlayerBullets"))
+		if (body.IsInGroup("ProjectilesParent"))
 		{
 			body.QueueFree();
 			Die();
 			EmitSignal(SignalName.SpiderDeathPoint);
+		}
+		if (body is Fighter fighter && fighter._isDashing)
+		{
+			Die();
 		}
 	}
 	

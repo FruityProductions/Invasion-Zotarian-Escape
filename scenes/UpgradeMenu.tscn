@@ -1,3 +1,16 @@
 [gd_scene format=3 uid="uid://dmpmeb3m5osjt"]
 
 [node name="UpgradeMenu" type="CanvasLayer"]
+
+[node name="PopUpMenu" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="baseMenuScreen" type="MarginContainer" parent="PopUpMenu"]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PopUpMenu/baseMenuScreen"]
+layout_mode = 2
