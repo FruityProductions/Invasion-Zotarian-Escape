@@ -1,4 +1,4 @@
-[gd_scene load_steps=4 format=3 uid="uid://b0wmuy1sasm16"]
+[gd_scene load_steps=4 format=3 uid="uid://binq8p74q0y8d"]
 
 [ext_resource type="Script" uid="uid://dcsb0idpm6ojj" path="res://scripts/Bullet.cs" id="1_p1sfj"]
 [ext_resource type="Texture2D" uid="uid://b05r1d8ayaghk" path="res://assets/Weapons/bullet2.png" id="2_p1sfj"]
