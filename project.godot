@@ -15,6 +15,10 @@ run/main_scene="uid://cgup4m7vpnf2"
 config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalVariables="*res://scripts/Global.cs"
+
 [display]
 
 window/size/viewport_width=1280

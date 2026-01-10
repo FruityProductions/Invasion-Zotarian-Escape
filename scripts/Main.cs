@@ -89,7 +89,11 @@ public override void _Ready()
 		//set max health
 		tower.MaxHealth = 500;
 
+		// Set xp to 0
 		_XP = 0;
+		
+		// Set player level to 0
+
 		//Reset wave counter
 		_currentWave = 0;
 
@@ -141,6 +145,8 @@ private void StartWave(int waveNumber)
 	waveTimer.WaitTime = _waveSpawnDuration;
 	//Start the timer
 	waveTimer.Start();
+	GD.Print(Global.Instance.XPCurrent);
+
 }
 //*******************************************OnWaveTimerTimeout****************************************************************/
 	private void OnWaveTimerTimeout()
@@ -241,6 +247,11 @@ private void StartWave(int waveNumber)
 	{
 		var music = GetNode<AudioStreamPlayer2D>("FightMusic");
 		music.Play();
+	}
+
+	private void OnAddXP()
+	{
+		_XP += 1;
 	}
 
 }
