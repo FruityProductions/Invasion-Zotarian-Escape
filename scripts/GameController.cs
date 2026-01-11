@@ -4,7 +4,7 @@ using System;
 public partial class GameController : Node
 {
 	[Export]
-	public int CurrentLevelIndex {get; private set; }
+	public int CurrentLevelIndex {get; set; }
 	
 	//Scenes for Levels
 	//Add elements(levels) to array and assign them to the scene in inspector: Level Scenes
@@ -95,7 +95,6 @@ private void LoadLevel(int levelIndex)
 	{
 		LoadLevel(CurrentLevelIndex);
 	}
-
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
 	{

@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_q8u5g"]
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="4_choun"]
 [ext_resource type="Script" uid="uid://d3hq44axfa07x" path="res://scripts/GameController.cs" id="4_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://crqo5tvqgxxlx" path="res://scenes/Levels/Level02.tscn" id="5_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/TowerShip1.tscn" id="5_wp0k4"]
 [ext_resource type="PackedScene" uid="uid://b2xrpala70nwc" path="res://scenes/fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://bel8tbwpibt1t" path="res://scenes/Levels/Level03.tscn" id="6_jkv2x"]
@@ -13,13 +12,31 @@
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="11_a8y0u"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="12_jkv2x"]
 
 [sub_resource type="Curve2D" id="Curve2D_rarhs"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1280, 0, 0, 0, 0, 0, 1280, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
 }
 point_count = 5
+
+[sub_resource type="Curve2D" id="Curve2D_247mx"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1282, 1, 0, 0, 0, 0, 1280, 718)
+}
+point_count = 2
+
+[sub_resource type="PackedScene" id="PackedScene_eb6dy"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("Level02", "Node", "background_temporary", "position", "Sprite2D", "SpiderPath", "curve", "Path2D", "SpiderSpawnLocation", "rotation", "PathFollow2D", "Spiders", "Node2D", "SpiderTimer", "wait_time", "Timer", "StartTimer", "one_shot", "StartPosition", "Marker2D", "WaveTimer", "DifficultyTimer"),
+"node_count": 10,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 1, 0, -1, 0, 0, 0, 0, 4, 2, -1, 1, 3, 0, 0, 0, 0, 7, 5, -1, 1, 6, 1, 0, 2, 0, 10, 8, -1, 2, 3, 2, 9, 3, 0, 0, 0, 12, 11, -1, 0, 0, 0, 0, 15, 13, -1, 1, 14, 4, 0, 0, 0, 15, 16, -1, 2, 14, 5, 17, 6, 0, 0, 0, 19, 18, -1, 1, 3, 7, 0, 0, 0, 15, 20, -1, 2, 14, 8, 17, 6, 0, 0, 0, 15, 21, -1, 1, 14, 9, 0),
+"variants": [Vector2(620, 260), SubResource("Curve2D_247mx"), Vector2(1282, 1), 1.5735857, 0.2, 2.0, true, Vector2(306, 395), 0.405, 1.412],
+"version": 3
+}
 
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
@@ -58,8 +75,8 @@ wait_time = 1.412
 
 [node name="GameController" type="Node" parent="." node_paths=PackedStringArray("LevelRoot", "MenuUi")]
 script = ExtResource("4_eb6dy")
-CurrentLevelIndex = 1
-LevelScenes = Array[PackedScene]([ExtResource("5_a8y0u"), ExtResource("6_jkv2x")])
+CurrentLevelIndex = 3
+LevelScenes = Array[PackedScene]([SubResource("PackedScene_eb6dy"), ExtResource("6_jkv2x")])
 LevelRoot = NodePath("../LevelRoot")
 MenuUi = NodePath("../BasicUI")
 
@@ -70,7 +87,6 @@ MaxHealth = 50
 
 [node name="Fighter" parent="." groups=["PlayerBullets"] instance=ExtResource("6_bjd11")]
 TurretScene = ExtResource("11_a8y0u")
-ExplosionScene = ExtResource("12_jkv2x")
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 

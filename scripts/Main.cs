@@ -54,7 +54,7 @@ public override void _Ready()
 		// prevents shoot input in fighter class
 		fighter.Started = false;
 
-		GetTree().CallGroup("Spiders", Node.MethodName.QueueFree);
+		//GetTree().CallGroup("Spiders", Node.MethodName.QueueFree);
 
 	}
 	
@@ -80,9 +80,9 @@ public override void _Ready()
 		tower.Show();
 		GetTree().CreateTimer(0.1).Timeout += () => {
 		if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
-		{
-			tower.Weapon.Call("StartFiring");
-		}
+			{
+				tower.Weapon.Call("StartFiring");
+			}
 		};
 		//set current health
 		tower.currentHealth = 500;
@@ -167,9 +167,6 @@ private void StartWave(int waveNumber)
 			var gameController = GetNode<GameController>("GameController");
 			//Call GameController's LoadNextLevel() method
 			gameController.LoadNextLevel();
-			
-			//Start GamePlay on new level
-			NewGame();
 		}
 	}
 	
