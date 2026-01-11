@@ -3,15 +3,21 @@ using System;
 
 public partial class AutoCannonBullet : Bullet
 {
+	[Export]
+	PackedScene BulletExplosionScene;
 	public override void _Ready()
 	{
-		AddToGroup("PlayerBullets");
+		AddToGroup("ProjectilesParentGroup");
 
 	}
 
-	public void OnBodyEntered(Node2D body)
+	public new void OnBodyEntered(Node2D body)
 	{
-		Hide();
+		AcBulletExplosion explosion = BulletExplosionScene.Instantiate<AcBulletExplosion>();
+		explosion.Position = Position;
+		CpuParticles2D particles = GetNode<CpuParticles2D>("CPUParticles2D");
+		particles.Emitting = true;
+		QueueFree();
 	}
 	
 	// We also specified this function name in PascalCase in the editor's connection window.

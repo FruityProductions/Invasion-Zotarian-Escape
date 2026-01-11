@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="2_anxew"]
 
 [node name="tower_ship_1" type="StaticBody2D" groups=["TowerShipGroup"]]
-collision_mask = 2
+collision_mask = 20
 script = ExtResource("1_m0c8v")
 ExplosionScene = ExtResource("2_anxew")
 

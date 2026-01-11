@@ -8,7 +8,8 @@
 [node name="Fighter" type="CharacterBody2D"]
 position = Vector2(0, -5.684342e-14)
 scale = Vector2(1.75, 1.75)
-collision_mask = 0
+collision_layer = 2
+collision_mask = 21
 script = ExtResource("1_38ety")
 TurretScene = ExtResource("2_stky8")
 ExplosionScene = ExtResource("3_w2163")

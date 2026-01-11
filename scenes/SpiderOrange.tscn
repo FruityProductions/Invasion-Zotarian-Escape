@@ -156,7 +156,8 @@ animations = [{
 radius = 18.027756
 
 [node name="spider_orange" type="Area2D" groups=["Enemies"]]
-collision_layer = 2
+collision_layer = 4
+collision_mask = 9
 script = ExtResource("1_8ymtm")
 ExplosionScene = ExtResource("2_ajci1")
 speed = 100.0

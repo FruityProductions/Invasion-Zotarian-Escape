@@ -185,7 +185,7 @@ public partial class Fighter : CharacterBody2D
 			inputDir = inputDir.Normalized();
 		}
 
-		float moveSpeed = _isDashing ? 1200f : Speed;
+		float moveSpeed = _isDashing ? DashSpeed : Speed;
 
 		Velocity = inputDir * moveSpeed;
 
@@ -225,30 +225,23 @@ public partial class Fighter : CharacterBody2D
 	public override void _Input(InputEvent @event)
 	{
 		// Checking the input, making sure the dash isn't cooling down, and making sure there are dashes available still.
-		if (@event.IsActionPressed("Dash") && _canDash == true)
+		if (@event.IsActionPressed("Dash") && _canDash)
 		{
-			StartDash();
+			Dash();
 		}
 	}
 	#endregion
 	#region Functions
 	/************************************************Functions********************************************/
 	// Async function to allow for awaiting the timer timeout
-	private async void StartDash()
+	private async void Dash()
 	{
-
-		// subtract one dash
-		_dashCount -= 1;
-
-		// if out of dash charges, can't start a dash until cooldown happens
-		if (_dashCount == 0)
-		{
 		_canDash = false;
-		}
-
 
 		// set dashing variable to true
 		_isDashing = true;
+
+		CollisionLayer = 4;
 
 		// Try to grab the dash timer. If it's null, instantiate a new one
 		Godot.Timer dashTimer = GetNode<Godot.Timer>("dashTimer");
@@ -259,38 +252,23 @@ public partial class Fighter : CharacterBody2D
 		}
 
 		// The dash time is equal to the set dash time plus any other dashes that have been performed
-		dashTimer.WaitTime += DashTime;
+		dashTimer.WaitTime = DashTime;
 
-		// if the timer isn't started, start the timer. If it is already, then we just add to the wait time.
-		if (!_timerStarted)
-		{
-			// Start the timer
-			dashTimer.Start();
-			_timerStarted = true;
+		// Start the timer.
+		dashTimer.Start();
 
-			// wait for the timer to timeout
-			await ToSignal(dashTimer, "timeout");
-			_timerStarted = false;
-		}
+		// wait for the timer to timeout
+		await ToSignal(dashTimer, "timeout");
 
-		// if there are no dashes left when timeout occurs, remove the timer from the tree
-		if (_dashCount == 0)
-		{
-			dashTimer.QueueFree();
-		}
+		// remove the timer from the tree
+		dashTimer.QueueFree();
 
 		// set dashing variable to false
 		_isDashing = false;
 
-		// If the player isn't actively dashing, wait for the dash to cooldown, and refresh all expended uses.
-		if (!_isDashing)
-		{
-			// Create an anonymous timer and wait for it to timeout. Waiting for "DashCooldownTime" amount of seconds
-			await ToSignal(GetTree().CreateTimer(DashCooldownTime), SceneTreeTimer.SignalName.Timeout);
-
-			// Dash refresh
-			_dashCount = DashCountMax;
-		}
+		// Create an anonymous timer and wait for it to timeout. Waiting for "DashCooldownTime" amount of seconds
+		await ToSignal(GetTree().CreateTimer(DashCooldownTime), SceneTreeTimer.SignalName.Timeout);
+		
 		_canDash = true;
 	}
 
@@ -312,6 +290,7 @@ public partial class Fighter : CharacterBody2D
 		// Reveals the player when the game is started
 		Started = true;
 		Show();
+		// set the spawn point to the passed in variable
 		Position = position;
 	}
 
