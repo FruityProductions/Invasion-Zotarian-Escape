@@ -37,7 +37,7 @@ public partial class BasicUi : CanvasLayer
 	}
 	public void UpdateXP(int XP)
 	{
-		GetNode<ProgressBar>("XPBar").Value = XP;
+		GetNode<ProgressBar>("XPBar").Value = Global.Instance.XPCurrent/Global.Instance.XPMaxForLevelUp * 100;
 	}
 
 	// We also specified this function name in PascalCase in the editor's connection window.

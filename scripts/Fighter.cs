@@ -53,7 +53,6 @@ public partial class Fighter : CharacterBody2D
 	public AutoCannon AutoCannonFighterTurret { get; set; }
 	public MachineGun MachineGunFighterTurret { get; set; }
 	public LaserCannon LaserCannonFighterTurret { get; set; }
-	public int Experience {get; set;}
 	//public Turret FighterTurret;
 
 
@@ -126,7 +125,6 @@ public partial class Fighter : CharacterBody2D
 			MachineGunFighterTurret.Position = turretSpawnPoint.Position;
 			AddChild(MachineGunFighterTurret);
 		}
-
 
 		// Debugging to see what type the scene is
 		//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
@@ -337,11 +335,7 @@ public partial class Fighter : CharacterBody2D
 		}
 	}
 
-	public void AddXP()
-	{
-		Experience += 1;
-		GD.Print("XP added!");
-	}
+
 
 	public void SpawnExplosion()
 	{
