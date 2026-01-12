@@ -267,8 +267,8 @@ public partial class Fighter : CharacterBody2D
 		_isDashing = false;
 
 		// fix collision
-		CollisionLayer = 1;
-		CollisionMask = 2;
+		CollisionLayer = 2;
+		CollisionMask = 1;
 
 		// finish timer
 		_dashTimeLeft = 0f;
