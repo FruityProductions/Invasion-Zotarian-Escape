@@ -113,7 +113,6 @@ public partial class LevelSpider : Node
 		// Stop spawning enemies
 		GetNode<Timer>("SpiderTimer").Stop();
 		
-		// IMPORTANT: Stop difficulty timer during break
 		GetNode<Timer>("DifficultyTimer").Stop();
 		
 		// Check if there are more waves
@@ -156,10 +155,9 @@ public partial class LevelSpider : Node
 		//Get timer node that triggers spiders to spawn on timeout
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
 		//decrease timer to create more timeout for more spawning (slower ramp-up)
-		spiderTimer.WaitTime -= 0.05f; // Changed from 0.11 to 0.05 for slower ramp
+		spiderTimer.WaitTime -= 0.05f; 
 		
-		//set the maximum speed of spawns (never gets too crazy)
-		if (spiderTimer.WaitTime <= 0.6f) // Changed from 0.15 to 0.6 for more reasonable max speed
+		if (spiderTimer.WaitTime <= 0.6f)
 		{
 			spiderTimer.WaitTime = 0.6f;
 		}

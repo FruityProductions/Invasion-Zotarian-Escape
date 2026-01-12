@@ -19,7 +19,6 @@ public partial class LevelAsteroid : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 {
-	// Level02 children
 	var waveTimer = GetNode<Timer>("WaveTimer");
 	waveTimer.Timeout += OnWaveTimerTimeout;
 
@@ -35,6 +34,7 @@ public partial class LevelAsteroid : Node
 
 	// Nodes that live in main (scene root is "main")
 	var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+	
 	fightMusic.Play();
 
 	GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
