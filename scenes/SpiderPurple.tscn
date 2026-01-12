@@ -1,8 +1,10 @@
-[gd_scene load_steps=26 format=3 uid="uid://b476jvstp7rie"]
+[gd_scene load_steps=28 format=3 uid="uid://b476jvstp7rie"]
 
 [ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/SpiderPurple.cs" id="1_3gqto"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/Enemies/spidrbot-sheet-alpha.png" id="1_upgf8"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="2_1xhnr"]
+[ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/ScrapExplosion.tscn" id="2_860wo"]
+[ext_resource type="AudioStream" uid="uid://ddbl2iq140lnr" path="res://assets/SoundEffects/explosion_1.wav" id="3_860wo"]
+[ext_resource type="PackedScene" uid="uid://db11o8p8nmovi" path="res://scenes/Components/Health.tscn" id="4_860wo"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eotwe"]
 atlas = ExtResource("1_upgf8")
@@ -155,12 +157,14 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_upgf8"]
 radius = 17.029387
 
-[node name="spider_purple" type="Area2D" groups=["Enemies"]]
+[node name="spider_purple" type="Area2D" node_paths=PackedStringArray("healthComponent") groups=["Enemies"]]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_3gqto")
-ExplosionScene = ExtResource("2_1xhnr")
+ExplosionScene = ExtResource("2_860wo")
+ExplosionSound = ExtResource("3_860wo")
 speed = 100.0
+healthComponent = NodePath("HealthComponent")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_2pdqk")
@@ -168,10 +172,13 @@ animation = &"spider"
 autoplay = "spider"
 frame_progress = 0.2534859
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[node name="HealthComponent" parent="." instance=ExtResource("4_860wo")]
+MaxHealth = 10.0
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_upgf8")
-
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]

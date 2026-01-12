@@ -6,6 +6,9 @@ public partial class SpiderPurple : Area2D
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;
+
+	[Export]
+	public Health healthComponent {get; set;}
 	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
 	
@@ -40,12 +43,15 @@ public partial class SpiderPurple : Area2D
 			Die();
 		}
 		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
+		
+		
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			body.QueueFree();
-			Die();
+			Die(); //Removed to favor the new attack system
 			//EmitSignal(SignalName.SpiderDeathPoint);
 		}
+		
 	}
 	
 	private void SpawnExplosion()
@@ -98,4 +104,15 @@ public partial class SpiderPurple : Area2D
 		PlayExplosionSound(); 
 		QueueFree();
 	}
+
+		public void Damage(Attack attack)
+	{
+		if (healthComponent != null)
+		{
+			//if a health component is attached to this node, then damage that component.
+			healthComponent.Damage(attack);
+			if (healthComponent.health <= 0) Die();
+		}
+	}
+	
 }

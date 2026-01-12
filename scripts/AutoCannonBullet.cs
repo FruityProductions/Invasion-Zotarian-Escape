@@ -3,6 +3,9 @@ using System;
 
 public partial class AutoCannonBullet : Bullet
 {
+	[Export]
+	public float AttackDamage {get; set;} = 10;
+
 	public override void _Ready()
 	{
 		AddToGroup("PlayerBullets");
@@ -12,5 +15,17 @@ public partial class AutoCannonBullet : Bullet
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
 		QueueFree();
+	}
+
+	private void OnHitboxBodyEntered(Hitbox body)
+	{
+		if (body.HasMethod("Damage"))
+		{
+			
+			Attack attack = new Attack();
+			attack.AttackDamage = AttackDamage;
+			attack.AttackPosition = GlobalPosition;
+			body.Damage(attack);
+		}
 	}
 }
