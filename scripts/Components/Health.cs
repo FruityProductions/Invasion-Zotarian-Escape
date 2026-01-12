@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class HealthComponent : Node2D
+public partial class Health : Node2D
 {
 	[Export]
 	float MaxHealth;
@@ -12,7 +12,7 @@ public partial class HealthComponent : Node2D
 		_health = MaxHealth;
 	}
 
-	// Damage function to calculate damage taken from an attack
+	//Damage function to calculate damage taken from an attack
 	/*
 	public void Damage(Attack attack)
 	{

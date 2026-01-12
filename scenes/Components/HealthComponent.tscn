@@ -1,6 +1,0 @@
-[gd_scene load_steps=2 format=3 uid="uid://db11o8p8nmovi"]
-
-[ext_resource type="Script" uid="uid://b8j7741p505ek" path="res://scripts/Components/HealthComponent.cs" id="1_sbtri"]
-
-[node name="HealthComponent" type="Node2D"]
-script = ExtResource("1_sbtri")

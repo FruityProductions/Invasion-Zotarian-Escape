@@ -1,8 +1,9 @@
 using Godot;
 using System;
 
-public partial class SpiderOrange : Area2D
+public partial class SpiderOrange : SpiderPurple
 {
+	/*
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;
@@ -87,4 +88,5 @@ public partial class SpiderOrange : Area2D
 		PlayExplosionSound(); 
 		QueueFree();
 	}
+	*/
 }

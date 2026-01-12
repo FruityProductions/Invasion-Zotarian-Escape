@@ -241,6 +241,7 @@ animations = [{
 radius = 29.068884
 
 [node name="Asteroid" type="Area2D"]
+collision_mask = 9
 script = ExtResource("2_3suc8")
 ExplosionScene = ExtResource("1_1ve3k")
 ExplosionSound = ExtResource("3_chw08")

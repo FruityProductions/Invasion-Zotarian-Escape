@@ -44,7 +44,7 @@ public partial class SpiderPurple : Area2D
 		{
 			body.QueueFree();
 			Die();
-			EmitSignal(SignalName.SpiderDeathPoint);
+			//EmitSignal(SignalName.SpiderDeathPoint);
 		}
 	}
 	

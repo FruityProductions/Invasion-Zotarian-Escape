@@ -69,6 +69,8 @@ public partial class Fighter : CharacterBody2D
 	// Variable to disable bullets until game is started, referenced here and in main
 	public bool Started = false;
 	private string _turretType;
+	private TowerShip1 TowerShip;
+
 
 
 	/**********************************Signals***********************************************/
@@ -91,6 +93,7 @@ public partial class Fighter : CharacterBody2D
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
+		TowerShip = GetNode<TowerShip1>("TowerShip1");
 
 
 
@@ -194,7 +197,7 @@ public partial class Fighter : CharacterBody2D
 			inputDir = inputDir.Normalized();
 		}
 
-		float moveSpeed = _isDashing ? 1200f : Speed;
+		float moveSpeed = _isDashing ? DashSpeed : Speed;
 
 		Velocity = inputDir * moveSpeed;
 
@@ -249,8 +252,11 @@ public partial class Fighter : CharacterBody2D
 		_isDashing = true;
 
 		// fix collision
-		CollisionLayer = 0;
-		CollisionMask = 0;
+		// Disabling the collision mask on layer 1 (the one that interacts with the tower)
+		SetCollisionMaskValue(1, false);
+
+		// Enabling the collision mask on layer 5 (the layer that enemies exist on. This allows for dash to do damage)
+		SetCollisionMaskValue(2, true);
 
 		// subtract one dash
 		_dashCount -= 1;
@@ -267,8 +273,12 @@ public partial class Fighter : CharacterBody2D
 		_isDashing = false;
 
 		// fix collision
-		CollisionLayer = 2;
-		CollisionMask = 1;
+
+		// Disabling the collision mask on layer 5 (the layer that enemies exist on)
+		SetCollisionMaskValue(2, false);
+
+		// Enabling the collision mask on layer 1 (the one that interacts with the tower)
+		SetCollisionMaskValue(1, true);
 
 		// finish timer
 		_dashTimeLeft = 0f;

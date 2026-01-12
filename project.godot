@@ -78,6 +78,7 @@ Shoot={
 2d_physics/layer_2="Fighter"
 2d_physics/layer_3="Enemies"
 2d_physics/layer_4="Bullets-Projectiles"
+2d_physics/layer_5="Layer 5"
 
 [rendering]
 
