@@ -23,11 +23,14 @@ public partial class LevelAsteroid : Node
 	var waveTimer = GetNode<Timer>("WaveTimer");
 	waveTimer.Timeout += OnWaveTimerTimeout;
 
+	var startTimer = GetNode<Timer>("StartTimer");
+	startTimer.Timeout += OnStartTimerTimeout;
+
 	var asteroidTimer = GetNode<Timer>("AsteroidTimer");
-	asteroidTimer.Timeout += OnAsteroidTimerTimeout;          // optional if already wired in editor
+	asteroidTimer.Timeout += OnAsteroidTimerTimeout;        
 
 	var difficultyTimer = GetNode<Timer>("DifficultyTimer");
-	difficultyTimer.Timeout += OnDifficultyTimerTimerout;     // optional if wired
+	difficultyTimer.Timeout += OnDifficultyTimerTimerout;    
 	difficultyTimer.Start();
 
 	// Nodes that live in main (scene root is "main")
@@ -47,10 +50,10 @@ public partial class LevelAsteroid : Node
 	_currentWave = 0;
 
 	var fighter = GetNode<Fighter>("/root/main/Fighter");
-	var startPosition = GetNode<Marker2D>("StartPosition");   // child of Level02
+	var startPosition = GetNode<Marker2D>("StartPosition");   
 	fighter.Start(startPosition.Position);
 
-	GetNode<Timer>("StartTimer").Start();                     // child of Level02
+	GetNode<Timer>("StartTimer").Start();                     
 
 	var hud = GetNode<BasicUi>("/root/main/BasicUI");
 	hud.UpdateXP(_XP);
@@ -100,7 +103,7 @@ public partial class LevelAsteroid : Node
 		_currentWave = waveNumber;
 
 		// Show wave message
-		GetNode<BasicUi>("BasicUI").ShowMessage($"Wave {waveNumber}!");
+		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage($"Wave {waveNumber}!");
 		GD.Print($"Starting Wave {waveNumber}");
 		
 		// Reset spawn timer
@@ -129,9 +132,9 @@ public partial class LevelAsteroid : Node
 	}
 	else
 	{
-		GetNode<BasicUi>("BasicUI").ShowMessage("Victory!");
+		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
 		GD.Print("All waves complete!");
-		var gameController = GetNode<GameController>("/root/Main/GameController");
+		var gameController = GetNode<GameController>("/root/main/GameController");
 		gameController.LoadNextLevel();
 	}
 }

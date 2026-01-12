@@ -1,0 +1,49 @@
+[gd_scene load_steps=6 format=3 uid="uid://derwuy410gbx4"]
+
+[ext_resource type="Script" uid="uid://c3xovgq7dol6s" path="res://scripts/Levels/LevelSpider.cs" id="1_03g3t"]
+[ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="2_q4usi"]
+[ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://SpiderOrange.tscn" id="3_0rfvu"]
+[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="4_q4usi"]
+
+[sub_resource type="Curve2D" id="Curve2D_q4usi"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1280, 0, 0, 0, 0, 0, 1280, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Level01" type="Node2D"]
+script = ExtResource("1_03g3t")
+SpiderScene = ExtResource("3_0rfvu")
+SpiderScenePurple = ExtResource("2_q4usi")
+
+[node name="background_temporary" type="Sprite2D" parent="."]
+position = Vector2(620, 260)
+texture = ExtResource("4_q4usi")
+
+[node name="SpiderPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_q4usi")
+
+[node name="SpiderSpawnLocation" type="PathFollow2D" parent="SpiderPath"]
+
+[node name="Spiders" type="Node2D" parent="."]
+
+[node name="SpiderTimer" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(306, 395)
+
+[node name="WaveTimer" type="Timer" parent="."]
+wait_time = 0.405
+one_shot = true
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+wait_time = 1.412
+
+[connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
+[connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
+[connection signal="timeout" from="DifficultyTimer" to="." method="OnDifficultyTimerTimeout"]

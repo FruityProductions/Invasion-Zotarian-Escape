@@ -1,6 +1,6 @@
 using Godot;
 
-public partial class Asteroid : Area2D
+public partial class Asteroid : Node2D
 {
 	[Export] public float Speed = 150f;
 	[Export] public PackedScene ExplosionScene;
@@ -8,19 +8,28 @@ public partial class Asteroid : Area2D
 
 
 	private Node2D player;
+	private Vector2 _direction;
 
-	public override void _Ready()
-	{
-		AddToGroup("Enemy");
-		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
-	}
+public override void _Ready()
+{
+	AddToGroup("Enemies");
+	player = GetNode<Node2D>("/root/main/TowerShip1");
+	
+	// Get direction toward tower
+	Vector2 towardTower = (player.GlobalPosition - GlobalPosition).Normalized();
+	
+	// Add some random variation (±45 degrees)
+	float randomOffset = (GD.Randf() - 0.5f) * Mathf.Pi / 2; // -45° to +45°
+	_direction = towardTower.Rotated(randomOffset);
+}
+
 
 	public override void _Process(double delta)
 	{
-		//if (player == null) return;
-//
-		//Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
-		//GlobalPosition += direction * Speed * (float)delta;
+		if (player == null) return;
+
+		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
+		GlobalPosition += direction * Speed * (float)delta;
 	}
 
 	private void OnBodyEntered(Node body)
@@ -31,6 +40,15 @@ public partial class Asteroid : Area2D
 			SpawnExplosion();
 			body.QueueFree();
 			QueueFree();
+		}
+	else if (body is TowerShip1 tower)
+	{
+		// Damage the tower by 10
+		tower.TakeDamage(5); 
+		
+		// Destroy the asteroid
+		SpawnExplosion();
+		QueueFree();
 		}
 	}
 
@@ -47,7 +65,6 @@ public partial class Asteroid : Area2D
 	{
 		//Create AudioStreamPlayer to play sound
 		AudioStreamPlayer2D soundPlayer = new AudioStreamPlayer2D();
-		//May also add AudioListener with AudioListener2d.make_current to play sound positionally 
 		//ExplosionSound is in the inspector
 		//Stream is the AudioStream object to be played
 		soundPlayer.Stream = ExplosionSound;
