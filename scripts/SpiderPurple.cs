@@ -1,15 +1,11 @@
 using Godot;
 using System;
 
-public partial class SpiderPurple : Area2D
+public partial class SpiderPurple : Enemy
 {
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
-	[Export] public float speed = 150f;
-
-	[Export]
-	public Health healthComponent {get; set;}
-	
+	[Export] public float speed = 150f;	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
 	
 	private Node2D player;
@@ -107,11 +103,11 @@ public partial class SpiderPurple : Area2D
 
 		public void Damage(Attack attack)
 	{
-		if (healthComponent != null)
+		if (Health > 0)
 		{
 			//if a health component is attached to this node, then damage that component.
-			healthComponent.Damage(attack);
-			if (healthComponent.health <= 0) Die();
+			Health -= attack.AttackDamage;
+			if (Health <= 0) Die();
 		}
 	}
 	

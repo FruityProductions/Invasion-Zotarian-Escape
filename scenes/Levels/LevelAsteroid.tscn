@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="1_qyipk"]
 [ext_resource type="Script" uid="uid://dn0gawacgsob3" path="res://scripts/Levels/LevelAsteroid.cs" id="2_wmr07"]
-[ext_resource type="PackedScene" uid="uid://7v6s85c17csx" path="res://Asteroid.tscn" id="2_x8yxs"]
+[ext_resource type="PackedScene" uid="uid://7v6s85c17csx" path="res://scenes/Asteroid.tscn" id="2_x8yxs"]
 [ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Asteroid.cs" id="4_hhuns"]
 
 [sub_resource type="Curve2D" id="Curve2D_hhuns"]
@@ -16,6 +16,7 @@ script = ExtResource("2_wmr07")
 AsteroidScene = ExtResource("2_x8yxs")
 
 [node name="background_temporary" type="Sprite2D" parent="."]
+z_index = -5
 position = Vector2(620, 260)
 texture = ExtResource("1_qyipk")
 
