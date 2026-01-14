@@ -5,6 +5,8 @@ public partial class Asteroid : Node2D
 	[Export] public float Speed = 150f;
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
+	[Export] public PackedScene ExplosionParticles;
+	
 
 
 	private Node2D player;
@@ -59,6 +61,10 @@ public override void _Ready()
 		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
 		explosion.GlobalPosition = GlobalPosition;
 		GetTree().Root.AddChild(explosion);
+		var explosionParticles = ExplosionParticles.Instantiate<Node2D>();
+		explosionParticles.GlobalPosition = GlobalPosition;
+		GetTree().CurrentScene.AddChild(explosionParticles);
+
 	}
 	
 	private void PlayExplosionSound()
