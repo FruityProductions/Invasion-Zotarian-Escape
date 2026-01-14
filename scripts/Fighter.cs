@@ -93,8 +93,11 @@ public partial class Fighter : CharacterBody2D
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
-		TowerShip = GetNode<TowerShip1>("TowerShip1");
-
+		TowerShip = GetParent().GetNodeOrNull<TowerShip1>("TowerShip1");
+		if(TowerShip == null)
+		{
+			GD.Print("TowerShip1 not found as a sibling of fighter.");
+		}
 
 
 
