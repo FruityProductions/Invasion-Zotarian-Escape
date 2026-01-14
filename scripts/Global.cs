@@ -11,6 +11,9 @@ public partial class Global : Node
 	public int XPTotal {get; set;}
 	public int XPMaxForLevelUp {get; set;} = 100;
 
+	[Export]
+	public float BulletDamageAutoCannon {get; set;} = 5;
+
 	public override void _Ready()
 	{
 		Instance = this;

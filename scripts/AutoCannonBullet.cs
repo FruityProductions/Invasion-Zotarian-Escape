@@ -3,12 +3,18 @@ using System;
 
 public partial class AutoCannonBullet : Bullet
 {
-	[Export]
-	public float AttackDamage {get; set;} = 10;
+	private float _attackDamage {get; set;} = Global.Instance.BulletDamageAutoCannon;
+	//public Attack attack;
 
 	public override void _Ready()
 	{
 		AddToGroup("PlayerBullets");
+
+		// attack = new Attack()
+		// {
+		// 	AttackDamage = _attackDamage,
+		// 	AttackPosition = GlobalPosition
+		// };
 	}
 	
 	// We also specified this function name in PascalCase in the editor's connection window.
@@ -17,15 +23,9 @@ public partial class AutoCannonBullet : Bullet
 		QueueFree();
 	}
 
-	private void OnHitboxBodyEntered(Hitbox body)
+	private void OnHitboxAreaEntered(Enemy body)
 	{
-		if (body.HasMethod("Damage"))
-		{
-			
-			Attack attack = new Attack();
-			attack.AttackDamage = AttackDamage;
-			attack.AttackPosition = GlobalPosition;
-			body.Damage(attack);
-		}
+		body.TakeDamage(_attackDamage);
+		QueueFree();
 	}
 }

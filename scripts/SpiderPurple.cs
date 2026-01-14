@@ -44,9 +44,13 @@ public partial class SpiderPurple : Enemy
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			body.QueueFree();
-			Die(); //Removed to favor the new attack system
+			TakeDamage(Global.Instance.BulletDamageAutoCannon);
+			if (Health <= 0) Die();
+			//Die(); //Removed to favor the new attack system
 			//EmitSignal(SignalName.SpiderDeathPoint);
+			
 		}
+		
 		
 	}
 	
@@ -92,7 +96,7 @@ public partial class SpiderPurple : Enemy
 		//GD.Print("Spawn XP method hit");
 	}
 	
-	public void Die()
+	public override void Die()
 	{
 		// Spawn XP call deferred so that it doesn't interfer with physics rendering
 		CallDeferred(nameof(SpawnXP));
@@ -100,15 +104,4 @@ public partial class SpiderPurple : Enemy
 		PlayExplosionSound(); 
 		QueueFree();
 	}
-
-		public void Damage(Attack attack)
-	{
-		if (Health > 0)
-		{
-			//if a health component is attached to this node, then damage that component.
-			Health -= attack.AttackDamage;
-			if (Health <= 0) Die();
-		}
-	}
-	
 }
