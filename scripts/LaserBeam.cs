@@ -27,8 +27,13 @@ public partial class LaserBeam : Area2D
 		if(_hasHit) return;
 		if (area.IsInGroup("Enemies"))
 		{
+			//The "." means current node(self)
+			//Enemies inherit from Enemy, so use Enemy data type
 			var enemy = area.GetNode<Enemy>(".");
+			//Call TakeDamage from Enemy script
+			//Enemy script calls Die()
 			enemy.TakeDamage(Damage);
+			//clear enemy from map
 			QueueFree();
 		}
 

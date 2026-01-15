@@ -7,25 +7,23 @@ public partial class LaserCannon : Turret
 	
 	[Export] public float FireRate { get; set; } 
 	
-	[Export]
-	public float LaserDuration { get; set; } = 15f;
+	//[Export]
+	//public float LaserDuration { get; set; } = 15f;
 	
 	[Export]
 	public int LaserDamage { get; set; } = 50;
-	
-	[Export] 
-	public StringName LasersParentGroup { get; set; } = "LasersParent";
+
 	
 	[Export]
 	public AudioStream _laserSound;
 
 	
 	private AudioStreamPlayer2D _laserSoundPlayer;
-	private RayCast2D _laserBeam; 
+	//private RayCast2D _laserBeam; 
 	
 	private LaserBeam _activeLaser;
 
-	private Node _lasersParent;
+	//private Node _lasersParent;
 
 	private Timer _fireTimer;
 	
@@ -160,7 +158,7 @@ public partial class LaserCannon : Turret
 		var laser = LaserScene.Instantiate<LaserBeam>();
 		//set LaserBeam scene to _activeLaser
 		_activeLaser = laser;
-		laser.Damage = LaserDamage;
+		
 
 		AddChild(laser);
 

@@ -246,19 +246,9 @@ public partial class Fighter : CharacterBody2D
 
 		/************************ Shooting *************************/
 
-		if (Input.IsActionPressed("Shoot") && Started == true)
+		if (Input.IsActionPressed("Shoot") && Started)
 		{
-			if(_fighterTurret is LaserCannonFighter laserTurret)
-			{
-				Vector2 mousePos = GetGlobalMousePosition();
-				laserTurret.ShootAt(mousePos);
-			}
-			else
-			{
-				// Turret was previously assigned earlier in the process method
-				_fighterTurret.Shoot();
-			}
-
+			_fighterTurret.Shoot();
 		}
 	}
 	#endregion

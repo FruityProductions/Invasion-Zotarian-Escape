@@ -18,7 +18,7 @@ public partial class AutoCannon : Turret
 	[Export]
 	public float FireRate { get; private set; } = 0.2f;
 
-	/***************************************************Private Variable Declaration*************************/
+	/**************************************************Private Variable Declaration*************************/
 
 	public PackedScene ProjectileScene { get; set; } = GD.Load<PackedScene>("res://scenes/AutoCannonBullet.tscn");
 
@@ -44,7 +44,7 @@ public partial class AutoCannon : Turret
 	/************************************************Functions********************************************/
 	// funciton to shoot a projectile, can be any type of scene passed into the method that is of type bullet
 	// Using new keyword to hide the previous method
-	async public new void Shoot()
+	async public override void Shoot()
 	{
 		if (_canShoot == true)
 		{
