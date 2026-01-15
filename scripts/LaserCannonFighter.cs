@@ -142,8 +142,9 @@ public partial class LaserCannonFighter : Turret
 
 	var muzzle = GetNode<Marker2D>("Muzzle");
 	Vector2 muzzlePos = muzzle.GlobalPosition;
-
-	_aimDirection = (target.GlobalPosition - muzzle.GlobalPosition).Normalized();
+	Vector2 mousePos = GetGlobalMousePosition();
+	_aimDirection = (mousePos - muzzle.GlobalPosition).Normalized();
+	//add angle for rotation to follow enemies
 	float angle = _aimDirection.Angle();
 
 	laser.GlobalPosition = muzzlePos;
