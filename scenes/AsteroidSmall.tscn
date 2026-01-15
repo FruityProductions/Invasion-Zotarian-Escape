@@ -1,138 +1,142 @@
-[gd_scene load_steps=35 format=3 uid="uid://byenqndorh613"]
+[gd_scene load_steps=37 format=3 uid="uid://dnm6ml8tw4m6m"]
 
-[ext_resource type="Texture2D" uid="uid://tpjtmxst5ox5" path="res://assets/Enemies/asteroid_pixelated.png" id="1_f35hr"]
+[ext_resource type="Script" uid="uid://ccoq5qqof1emu" path="res://scripts/AsteroidSmall.cs" id="1_nidwp"]
+[ext_resource type="Texture2D" uid="uid://bptxx1sdvj7bh" path="res://assets/Enemies/animated_asteroid.png" id="1_xbwda"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f35hr"]
+atlas = ExtResource("1_xbwda")
+region = Rect2(0, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3suc8"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(0, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(70, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ve3k"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(60, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(140, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_chw08"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(120, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(210, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_gay3n"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(180, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(280, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_da7wp"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(240, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(350, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lsb5y"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(300, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(420, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jc1dj"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(360, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(490, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xs81b"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(420, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(560, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qns5f"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(480, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(630, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_eyrn3"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(540, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(700, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_73hye"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(600, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(770, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wdepc"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(660, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(840, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_kd10k"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(720, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(910, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1c8mt"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(780, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(980, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3onfe"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(840, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(1050, 0, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_v3tra"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(900, 0, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(0, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iawi2"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(0, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(70, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_djbbq"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(60, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(140, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_va2x1"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(120, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(210, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fb1j7"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(180, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(280, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_prx7u"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(240, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(350, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rsdtq"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(300, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(420, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_dokke"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(360, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(490, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qg7x4"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(420, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(560, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_6ndp5"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(480, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(630, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nd8rd"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(540, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(700, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2kh3x"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(600, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(770, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n0qyb"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(660, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(840, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s0230"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(720, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(910, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2kidx"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(780, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(980, 70, 70, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_vghrd"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(840, 60, 60, 60)
+atlas = ExtResource("1_xbwda")
+region = Rect2(1050, 70, 70, 70)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_67c1o"]
-atlas = ExtResource("1_f35hr")
-region = Rect2(900, 60, 60, 60)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_83tf8"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_nidwp"]
 animations = [{
 "frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f35hr")
+}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_3suc8")
 }, {
@@ -225,18 +229,23 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_vghrd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_67c1o")
 }],
 "loop": true,
 "name": &"default",
-"speed": 14.0
+"speed": 12.0
 }]
 
-[node name="Asteroid" type="CharacterBody2D"]
+[sub_resource type="CircleShape2D" id="CircleShape2D_nrnlx"]
+radius = 29.068884
+
+[node name="AsteroidSmall" type="Area2D"]
+script = ExtResource("1_nidwp")
+Damage = 3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-sprite_frames = SubResource("SpriteFrames_83tf8")
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_nidwp")
 autoplay = "default"
-frame_progress = 0.12825629
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_nrnlx")
