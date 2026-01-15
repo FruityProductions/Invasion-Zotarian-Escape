@@ -248,8 +248,17 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			// Turret was previously assigned earlier in the process method
-			_fighterTurret.Shoot();
+			if(_fighterTurret is LaserCannonFighter laserTurret)
+			{
+				Vector2 mousePos = GetGlobalMousePosition();
+				laserTurret.ShootAt(mousePos);
+			}
+			else
+			{
+				// Turret was previously assigned earlier in the process method
+				_fighterTurret.Shoot();
+			}
+
 		}
 	}
 	#endregion
