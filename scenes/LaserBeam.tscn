@@ -8,7 +8,7 @@ size = Vector2(7719.25, 5.5)
 
 [node name="LaserBeam" type="Area2D" groups=["PlayerLasers", "ProjectilesParent"]]
 collision_layer = 8
-collision_mask = 4
+collision_mask = 5
 script = ExtResource("1_tuomb")
 
 [node name="LaserSprite" type="Sprite2D" parent="."]
@@ -18,5 +18,7 @@ texture = ExtResource("2_h8430")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["PlayerLasers"]]
+light_mask = 5
+visibility_layer = 9
 position = Vector2(3861.375, -2.75)
 shape = SubResource("RectangleShape2D_h8430")
