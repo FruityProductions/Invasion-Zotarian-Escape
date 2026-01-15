@@ -186,9 +186,9 @@ public partial class Fighter : CharacterBody2D
 
 		if (_fighterTurret != null)
 		{
-			Vector2 dir = (mousePosition - _fighterTurret.GlobalPosition).Normalized();
-			_fighterTurret.Rotation = dir.Angle();
-		}
+			_fighterTurret.Rotation = GetAngleTo(mousePosition);
+		}d
+
 
 
 
@@ -246,9 +246,19 @@ public partial class Fighter : CharacterBody2D
 
 		/************************ Shooting *************************/
 
-		if (Input.IsActionPressed("Shoot") && Started)
+		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			_fighterTurret.Shoot();
+			if(_fighterTurret is LaserCannonFighter laserTurret)
+			{
+				Vector2 mousePos = GetGlobalMousePosition();
+				laserTurret.Shoot();
+			}
+			else
+			{
+				// Turret was previously assigned earlier in the process method
+				_fighterTurret.Shoot();
+			}
+
 		}
 	}
 	#endregion
