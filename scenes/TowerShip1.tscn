@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
 [ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/TowerShip1.cs" id="1_m0c8v"]
 [ext_resource type="PackedScene" uid="uid://b01pmdj7gopfs" path="res://scenes/TowerExplosion.tscn" id="2_anxew"]
-[ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/MachineGun.tscn" id="3_0igm6"]
+[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="3_0igm6"]
 
 [node name="tower_ship_1" type="StaticBody2D" groups=["TowerShipGroup"]]
 collision_mask = 0
