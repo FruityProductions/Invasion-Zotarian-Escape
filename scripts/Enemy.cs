@@ -3,25 +3,27 @@ using System;
 
 public partial class Enemy : Area2D
 {
-    [Export]
-    public float Health {get; set;}
+	[Export]
+	public float Health  {get; set;} = 5f;
+	
+	private bool _isDead = false;
 
-    public void TakeDamage(float damage)
+	public void TakeDamage(float damage)
 	{
-		if (Health > 0)
+		if(_isDead) return;
+		
+		Health -= damage;
+		if (Health <= 0f)
 		{
-			//Take damage equal to the attack's attack damage
-			Health -= damage;
-
-            // Check to see if health is 0, if so Call the child class' die function
-			if (Health <= 0) Die();
+			_isDead = true;
+			CallDeferred(nameof(Die));
 		}
 	}
 
-    public virtual void Die()
-    {
-        // print statement for debugging purposes
-        GD.Print("Parent Method Hit");
-        // Create a new version of these in each enemy
-    }
+	public virtual void Die()
+	{
+		// print statement for debugging purposes
+		GD.Print("Parent Method Hit! Die() called. Not overwritten");
+		// Create a new version of these in each enemy
+	} 
 }

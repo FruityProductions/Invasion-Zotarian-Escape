@@ -23,11 +23,14 @@ public partial class AutoCannonBullet : Bullet
 		QueueFree();
 	}
 
-	private void OnHitboxAreaEntered(Area2D body)
+	private void OnHitboxAreaEntered(Area2D area)
 	{
-		Enemy enemy = body as Enemy;
-		enemy.TakeDamage(_attackDamage);
-		QueueFree();
-		GD.Print("Collision Detected With: " + body.GetType().ToString());
+		//only damage things that are enemy
+		if(area is Enemy body)
+		{
+			body.TakeDamage(_attackDamage);
+			QueueFree();
+		}
+
 	}
 }

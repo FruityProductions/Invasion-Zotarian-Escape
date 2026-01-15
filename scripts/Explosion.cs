@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class Explosion : Node2D
+public partial class Explosion : Area2D
 {
 	public override void _Ready()
 	{

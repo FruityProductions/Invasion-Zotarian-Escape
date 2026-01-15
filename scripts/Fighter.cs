@@ -10,7 +10,7 @@ public partial class Fighter : CharacterBody2D
 	[Export]
 	public int Speed { get; set; } = 400;
 
-	// Turret node, exported to be selectable in the client
+	// Turret node, exported to be selectable in the client. Can be any weapon that inherits from type "Turret"
 	[Export]
 	public PackedScene TurretScene { get; set; }
 
@@ -50,10 +50,15 @@ public partial class Fighter : CharacterBody2D
 
 	public Vector2 ScreenSize; // size of the game window 
 	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
-	public AutoCannon AutoCannonFighterTurret { get; set; }
-	public MachineGun MachineGunFighterTurret { get; set; }
-	public LaserCannon LaserCannonFighterTurret { get; set; }
+	//public AutoCannon AutoCannonFighterTurret { get; set; }
+	//public MachineGun MachineGunFighterTurret { get; set; }
+	//public LaserCannon LaserCannonFighterTurret { get; set; }
 	//public Turret FighterTurret;
+	
+	
+	//All weapons are type turret now, so _fighterTurret will encompass all weapons that inherit from type "Turret"
+	//This will be the turret that is used in the PackedScene from above
+	private Turret _fighterTurret;
 
 
 
@@ -93,41 +98,58 @@ public partial class Fighter : CharacterBody2D
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
-		TowerShip = GetNode<TowerShip1>("TowerShip1");
-
+		
+		TowerShip = GetParent().GetNodeOrNull<TowerShip1>("TowerShip1");
+		if(TowerShip == null)
+		{
+			GD.Print("TowerShip1 not found as a sibling of fighter.");
+		}
 
 
 
 		/********************* Turret Instantiation **********************/
 
-
-		// Using the resource loader to load the packed scene into the game
-		var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
-
-		_turretType = TurretInstance.GetType().ToString();
-		if (_turretType == "AutoCannon")
+		if(TurretScene == null)
 		{
-			AutoCannonFighterTurret = TurretInstance as AutoCannon;
-			AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
-			AddChild(AutoCannonFighterTurret);
-			GD.Print(_turretType);
-
-			//FighterTurret = TurretInstance as AutoCannon;
-			//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
+			GD.PrintErr("Error: Turret scene not assigned in the inspector");
 		}
-		else if (_turretType == "LaserCannon")
+		else
 		{
-			LaserCannonFighterTurret = TurretInstance as LaserCannon;
-			LaserCannonFighterTurret.Position = turretSpawnPoint.Position;
-			AddChild(LaserCannonFighterTurret);
-
+			//Set _fighterTurret to the PackedScene
+			_fighterTurret = TurretScene.Instantiate<Turret>();
+			//TurretSpawnPoint is Marker2D and is where the turret will spawn
+			_fighterTurret.Position = turretSpawnPoint.Position;
+			//Add to scene
+			AddChild(_fighterTurret);
+			
 		}
-		else if (_turretType == "MachineGun")
-		{
-			MachineGunFighterTurret = TurretInstance as MachineGun;
-			MachineGunFighterTurret.Position = turretSpawnPoint.Position;
-			AddChild(MachineGunFighterTurret);
-		}
+		//// Using the resource loader to load the packed scene into the game
+		//var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
+//
+		//_turretType = TurretInstance.GetType().ToString();
+		//if (_turretType == "AutoCannon")
+		//{
+			//AutoCannonFighterTurret = TurretInstance as AutoCannon;
+			//AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
+			//AddChild(AutoCannonFighterTurret);
+			//GD.Print(_turretType);
+//
+			////FighterTurret = TurretInstance as AutoCannon;
+			////GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
+		//}
+		//else if (_turretType == "LaserCannon")
+		//{
+			//LaserCannonFighterTurret = TurretInstance as LaserCannon;
+			//LaserCannonFighterTurret.Position = turretSpawnPoint.Position;
+			//AddChild(LaserCannonFighterTurret);
+//
+		//}
+		//else if (_turretType == "MachineGun")
+		//{
+			//MachineGunFighterTurret = TurretInstance as MachineGun;
+			//MachineGunFighterTurret.Position = turretSpawnPoint.Position;
+			//AddChild(MachineGunFighterTurret);
+		//}
 
 		// Debugging to see what type the scene is
 		//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
@@ -149,8 +171,8 @@ public partial class Fighter : CharacterBody2D
 
 		// Here so the player is hidden at the beginning of the game
 		// Player is revealed when Start() function is accessed below
-		Hide();
-		GetTree().CallGroup("ProjectilesParent", "Hide");
+		//Hide();
+		//GetTree().CallGroup("ProjectilesParent", "Hide");
 	}
 	#endregion
 	#region Process
@@ -162,11 +184,12 @@ public partial class Fighter : CharacterBody2D
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
 
-		// Getting the turret that was Instantiated during _Ready
-		var turret = GetTurret();
+		if (_fighterTurret != null)
+		{
+			Vector2 dir = (mousePosition - _fighterTurret.GlobalPosition).Normalized();
+			_fighterTurret.Rotation = dir.Angle();
+		}
 
-		// the turret rotation is equal to the angle of where the mouse position is
-		turret.Rotation = GetAngleTo(mousePosition);
 
 
 		//**/********************************* Dash Timer **********************************/
@@ -225,8 +248,17 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			// Turret was previously assigned earlier in the process method
-			turret.Shoot();
+			if(_fighterTurret is LaserCannonFighter laserTurret)
+			{
+				Vector2 mousePos = GetGlobalMousePosition();
+				laserTurret.ShootAt(mousePos);
+			}
+			else
+			{
+				// Turret was previously assigned earlier in the process method
+				_fighterTurret.Shoot();
+			}
+
 		}
 	}
 	#endregion
@@ -324,26 +356,7 @@ public partial class Fighter : CharacterBody2D
 	}
 
 
-	// Dynamic method so we can return the correct turret object
-	public dynamic GetTurret()
-	{
-		if (_turretType == "AutoCannon")
-		{
-			return AutoCannonFighterTurret;
-		}
-		if (_turretType == "LaserCannon")
-		{
-			return LaserCannonFighterTurret;
-		}
-		if (_turretType == "MachineGun")
-		{
-			return MachineGunFighterTurret;
-		}
-		else
-		{
-			return null;
-		}
-	}
+
 
 
 

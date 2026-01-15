@@ -1,9 +1,11 @@
-[gd_scene load_steps=39 format=3 uid="uid://7v6s85c17csx"]
+[gd_scene load_steps=41 format=3 uid="uid://7v6s85c17csx"]
 
 [ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="1_1ve3k"]
 [ext_resource type="Texture2D" uid="uid://bptxx1sdvj7bh" path="res://assets/Enemies/animated_asteroid.png" id="1_f35hr"]
 [ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Asteroid.cs" id="2_3suc8"]
 [ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion.wav" id="3_chw08"]
+[ext_resource type="PackedScene" uid="uid://dyupyi6oqc8jg" path="res://scenes/ExplosionAsteroid.tscn" id="4_gay3n"]
+[ext_resource type="PackedScene" uid="uid://dnm6ml8tw4m6m" path="res://scenes/AsteroidSmall.tscn" id="5_da7wp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f35hr"]
 atlas = ExtResource("1_f35hr")
@@ -246,13 +248,15 @@ collision_mask = 9
 script = ExtResource("2_3suc8")
 ExplosionScene = ExtResource("1_1ve3k")
 ExplosionSound = ExtResource("3_chw08")
+ExplosionParticles = ExtResource("4_gay3n")
+SmallerAsteroidScene = ExtResource("5_da7wp")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_67c1o")
 autoplay = "default"
 frame_progress = 0.09748962
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Spiders"]]
 shape = SubResource("CircleShape2D_f35hr")
 
 [connection signal="body_entered" from="." to="." method="OnBodyEntered"]

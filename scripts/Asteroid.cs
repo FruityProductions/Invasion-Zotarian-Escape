@@ -1,12 +1,19 @@
 using Godot;
+using System;
 
-public partial class Asteroid : Node2D
-{
+
+public partial class Asteroid : Enemy
+{//
 	[Export] public float Speed = 150f;
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
+	[Export] public PackedScene ExplosionParticles;
+	[Export] public PackedScene SmallerAsteroidScene { get; set; }
+	[Export] public int Damage { get; set; } = 5;
 
 
+//variable to make sure enemies die only once and play only one explosion
+	private bool _isDead = false;
 	private Node2D player;
 	private Vector2 _direction;
 
@@ -18,8 +25,8 @@ public override void _Ready()
 	// Get direction toward tower
 	Vector2 towardTower = (player.GlobalPosition - GlobalPosition).Normalized();
 	
-	// Add some random variation (±45 degrees)
-	float randomOffset = (GD.Randf() - 0.5f) * Mathf.Pi / 2; // -45° to +45°
+	//Trying to add variation so they don't move straight toward towership
+	float randomOffset = (GD.Randf() - 0.5f) * Mathf.Pi / 3; // -45° to +45°
 	_direction = towardTower.Rotated(randomOffset);
 }
 
@@ -27,38 +34,41 @@ public override void _Ready()
 	public override void _Process(double delta)
 	{
 		if (player == null) return;
-
-		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
-		GlobalPosition += direction * Speed * (float)delta;
+		
+		//Move the asteroid each frame
+		GlobalPosition += _direction * Speed * (float)delta;
 	}
 
 	private void OnBodyEntered(Node body)
 	{
+		if(body is TowerShip1 tower)
+		{
+			tower.TakeDamage(5);
+			//Tower impact always destroys asteroid
+			TakeDamage(Health); //force health to 0 for Die()
+		}
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			Die();
-			SpawnExplosion();
-			body.QueueFree();
-			QueueFree();
-		}
-	else if (body is TowerShip1 tower)
-	{
-		// Damage the tower by 10
-		tower.TakeDamage(5); 
-		
-		// Destroy the asteroid
-		SpawnExplosion();
-		QueueFree();
+			TakeDamage(1f);   // or whatever bullet damage you want
+			body.QueueFree(); // remove bullet
 		}
 	}
 
 	private void SpawnExplosion()
 	{
 		if (ExplosionScene == null) return;
+		if(ExplosionScene != null){
+			var explosion = ExplosionScene.Instantiate<Node2D>();
+			explosion.GlobalPosition = GlobalPosition;
+			GetTree().Root.AddChild(explosion);	
+		}
+		if(ExplosionParticles != null)
+		{
+			var explosionParticles = ExplosionParticles.Instantiate<Node2D>();
+			explosionParticles.GlobalPosition = GlobalPosition;
+			GetTree().CurrentScene.AddChild(explosionParticles);
+		}
 
-		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
-		explosion.GlobalPosition = GlobalPosition;
-		GetTree().Root.AddChild(explosion);
 	}
 	
 	private void PlayExplosionSound()
@@ -79,9 +89,34 @@ public override void _Ready()
 		soundPlayer.Finished += () => soundPlayer.QueueFree();
 	}
 
-		public void Die()
+		public override void Die()
 	{
-		PlayExplosionSound(); 
+		SpawnExplosion();
+		PlayExplosionSound();
+		
+		//spawn small asteroids 
+		if(SmallerAsteroidScene != null)
+		{
+			for(int i = 0; i < 2; i++)
+			{
+				//Instantiate the smaller asteroid
+				var smallAsteroid = SmallerAsteroidScene.Instantiate<AsteroidSmall>();
+
+				// Place at same location
+				smallAsteroid.GlobalPosition = GlobalPosition;
+
+				// Choose random direction
+				Vector2 direction = new Vector2(
+					(float)GD.RandRange(-1.0, 1.0),
+					(float)GD.RandRange(-1.0, 1.0)
+				).Normalized();
+				//assign direction to small asteroid
+				smallAsteroid.MoveDirection = direction;
+				
+				//Add to scene
+				GetTree().CurrentScene.AddChild(smallAsteroid);
+			}
+		}
 		QueueFree();
 	}
 }

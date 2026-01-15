@@ -37,7 +37,7 @@ wait_time = 1.412
 [node name="StartPosition" type="Marker2D" parent="."]
 position = Vector2(306, 395)
 
-[node name="Asteroids" type="Node2D" parent="." groups=["Enemies"]]
+[node name="Asteroids" type="Area2D" parent="." groups=["Enemies"]]
 script = ExtResource("4_hhuns")
 
 [node name="AsteroidPath" type="Path2D" parent="."]
