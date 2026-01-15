@@ -3,7 +3,7 @@ using System;
 
 
 public partial class Asteroid : Enemy
-{
+{//
 	[Export] public float Speed = 150f;
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
