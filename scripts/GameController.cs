@@ -26,7 +26,7 @@ public partial class GameController : Node
 	public void StartGame()
 {
 	GD.Print("StartGame() called");
-	LoadLevel(1);
+	LoadLevel(2);
 }
 
 private void LoadLevel(int levelIndex)

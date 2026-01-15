@@ -28,7 +28,7 @@ public partial class LaserBeam : Area2D
 			//set _hasHit to true because we successfully targeted one enemy
 			_hasHit = true;
 			//spider's die() method
-			area.Call("Die");
+			area.TakeDamage(Health);
 			//destroy laser
 			QueueFree();
 			return;
