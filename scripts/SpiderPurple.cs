@@ -40,17 +40,19 @@ public partial class SpiderPurple : Enemy
 		}
 		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
 		
-		
+		/*
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			body.QueueFree();
-			TakeDamage(Global.Instance.BulletDamageAutoCannon);
+			// Running the inherited TakeDamage() method from Enemy Class. Using the global bullet damage for the autoCannon as the 
+			TakeDamage(Global.Instance.BulDmgAuto);
 			if (Health <= 0) Die();
 			//Die(); //Removed to favor the new attack system
 			//EmitSignal(SignalName.SpiderDeathPoint);
 			
 		}
-		
+		*/
+				
 		
 	}
 	

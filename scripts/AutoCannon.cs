@@ -51,6 +51,9 @@ public partial class AutoCannon : Turret
 			_canShoot = false;
 			// This instantiate creates an instance of a bullet object that is defined as it's created
 			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
+			
+			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
+			projectileInstance.Rotation = GlobalRotation;
 
 			// Adding the projectile to shoot to the parent group of projecetiles
 			GetTree().Root.AddChild(projectileInstance);
@@ -62,8 +65,6 @@ public partial class AutoCannon : Turret
 			Vector2 mousePosition = GetGlobalMousePosition();
 
 
-			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
-			projectileInstance.Rotation = GlobalRotation;
 
 			// Getting the direction to the global mouse position for bullet direction
 			_aimDirection = GlobalPosition.DirectionTo(mousePosition);
