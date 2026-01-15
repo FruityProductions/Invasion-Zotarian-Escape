@@ -1,6 +1,8 @@
 using Godot;
+using System;
 
-public partial class Asteroid : Node2D
+
+public partial class Asteroid : Enemy
 {
 	[Export] public float Speed = 150f;
 	[Export] public PackedScene ExplosionScene;

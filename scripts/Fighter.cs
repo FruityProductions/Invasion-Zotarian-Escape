@@ -93,6 +93,7 @@ public partial class Fighter : CharacterBody2D
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
+		
 		TowerShip = GetParent().GetNodeOrNull<TowerShip1>("TowerShip1");
 		if(TowerShip == null)
 		{

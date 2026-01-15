@@ -176,7 +176,6 @@ private void OnDifficultyTimerTimerout()
 		asteroid.Position = asteroidSpawnLocation.Position;
 
 		AddChild(asteroid);
-		asteroid.Connect("AsteroidDeathPoint", Callable.From(OnAsteroidDestroyed));
 	}
 
 	public void OnAsteroidDestroyed()

@@ -23,9 +23,14 @@ public partial class AutoCannonBullet : Bullet
 		QueueFree();
 	}
 
-	private void OnHitboxAreaEntered(Enemy body)
+	private void OnHitboxAreaEntered(Area2D area)
 	{
-		body.TakeDamage(_attackDamage);
-		QueueFree();
+		//only damage things that are enemy
+		if(area is Enemy body)
+		{
+			body.TakeDamage(_attackDamage);
+			QueueFree();
+		}
+
 	}
 }
