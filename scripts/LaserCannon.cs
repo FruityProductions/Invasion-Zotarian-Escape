@@ -160,6 +160,7 @@ public partial class LaserCannon : Turret
 		var laser = LaserScene.Instantiate<LaserBeam>();
 		//set LaserBeam scene to _activeLaser
 		_activeLaser = laser;
+		laser.Damage = LaserDamage;
 
 		AddChild(laser);
 

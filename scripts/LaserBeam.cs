@@ -3,9 +3,12 @@ using System;
 
 public partial class LaserBeam : Area2D
 {
+	[Export]
+	public float Damage {get; set;} = 2f;
 	//Only spawn one laser
 	private bool _hasHit = false;
 	public override void _Ready()
+	
 	{
 		AddToGroup("PlayerBullets");
 
@@ -22,17 +25,24 @@ public partial class LaserBeam : Area2D
 	{
 		//
 		if(_hasHit) return;
-		//if area entered is spiders, call Die() method
-		if (area.IsInGroup("Spiders"))
+		if (area.IsInGroup("Enemies"))
 		{
-			//set _hasHit to true because we successfully targeted one enemy
-			_hasHit = true;
-			//spider's die() method
-			area.TakeDamage(Health);
-			//destroy laser
+			var enemy = area.GetNode<Enemy>(".");
+			enemy.TakeDamage(Damage);
 			QueueFree();
-			return;
 		}
+
+		////if area entered is spiders, call Die() method
+		//if (area.IsInGroup("Spiders"))
+		//{
+			////set _hasHit to true because we successfully targeted one enemy
+			//_hasHit = true;
+			////spider's die() method
+			//area.TakeDamage(Damage);
+			////destroy laser
+			//QueueFree();
+			//return;
+		//}
 	}
 	
 }
