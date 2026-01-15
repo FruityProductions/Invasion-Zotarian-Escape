@@ -26,9 +26,11 @@ public partial class AutoCannonBullet : Bullet
 	private void OnHitboxAreaEntered(Area2D area)
 	{
 		//only damage things that are enemy
-		if(area is Enemy body)
+		if (area.IsInGroup("Enemies"))
 		{
-			body.TakeDamage(_attackDamage);
+			var enemy = area.GetNode<Enemy>(".");
+			GD.Print("Health Before Damage: " + enemy.Health);
+			enemy.TakeDamage(_attackDamage);
 			QueueFree();
 		}
 

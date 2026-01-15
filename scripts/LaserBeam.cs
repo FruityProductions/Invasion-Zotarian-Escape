@@ -4,7 +4,7 @@ using System;
 public partial class LaserBeam : Area2D
 {
 	[Export]
-	public float Damage {get; set;} = 2f;
+	public float Damage {get; set;} = Global.Instance.BulDmgLaserBeam; // setting the damage equal to the global sheet var
 	//Only spawn one laser
 	private bool _hasHit = false;
 	public override void _Ready()
@@ -27,14 +27,16 @@ public partial class LaserBeam : Area2D
 		if(_hasHit) return;
 		if (area.IsInGroup("Enemies"))
 		{
-			//The "." means current node(self)
+			//The "." means current node(self) => This is so good to know!!!! TYSM - Laura
 			//Enemies inherit from Enemy, so use Enemy data type
 			var enemy = area.GetNode<Enemy>(".");
 			//Call TakeDamage from Enemy script
 			//Enemy script calls Die()
 			enemy.TakeDamage(Damage);
+
+
 			//clear enemy from map
-			QueueFree();
+			//QueueFree(); => Commented this out because the enemy script will detect when it dies and call it's own die method
 		}
 
 		////if area entered is spiders, call Die() method

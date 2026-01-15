@@ -7,12 +7,13 @@ public partial class SpiderPurple : Enemy
 	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
-	
+	public override float Health = Global.Instance.SpiderHealth;
 	private Node2D player;
 
 	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Scrap.tscn");
 	public override void _Ready()
 	{
+		Health = Global.Instance.SpiderHealth;
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
 	}
@@ -105,5 +106,6 @@ public partial class SpiderPurple : Enemy
 		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();
+		GD.Print("Health After Die() is called = " + Health);
 	}
 }

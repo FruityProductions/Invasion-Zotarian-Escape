@@ -187,7 +187,7 @@ public partial class Fighter : CharacterBody2D
 		if (_fighterTurret != null)
 		{
 			_fighterTurret.Rotation = GetAngleTo(mousePosition);
-		}d
+		}
 
 
 

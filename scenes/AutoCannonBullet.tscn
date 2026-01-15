@@ -31,6 +31,8 @@ scale = Vector2(0.2555131, 0.7097198)
 shape = SubResource("RectangleShape2D_lbutp")
 
 [node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
 position = Vector2(-1.1368684e-13, 0)
