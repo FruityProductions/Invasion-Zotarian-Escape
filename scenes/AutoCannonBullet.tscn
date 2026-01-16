@@ -4,15 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://by1tofl7vskc" path="res://assets/Weapons/AutoCannonBullet.png" id="2_4aa34"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lbutp"]
-size = Vector2(20, 27.417934)
+size = Vector2(20, 12.299961)
 
 [node name="AutoCannonBullet" type="RigidBody2D" groups=["PlayerBullets", "ProjectilesParent"]]
-rotation = 1.5707964
+rotation = -1.5707964
 collision_layer = 8
 collision_mask = 4
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_4aa34")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+position = Vector2(-1.1368684e-13, 0)
+rotation = 1.5707964
+scale = Vector2(0.2555131, 0.7097198)
+shape = SubResource("RectangleShape2D_lbutp")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(1.7053026e-13, 0)
@@ -23,12 +29,6 @@ texture = ExtResource("2_4aa34")
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 position = Vector2(8, 8)
 rect = Rect2(-8, -8, 0, 0)
-
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
-position = Vector2(-1.1368684e-13, 0)
-rotation = 1.5707964
-scale = Vector2(0.2555131, 0.7097198)
-shape = SubResource("RectangleShape2D_lbutp")
 
 [node name="Hitbox" type="Area2D" parent="."]
 collision_layer = 8
