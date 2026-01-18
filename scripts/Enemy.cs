@@ -3,7 +3,7 @@ using System;
 
 public partial class Enemy : Area2D
 {
-	public virtual float Health {get; set;} // Should be set in each child-class. This helps maintain global's importance
+	public float Health {get; set;} = 0;// Should be set in each child-class. This helps maintain global's importance
 	
 	private bool _isDead = false;
 
