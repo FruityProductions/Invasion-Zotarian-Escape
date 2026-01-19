@@ -27,29 +27,19 @@ public partial class LaserBeam : Area2D
 		if(_hasHit) return;
 		if (area.IsInGroup("Enemies"))
 		{
+			_hasHit = true;
+			GD.Print("_hasHit set to true?" + _hasHit);
+			SetDeferred("monitoring", false);
 			//The "." means current node(self) => This is so good to know!!!! TYSM - Laura
 			//Enemies inherit from Enemy, so use Enemy data type
-			var enemy = area.GetNode<Enemy>(".");
+			var enemy = area as Enemy;
+			if(enemy != null)
+			{
 			//Call TakeDamage from Enemy script
 			//Enemy script calls Die()
-			enemy.TakeDamage(Damage);
-
-
-			//clear enemy from map
-			//QueueFree(); => Commented this out because the enemy script will detect when it dies and call it's own die method
+				enemy.TakeDamage(Damage);
+			}
 		}
-
-		////if area entered is spiders, call Die() method
-		//if (area.IsInGroup("Spiders"))
-		//{
-			////set _hasHit to true because we successfully targeted one enemy
-			//_hasHit = true;
-			////spider's die() method
-			//area.TakeDamage(Damage);
-			////destroy laser
-			//QueueFree();
-			//return;
-		//}
 	}
 	
 }

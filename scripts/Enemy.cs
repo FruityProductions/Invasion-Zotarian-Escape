@@ -3,7 +3,8 @@ using System;
 
 public partial class Enemy : Area2D
 {
-	public float Health {get; set;} = 0;// Should be set in each child-class. This helps maintain global's importance
+	[Export]
+	public float Health {get; set;} = 0;
 	
 	private bool _isDead = false;
 
@@ -14,7 +15,7 @@ public partial class Enemy : Area2D
 		Health -= damage;
 		if (Health <= 0f)
 		{
-			_isDead = true; // Do we need the _isDead variable? If we are calling the Die method, then that should take care of it, just curious - Laura
+			_isDead = true; // Prevents multiole death triggers
 			CallDeferred(nameof(Die));
 		}
 	}

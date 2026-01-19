@@ -7,7 +7,7 @@ public partial class SpiderPurple : Enemy
 	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
-	public float Health = Global.Instance.SpiderHealth;
+	public  float Health = Global.Instance.SpiderHealth;
 	private Node2D player;
 
 	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Scrap.tscn");
