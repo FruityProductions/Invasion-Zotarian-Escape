@@ -18,7 +18,6 @@ public partial class AsteroidSmall : Enemy
 		AddToGroup("Enemies");
 		
 		if(Health <= 0f) Health = 1f;
-		if(MoveDirection == Vector2.Zero) MoveDirection = Vector2.Down;
 	}
 	public override void _Process(Double delta)
 	{
@@ -28,13 +27,14 @@ public partial class AsteroidSmall : Enemy
 	{
 		if(body is TowerShip1 tower)
 		{
-			tower.TakeDamage(Damage);//Less damage for smaller asteroid
-			TakeDamage(Health);//blow up when hit tower
+			tower.TakeDamage(5);
+			//Tower impact always destroys asteroid
+			TakeDamage(Health); //force health to 0 for Die()
 		}
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			TakeDamage(10f);   
-			body.QueueFree();
+			TakeDamage(1f);   // or whatever bullet damage you want
+			body.QueueFree(); // remove bullet
 		}
 	}
 	public override void Die()
@@ -48,6 +48,7 @@ public partial class AsteroidSmall : Enemy
 		if(ExplosionScene != null)
 		{
 			var explosion = ExplosionScene.Instantiate<Node2D>();
+			explosion.Scale = new Vector2(.25f, .25f);
 			explosion.GlobalPosition = GlobalPosition;
 			GetTree().Root.AddChild(explosion);
 

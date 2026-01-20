@@ -1,0 +1,28 @@
+[gd_scene load_steps=2 format=3 uid="uid://rgy0l772y3kr"]
+
+[ext_resource type="Script" uid="uid://bfkqh0lus6pp7" path="res://scripts/Levels/LevelComplete.cs" id="1_0jukm"]
+
+[node name="NextLevelScene" type="CanvasLayer"]
+script = ExtResource("1_0jukm")
+
+[node name="Panel" type="Panel" parent="."]
+offset_right = 1276.0
+offset_bottom = 718.0
+
+[node name="Label" type="Label" parent="."]
+offset_left = 501.0
+offset_top = 272.0
+offset_right = 724.0
+offset_bottom = 325.0
+text = "Congratulations! 
+You Win"
+horizontal_alignment = 1
+
+[node name="NextLevelButton" type="Button" parent="."]
+offset_left = 470.0
+offset_top = 386.0
+offset_right = 774.0
+offset_bottom = 443.0
+text = "Continue"
+
+[connection signal="pressed" from="NextLevelButton" to="." method="OnNextLevelButtonPressed"]
