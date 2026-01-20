@@ -149,6 +149,8 @@ public partial class LaserCannon : Turret
 
 	public void Shoot()
 {
+	var laserFire = GetNode<AnimatedSprite2D>("LaserSprite");
+	laserFire.Play("fire");
 	// delete previous
 	if (_activeLaser != null && IsInstanceValid(_activeLaser))
 		_activeLaser.QueueFree();
