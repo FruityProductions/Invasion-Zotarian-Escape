@@ -5,12 +5,14 @@ public partial class MachineGunFighter : Turret
 {
 	[Export] public PackedScene ProjectileScene;
 	[Export] public float LaunchPower { get; set; } = 5000f;
-	[Export] public float FireRate { get; set; } = 0.5f;
+	[Export] public float FireRate { get; set; } = 1f;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 	
 	private Timer FireTimer;
 	private Node _projectilesParent;
 	
+	private Vector2 mousePos;
+	private bool _isFiring = false;
 	private Vector2 _aimDirection;
 	private Vector2 aimDirection1 ;
 	private Vector2 aimDirection2;
@@ -24,7 +26,7 @@ public partial class MachineGunFighter : Turret
 		{
 			GD.PrintErr("ERROR: ProjectileScene is NOT assigned in the inspector!");
 		}
-		
+
 		// Setup firing timer
 		FireTimer = new Timer
 		{
@@ -34,23 +36,22 @@ public partial class MachineGunFighter : Turret
 		};
 		AddChild(FireTimer);
 		FireTimer.Timeout += OnFireTimerTimeout;
-	}
-		public override void _Process(double delta)
-	{
-		Vector2 mousePosition = GetGlobalMousePosition();
-		_aimDirection = (mousePos - GlobalPosition).Normalized();
-		Rotation = _aimDirection.Angle();
-		if (target == null)
-		{
-			StopFiring();
-			return;
-		}
 
-		StartFiring();
 	}
+public override void _Process(double delta)
+{
+	mousePos = GetGlobalMousePosition();
+	_aimDirection = (mousePos - GlobalPosition).Normalized();
+	Rotation = _aimDirection.Angle();
+	if(_isFiring = false)
+	{
+		StopFiring();
+	}
+}
 	
 	private void OnFireTimerTimeout()
 	{
+		GD.Print("Fire Timer Timeout called");
 		Shoot();
 	}
 	
@@ -58,7 +59,9 @@ public partial class MachineGunFighter : Turret
 	{
 		if (FireTimer != null && FireTimer.IsStopped())
 		{
+			Shoot();
 			FireTimer.Start();
+			_isFiring = true;
 		}
 	}
 	
@@ -66,15 +69,18 @@ public partial class MachineGunFighter : Turret
 	{
 		if (FireTimer != null && !FireTimer.IsStopped())
 		{
+			GD.Print("StopFiring called - Timer stopped"); 
+
 			FireTimer.Stop();
+			_isFiring = false;
 		}
 	}
 	
-	public new void Shoot()
+	public override void Shoot()
 	{
 		if (ProjectileScene == null) return;
-		//set target to closest enemy
-		var target = mouse.GlobalPosition();
+	
+		Vector2 mousePos = GetGlobalMousePosition();
 		
 		//Set bullet spawn point to global position
 		var bulletSpawnPoint1 = GetNode<Marker2D>("BulletSpawnPoint1");
@@ -88,20 +94,15 @@ public partial class MachineGunFighter : Turret
 		var bullet1 = ProjectileScene.Instantiate<Bullet>();
 		var bullet2 = ProjectileScene.Instantiate<Bullet>();
 		
-		//Check if null before shooting
-		if (target == null) return;
+		//set aimdirection from spawn point to mouse position
+		aimDirection1 = (mousePos - bulletSpawnPoint1Position).Normalized();
+		aimDirection2 = (mousePos - bulletSpawnPoint2Position).Normalized();
 
-		//set aim direction for both bullets
-		aimDirection1 = (target.GlobalPosition - bulletSpawnPoint1Position).Normalized();
-		aimDirection2 = (target.GlobalPosition - bulletSpawnPoint2Position).Normalized();
 
 		
-		//Position the bullets at the spawn points
+		//Position the bullets at the spawn points using GlowalPosition
 		bullet1.GlobalPosition = bulletSpawnPoint1Position;
 		bullet2.GlobalPosition = bulletSpawnPoint2Position;
-
-		// Spawn bullet offset from turret in aim direction
-		float spawnOffset = 50f;
 
 		// Add to scene tree
 		if (_projectilesParent != null)
