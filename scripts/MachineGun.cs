@@ -54,7 +54,7 @@ public partial class MachineGun : Turret
 	private Node2D FindClosestEnemy()
 	{
 		//closest will loop through every spider and end with the closest
-		Node2D closest = null;
+		Node2D closest = null; 
 		float minDist = 999999999;
 
 		// Loop through all nodes in the "Spiders" group
@@ -81,11 +81,6 @@ public partial class MachineGun : Turret
 	{
 		Shoot();
 	}
-	//
-	//public void SetAimDirection(Vector2 direction)
-	//{
-		//_aimDirection = direction.Normalized();
-	//}
 	
 	public void StartFiring()
 	{

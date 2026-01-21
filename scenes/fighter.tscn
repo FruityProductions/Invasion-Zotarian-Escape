@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d3et53fkg110p" path="res://scripts/Fighter.cs" id="1_38ety"]
 [ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
-[ext_resource type="PackedScene" uid="uid://rjdcq73318hq" path="res://scenes/LaserCannonFighter.tscn" id="2_rsphg"]
+[ext_resource type="PackedScene" uid="uid://y458m0ir8qde" path="res://scenes/MachineGunFighter.tscn" id="2_rsphg"]
 [ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="3_w2163"]
 
 [node name="Fighter" type="CharacterBody2D"]
