@@ -37,7 +37,13 @@ public partial class SpiderPurple : Enemy
 			{
 				tower.TakeDamage(tower.SpiderDamage);
 			}
+
 			Die();
+		}
+		if (body.IsInGroup("PlayerBullets"))
+		{
+			TakeDamage(10f);   // or whatever bullet damage you want
+			body.QueueFree(); // remove bullet
 		}
 		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
 		

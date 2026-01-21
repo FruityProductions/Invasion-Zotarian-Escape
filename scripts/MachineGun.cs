@@ -9,8 +9,11 @@ public partial class MachineGun : Turret
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 	
 	private Timer FireTimer;
-	private Vector2 _aimDirection = Vector2.Right;
 	private Node _projectilesParent;
+	
+	private Vector2 _aimDirection;
+	private Vector2 aimDirection1 ;
+	private Vector2 aimDirection2;
 	
 	public override void _Ready()
 	{
@@ -32,16 +35,57 @@ public partial class MachineGun : Turret
 		AddChild(FireTimer);
 		FireTimer.Timeout += OnFireTimerTimeout;
 	}
-	
+		public override void _Process(double delta)
+	{
+		var target = FindClosestEnemy();
+
+		if (target == null)
+		{
+			StopFiring();
+			return;
+		}
+
+		// Aim/rotate ONLY here (like LaserCannon)
+		_aimDirection = (target.GlobalPosition - GlobalPosition).Normalized();
+		Rotation = _aimDirection.Angle();
+
+		StartFiring();
+	}
+	private Node2D FindClosestEnemy()
+	{
+		//closest will loop through every spider and end with the closest
+		Node2D closest = null;
+		float minDist = 999999999;
+
+		// Loop through all nodes in the "Spiders" group
+		foreach (Node node in GetTree().GetNodesInGroup("Spiders"))
+		{
+			
+			if (node is Node2D enemy)
+			{
+				float dist = enemy.GlobalPosition.DistanceTo(GlobalPosition);
+				//if new spider distance is less than current spider distance than switch them
+				if (dist < minDist)
+				{
+					//set minDist to dist if dist is smaller
+					minDist = dist;
+					//closest = the enemy Node
+					closest = enemy;
+				}
+			}
+		}
+		//return closest because it is now the closest enemy node
+		return closest;
+	}
 	private void OnFireTimerTimeout()
 	{
 		Shoot();
 	}
-	
-	public void SetAimDirection(Vector2 direction)
-	{
-		_aimDirection = direction.Normalized();
-	}
+	//
+	//public void SetAimDirection(Vector2 direction)
+	//{
+		//_aimDirection = direction.Normalized();
+	//}
 	
 	public void StartFiring()
 	{
@@ -62,25 +106,50 @@ public partial class MachineGun : Turret
 	public new void Shoot()
 	{
 		if (ProjectileScene == null) return;
+		//set target to closest enemy
+		var target = FindClosestEnemy();
 		
-		var bullet = ProjectileScene.Instantiate<Bullet>();
+		//Set bullet spawn point to global position
+		var bulletSpawnPoint1 = GetNode<Marker2D>("BulletSpawnPoint1");
+		var bulletSpawnPoint1Position = bulletSpawnPoint1.GlobalPosition;
 		
+		//Set bullet spawn point to global position
+		var bulletSpawnPoint2 = GetNode<Marker2D>("BulletSpawnPoint2");
+		var bulletSpawnPoint2Position = bulletSpawnPoint2.GlobalPosition;
+						
+		//Instantiate both bullets
+		var bullet1 = ProjectileScene.Instantiate<Bullet>();
+		var bullet2 = ProjectileScene.Instantiate<Bullet>();
+		
+		//Check if null before shooting
+		if (target == null) return;
+
+		//set aim direction for both bullets
+		aimDirection1 = (target.GlobalPosition - bulletSpawnPoint1Position).Normalized();
+		aimDirection2 = (target.GlobalPosition - bulletSpawnPoint2Position).Normalized();
+
+		
+		//Position the bullets at the spawn points
+		bullet1.GlobalPosition = bulletSpawnPoint1Position;
+		bullet2.GlobalPosition = bulletSpawnPoint2Position;
+
 		// Spawn bullet offset from turret in aim direction
 		float spawnOffset = 50f;
-		Vector2 spawnPosition = GlobalPosition + (_aimDirection * spawnOffset);
-		bullet.GlobalPosition = spawnPosition;
-		
+
 		// Add to scene tree
 		if (_projectilesParent != null)
 		{
-			_projectilesParent.AddChild(bullet);
+			_projectilesParent.AddChild(bullet1);
+			_projectilesParent.AddChild(bullet2);
 		}
 		else
 		{
-			AddChild(bullet);
+			AddChild(bullet1);
+			AddChild(bullet2);
 		}
 		
 		// Apply force
-		bullet.ApplyForce(_aimDirection * LaunchPower);
+		bullet1.ApplyForce(aimDirection1 * LaunchPower);
+		bullet2.ApplyForce(aimDirection2 * LaunchPower);
 	}
 }
