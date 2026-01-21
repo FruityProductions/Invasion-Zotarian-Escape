@@ -45,7 +45,6 @@ public partial class MachineGun : Turret
 			return;
 		}
 
-		// Aim/rotate ONLY here (like LaserCannon)
 		_aimDirection = (target.GlobalPosition - GlobalPosition).Normalized();
 		Rotation = _aimDirection.Angle();
 
