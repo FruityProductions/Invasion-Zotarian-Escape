@@ -11,28 +11,36 @@ public partial class Global : Node
 	public int XPTotal {get; set;}
 	public float XPMaxForLevelUp {get; set;} = 100f;
 
+	/********************************************* Bullet Damages *********************************************************/
+
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
-	[Export]
-	public float BulDmgAuto {get; set;} = 10f;
+	[Export] public float BulDmgAuto {get; set;} = 10f;
 
 	// Laser damage for laser (called bullet for consistant naming convention)
-	[Export]
-	public float BulDmgLaserBeam {get; set;} = 5f;
-	[Export]
+	[Export] public float BulDmgLaserBeam {get; set;} = 5f;
+
+	
 	// Bullet damage for the machine gun
-	public float BulDmgMachineGun {get; set;} = 15f;
+	[Export] public float BulDmgMachineGun {get; set;} = 5f;
+
+
+	/**************************************************** Fire Rates *****************************************************/
+	[Export] public float FireRateAuto {get; set;}
+
+	[Export] public float FireRateLaser {get; set;}
+
+	[Export] public float FireRateMachine {get; set;}
+
+
+	/******************************************* Enemy Health ************************************************************/
 	[Export]
 	public float SpiderHealth {get; set;} = 25f;
 	[Export]
 	public float AsteroidHealth {get; set;} = 40f;
+	public float SmallAsteroidHealth {get; set;} = 5f;
 
-	[Export]
-	public float FireRateAuto {get; set;}
-	[Export]
-	public float FireRateLaser {get; set;}
-	[Export]
-	public float FireRateMachine {get; set;}
 
+	/***************************** Constructor allowing for use throughout game ****************************************/
 	public override void _Ready()
 	{
 		Instance = this;

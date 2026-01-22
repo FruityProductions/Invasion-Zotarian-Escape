@@ -114,7 +114,9 @@ public partial class MachineGun : Turret
 		//Instantiate both bullets
 		var bullet1 = ProjectileScene.Instantiate<Bullet>();
 		var bullet2 = ProjectileScene.Instantiate<Bullet>();
-		
+		bullet1.Rotation = GlobalRotation;
+		bullet2.Rotation = GlobalRotation;
+
 		//Check if null before shooting
 		if (target == null) return;
 

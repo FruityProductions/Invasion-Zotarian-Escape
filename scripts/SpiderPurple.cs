@@ -7,13 +7,15 @@ public partial class SpiderPurple : Enemy
 	[Export] public AudioStream ExplosionSound;
 	[Export] public float speed = 150f;	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
-	public  float Health = Global.Instance.SpiderHealth;
+
+	public override float _health {get; protected set;}= Global.Instance.SpiderHealth;
 	private Node2D player;
+	private bool _isDead = false;
 
 	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Scrap.tscn");
 	public override void _Ready()
 	{
-		Health = Global.Instance.SpiderHealth;
+		//_health = Global.Instance.SpiderHealth; Double assigned. Does not need to be assigned here
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
 	}
@@ -42,7 +44,7 @@ public partial class SpiderPurple : Enemy
 		}
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			TakeDamage(10f);   // or whatever bullet damage you want
+			//TakeDamage(5f);  //Bullets deal damage, so no need to assign damage in the enemy script. Good for debugging if method works tho
 			body.QueueFree(); // remove bullet
 		}
 		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
@@ -112,6 +114,7 @@ public partial class SpiderPurple : Enemy
 		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();
-		GD.Print("Health After Die() is called = " + Health);
+		//GD.Print("Health After Die() is called = " + _health);
 	}
+
 }
