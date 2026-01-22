@@ -78,6 +78,7 @@ public override void _Process(double delta)
 	
 	public override void Shoot()
 	{
+		
 		if (ProjectileScene == null) return;
 	
 		Vector2 mousePos = GetGlobalMousePosition();
