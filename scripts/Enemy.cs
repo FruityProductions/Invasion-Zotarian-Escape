@@ -4,7 +4,7 @@ using System;
 public partial class Enemy : Area2D
 {
 	[Export]
-	public float Health {get; set;} = 0;
+	public virtual float _health {get; protected set;}
 	
 	private bool _isDead = false;
 
@@ -12,8 +12,8 @@ public partial class Enemy : Area2D
 	{
 		if(_isDead) return;
 		
-		Health -= damage;
-		if (Health <= 0f)
+		_health -= damage;
+		if (_health <= 0f)
 		{
 			_isDead = true; // Prevents multiole death triggers
 			CallDeferred(nameof(Die));

@@ -3,6 +3,8 @@ using System;
 
 public partial class Bullet : RigidBody2D
 {
+	public virtual float _attackDamage {get; protected set;}
+
 	public override void _Ready()
 	{
 		AddToGroup("PlayerBullets");
@@ -18,5 +20,18 @@ public partial class Bullet : RigidBody2D
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
 		QueueFree();
+	}
+
+	private void OnHitboxAreaEntered(Area2D area)
+	{
+		//only damage things that are enemy
+		if (area.IsInGroup("Enemies"))
+		{
+			var enemy = area.GetNode<Enemy>(".");
+			GD.Print("Health Before Damage: " + enemy._health);
+			enemy.TakeDamage(_attackDamage);
+			QueueFree();
+		}
+
 	}
 }

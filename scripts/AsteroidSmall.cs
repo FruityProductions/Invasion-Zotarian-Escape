@@ -8,6 +8,7 @@ public partial class AsteroidSmall : Enemy
 	[Export] public AudioStream ExplosionSound;
 	[Export] public PackedScene ExplosionParticles;
 	[Export] public int Damage = 10;
+	public override float _health {get; protected set;} = Global.Instance.SmallAsteroidHealth;
 	
 	//This is set by the big asteroid when it spawns these children
 	public Vector2 MoveDirection { get; set; } = Vector2.Zero;
@@ -17,7 +18,7 @@ public partial class AsteroidSmall : Enemy
 	{
 		AddToGroup("Enemies");
 		
-		if(Health <= 0f) Health = 1f;
+		if(_health <= 0f) _health = 1f;
 	}
 	public override void _Process(Double delta)
 	{
@@ -29,11 +30,11 @@ public partial class AsteroidSmall : Enemy
 		{
 			tower.TakeDamage(5);
 			//Tower impact always destroys asteroid
-			TakeDamage(Health); //force health to 0 for Die()
+			TakeDamage(_health); //force health to 0 for Die()
 		}
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			TakeDamage(1f);   // or whatever bullet damage you want
+			//TakeDamage(1f);   // TakeDamage() method is called in bullet script
 			body.QueueFree(); // remove bullet
 		}
 	}

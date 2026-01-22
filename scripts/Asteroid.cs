@@ -10,6 +10,8 @@ public partial class Asteroid : Enemy
 	[Export] public PackedScene SmallerAsteroidScene { get; set; }
 	[Export] public int Damage { get; set; } = 5;
 
+	public override float _health {get; protected set;} = Global.Instance.AsteroidHealth;
+
 
 //variable to make sure enemies die only once and play only one explosion
 	private bool _isDead = false;
@@ -44,11 +46,11 @@ public override void _Ready()
 		{
 			tower.TakeDamage(5);
 			//Tower impact always destroys asteroid
-			TakeDamage(Health); //force health to 0 for Die()
+			TakeDamage(_health); //force health to 0 for Die()
 		}
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			TakeDamage(1f);   // or whatever bullet damage you want
+			//TakeDamage(1f);   // Not needed. Bullets deal damage to enemies and will call the TakeDamage method
 			body.QueueFree(); // remove bullet
 		}
 	}

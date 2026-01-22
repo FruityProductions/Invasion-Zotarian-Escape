@@ -3,7 +3,7 @@ using System;
 
 public partial class AutoCannonBullet : Bullet
 {
-	private float _attackDamage {get; set;} = Global.Instance.BulDmgAuto;
+	public override float _attackDamage {get; protected set;} = Global.Instance.BulDmgAuto;
 	//public Attack attack;
 
 	public override void _Ready()
@@ -21,18 +21,5 @@ public partial class AutoCannonBullet : Bullet
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
 		QueueFree();
-	}
-
-	private void OnHitboxAreaEntered(Area2D area)
-	{
-		//only damage things that are enemy
-		if (area.IsInGroup("Enemies"))
-		{
-			var enemy = area.GetNode<Enemy>(".");
-			GD.Print("Health Before Damage: " + enemy.Health);
-			enemy.TakeDamage(_attackDamage);
-			QueueFree();
-		}
-
 	}
 }

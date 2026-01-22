@@ -4,7 +4,7 @@ using System;
 public partial class LaserBeam : Area2D
 {
 	[Export]
-	public float Damage {get; set;} = Global.Instance.BulDmgLaserBeam; // setting the damage equal to the global sheet var
+	public float _attackDamage {get; protected set;} = Global.Instance.BulDmgLaserBeam; // setting the damage equal to the global sheet var
 	//Only spawn one laser
 	private bool _hasHit = false;
 	public override void _Ready()
@@ -37,7 +37,7 @@ public partial class LaserBeam : Area2D
 			{
 			//Call TakeDamage from Enemy script
 			//Enemy script calls Die()
-				enemy.TakeDamage(Damage);
+				enemy.TakeDamage(_attackDamage);
 			}
 		}
 	}

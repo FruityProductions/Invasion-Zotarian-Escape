@@ -14,7 +14,7 @@ gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_4aa34")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1.1368684e-13, 0)
 rotation = 1.5707964
 scale = Vector2(0.2555131, 0.7097198)
