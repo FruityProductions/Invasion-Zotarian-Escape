@@ -29,7 +29,6 @@ public partial class AutoCannon : Turret
 	// private variable to prevent multiple shots while awaiting fireRateTimer
 	private bool _canShoot = true;
 
-
 	/*************************************************** Ready ***********************************************/
 	public override void _Ready()
 	{

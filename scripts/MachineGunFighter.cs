@@ -5,56 +5,31 @@ public partial class MachineGunFighter : Turret
 {
 	[Export] public PackedScene ProjectileScene;
 	[Export] public float LaunchPower { get; set; } = 5000f;
-	[Export] public float FireRate { get; set; } = 1f;
+	[Export] public float FireRate { get; set; } = 0.2f;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
-	
-	private Timer FireTimer;
+
 	private Node _projectilesParent;
-	
-	private Vector2 mousePos;
-	private bool _isFiring = false;
+
+	//private Vector2 mousePos;
+	//private bool _isFiring = false;
 	private Vector2 _aimDirection;
-	private Vector2 aimDirection1 ;
+	private Vector2 aimDirection1;
 	private Vector2 aimDirection2;
-	
+	private bool _canShoot = true;
+	private bool _isLeft = true;
+	private int _shootCount = 0;
 	public override void _Ready()
 	{
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
-		
+
 		if (ProjectileScene == null)
 		{
 			GD.PrintErr("ERROR: ProjectileScene is NOT assigned in the inspector!");
 		}
+	}
 
-		// Setup firing timer
-		FireTimer = new Timer
-		{
-			WaitTime = FireRate,
-			OneShot = false,
-			Autostart = false
-		};
-		AddChild(FireTimer);
-		FireTimer.Timeout += OnFireTimerTimeout;
-
-	}
-public override void _Process(double delta)
-{
-	mousePos = GetGlobalMousePosition();
-	_aimDirection = (mousePos - GlobalPosition).Normalized();
-	Rotation = _aimDirection.Angle();
-	if(_isFiring = false)
-	{
-		StopFiring();
-	}
-}
-	
-	private void OnFireTimerTimeout()
-	{
-		GD.Print("Fire Timer Timeout called");
-		Shoot();
-	}
-	
+/*
 	public void StartFiring()
 	{
 		if (FireTimer != null && FireTimer.IsStopped())
@@ -64,20 +39,21 @@ public override void _Process(double delta)
 			_isFiring = true;
 		}
 	}
-	
+
 	public void StopFiring()
 	{
 		if (FireTimer != null && !FireTimer.IsStopped())
 		{
-			GD.Print("StopFiring called - Timer stopped"); 
+			GD.Print("StopFiring called - Timer stopped");
 
 			FireTimer.Stop();
 			_isFiring = false;
 		}
 	}
-	
-	public override void Shoot()
+*/
+	async public override void Shoot()
 	{
+		/*
 		if (ProjectileScene == null) return;
 	
 		Vector2 mousePos = GetGlobalMousePosition();
@@ -119,5 +95,72 @@ public override void _Process(double delta)
 		// Apply force
 		bullet1.ApplyForce(aimDirection1 * LaunchPower);
 		bullet2.ApplyForce(aimDirection2 * LaunchPower);
+	}
+	*/
+
+		if (_canShoot == true)
+		{
+			/******************************** Double shoot action ****************************/
+			// If we want this behavior, then we should comment out the  first _canShoot Variable
+			/*
+			_shootCount += 1;
+			if (_shootCount > 1)
+			{
+				_canShoot = false;
+				_shootCount = 0;
+			}
+			*/
+			
+			
+			
+			_canShoot = false;
+			// This instantiate creates an instance of a bullet object that is defined as it's created
+			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
+
+			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
+			projectileInstance.Rotation = GlobalRotation;
+
+			// Adding the projectile to shoot to the parent group of projecetiles
+			GetTree().Root.AddChild(projectileInstance);
+
+
+
+
+
+			/**************************************** Left/Rigth Shoot Action ****************************************/
+			// if the variable _isLeft == true, then spawn the bullet at the left barrel, if not spawn it at the right barrel
+			if (_isLeft == true)
+			{
+				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
+				_isLeft = false;
+			}
+			else
+			{
+				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
+				_isLeft = true;
+			}
+			//projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
+
+
+
+			// Getting the global mouse position for use in bullet Direction calculation
+			Vector2 mousePosition = GetGlobalMousePosition();
+
+
+
+			// Getting the direction to the global mouse position for bullet direction
+			_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+
+			// launch vector with the force of the launch
+			Vector2 launchVector = _aimDirection * LaunchPower;
+
+			// applying the force with the vector to the projectile
+			projectileInstance.ApplyForce(launchVector);
+
+			// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
+			await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+
+			_canShoot = true;
+		}
 	}
 }
