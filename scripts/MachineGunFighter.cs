@@ -55,28 +55,26 @@ public partial class MachineGunFighter : Turret
 	{
 		/*
 		if (ProjectileScene == null) return;
-	
+
 		Vector2 mousePos = GetGlobalMousePosition();
-		
+
 		//Set bullet spawn point to global position
 		var bulletSpawnPoint1 = GetNode<Marker2D>("BulletSpawnPoint1");
 		var bulletSpawnPoint1Position = bulletSpawnPoint1.GlobalPosition;
-		
+
 		//Set bullet spawn point to global position
 		var bulletSpawnPoint2 = GetNode<Marker2D>("BulletSpawnPoint2");
 		var bulletSpawnPoint2Position = bulletSpawnPoint2.GlobalPosition;
-						
+
 		//Instantiate both bullets
 		var bullet1 = ProjectileScene.Instantiate<Bullet>();
 		var bullet2 = ProjectileScene.Instantiate<Bullet>();
-		
+
 		//set aimdirection from spawn point to mouse position
 		aimDirection1 = (mousePos - bulletSpawnPoint1Position).Normalized();
 		aimDirection2 = (mousePos - bulletSpawnPoint2Position).Normalized();
 
-
-		
-		//Position the bullets at the spawn points using GlowalPosition
+		//Position the bullets at the spawn points using GlobalPosition
 		bullet1.GlobalPosition = bulletSpawnPoint1Position;
 		bullet2.GlobalPosition = bulletSpawnPoint2Position;
 
@@ -91,17 +89,17 @@ public partial class MachineGunFighter : Turret
 			AddChild(bullet1);
 			AddChild(bullet2);
 		}
-		
+
 		// Apply force
 		bullet1.ApplyForce(aimDirection1 * LaunchPower);
 		bullet2.ApplyForce(aimDirection2 * LaunchPower);
-	}
-	*/
+		}
+		*/
 
 		if (_canShoot == true)
 		{
 			/******************************** Double shoot action ****************************/
-			// If we want this behavior, then we should comment out the  first _canShoot Variable
+			// If we want this behavior, then we should comment out the first _canShoot Variable
 			/*
 			_shootCount += 1;
 			if (_shootCount > 1)
@@ -110,25 +108,19 @@ public partial class MachineGunFighter : Turret
 				_shootCount = 0;
 			}
 			*/
-			
-			
-			
+
 			_canShoot = false;
+
 			// This instantiate creates an instance of a bullet object that is defined as it's created
 			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
 
 			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
 			projectileInstance.Rotation = GlobalRotation;
 
-			// Adding the projectile to shoot to the parent group of projecetiles
+			// Adding the projectile to shoot to the parent group of projectiles
 			GetTree().Root.AddChild(projectileInstance);
 
-
-
-
-
-			/**************************************** Left/Rigth Shoot Action ****************************************/
-			// if the variable _isLeft == true, then spawn the bullet at the left barrel, if not spawn it at the right barrel
+			/**************************************** Left/Right Shoot Action ****************************************/
 			if (_isLeft == true)
 			{
 				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
@@ -139,14 +131,9 @@ public partial class MachineGunFighter : Turret
 				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
 				_isLeft = true;
 			}
-			//projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
-
-
 
 			// Getting the global mouse position for use in bullet Direction calculation
 			Vector2 mousePosition = GetGlobalMousePosition();
-
-
 
 			// Getting the direction to the global mouse position for bullet direction
 			_aimDirection = GlobalPosition.DirectionTo(mousePosition);
@@ -157,10 +144,11 @@ public partial class MachineGunFighter : Turret
 			// applying the force with the vector to the projectile
 			projectileInstance.ApplyForce(launchVector);
 
-			// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
+			// fire rate delay
 			await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
 
 			_canShoot = true;
 		}
 	}
+
 }
