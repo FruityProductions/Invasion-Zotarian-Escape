@@ -1,6 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://elcbugk1148a"]
+[gd_scene load_steps=4 format=3 uid="uid://elcbugk1148a"]
 
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="1_5v8xb"]
+[ext_resource type="Script" uid="uid://qbcsavnrd1fd" path="res://scripts/UI/UpgradeMenu.cs" id="1_aeklq"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="1_rtfka"]
 
 [node name="UpgradeMenu" type="Control"]
@@ -10,12 +11,17 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_aeklq")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -49.0
+offset_right = -66.0
+offset_bottom = -49.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -24,10 +30,6 @@ custom_minimum_size = Vector2(400, 500)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/MarginContainer"]
-layout_mode = 2
-color = Color(0.24115604, 0.24115604, 0.24115604, 1)
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/MarginContainer"]
 layout_mode = 2
@@ -52,11 +54,47 @@ theme_override_fonts/font = ExtResource("1_5v8xb")
 theme_override_font_sizes/font_size = 24
 text = "Choose an Upgrade:"
 
-[node name="Upgrade1" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="Title" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_5v8xb")
+text = "Title"
+
+[node name="Description" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_5v8xb")
+text = "Description"
+
+[node name="Upgrade1" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+toggle_mode = true
 
 [node name="Upgrade2" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(300, 80)

@@ -9,13 +9,13 @@ public partial class UpgradeMenu : Control
 	private Button _upgrade2;
 	private Button _upgrade3;
 
-    public override void _Ready()
-    {
-        _upgrade1 = GetNode<Button>("Upgrade1");
-        _upgrade2 = GetNode<Button>("Upgrade2");
-        _upgrade3 = GetNode<Button>("Upgrade3");
+	public override void _Ready()
+	{
+		_upgrade1 = GetNode<Button>("Upgrade1");
+		_upgrade2 = GetNode<Button>("Upgrade2");
+		_upgrade3 = GetNode<Button>("Upgrade3");
 
-    }
+	}
 	/*
 
 	Pseudocode:
