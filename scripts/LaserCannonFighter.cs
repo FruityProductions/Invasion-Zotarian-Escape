@@ -10,9 +10,7 @@ public partial class LaserCannonFighter : Turret
 	[Export] public PackedScene LaserScene;
 	[Export] public AudioStream LaserSound;
 
-	// =========================
-	// Global-tuned variables
-	// =========================
+	// Global variables
 	private float FighterFireRate;
 	private float FighterLaserDuration;
 	private float FighterLaserDamage;
@@ -32,7 +30,7 @@ public partial class LaserCannonFighter : Turret
 
 	public override void _Ready()
 	{
-		// Pull values from Global
+		// Pull values from Global in _Ready()
 		FighterFireRate = Global.Instance.FireRateFighterLaser;
 		FighterLaserDuration = Global.Instance.LaserDurationFighter;
 		FighterLaserDamage = Global.Instance.LaserDamageFighter;
