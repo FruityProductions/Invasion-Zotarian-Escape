@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://elcbugk1148a"]
+[gd_scene load_steps=3 format=3 uid="uid://elcbugk1148a"]
 
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="1_5v8xb"]
+[ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="1_rtfka"]
 
 [node name="UpgradeMenu" type="Control"]
 layout_mode = 3
@@ -28,6 +29,11 @@ size_flags_vertical = 4
 layout_mode = 2
 color = Color(0.24115604, 0.24115604, 0.24115604, 1)
 
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("1_rtfka")
+region_rect = Rect2(0, 0, 100, 100)
+
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 0
@@ -43,6 +49,7 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("1_5v8xb")
+theme_override_font_sizes/font_size = 24
 text = "Choose an Upgrade:"
 
 [node name="Upgrade1" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
