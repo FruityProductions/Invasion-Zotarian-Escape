@@ -14,15 +14,15 @@ public partial class Global : Node
 	/********************************************* Bullet Damages *********************************************************/
 
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
-	[Export] public float BulDmgAutoTower {get; set;} = 10f;
+	[Export] public float BulDmgAutoTower {get; set;} = 10f; //
 	[Export] public float BulDmgAutoFighter {get; set;} = 10f; //
 
 	// Laser damage for laser (called bullet for consistant naming convention)
 	[Export] public float BulDmgLaserFighter {get; set;} = 5f; //
-	[Export] public float BulDmgLaserTower {get; set;} = 5f;
+	[Export] public float BulDmgLaserTower {get; set;} = 5f; //
 
 	// Bullet damage for the machine gun
-	[Export] public float BulDmgMachineTower {get; set;} = 5f;
+	[Export] public float BulDmgMachineTower {get; set;} = 5f; //
 	[Export] public float BulDmgMachineFighter {get; set;} = 5f; //
 
 

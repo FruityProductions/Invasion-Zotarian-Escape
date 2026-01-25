@@ -10,7 +10,7 @@ public partial class AutoCannonTowerShip : Turret
 	[Export]
 	public float FireRate { get; private set; } = Global.Instance.FireRateAutoTower;
 	
-	public PackedScene ProjectileScene { get; set; } = GD.Load<PackedScene>("res://scenes/AutoCannonBullet.tscn");
+	public PackedScene ProjectileScene { get; set; } = GD.Load<PackedScene>("res://scenes/Weapons/Tower/AutoCannonBulletTower.tscn");
 	
 	private Timer FireTimer;
 	private Node _projectilesParent;

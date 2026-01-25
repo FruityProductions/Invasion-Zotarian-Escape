@@ -37,8 +37,6 @@ public partial class LaserBeam : Area2D
 			{
 			//Call TakeDamage from Enemy script
 			//Enemy script calls Die()
-				var parent = GetParent();
-				GD.Print("The parent of laser beam is: " + parent.GetType());
 				enemy.TakeDamage(_attackDamage);
 			}
 		}

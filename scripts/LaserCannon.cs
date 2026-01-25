@@ -16,7 +16,7 @@ public partial class LaserCannon : Turret
 	
 	private AudioStreamPlayer2D _laserSoundPlayer;
 	
-	private LaserBeam _activeLaser;
+	private LaserBeamTower _activeLaser;
 
 	private Timer _fireTimer;
 	
@@ -165,7 +165,7 @@ public partial class LaserCannon : Turret
 	_aimDirection = (target.GlobalPosition - muzzlePos).Normalized();
 	float angle = _aimDirection.Angle();
 
-	var laser = LaserScene.Instantiate<LaserBeam>();
+	var laser = LaserScene.Instantiate<LaserBeamTower>();
 	_activeLaser = laser;
 
 	laser.TopLevel = true;

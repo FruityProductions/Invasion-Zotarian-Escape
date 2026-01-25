@@ -1,7 +1,7 @@
 [gd_scene load_steps=14 format=3 uid="uid://cx6m40k3vpu8v"]
 
 [ext_resource type="Script" uid="uid://c17r3uxx7lmo8" path="res://scripts/LaserCannon.cs" id="1_teb7g"]
-[ext_resource type="PackedScene" uid="uid://d22b7spkf47cs" path="res://scenes/LaserBeam.tscn" id="2_bb1fk"]
+[ext_resource type="PackedScene" uid="uid://448ri8x4le6a" path="res://scenes/Weapons/Tower/LaserBeamTower.tscn" id="2_7a0u3"]
 [ext_resource type="AudioStream" uid="uid://cs5nne0o26hl3" path="res://assets/SoundEffects/laserSound.wav" id="3_x0ymw"]
 [ext_resource type="Texture2D" uid="uid://qbr7rukxpk1i" path="res://assets/Weapons/laser_firing_spritesheet.png" id="4_j1svy"]
 
@@ -77,7 +77,7 @@ animations = [{
 [node name="LaserCannon" type="Node2D" groups=["LasersParent"]]
 scale = Vector2(0.2, 0.2)
 script = ExtResource("1_teb7g")
-LaserScene = ExtResource("2_bb1fk")
+LaserScene = ExtResource("2_7a0u3")
 FireRate = 0.5
 _laserSound = ExtResource("3_x0ymw")
 
