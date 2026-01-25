@@ -53,8 +53,7 @@ public partial class LaserCannon : Turret
 		//Get audioStreamPlayer2D as LaserSoundPlayer from scene
 		_laserSoundPlayer = GetNode<AudioStreamPlayer2D>("LaserSoundPlayer");
 		//assign audio sound to player
-		_laserSoundPlayer.Stream = _laserSound;
-		
+		_laserSoundPlayer.Stream = _laserSound;		
 		}
 	
 	/******************************* Process *******************************************************************************************/
@@ -151,6 +150,11 @@ public partial class LaserCannon : Turret
 {
 	var laserFire = GetNode<AnimatedSprite2D>("LaserSprite");
 	laserFire.Play("fire");
+	if (_laserSoundPlayer != null)
+	{
+		_laserSoundPlayer.Stop(); // ensures retrigger even if rapidly firing
+		_laserSoundPlayer.Play();
+	}
 	// delete previous
 	if (_activeLaser != null && IsInstanceValid(_activeLaser))
 		_activeLaser.QueueFree();

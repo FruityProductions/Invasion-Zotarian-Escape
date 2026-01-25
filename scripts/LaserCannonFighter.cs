@@ -3,23 +3,51 @@ using System;
 
 public partial class LaserCannonFighter : Turret
 {
-	[Export] public PackedScene LaserScene;
-	[Export] public float FireRate { get; set; } 
-	[Export] public float LaserDuration { get; set; } 
-	[Export] public int LaserDamage { get; set; } = 50;
-	[Export] public AudioStream _laserSound;
+	/* The fire rate working with laser duration was very hard to figure out. 
+	This can probably be simplified. Probably need to look through this code and 
+	take out unused variables and blocks. */
 
+	[Export] public PackedScene LaserScene;
+	[Export] public AudioStream LaserSound;
+
+	// =========================
+	// Global-tuned variables
+	// =========================
+	private float FighterFireRate;
+	private float FighterLaserDuration;
+	private float FighterLaserDamage;
+	private float FighterLaserPitch;
+
+	// =========================
+	// Runtime objects
+	// =========================
 	private AudioStreamPlayer2D _laserSoundPlayer;
 	private LaserBeam _activeLaser;
+
 	private Timer _fireTimer;
 	private Timer _laserDurationTimer;
+
 	private Vector2 _aimDirection;
+	private bool _canShoot = true;
 
 	public override void _Ready()
 	{
+		// Pull values from Global
+		FighterFireRate = Global.Instance.FireRateFighterLaser;
+		FighterLaserDuration = Global.Instance.LaserDurationFighter;
+		FighterLaserDamage = Global.Instance.LaserDamageFighter;
+		FighterLaserPitch = Global.Instance.FighterLaserPitch;
+
+		_laserSoundPlayer = GetNodeOrNull<AudioStreamPlayer2D>("LaserSoundPlayer");
+		if (_laserSoundPlayer != null && LaserSound != null)
+		{
+			_laserSoundPlayer.Stream = LaserSound;
+			_laserSoundPlayer.PitchScale = FighterLaserPitch;
+		}
+
 		_fireTimer = new Timer
 		{
-			WaitTime = FireRate,
+			WaitTime = FighterFireRate,
 			OneShot = false,
 			Autostart = false
 		};
@@ -28,28 +56,78 @@ public partial class LaserCannonFighter : Turret
 
 		_laserDurationTimer = new Timer
 		{
+			WaitTime = FighterLaserDuration,
 			OneShot = true,
 			Autostart = false
 		};
 		AddChild(_laserDurationTimer);
 		_laserDurationTimer.Timeout += OnLaserDurationTimeout;
 
-		var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
-		laserBlink?.Play("idle");
-
-		_laserSoundPlayer = GetNodeOrNull<AudioStreamPlayer2D>("LaserSoundPlayer");
-		if (_laserSoundPlayer != null)
-			_laserSoundPlayer.Stream = _laserSound;
+		GetNodeOrNull<AnimatedSprite2D>("LaserSprite")?.Play("idle");
 	}
 
-	public void StartFiring()
+	public override void Shoot()
 	{
-		if (_fireTimer != null && _fireTimer.IsStopped())
-			_fireTimer.Start();
+		if (!_canShoot) return;
+		if (LaserScene == null) return;
+
+		_canShoot = false;
+
+		var muzzle = GetNodeOrNull<Node2D>("Muzzle");
+		if (muzzle == null)
+		{
+			_canShoot = true;
+			return;
+		}
+
+		Vector2 mousePos = GetGlobalMousePosition();
+		Vector2 muzzlePos = muzzle.GlobalPosition;
+		_aimDirection = (mousePos - muzzlePos).Normalized();
+		float angle = _aimDirection.Angle();
+
+		if (_activeLaser != null && IsInstanceValid(_activeLaser))
+			_activeLaser.QueueFree();
+
+		_activeLaser = LaserScene.Instantiate<LaserBeam>();
+		GetTree().Root.AddChild(_activeLaser);
+
+		_activeLaser.GlobalPosition = muzzlePos;
+		_activeLaser.GlobalRotation = angle;
+		_activeLaser.Scale = new Vector2(0.2f, 0.2f);
+
+		GetNodeOrNull<AnimatedSprite2D>("LaserSprite")?.Play("fire");
+
+		if (_laserSoundPlayer != null)
+		{
+			_laserSoundPlayer.Stop();
+			_laserSoundPlayer.Play();
+		}
+
+		_laserDurationTimer.Stop();
+		_laserDurationTimer.Start(FighterLaserDuration);
+
+		_fireTimer.WaitTime = FighterFireRate;
+		_fireTimer.Start();
+	}
+
+	private void OnFireTimerTimeout()
+	{
+		_canShoot = true;
+	}
+
+	private void OnLaserDurationTimeout()
+	{
+		if (_activeLaser != null && IsInstanceValid(_activeLaser))
+			_activeLaser.QueueFree();
+
+		_activeLaser = null;
+		GetNodeOrNull<AnimatedSprite2D>("LaserSprite")?.Play("idle");
 	}
 
 	public void StopFiring()
 	{
+		_canShoot = true;
+
 		if (_fireTimer != null && !_fireTimer.IsStopped())
 			_fireTimer.Stop();
 
@@ -60,51 +138,6 @@ public partial class LaserCannonFighter : Turret
 			_activeLaser.QueueFree();
 
 		_activeLaser = null;
+		GetNodeOrNull<AnimatedSprite2D>("LaserSprite")?.Play("idle");
 	}
-
-	private void OnFireTimerTimeout() => Shoot();
-	private void OnLaserDurationTimeout()
-{
-	if (_activeLaser != null && IsInstanceValid(_activeLaser))
-		_activeLaser.QueueFree();
-	
-	_activeLaser = null;
-	
-	var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
-	laserBlink?.Play("idle");
-}
-
-	public override void Shoot()
-{
-	if (LaserScene == null) return;
-	
-	// Only shoot if there's no active laser
-	if (_activeLaser != null && IsInstanceValid(_activeLaser))
-		return;  // Changed: return early instead of deleting
-	
-	_activeLaser = null;
-	
-	//Aim using mouse direction
-	Vector2 mousePos = GetGlobalMousePosition();
-	
-	var muzzle = GetNode<Node2D>("Muzzle");
-	Vector2 muzzlePos = muzzle.GlobalPosition;
-	_aimDirection = (mousePos - muzzlePos).Normalized();
-	float angle = _aimDirection.Angle();
-	var laser = LaserScene.Instantiate<LaserBeam>();
-	_activeLaser = laser;
-	// Make it ignore fighter/turret transforms
-	//laser.TopLevel = true;
-	GetTree().CurrentScene.AddChild(laser);
-	laser.GlobalPosition = muzzlePos;
-	laser.GlobalRotation = angle;
-	laser.Scale = new Vector2(0.2f, 0.2f);
-	// Sprite blink + sound
-	var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
-	laserBlink?.Play("fire");
-	_laserSoundPlayer?.Play();
-	// Duration timer controls flash lifetime
-	_laserDurationTimer.Stop();
-	_laserDurationTimer.Start(LaserDuration);
-}
 }
