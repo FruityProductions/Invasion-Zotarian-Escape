@@ -5,15 +5,13 @@ public partial class LaserCannon : Turret
 {
 	[Export] public PackedScene LaserScene;
 	
-	[Export] public float FireRate { get; set; } 
+	[Export] public float FireRate { get; set; } = Global.Instance.FireRateLaserTower;
 	
 	[Export]
 	public float LaserDuration { get; set; } = .1f;
 	
 	[Export]
-	public int LaserDamage { get; set; } = 50;
-
-	
+	public float LaserDamage { get; set; } = Global.Instance.BulDmgLaserTower;	
 	[Export]
 	public AudioStream _laserSound;
 

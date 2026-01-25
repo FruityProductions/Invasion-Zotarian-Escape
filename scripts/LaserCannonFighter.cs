@@ -31,10 +31,10 @@ public partial class LaserCannonFighter : Turret
 	public override void _Ready()
 	{
 		// Pull values from Global in _Ready()
-		FighterFireRate = Global.Instance.FireRateFighterLaser;
+		FighterFireRate = Global.Instance.FireRateLaserFighter;
 		FighterLaserDuration = Global.Instance.LaserDurationFighter;
-		FighterLaserDamage = Global.Instance.LaserDamageFighter;
-		FighterLaserPitch = Global.Instance.FighterLaserPitch;
+		FighterLaserDamage = Global.Instance.BulDmgLaserFighter;
+		FighterLaserPitch = Global.Instance.LaserPitchFighter;
 
 		_laserSoundPlayer = GetNodeOrNull<AudioStreamPlayer2D>("LaserSoundPlayer");
 		if (_laserSoundPlayer != null && LaserSound != null)

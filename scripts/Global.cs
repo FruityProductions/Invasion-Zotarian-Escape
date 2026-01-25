@@ -14,24 +14,30 @@ public partial class Global : Node
 	/********************************************* Bullet Damages *********************************************************/
 
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
-	[Export] public float BulDmgAuto {get; set;} = 10f;
+	[Export] public float BulDmgAutoTower {get; set;} = 10f;
+	[Export] public float BulDmgAutoFighter {get; set;} = 10f;
 
 	// Laser damage for laser (called bullet for consistant naming convention)
-	[Export] public float BulDmgLaserBeam {get; set;} = 5f;
+	[Export] public float BulDmgLaserFighter {get; set;} = 5f;
+	[Export] public float BulDmgLaserTower {get; set;} = 5f;
 
-	[Export] public float LaserDamageFighter {get; set;} = 5f;
 	// Bullet damage for the machine gun
-	[Export] public float BulDmgMachineGun {get; set;} = 5f;
+	[Export] public float BulDmgMachineTower {get; set;} = 5f;
+	[Export] public float BulDmgMachineFighter {get; set;} = 5f;
+
 
 
 	/**************************************************** Fire Rates *****************************************************/
-	[Export] public float FireRateAuto {get; set;}
+	[Export] public float FireRateAutoTower {get; set;}
+	[Export] public float FireRateAutoFighter {get; set;}
+	[Export] public float FireRateLaserTower {get; set;}
+	[Export] public float FireRateLaserFighter {get; set;} = 0.5f;
+	[Export] public float FireRateMachineTower {get; set;}
+	[Export] public float FireRateMachineFighter {get; set;}
 
-	[Export] public float FireRateLaser {get; set;}
-	
-	[Export] public float FireRateFighterLaser {get; set;} = 0.5f;
-
-	[Export] public float FireRateMachine {get; set;}
+	// ************************************Laser Variables **************************************************************/
+	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
+	[Export] public float LaserPitchFighter {get; set;} = 2.0f;
 
 
 	/******************************************* Enemy Health ************************************************************/
@@ -42,12 +48,16 @@ public partial class Global : Node
 	public float SmallAsteroidHealth {get; set;} = 5f;
 
 
+
+
+
+
+
+
+
 	/***************************** Constructor allowing for use throughout game ****************************************/
 	public override void _Ready()
 	{
 		Instance = this;
 	}
-	// ************************************Laser Variables **************************************************************/
-	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
-	[Export] public float FighterLaserPitch {get; set;} = 2.0f;
 }
