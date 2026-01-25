@@ -92,7 +92,7 @@ offset_right = 300.0
 offset_bottom = 80.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
@@ -102,13 +102,13 @@ layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 5
 
-[node name="Title" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Upgrade1/MarginContainer/VBoxContainer"]
+[node name="Title1" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Upgrade1/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_5v8xb")
 text = "Title"
 
-[node name="Description" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Upgrade1/MarginContainer/VBoxContainer"]
+[node name="Description1" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Upgrade1/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_5v8xb")
@@ -124,7 +124,7 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="Upgrade1" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2"]
+[node name="Upgrade2" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
@@ -132,30 +132,30 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
 toggle_mode = true
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade1"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade2"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 80.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade1/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade2/MarginContainer"]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 5
 
-[node name="Title" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade1/MarginContainer/VBoxContainer"]
+[node name="Title2" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade2/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_5v8xb")
 text = "Title"
 
-[node name="Description" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade1/MarginContainer/VBoxContainer"]
+[node name="Description2" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/Upgrade2/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_5v8xb")
@@ -171,7 +171,7 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
-[node name="Upgrade1" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3"]
+[node name="Upgrade3" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
@@ -179,30 +179,30 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
 toggle_mode = true
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade1"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade3"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 80.0
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_constants/margin_left = 10
+theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade1/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade3/MarginContainer"]
 layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 5
 
-[node name="Title" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade1/MarginContainer/VBoxContainer"]
+[node name="Title3" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade3/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_5v8xb")
 text = "Title"
 
-[node name="Description" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade1/MarginContainer/VBoxContainer"]
+[node name="Description3" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer3/Upgrade3/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_5v8xb")
