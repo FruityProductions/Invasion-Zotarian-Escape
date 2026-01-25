@@ -78,7 +78,8 @@ animations = [{
 scale = Vector2(0.05, 0.05)
 script = ExtResource("1_xv0fn")
 LaserScene = ExtResource("2_sshrq")
-FireRate = 0.1
+FireRate = 5.0
+LaserDuration = 0.15
 
 [node name="LaserSprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, 3)

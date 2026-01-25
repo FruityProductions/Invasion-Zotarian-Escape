@@ -1,26 +1,18 @@
-
-
 using Godot;
 using System;
 
 public partial class LaserCannonFighter : Turret
 {
 	[Export] public PackedScene LaserScene;
-
-	[Export] public float FireRate { get; set; } = 3f;
-
-	[Export] public float LaserDuration { get; set; } = 0.15f;
-
+	[Export] public float FireRate { get; set; } 
+	[Export] public float LaserDuration { get; set; } 
 	[Export] public int LaserDamage { get; set; } = 50;
-
 	[Export] public AudioStream _laserSound;
 
 	private AudioStreamPlayer2D _laserSoundPlayer;
 	private LaserBeam _activeLaser;
-
 	private Timer _fireTimer;
 	private Timer _laserDurationTimer;
-
 	private Vector2 _aimDirection;
 
 	public override void _Ready()
@@ -71,81 +63,48 @@ public partial class LaserCannonFighter : Turret
 	}
 
 	private void OnFireTimerTimeout() => Shoot();
-
-	private Node2D FindClosestEnemy()
-	{
-		Node2D closest = null;
-		float minDist = float.MaxValue;
-
-		foreach (Node node in GetTree().GetNodesInGroup("Spiders"))
-		{
-			if (node is Node2D enemy)
-			{
-				float dist = enemy.GlobalPosition.DistanceTo(GlobalPosition);
-				if (dist < minDist)
-				{
-					minDist = dist;
-					closest = enemy;
-				}
-			}
-		}
-		return closest;
-	}
+	private void OnLaserDurationTimeout()
+{
+	if (_activeLaser != null && IsInstanceValid(_activeLaser))
+		_activeLaser.QueueFree();
+	
+	_activeLaser = null;
+	
+	var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
+	laserBlink?.Play("idle");
+}
 
 	public override void Shoot()
-	{
-		if (LaserScene == null)
-			return;
-
-		// delete previous (flash behavior)
-		if (_activeLaser != null && IsInstanceValid(_activeLaser))
-			_activeLaser.QueueFree();
-		_activeLaser = null;
-
-		var target = FindClosestEnemy();
-		if (target == null)
-		{
-			StopFiring();
-			return;
-		}
-
-		var muzzle = GetNode<Marker2D>("Muzzle");
-		Vector2 muzzlePos = muzzle.GlobalPosition;
-
-		_aimDirection = (target.GlobalPosition - muzzlePos).Normalized();
-		float angle = _aimDirection.Angle();
-
-		var laser = LaserScene.Instantiate<LaserBeam>();
-		_activeLaser = laser;
-
-		// make it ignore fighter/turret transforms like your towership
-		laser.TopLevel = true;
-		GetTree().CurrentScene.AddChild(laser);
-
-		laser.GlobalPosition = muzzlePos;
-		laser.GlobalRotation = angle;
-
-		// adjust to matmh your fighter laser visuals
-		// (use the same as towership if you want identical thickness)
-		laser.Scale = new Vector2(0.2f, 0.2f);
-
-		// sprite blink + sound
-		var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
-		laserBlink?.Play("fire");
-		_laserSoundPlayer?.Play();
-
-		// duration timer controls flash lifetime
-		_laserDurationTimer.Stop();
-		_laserDurationTimer.Start(LaserDuration);
-	}
-
-	private void OnLaserDurationTimeout()
-	{
-		if (_activeLaser != null && IsInstanceValid(_activeLaser))
-			_activeLaser.QueueFree();
-		_activeLaser = null;
-
-		var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
-		laserBlink?.Play("idle");
-	}
+{
+	if (LaserScene == null) return;
+	
+	// Only shoot if there's no active laser
+	if (_activeLaser != null && IsInstanceValid(_activeLaser))
+		return;  // Changed: return early instead of deleting
+	
+	_activeLaser = null;
+	
+	//Aim using mouse direction
+	Vector2 mousePos = GetGlobalMousePosition();
+	
+	var muzzle = GetNode<Node2D>("Muzzle");
+	Vector2 muzzlePos = muzzle.GlobalPosition;
+	_aimDirection = (mousePos - muzzlePos).Normalized();
+	float angle = _aimDirection.Angle();
+	var laser = LaserScene.Instantiate<LaserBeam>();
+	_activeLaser = laser;
+	// Make it ignore fighter/turret transforms
+	//laser.TopLevel = true;
+	GetTree().CurrentScene.AddChild(laser);
+	laser.GlobalPosition = muzzlePos;
+	laser.GlobalRotation = angle;
+	laser.Scale = new Vector2(0.2f, 0.2f);
+	// Sprite blink + sound
+	var laserBlink = GetNodeOrNull<AnimatedSprite2D>("LaserSprite");
+	laserBlink?.Play("fire");
+	_laserSoundPlayer?.Play();
+	// Duration timer controls flash lifetime
+	_laserDurationTimer.Stop();
+	_laserDurationTimer.Start(LaserDuration);
+}
 }
