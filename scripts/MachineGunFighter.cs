@@ -5,7 +5,7 @@ public partial class MachineGunFighter : Turret
 {
 	[Export] public PackedScene ProjectileScene;
 	[Export] public float LaunchPower { get; set; } = 5000f;
-	[Export] public float FireRate { get; set; } = 0.2f;
+	[Export] public float FireRate { get; set; } = Global.Instance.FireRateMachineFighter;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 
 	private Node _projectilesParent;

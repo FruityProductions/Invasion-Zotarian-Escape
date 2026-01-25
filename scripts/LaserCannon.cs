@@ -11,8 +11,6 @@ public partial class LaserCannon : Turret
 	public float LaserDuration { get; set; } = .1f;
 	
 	[Export]
-	public float LaserDamage { get; set; } = Global.Instance.BulDmgLaserTower;	
-	[Export]
 	public AudioStream _laserSound;
 
 	

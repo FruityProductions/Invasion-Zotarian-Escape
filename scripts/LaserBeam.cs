@@ -4,7 +4,7 @@ using System;
 public partial class LaserBeam : Area2D
 {
 	[Export]
-	public float _attackDamage {get; protected set;} = Global.Instance.BulDmgLaserBeam; // setting the damage equal to the global sheet var
+	public float _attackDamage {get; protected set;} = Global.Instance.BulDmgLaserFighter; // setting the damage equal to the global sheet var
 	//Only spawn one laser
 	private bool _hasHit = false;
 	public override void _Ready()
@@ -37,6 +37,8 @@ public partial class LaserBeam : Area2D
 			{
 			//Call TakeDamage from Enemy script
 			//Enemy script calls Die()
+				var parent = GetParent();
+				GD.Print("The parent of laser beam is: " + parent.GetType());
 				enemy.TakeDamage(_attackDamage);
 			}
 		}

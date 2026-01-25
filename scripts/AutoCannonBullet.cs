@@ -3,7 +3,7 @@ using System;
 
 public partial class AutoCannonBullet : Bullet
 {
-	public override float _attackDamage {get; protected set;} = Global.Instance.BulDmgAuto;
+	public override float _attackDamage {get; protected set;} = Global.Instance.BulDmgAutoFighter;
 	//public Attack attack;
 
 	public override void _Ready()

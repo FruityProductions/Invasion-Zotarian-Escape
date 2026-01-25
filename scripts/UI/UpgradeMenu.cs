@@ -8,7 +8,7 @@ public partial class UpgradeMenu : Control
 	private Button _upgrade1;
 	private Button _upgrade2;
 	private Button _upgrade3;
-
+	[Export] private float AllMachineUpgradeNum = 5f;
 	public override void _Ready()
 	{
 		_upgrade1 = GetNode<Button>("Upgrade1");
@@ -28,9 +28,10 @@ public partial class UpgradeMenu : Control
 	list of upgrade methods and text to go with
 
 	*/
-	public void BulDmgUpgradeMachineGun(Button button)
+	public void BulDmgUpgradeMachineGuns(Button button)
 	{
 		
-		Global.Instance.BulDmgMachineGun += 5;
+		Global.Instance.BulDmgMachineFighter += AllMachineUpgradeNum;
+		Global.Instance.BulDmgMachineTower += AllMachineUpgradeNum;
 	}
 }

@@ -16,7 +16,7 @@ public partial class AutoCannon : Turret
 
 	// String name shoot action to be called from project settings.
 	[Export]
-	public float FireRate { get; private set; } = 0.2f;
+	public float FireRate { get; private set; } = Global.Instance.FireRateAutoFighter;
 
 	/**************************************************Private Variable Declaration*************************/
 

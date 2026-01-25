@@ -11,10 +11,10 @@ public partial class LaserCannonFighter : Turret
 	[Export] public AudioStream LaserSound;
 
 	// Global variables
-	private float FighterFireRate;
-	private float FighterLaserDuration;
-	private float FighterLaserDamage;
-	private float FighterLaserPitch;
+	private float FighterFireRate = Global.Instance.FireRateLaserFighter;
+	private float FighterLaserDuration = Global.Instance.LaserDurationFighter;
+	private float FighterLaserDamage = Global.Instance.BulDmgLaserFighter;
+	private float FighterLaserPitch = Global.Instance.LaserPitchFighter;
 
 	// =========================
 	// Runtime objects
@@ -31,10 +31,12 @@ public partial class LaserCannonFighter : Turret
 	public override void _Ready()
 	{
 		// Pull values from Global in _Ready()
+		/*
 		FighterFireRate = Global.Instance.FireRateLaserFighter;
 		FighterLaserDuration = Global.Instance.LaserDurationFighter;
 		FighterLaserDamage = Global.Instance.BulDmgLaserFighter;
 		FighterLaserPitch = Global.Instance.LaserPitchFighter;
+		*/
 
 		_laserSoundPlayer = GetNodeOrNull<AudioStreamPlayer2D>("LaserSoundPlayer");
 		if (_laserSoundPlayer != null && LaserSound != null)
