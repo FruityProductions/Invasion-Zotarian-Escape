@@ -31,8 +31,8 @@ public partial class Global : Node
 	/**************************************************** Fire Rates *****************************************************/
 	[Export] public float FireRateAutoTower {get; set;} = 0.25f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
-	[Export] public float FireRateLaserTower {get; set;} = 1f; //
-	[Export] public float FireRateLaserFighter {get; set;} = 0.5f; //
+	[Export] public float FireRateLaserTower {get; set;} = 5f; //
+	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //
 	[Export] public float FireRateMachineFighter {get; set;} = 0.2f; //
 

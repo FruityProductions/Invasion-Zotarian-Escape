@@ -4,16 +4,16 @@ using System;
 public partial class LaserCannon : Turret
 {
 	[Export] public PackedScene LaserScene;
-	
-	[Export] public float FireRate { get; set; } = Global.Instance.FireRateLaserTower;
-	
+		
 	[Export]
 	public float LaserDuration { get; set; } = .1f;
 	
 	[Export]
 	public AudioStream _laserSound;
-
 	
+//Do not export fire rate because it will be set in global.cs
+	public float FireRate { get; set; } = 0f;
+
 	private AudioStreamPlayer2D _laserSoundPlayer;
 	
 	private LaserBeamTower _activeLaser;
@@ -29,7 +29,7 @@ public partial class LaserCannon : Turret
 		// Setup firing timer
 		_fireTimer = new Timer
 		{
-			WaitTime = FireRate,
+			WaitTime = Global.Instance.FireRateLaserTower,
 			OneShot = false,
 			Autostart = false
 		};

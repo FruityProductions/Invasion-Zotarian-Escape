@@ -10,10 +10,13 @@ public partial class LaserCannonFighter : Turret
 	[Export] public PackedScene LaserScene;
 	[Export] public AudioStream LaserSound;
 
+	/*I think the global variables should go inside of the shoot method. This way 
+	a check can be made for upgrades every shot. This would possibly make 
+	upgrades work automatically*/
 	// Global variables
 	private float FighterFireRate = Global.Instance.FireRateLaserFighter;
 	private float FighterLaserDuration = Global.Instance.LaserDurationFighter;
-	private float FighterLaserDamage = Global.Instance.BulDmgLaserFighter;
+	//private float FighterLaserDamage = Global.Instance.BulDmgLaserFighter;//Laser Damage goes in the laserBeam class. This won't work here
 	private float FighterLaserPitch = Global.Instance.LaserPitchFighter;
 
 	// =========================
@@ -25,8 +28,8 @@ public partial class LaserCannonFighter : Turret
 	private Timer _fireTimer;
 	private Timer _laserDurationTimer;
 
-	private Vector2 _aimDirection;
 	private bool _canShoot = true;
+	private Vector2 _aimDirection;
 
 	public override void _Ready()
 	{
@@ -48,7 +51,7 @@ public partial class LaserCannonFighter : Turret
 		_fireTimer = new Timer
 		{
 			WaitTime = FighterFireRate,
-			OneShot = false,
+			OneShot = true,
 			Autostart = false
 		};
 		AddChild(_fireTimer);

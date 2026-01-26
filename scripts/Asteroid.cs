@@ -8,7 +8,7 @@ public partial class Asteroid : Enemy
 	[Export] public AudioStream ExplosionSound;
 	[Export] public PackedScene ExplosionParticles;
 	[Export] public PackedScene SmallerAsteroidScene { get; set; }
-	[Export] public int Damage { get; set; } = 5;
+	[Export] public int Damage { get; set; } = 1;
 
 	public override float _health {get; protected set;} = Global.Instance.AsteroidHealth;
 
