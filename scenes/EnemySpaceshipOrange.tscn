@@ -21,7 +21,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_7hmfj"]
 radius = 18.027756
 
-[node name="EDIT_OrangeSpaceship" type="Area2D" groups=["Enemies"]]
+[node name="EnemySpaceshipOrange" type="Area2D" groups=["Enemies"]]
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_iqfvv")

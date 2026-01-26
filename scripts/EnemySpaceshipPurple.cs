@@ -5,17 +5,19 @@ public partial class EnemySpaceshipPurple : Enemy
 {
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
-	[Export] public float speed = 150f;	
-	[Signal] public delegate void SpiderDeathPointEventHandler();
-
-	public override float _health {get; protected set;}= Global.Instance.SpiderHealth;
+	[Signal] public delegate void EnemyDeathPointEventHandler();
+	
+	public float speed = Global.Instance.SpaceshipEnemySpeed;	
+	public override float _health {get; protected set;}
 	private Node2D player;
 	private bool _isDead = false;
 
 	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Scrap.tscn");
+	/* Ready() is called every level. I think putting the fireRate in Ready will apply upgrades 
+	obtained in between levels*/
 	public override void _Ready()
 	{
-		//_health = Global.Instance.SpiderHealth; Double assigned. Does not need to be assigned here
+		_health = Global.Instance.SpaceshipEnemyHealth; //Double assigned. Does not need to be assigned here
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
 	}
@@ -77,20 +79,18 @@ public partial class EnemySpaceshipPurple : Enemy
 		//set explosion to current location
 		explosion.GlobalPosition = GlobalPosition;
 		//Add explosion to scene tree
-		GetTree().Root.AddChild(explosion);
+		GetTree().CurrentScene.AddChild(explosion);
 	}
 	
 	private void PlayExplosionSound()
 	{
 		//Create AudioStreamPlayer to play sound
 		AudioStreamPlayer2D soundPlayer = new AudioStreamPlayer2D();
-		//May also add AudioListener with AudioListener2d.make_current to play sound positionally 
-		//ExplosionSound is in the inspector
 		//Stream is the AudioStream object to be played
 		soundPlayer.Stream = ExplosionSound;
 		
 		// Add to root so it continues playing after spider is deleted
-		GetTree().Root.AddChild(soundPlayer);
+		GetTree().CurrentScene.AddChild(soundPlayer);
 		
 		// Play the sound
 		soundPlayer.Play();
