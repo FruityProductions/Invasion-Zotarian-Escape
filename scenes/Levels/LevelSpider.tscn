@@ -45,6 +45,14 @@ one_shot = true
 [node name="DifficultyTimer" type="Timer" parent="."]
 wait_time = 1.412
 
+[node name="Button" type="Button" parent="."]
+offset_left = 600.0
+offset_top = 621.0
+offset_right = 693.0
+offset_bottom = 660.0
+theme_override_colors/icon_disabled_color = Color(0.4390491, 0.43904912, 0.43904912, 0.4)
+text = "Continue"
+
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]
 [connection signal="timeout" from="DifficultyTimer" to="." method="OnDifficultyTimerTimeout"]

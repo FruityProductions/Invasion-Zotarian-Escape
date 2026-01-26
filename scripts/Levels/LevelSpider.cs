@@ -9,8 +9,11 @@ public partial class LevelSpider : Node
 	[Export]
 	public PackedScene SpiderScenePurple { get; set; }
 	
+	//Keep track of the current wave
 	private int _currentWave;
-	private float _waveSpawnDuration = 15f; // Increased for more reasonable waves
+	
+	//_waveSpawnDuration sets how long each wave will last
+	private float _waveSpawnDuration = 45f;
 
 	public override void _Ready()
 	{
@@ -18,43 +21,41 @@ public partial class LevelSpider : Node
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout += OnWaveTimerTimeout;
 		
+		//Delays the start of wave 1
 		var startTimer = GetNode<Timer>("StartTimer");
 		startTimer.Timeout += OnStartTimerTimeout;
 		
+		//Sets time between spiders spawning. Every timeout spawns 1 spider
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
 		spiderTimer.Timeout += OnSpiderTimerTimeout;
 		
+		//DifficultyTimer every timeout reduces spiderTimer wait time so spawns get faster throughout the wave
 		var difficultyTimer = GetNode<Timer>("DifficultyTimer");
 		difficultyTimer.Timeout += OnDifficultyTimerTimeout;
-		// DON'T start it here - will start in StartWave()
 		
-		// Setup persistent objects from main scene
+		// Stop menu music and play fight song. 
 		var menuMusic = GetNode<AudioStreamPlayer2D>("/root/main/MenuMusic");
 		menuMusic.Stop();
 		
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 		fightMusic.Play();
 		
-		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-		
+		//get towership node and display on screen 
 		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 		tower.Show();
-		GetTree().CreateTimer(0.1).Timeout += () =>
-		{
-			if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
-			{
-				tower.Weapon.Call("StartFiring");
-			}
-		};
+		
+		//Set current health and max health
 		tower.currentHealth = 500;
 		tower.MaxHealth = 500;
 		
 		_currentWave = 0;
 		
+		//set fighter to start position
 		var fighter = GetNode<Fighter>("/root/main/Fighter");
 		var startPosition = GetNode<Marker2D>("StartPosition");
 		fighter.Start(startPosition.Position);
 		
+		//start the start timer 
 		startTimer.Start();
 		
 		var hud = GetNode<BasicUi>("/root/main/BasicUI");
@@ -62,7 +63,7 @@ public partial class LevelSpider : Node
 		hud.ShowMessage("Get Ready!");
 	}
 
-	//**/*******************************************OnSpiderDeath****************************************************************/
+	////**/*******************************************OnSpiderDeath****************************************************************/
 	private void OnSpiderDeath()
 	{
 	}
@@ -70,28 +71,24 @@ public partial class LevelSpider : Node
 	//**/*******************************************OnStartTimerTimeout****************************************************************/
 	private void OnStartTimerTimeout()
 	{
-		//Start first wave
+		//Start timer finished. Begin first wave
 		StartWave(1);
 	}
 	
 	//**/*******************************************Start Wave****************************************************************/
+
+	
 	private void StartWave(int waveNumber)
 	{
 		//set current wave to first or next number
 		_currentWave = waveNumber;
-
-		// Show wave message
-		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage($"Wave {waveNumber}!");
-		GD.Print($"Starting Wave {waveNumber}");
 		
-		// Make each wave progressively harder
-		float startingSpeed = 2.5f - (waveNumber - 1) * 0.4f; // Wave 1: 2.5s, Wave 2: 2.1s, Wave 3: 1.7s
-		if (startingSpeed < 0.8f)
-		{
-			startingSpeed = 0.8f;
-		}
+		//decrease spider timer per wave
+		float baseSpawnTime = 2.5f;
+		float decreasePerWave = 0.4f; 
+		float startingSpeed = baseSpawnTime - (waveNumber - 1) * decreasePerWave;
 		
-		// Reset spawn timer to starting speed for this wave
+		// Reset spawn timer to starting speed for this wave. Spider timer is time between spawns. This should increase every wave
 		GetNode<Timer>("SpiderTimer").WaitTime = startingSpeed;
 		GetNode<Timer>("SpiderTimer").Start();
 		
@@ -157,9 +154,9 @@ public partial class LevelSpider : Node
 		//decrease timer to create more timeout for more spawning (slower ramp-up)
 		spiderTimer.WaitTime -= 0.05f; 
 		
-		if (spiderTimer.WaitTime <= 0.6f)
+		if (spiderTimer.WaitTime <= 0.8f)//Maximum .8 seconds between spawns
 		{
-			spiderTimer.WaitTime = 0.6f;
+			spiderTimer.WaitTime = 0.8f;
 		}
 	}
 

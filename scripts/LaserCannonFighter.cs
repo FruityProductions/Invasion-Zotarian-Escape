@@ -12,7 +12,7 @@ public partial class LaserCannonFighter : Turret
 
 	/*I think the global variables should go inside of the shoot method. This way 
 	a check can be made for upgrades every shot. This would possibly make 
-	upgrades work automatically*/
+	upgrades work automatically while being more efficient than working in _Process()*/
 	// Global variables
 	private float FighterFireRate = Global.Instance.FireRateLaserFighter;
 	private float FighterLaserDuration = Global.Instance.LaserDurationFighter;
