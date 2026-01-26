@@ -26,13 +26,14 @@ public partial class Global : Node
 	[Export] public float BulDmgMachineFighter {get; set;} = 5f; //
 
 
-	// Damage override works, but firerate override doesn't seem to work for lasers
 
 	/**************************************************** Fire Rates *****************************************************/
 	[Export] public float FireRateAutoTower {get; set;} = 0.25f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
-	[Export] public float FireRateLaserTower {get; set;} = 5f; //
+	
+	[Export] public float FireRateLaserTower {get; set;} = .1f; //
 	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
+	
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //
 	[Export] public float FireRateMachineFighter {get; set;} = 0.2f; //
 
@@ -45,8 +46,10 @@ public partial class Global : Node
 	[Export]
 	public float SpiderHealth {get; set;} = 25f;
 	[Export]
-	public float AsteroidHealth {get; set;} = 40f;
+	public float AsteroidHealth {get; set;} = 30f;
 	public float SmallAsteroidHealth {get; set;} = 5f;
+	[Export]
+	public float SpaceshipEnemyHealth {get; set; } = 25f;
 
 
 
