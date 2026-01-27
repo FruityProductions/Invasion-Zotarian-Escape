@@ -102,8 +102,7 @@ public partial class LevelAsteroid : Node
 
 		// Show wave message
 		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage($"Wave {waveNumber}!");
-		GD.Print($"Starting Wave {waveNumber}");
-		
+
 		// Reset spawn timer
 		GetNode<Timer>("AsteroidTimer").WaitTime = 1.0f;
 		GetNode<Timer>("AsteroidTimer").Start();
@@ -131,7 +130,6 @@ public partial class LevelAsteroid : Node
 	else
 	{
 		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
-		GD.Print("All waves complete!");
 		var gameController = GetNode<GameController>("/root/main/GameController");
 		gameController.LoadNextLevel();
 	}

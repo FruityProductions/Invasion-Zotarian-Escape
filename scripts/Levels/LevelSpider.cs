@@ -14,7 +14,7 @@ public partial class LevelSpider : Node
 	private int _currentWave;
 	
 	//_waveSpawnDuration sets how long each wave will last
-	private float _waveSpawnDuration = 5f;
+	private float _waveSpawnDuration = 45f;
 
 	public override void _Ready()
 	{
@@ -100,7 +100,6 @@ public partial class LevelSpider : Node
 		waveTimer.WaitTime = _waveSpawnDuration;
 		waveTimer.Start();
 		
-		GD.Print($"Wave {waveNumber} starting speed: {startingSpeed}s");
 	}
 	
 	//*******************************************OnWaveTimerTimeout****************************************************************/
@@ -126,7 +125,6 @@ public partial class LevelSpider : Node
 		{
 			// All 3 waves complete
 			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
-			GD.Print("All waves complete!");
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			//Call GameController's LoadNextLevel() method
 			gameController.LoadNextLevel();

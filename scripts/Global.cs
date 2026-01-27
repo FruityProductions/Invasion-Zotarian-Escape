@@ -5,6 +5,7 @@ using System;
 public partial class Global : Node
 {
 	//Listens for a method named XPChanged. Delegate ends with EventHandler and creates a signal named XPChanged
+	//Any event that uses XPChanged must look like this
 	[Signal]
 	public delegate void XPChangedEventHandler(float current, float max);
 	public float XPCurrent = 0; 
@@ -56,7 +57,8 @@ public partial class Global : Node
 	
 	/****************************************** Enemy Speed ******************************************************************/
 	[Export] public float SpaceshipEnemySpeed {get; set;} = 150f;
-
+	[Export] public float SpiderEnemySpeed {get; set;} = 150f;
+	[Export] public float AsteroidEnemySpeed {get; set;} = 150f;
 
 
 
@@ -75,13 +77,10 @@ public partial class Global : Node
 	/* ******************************** AddXP method so scrap from any enemy can be collected *******************************************/
 	public void AddXP(float amount)
 	{
-		GD.Print($"[Global] AddXP({amount}) before XPCurrent={XPCurrent}");
 		XPCurrent += amount;
 		XPCurrent = Mathf.Min(XPCurrent, XPMaxForLevelUp);
-		GD.Print($"[Global] after XPCurrent={XPCurrent}/{XPMaxForLevelUp} (Instance={GetInstanceId()})");
 
 		EmitSignal(nameof(XPChanged), XPCurrent, XPMaxForLevelUp);
-		GD.Print("[Global] XPChanged emitted");
 	}
 
 

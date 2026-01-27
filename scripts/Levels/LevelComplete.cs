@@ -17,7 +17,6 @@ public partial class LevelComplete : CanvasLayer
 	}
 	public void OnNextLevelButtonPressed()
 	{
-		GD.Print("OnNextLevelButtonPressed");
 		_gameController.LoadNextLevel();
 		QueueFree();
 	}

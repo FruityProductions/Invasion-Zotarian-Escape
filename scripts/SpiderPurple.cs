@@ -114,7 +114,6 @@ public partial class SpiderPurple : Enemy
 		SpawnExplosion();
 		PlayExplosionSound(); 
 		QueueFree();
-		//GD.Print("Health After Die() is called = " + _health);
 	}
 
 }

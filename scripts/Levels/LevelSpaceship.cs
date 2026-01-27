@@ -8,7 +8,7 @@ public partial class LevelSpaceship : Node
 	[Export] public PackedScene EnemySceneB { get; set; }   
 
 	private int _currentWave;
-	private float _waveSpawnDuration = 15f;
+	private float _waveSpawnDuration = 45f;
 
 	public override void _Ready()
 	{
@@ -69,7 +69,6 @@ public partial class LevelSpaceship : Node
 		_currentWave = waveNumber;
 
 		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage($"Wave {waveNumber}!");
-		GD.Print($"Starting Wave {waveNumber}");
 
 		float startingSpeed = 2.5f - (waveNumber - 1) * 0.4f;
 		if (startingSpeed < 0.8f) startingSpeed = 0.8f;
@@ -83,8 +82,6 @@ public partial class LevelSpaceship : Node
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.WaitTime = _waveSpawnDuration;
 		waveTimer.Start();
-
-		GD.Print($"Wave {waveNumber} starting speed: {startingSpeed}s");
 	}
 
 	private void OnWaveTimerTimeout()
@@ -104,7 +101,6 @@ public partial class LevelSpaceship : Node
 		else
 		{
 			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
-			GD.Print("All waves complete!");
 
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			gameController.LoadNextLevel();
