@@ -15,6 +15,7 @@ public partial class LevelSpider : Node
 	
 	//_waveSpawnDuration sets how long each wave will last
 	private float _waveSpawnDuration = 45f;
+	private float _startingSpeed;
 
 	public override void _Ready()
 	{
@@ -79,16 +80,22 @@ public partial class LevelSpider : Node
 	
 	private void StartWave(int waveNumber)
 	{
+		//float _startingSpeed = 1f;
 		//set current wave to first or next number
 		_currentWave = waveNumber;
-		
-		//decrease spider timer per wave
-		float baseSpawnTime = 2.5f;
-		float decreasePerWave = 0.4f; 
-		float startingSpeed = baseSpawnTime - (waveNumber - 1) * decreasePerWave;
+		if(_currentWave == 1)
+		{
+			_startingSpeed = 3f;
+		}
+
+/*This makes spiders start slow */
+		////decrease spider timer per wave
+		//float baseSpawnTime = 2.5f;
+		//float decreasePerWave = 0.4f; 
+		//float startingSpeed = baseSpawnTime - (waveNumber - 1) * decreasePerWave;
 		
 		// Reset spawn timer to starting speed for this wave. Spider timer is time between spawns. This should increase every wave
-		GetNode<Timer>("SpiderTimer").WaitTime = startingSpeed;
+		GetNode<Timer>("SpiderTimer").WaitTime = _startingSpeed;
 		GetNode<Timer>("SpiderTimer").Start();
 		
 		// Start difficulty timer (makes spawns faster during wave)

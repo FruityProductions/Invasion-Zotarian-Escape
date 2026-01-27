@@ -43,7 +43,7 @@ wait_time = 0.405
 one_shot = true
 
 [node name="DifficultyTimer" type="Timer" parent="."]
-wait_time = 1.412
+wait_time = 2.0469999999999997
 
 [connection signal="timeout" from="SpiderTimer" to="." method="OnSpiderTimerTimeout"]
 [connection signal="timeout" from="StartTimer" to="." method="OnStartTimerTimeout"]

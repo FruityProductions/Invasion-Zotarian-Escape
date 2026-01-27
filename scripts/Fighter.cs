@@ -36,7 +36,7 @@ public partial class Fighter : CharacterBody2D
 
 	// Dash Cooldown for game balance
 	[Export]
-	public double DashCooldownTime { get; set; } = 0.25;
+	public double DashCooldownTime { get; set; } = 1;//1 seconds between dashes
 
 	// Explosion scene
 	[Export]
@@ -75,6 +75,7 @@ public partial class Fighter : CharacterBody2D
 	public bool Started = false;
 	private string _turretType;
 	private TowerShip1 TowerShip;
+	private Area2D _dashHitBox;
 
 
 
@@ -98,7 +99,14 @@ public partial class Fighter : CharacterBody2D
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
-		
+		_dashHitBox = GetNode<Area2D>("DashHitbox");
+		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
+
+		// dashHitbox is on level3 like the enemies
+		_dashHitBox.SetCollisionMaskValue(3, true);
+
+   		//Do not monitor this hitbox unless dashing
+   		 _dashHitBox.Monitoring = false;
 		TowerShip = GetParent().GetNodeOrNull<TowerShip1>("TowerShip1");
 		if(TowerShip == null)
 		{
@@ -280,47 +288,30 @@ public partial class Fighter : CharacterBody2D
 	/************************************************Functions********************************************/
 	private void StartDash()
 	{
-		// set dashing variable to true
+		//Set _isDashing to true to monitor dash
 		_isDashing = true;
-
-		// fix collision
-		// Disabling the collision mask on layer 1 (the one that interacts with the tower)
-		SetCollisionMaskValue(1, false);
-
-		// Enabling the collision mask on layer 5 (the layer that enemies exist on. This allows for dash to do damage)
-		SetCollisionMaskValue(2, true);
-
-		// subtract one dash
 		_dashCount -= 1;
-
-		// Assign timer
+		//set dash timer to dash time
 		_dashTimeLeft = DashTime;
 
-		// Print statement for debugging
-		//GD.Print("Dash Started");
+		//Monitor the dashHitbox when dashing
+		_dashHitBox.Monitoring = true;
 	}
+
 	private void EndDash()
 	{
-		// set dashing variable to false
+		//_set isDashing to false
 		_isDashing = false;
-
-		// fix collision
-
-		// Disabling the collision mask on layer 5 (the layer that enemies exist on)
-		SetCollisionMaskValue(2, false);
-
-		// Enabling the collision mask on layer 1 (the one that interacts with the tower)
-		SetCollisionMaskValue(1, true);
-
-		// finish timer
+		//Make sure timer is set back to 0;
 		_dashTimeLeft = 0f;
-
-		// Print statement for debugging
-		//GD.Print("Dash Ended");
+		//Disable monitoring after dash is over
+		_dashHitBox.Monitoring = false;
 	}
 
 	private void OnDashHitboxAreaEntered(Area2D area)
 	{
+		GD.Print("OnDashHItboxAreaEntered called. ENEMY?: " + area);
+
 		if (!_isDashing) return;
 		if (_isDashing && area.IsInGroup("Enemies"))
 		{
