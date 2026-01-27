@@ -56,8 +56,6 @@ public partial class LevelAsteroid : Node
 	GetNode<Timer>("StartTimer").Start();                     
 
 	var hud = GetNode<BasicUi>("/root/main/BasicUI");
-	hud.UpdateXP(_XP);
-	hud.ShowMessage("Get Ready!");
 }
 
 		

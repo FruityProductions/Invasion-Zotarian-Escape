@@ -52,8 +52,6 @@ public partial class LevelSpaceship : Node
 		startTimer.Start();
 
 		var hud = GetNode<BasicUi>("/root/main/BasicUI");
-		hud.UpdateXP(0);
-		hud.ShowMessage("Get Ready!");
 	}
 
 	private void OnEnemyDeath()

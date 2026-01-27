@@ -5,6 +5,28 @@ public partial class BasicUi : CanvasLayer
 {
 	[Signal]
 	public delegate void StartGameEventHandler();
+	
+	private ProgressBar _xpBar;
+	
+	public override void _Ready()
+	{
+		//set ui to a high layer so it will not be covered by the background
+		Layer = 10;
+		//get node progressbar as _xpBar
+		_xpBar = GetNode<ProgressBar>("XPBar");
+		
+		Global.Instance.XPChanged += OnXPChanged;
+		
+	}
+
+
+	private void OnXPChanged(float current, float max)
+	{
+		_xpBar.MaxValue = max;
+		_xpBar.Value = current;
+	}
+
+
 
 	public void ShowMessage(string text)
 	{
@@ -35,10 +57,10 @@ public partial class BasicUi : CanvasLayer
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
 		GetNode<Button>("StartButton").Show();
 	}
-	public void UpdateXP(int XP)
-	{
-		GetNode<ProgressBar>("XPBar").Value = Global.Instance.XPCurrent/Global.Instance.XPMaxForLevelUp * 100;
-	}
+	//public void UpdateXP(int XP)
+	//{
+		//GetNode<ProgressBar>("XPBar").Value = Global.Instance.XPCurrent/Global.Instance.XPMaxForLevelUp * 100;
+	//}
 
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnStartButtonPressed()

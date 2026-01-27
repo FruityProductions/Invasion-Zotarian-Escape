@@ -3,15 +3,21 @@ using System;
 
 public partial class Scrap : Area2D
 {
-    [Signal]
-    public delegate void AddXPEventHandler();
-    public void OnBodyEntered(Node2D body)
-    {
-
-            Global.Instance.XPTotal += 1;
-            Global.Instance.XPCurrent += 1;            
-            QueueFree();
-
-
-    }
+	public int XpValue = 5;
+	
+	public override void _Ready()
+	{
+		//set an eventlistener for body entered
+		BodyEntered += OnBodyEntered;
+	}
+	public void OnBodyEntered(Node body)
+	{
+		//if fighter enters body of scrap call AddXP from Global.cs and clear from map. 
+		if(body is Fighter)
+		{
+			Global.Instance.AddXP(XpValue);
+			QueueFree();
+		}        
+		QueueFree();
+	}
 }

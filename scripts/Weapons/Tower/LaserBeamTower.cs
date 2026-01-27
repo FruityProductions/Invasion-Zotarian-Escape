@@ -28,7 +28,6 @@ public partial class LaserBeamTower : Area2D
 		if (area.IsInGroup("Enemies"))
 		{
 			_hasHit = true;
-			GD.Print("_hasHit set to true?" + _hasHit);
 			SetDeferred("monitoring", false);
 			//The "." means current node(self) => This is so good to know!!!! TYSM - Laura
 			//Enemies inherit from Enemy, so use Enemy data type

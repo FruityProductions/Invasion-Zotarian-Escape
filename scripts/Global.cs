@@ -4,12 +4,15 @@ using System;
 [GlobalClass]
 public partial class Global : Node
 {
+	//Listens for a method named XPChanged. Delegate ends with EventHandler and creates a signal named XPChanged
+	[Signal]
+	public delegate void XPChangedEventHandler(float current, float max);
+	public float XPCurrent = 0; 
+	public float XPMaxForLevelUp = 100;
 	public static Global Instance {get; private set;}
-	[Export]
-	public int XPCurrent {get; set;}
+
 	[Export]
 	public int XPTotal {get; set;}
-	public float XPMaxForLevelUp {get; set;} = 100f;
 
 	/********************************************* Bullet Damages *********************************************************/
 
@@ -68,4 +71,18 @@ public partial class Global : Node
 	{
 		Instance = this;
 	}
+	
+	/* ******************************** AddXP method so scrap from any enemy can be collected *******************************************/
+	public void AddXP(float amount)
+	{
+		GD.Print($"[Global] AddXP({amount}) before XPCurrent={XPCurrent}");
+		XPCurrent += amount;
+		XPCurrent = Mathf.Min(XPCurrent, XPMaxForLevelUp);
+		GD.Print($"[Global] after XPCurrent={XPCurrent}/{XPMaxForLevelUp} (Instance={GetInstanceId()})");
+
+		EmitSignal(nameof(XPChanged), XPCurrent, XPMaxForLevelUp);
+		GD.Print("[Global] XPChanged emitted");
+	}
+
+
 }

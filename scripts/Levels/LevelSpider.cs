@@ -9,11 +9,12 @@ public partial class LevelSpider : Node
 	[Export]
 	public PackedScene SpiderScenePurple { get; set; }
 	
+	
 	//Keep track of the current wave
 	private int _currentWave;
 	
 	//_waveSpawnDuration sets how long each wave will last
-	private float _waveSpawnDuration = 45f;
+	private float _waveSpawnDuration = 5f;
 
 	public override void _Ready()
 	{
@@ -59,8 +60,6 @@ public partial class LevelSpider : Node
 		startTimer.Start();
 		
 		var hud = GetNode<BasicUi>("/root/main/BasicUI");
-		hud.UpdateXP(0);
-		hud.ShowMessage("Get Ready!");
 	}
 
 	////**/*******************************************OnSpiderDeath****************************************************************/
@@ -115,9 +114,9 @@ public partial class LevelSpider : Node
 		// Check if there are more waves
 		if (_currentWave < 3)
 		{
-			// Start break timer (reuse WaveTimer). This creates 5 second break between waves
+			// Start break timer (reuse WaveTimer). This creates 2 second break between waves
 			var waveTimer = GetNode<Timer>("WaveTimer");
-			waveTimer.WaitTime = 5f; // 5 second break
+			waveTimer.WaitTime = 2f; // 2 second break
 			waveTimer.Start();
 			//Switch to Break timer
 			waveTimer.Timeout -= OnWaveTimerTimeout;
