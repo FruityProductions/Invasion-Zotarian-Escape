@@ -23,11 +23,13 @@ animations = [{
 radius = 17.029387
 
 [node name="EnemySpaceshipPurple" type="Area2D" groups=["Enemies"]]
+rotation = 1.5707964
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_hi2sg")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_2pdqk")
 animation = &"spider"
 autoplay = "spider"

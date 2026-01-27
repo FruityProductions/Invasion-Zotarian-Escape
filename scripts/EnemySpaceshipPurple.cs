@@ -32,6 +32,7 @@ public partial class EnemySpaceshipPurple : Enemy
 		if (player == null) return;
 		//point Vector2 direction towards Towership
 		Vector2 direction = (player.GlobalPosition - GlobalPosition).Normalized();
+		Rotation = direction.Angle();
 		//Add movement to spider
 		GlobalPosition += direction * speed * (float)delta;
 	}
