@@ -15,6 +15,7 @@ public partial class Scrap : Area2D
 		//if fighter enters body of scrap call AddXP from Global.cs and clear from map. 
 		if(body is Fighter)
 		{
+			//AddXP method in Global.cs is called and passes in XPValue to be increased.
 			Global.Instance.AddXP(XpValue);
 			QueueFree();
 		}        

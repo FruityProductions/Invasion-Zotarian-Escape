@@ -6,6 +6,7 @@ public partial class Global : Node
 {
 	//Listens for a method named XPChanged. Delegate ends with EventHandler and creates a signal named XPChanged
 	//Any event that uses XPChanged must look like this
+	//BasicUI calls OnXPChanged
 	[Signal]
 	public delegate void XPChangedEventHandler(float current, float max);
 	public float XPCurrent = 0; 
@@ -78,8 +79,9 @@ public partial class Global : Node
 	public void AddXP(float amount)
 	{
 		XPCurrent += amount;
+		//Mathf.Min prevents the current value from exceeding the max value
 		XPCurrent = Mathf.Min(XPCurrent, XPMaxForLevelUp);
-
+		//XPChanged is signal at top of this class/OnXPChanged is in BasicUI is called. XPCurrent will be increased in BasicUI
 		EmitSignal(nameof(XPChanged), XPCurrent, XPMaxForLevelUp);
 	}
 

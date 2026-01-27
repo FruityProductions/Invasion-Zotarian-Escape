@@ -54,8 +54,8 @@ public partial class Main : Node
 		music.Play();
 	}
 
-	private void OnAddXP()
-	{
-		_XP += 1;
-	}
+	//private void OnAddXP()
+	//{
+		//_XP += 1;
+	//}
 }

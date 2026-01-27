@@ -14,19 +14,16 @@ public partial class BasicUi : CanvasLayer
 		Layer = 10;
 		//get node progressbar as _xpBar
 		_xpBar = GetNode<ProgressBar>("XPBar");
-		
+		//Connect the method to the signal in Global.cs
 		Global.Instance.XPChanged += OnXPChanged;
 		
 	}
-
 
 	private void OnXPChanged(float current, float max)
 	{
 		_xpBar.MaxValue = max;
 		_xpBar.Value = current;
 	}
-
-
 
 	public void ShowMessage(string text)
 	{
