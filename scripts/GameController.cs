@@ -28,7 +28,7 @@ public partial class GameController : Node
 	GD.Print("StartGame() called");
 
 	// Can use this to debug which level starts first
-	LoadLevel(1);
+	LoadLevel(3);
 }
 
 private void LoadLevel(int levelIndex)

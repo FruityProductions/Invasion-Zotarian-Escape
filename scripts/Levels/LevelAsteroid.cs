@@ -160,7 +160,7 @@ private void OnDifficultyTimerTimerout()
 }
 
 
-//*/*******************************************OnSpiderTimerTimeout****************************************************************/
+//*/*******************************************OnAsteroidTimerTimeout****************************************************************/
 
 	private void OnAsteroidTimerTimeout()
 	{
