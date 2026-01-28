@@ -349,19 +349,16 @@ public partial class Fighter : CharacterBody2D
 
 	public void SpawnExplosion()
 	{
-
 		if (ExplosionScene == null)
 		{
 			GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
 			return;
 		}
 
-		Area2D explosion = ExplosionScene.Instantiate<Area2D>();
-
+		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
 		explosion.GlobalPosition = GlobalPosition;
 
 		GetTree().Root.AddChild(explosion);
-
 	}
-	#endregion
+#endregion
 }

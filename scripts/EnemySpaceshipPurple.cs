@@ -56,22 +56,7 @@ public partial class EnemySpaceshipPurple : Enemy
 			//TakeDamage(5f);  //Bullets deal damage, so no need to assign damage in the enemy script. Good for debugging if method works tho
 			body.QueueFree(); // remove bullet
 		}
-		//if bullets collide with spider, then spawn explosion, clear from screen, call die method and emit signal SpiderDeathPoint for sound
-		
-		/*
-		if (body.IsInGroup("PlayerBullets"))
-		{
-			body.QueueFree();
-			// Running the inherited TakeDamage() method from Enemy Class. Using the global bullet damage for the autoCannon as the 
-			TakeDamage(Global.Instance.BulDmgAuto);
-			if (Health <= 0) Die();
-			//Die(); //Removed to favor the new attack system
-			//EmitSignal(SignalName.SpiderDeathPoint);
-			
-		}
-		*/
-				
-		
+
 	}
 	
 	private void SpawnExplosion()

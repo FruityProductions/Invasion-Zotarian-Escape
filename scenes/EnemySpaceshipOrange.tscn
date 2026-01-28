@@ -1,8 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://bjhfm84l0773g"]
+[gd_scene load_steps=18 format=3 uid="uid://bjhfm84l0773g"]
 
 [ext_resource type="Script" uid="uid://bmidxu1jrnug6" path="res://scripts/EnemySpaceshipPurple.cs" id="1_iqfvv"]
 [ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/ScrapExplosion.tscn" id="2_1075l"]
 [ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion.wav" id="3_1075l"]
+[ext_resource type="Texture2D" uid="uid://cqesbyx257nq3" path="res://assets/Nairan - Fighter - Engine.png" id="3_nfrro"]
 [ext_resource type="Texture2D" uid="uid://ckfgnqnjixkv7" path="res://assets/Enemies/SpaceshipOrange.png" id="4_1075l"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iqfvv"]
@@ -23,44 +24,41 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_upgf8"]
 radius = 33.0
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_1075l"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_o14h1"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_o14h1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuoeb"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(64, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_fuoeb"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4al1"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(128, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_n4al1"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp3sm"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(192, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_xp3sm"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8xyx"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(256, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_e8xyx"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_y00t6"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(320, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_y00t6"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_qou5a"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(384, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qou5a"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8o7o3"]
 atlas = ExtResource("3_nfrro")
 region = Rect2(448, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8o7o3"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1075l")
-}, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_o14h1")
 }, {
@@ -81,6 +79,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_qou5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8o7o3")
 }],
 "loop": true,
 "name": &"default",

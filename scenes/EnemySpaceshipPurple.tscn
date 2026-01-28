@@ -1,5 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://dw3ytr20xlyre"]
 
+[ext_resource type="Texture2D" path="res://assets/Nairan - Fighter - Engine.png" id="4_so8nx"]
 [ext_resource type="Script" uid="uid://bmidxu1jrnug6" path="res://scripts/EnemySpaceshipPurple.cs" id="1_hi2sg"]
 [ext_resource type="Texture2D" uid="uid://xfn22s71mau3" path="res://assets/Enemies/SpaceshipPurple.png" id="2_hi2sg"]
 [ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/ScrapExplosion.tscn" id="2_so8nx"]

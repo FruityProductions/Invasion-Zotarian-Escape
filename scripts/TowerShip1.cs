@@ -129,7 +129,7 @@ private void UpdateHealthBar()
 		Hide(); 
 	}
 
-	private async void SpawnExplosion()
+	private void SpawnExplosion()
 	{
 
 		if (ExplosionScene == null)
@@ -144,8 +144,9 @@ private void UpdateHealthBar()
 			
 			GetTree().Root.AddChild(explosion);
 
-			await ToSignal(GetTree().CreateTimer(5), Timer.SignalName.Timeout);
-			explosion.QueueFree();
+			//explosion frees itself 
+			//await ToSignal(GetTree().CreateTimer(5), Timer.SignalName.Timeout);
+			//explosion.QueueFree();
 
 	}
 }

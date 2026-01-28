@@ -3,20 +3,25 @@ using System;
 
 public partial class BasicUi : CanvasLayer
 {
-	[Signal]
-	public delegate void StartGameEventHandler();
+	[Signal] public delegate void StartGameEventHandler();
+	[Signal] public delegate void ReturnToMenuEventHandler();
+
+/*Signal named ReturnToMenu*/
 	[Export] public PackedScene UpgradeMenu;
+
 	private ProgressBar _xpBar;
-	
+
 	public override void _Ready()
 	{
-		//set ui to a high layer so it will not be covered by the background
 		Layer = 10;
-		//get node progressbar as _xpBar
+
 		_xpBar = GetNode<ProgressBar>("XPBar");
-		//Connect the method to the signal in Global.cs
+
+		// Make sure Global is an AutoLoad so Instance exists before UI ready.
 		Global.Instance.XPChanged += OnXPChanged;
-		
+
+		// Start button should be visible on menu
+		GetNode<Button>("StartButton").Show();
 	}
 
 	private void OnXPChanged(float current, float max)
@@ -26,7 +31,16 @@ public partial class BasicUi : CanvasLayer
 
 		if (_xpBar.Value >= _xpBar.MaxValue)
 		{
-			UpgradeMenu.Instantiate<UpgradeMenu>();
+			// IMPORTANT: instantiate AND add it to the tree, otherwise it won't appear
+			if (UpgradeMenu != null)
+			{
+				var upgrade = UpgradeMenu.Instantiate<Node>();
+				AddChild(upgrade); // or GetTree().CurrentScene.AddChild(upgrade);
+			}
+			else
+			{
+				GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
+			}
 		}
 	}
 
@@ -39,8 +53,11 @@ public partial class BasicUi : CanvasLayer
 		GetNode<Timer>("MessageTimer").Start();
 	}
 
-	async public void ShowGameOver()
+	public async void ShowGameOver()
 	{
+		// hide Start during game over sequence so it doesn't pop early
+		GetNode<Button>("StartButton").Hide();
+
 		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
 		ShowMessage("So close...");
 
@@ -51,20 +68,17 @@ public partial class BasicUi : CanvasLayer
 		messageTimer = GetNode<Timer>("MessageTimer");
 		await ToSignal(messageTimer, Timer.SignalName.Timeout);
 
-
 		var message = GetNode<Label>("Message");
 		message.Text = "Zotarian Escape";
 		message.Show();
 
+		// Tell GameController to unload/reset the level(s) by emitting signal to run GameController.ReturnToMenu()
+		EmitSignal(SignalName.ReturnToMenu);
+
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
 		GetNode<Button>("StartButton").Show();
 	}
-	//public void UpdateXP(int XP)
-	//{
-		//GetNode<ProgressBar>("XPBar").Value = Global.Instance.XPCurrent/Global.Instance.XPMaxForLevelUp * 100;
-	//}
 
-	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnStartButtonPressed()
 	{
 		GetNode<Button>("StartButton").Hide();
@@ -72,12 +86,9 @@ public partial class BasicUi : CanvasLayer
 		GD.Print("Start Button pressed event hit");
 	}
 
-	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnMessageTimerTimeout()
 	{
 		GetNode<Label>("Message").Hide();
 		GD.Print("Message timer hit");
 	}
-
-	
 }

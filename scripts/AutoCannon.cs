@@ -52,7 +52,8 @@ public partial class AutoCannon : Turret
 			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
 			
 			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
-			projectileInstance.Rotation = GlobalRotation;
+			//setting Rotation to GlobalRo
+			projectileInstance.Rotation = GlobalPosition.Angle();
 
 			// Adding the projectile to shoot to the parent group of projecetiles
 			GetTree().Root.AddChild(projectileInstance);

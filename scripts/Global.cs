@@ -9,6 +9,7 @@ public partial class Global : Node
 	//BasicUI calls OnXPChanged
 	[Signal]
 	public delegate void XPChangedEventHandler(float current, float max);
+
 	public float XPCurrent = 0; 
 	public float XPMaxForLevelUp = 100;
 	public static Global Instance {get; private set;}
@@ -38,7 +39,7 @@ public partial class Global : Node
 	[Export] public float FireRateAutoTower {get; set;} = 0.5f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
 	
-	[Export] public float FireRateLaserTower {get; set;} = .3f; //
+	[Export] public float FireRateLaserTower {get; set;} = .1f; //
 	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
 	
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //
@@ -86,6 +87,8 @@ public partial class Global : Node
 		//XPChanged is signal at top of this class/OnXPChanged is in BasicUI is called. XPCurrent will be increased in BasicUI
 		EmitSignal(nameof(XPChanged), XPCurrent, XPMaxForLevelUp);
 	}
+	//This needs to be async because the basicui is not it's own level. It needs to wait for the level to clear first. 
+	
 
 
 }
