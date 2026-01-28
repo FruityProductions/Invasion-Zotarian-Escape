@@ -19,6 +19,8 @@ public partial class LevelAsteroid : Node
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 {
+
+
 	var waveTimer = GetNode<Timer>("WaveTimer");
 	waveTimer.Timeout += OnWaveTimerTimeout;
 
@@ -41,6 +43,8 @@ public partial class LevelAsteroid : Node
 
 	TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 	tower.Show();
+	tower.GameOver += GameOver;
+	
 	GetTree().CreateTimer(0.1).Timeout += () =>
 	{
 		if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
@@ -67,6 +71,7 @@ public partial class LevelAsteroid : Node
 	//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
 {
+	GD.Print("METHOD HIT");
 	var menuMusic = GetNode<AudioStreamPlayer2D>("/root/main/MenuMusic");
 	menuMusic.Play();
 
@@ -75,16 +80,17 @@ public partial class LevelAsteroid : Node
 
 	GetNode<Timer>("AsteroidTimer").Stop();
 	GetNode<Timer>("DifficultyTimer").Stop();
+	GetNode<Timer>("WaveTimer").Stop();
+	_currentWave = 0;
 
-	var hud = GetNode<BasicUi>("/root/main/BasicUI");
-	hud.ShowGameOver();
 
 	Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
 	fighter.SpawnExplosion();
 	fighter.Hide();
 	fighter.Started = false;
 
-	GetTree().CallGroup("Spiders", Node.MethodName.QueueFree);
+	GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+	
 }
 
 // **************************************** Start Timer **********************************************************************/

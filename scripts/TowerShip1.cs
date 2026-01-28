@@ -2,9 +2,8 @@ using Godot;
 using System;
 
 public partial class TowerShip1 : StaticBody2D
-{
-	[Export] 
-	public int MaxHealth = 500; 
+{ 
+	public int MaxHealth = 1; 
 	
 	[Export] 
 	public int SpiderDamage { get; set; } = 15;
@@ -20,7 +19,7 @@ public partial class TowerShip1 : StaticBody2D
 	public Node2D Weapon { get; set; }
 
 	[Signal] 
-	public delegate void GameOverTriggerEventHandler();
+	public delegate void GameOverEventHandler();
 	
 	[Signal]
 	public delegate void TowerDestroyedEventHandler();
@@ -125,12 +124,12 @@ private void UpdateHealthBar()
 	{
 		GD.Print("Tower destroyed!");
 		// Signals to other scrips that the Game Over function should be called
-		EmitSignal(SignalName.GameOverTrigger);
-		SpawnExplosion();
+		EmitSignal(SignalName.GameOver);
+		CallDeferred("SpawnExplosion");
 		Hide(); 
 	}
 
-	private void SpawnExplosion()
+	private async void SpawnExplosion()
 	{
 
 		if (ExplosionScene == null)
@@ -144,6 +143,9 @@ private void UpdateHealthBar()
 			explosion.GlobalPosition = GlobalPosition;
 			
 			GetTree().Root.AddChild(explosion);
+
+			await ToSignal(GetTree().CreateTimer(5), Timer.SignalName.Timeout);
+			explosion.QueueFree();
 
 	}
 }

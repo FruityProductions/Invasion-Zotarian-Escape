@@ -12,6 +12,8 @@ public partial class EnemySpaceshipPurple : Enemy
 	/* Health was throwing an error when the global value was set here. It works fine in the Ready() method.
 	This may need changed, but I have it like this for now because it runs fine like this. I cannot figure 
 	out why speed is set here just fine, but health is not. */
+
+	/* I am also not sure why variables work sometimes but others they don't. I'm happy to keep this approach */
 	public override float _health {get; protected set;}//= Global.Instance.SpaceshipEnemyHealth
 	private Node2D player;
 	private bool _isDead = false;
@@ -21,7 +23,7 @@ public partial class EnemySpaceshipPurple : Enemy
 
 	public override void _Ready()
 	{
-		_health = Global.Instance.SpaceshipEnemyHealth; //Double assigned. Does not need to be assigned here
+		_health = Global.Instance.SpaceshipEnemyHealth;
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
 	}

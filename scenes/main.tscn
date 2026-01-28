@@ -1,6 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=13 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
+[ext_resource type="Texture2D" uid="uid://br6rojoo26lxq" path="res://assets/Background-3 (1).jpg" id="2_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://derwuy410gbx4" path="res://scenes/Levels/LevelSpider.tscn" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://dmutxdp1wbamq" path="res://scenes/Levels/LevelAsteroid.tscn" id="4_a8y0u"]
 [ext_resource type="Script" uid="uid://d3hq44axfa07x" path="res://scripts/GameController.cs" id="4_eb6dy"]
@@ -17,10 +18,14 @@ script = ExtResource("1_jlsqs")
 
 [node name="LevelRoot" type="Node2D" parent="."]
 
+[node name="Sprite2D" type="Sprite2D" parent="LevelRoot"]
+position = Vector2(925, 385)
+texture = ExtResource("2_eb6dy")
+
 [node name="GameController" type="Node" parent="." node_paths=PackedStringArray("LevelRoot", "MenuUi")]
 script = ExtResource("4_eb6dy")
 CurrentLevelIndex = 1
-LevelScenes = Array[PackedScene]([ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("6_eb6dy")])
+LevelScenes = Array[PackedScene]([ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy")])
 LevelRoot = NodePath("../LevelRoot")
 MenuUi = NodePath("../BasicUI")
 

@@ -1,9 +1,9 @@
-[gd_scene load_steps=17 format=3 uid="uid://dw3ytr20xlyre"]
+[gd_scene load_steps=8 format=3 uid="uid://dw3ytr20xlyre"]
 
 [ext_resource type="Script" uid="uid://bmidxu1jrnug6" path="res://scripts/EnemySpaceshipPurple.cs" id="1_hi2sg"]
 [ext_resource type="Texture2D" uid="uid://xfn22s71mau3" path="res://assets/Enemies/SpaceshipPurple.png" id="2_hi2sg"]
-[ext_resource type="PackedScene" uid="uid://db11o8p8nmovi" path="res://scenes/Components/Health.tscn" id="3_w7u6j"]
-[ext_resource type="Texture2D" uid="uid://cqesbyx257nq3" path="res://assets/Nairan - Fighter - Engine.png" id="4_so8nx"]
+[ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/ScrapExplosion.tscn" id="2_so8nx"]
+[ext_resource type="AudioStream" uid="uid://ddbl2iq140lnr" path="res://assets/SoundEffects/explosion_1.wav" id="3_w7u6j"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_so8nx"]
 atlas = ExtResource("2_hi2sg")
@@ -21,7 +21,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_upgf8"]
-radius = 17.029387
+radius = 33.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1075l"]
 atlas = ExtResource("4_so8nx")
@@ -92,8 +92,11 @@ rotation = 1.5707964
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_hi2sg")
+ExplosionScene = ExtResource("2_so8nx")
+ExplosionSound = ExtResource("3_w7u6j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(2.1855695e-07, 5)
 rotation = -1.5707964
 sprite_frames = SubResource("SpriteFrames_2pdqk")
 animation = &"spider"
@@ -102,10 +105,8 @@ frame_progress = 0.2534859
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 
-[node name="HealthComponent" parent="." instance=ExtResource("3_w7u6j")]
-MaxHealth = 10.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
+position = Vector2(-3, 1.3113416e-07)
 shape = SubResource("CircleShape2D_upgf8")
 
 [node name="ThrustFire" type="AnimatedSprite2D" parent="."]

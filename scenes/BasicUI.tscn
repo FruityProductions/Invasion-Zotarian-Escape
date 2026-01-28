@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://xkguhpba8chr"]
+[gd_scene load_steps=6 format=3 uid="uid://xkguhpba8chr"]
 
 [ext_resource type="Script" uid="uid://cbrf8j55alps6" path="res://scripts/BasicUi.cs" id="1_vplww"]
+[ext_resource type="PackedScene" uid="uid://elcbugk1148a" path="res://scenes/UI/UpgradeMenu.tscn" id="2_jwvhw"]
 [ext_resource type="FontFile" uid="uid://dlvy73ah41pis" path="res://assets/Fonts/Pixel12x10Mono-v1.1.0.ttf" id="3_mcfdn"]
 [ext_resource type="Texture2D" uid="uid://b82vn5k24f1ps" path="res://assets/XPBar.png" id="3_vplww"]
 
@@ -11,6 +12,7 @@ region_rect = Rect2(2, 19, 124, 5)
 [node name="BasicUI" type="CanvasLayer"]
 layer = 10
 script = ExtResource("1_vplww")
+UpgradeMenu = ExtResource("2_jwvhw")
 
 [node name="Message" type="Label" parent="."]
 anchors_preset = 8

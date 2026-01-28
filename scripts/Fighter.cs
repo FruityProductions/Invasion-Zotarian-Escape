@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 using System.Reflection.PortableExecutable;
 using System.Threading.Tasks;
 
@@ -45,6 +46,8 @@ public partial class Fighter : CharacterBody2D
 	[Export]
 	public float FireRate { get; set; } = 0.2f;
 
+	public float DashDamage {get; set;}
+
 	/*************************************Variable Declarations ****************************************/
 	// projectile group variable
 
@@ -77,6 +80,11 @@ public partial class Fighter : CharacterBody2D
 	private TowerShip1 TowerShip;
 	private Area2D _dashHitBox;
 
+	/************************************* Controller aiming variables *******************************/
+	private double deadzone = 0.2;
+	private double rotationSpeed = 5.0;
+	private double targetAngle;
+
 
 
 	/**********************************Signals***********************************************/
@@ -101,18 +109,15 @@ public partial class Fighter : CharacterBody2D
 
 		_dashHitBox = GetNode<Area2D>("DashHitbox");
 		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
-
-		// dashHitbox is on level3 like the enemies
-		_dashHitBox.SetCollisionMaskValue(3, true);
-
    		//Do not monitor this hitbox unless dashing
-   		 _dashHitBox.Monitoring = false;
-		TowerShip = GetParent().GetNodeOrNull<TowerShip1>("TowerShip1");
-		if(TowerShip == null)
-		{
-			GD.Print("TowerShip1 not found as a sibling of fighter.");
-		}
+   		_dashHitBox.Monitoring = false;	
 
+		// setting dash damage equal to global dash damage
+		DashDamage = Global.Instance.DashDamage;
+		
+
+		GD.Print(Input.GetConnectedJoypads());
+		
 
 
 		/********************* Turret Instantiation **********************/
@@ -131,56 +136,10 @@ public partial class Fighter : CharacterBody2D
 			AddChild(_fighterTurret);
 			
 		}
-		//// Using the resource loader to load the packed scene into the game
-		//var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
-//
-		//_turretType = TurretInstance.GetType().ToString();
-		//if (_turretType == "AutoCannon")
-		//{
-			//AutoCannonFighterTurret = TurretInstance as AutoCannon;
-			//AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
-			//AddChild(AutoCannonFighterTurret);
-			//GD.Print(_turretType);
-//
-			////FighterTurret = TurretInstance as AutoCannon;
-			////GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
-		//}
-		//else if (_turretType == "LaserCannon")
-		//{
-			//LaserCannonFighterTurret = TurretInstance as LaserCannon;
-			//LaserCannonFighterTurret.Position = turretSpawnPoint.Position;
-			//AddChild(LaserCannonFighterTurret);
-//
-		//}
-		//else if (_turretType == "MachineGun")
-		//{
-			//MachineGunFighterTurret = TurretInstance as MachineGun;
-			//MachineGunFighterTurret.Position = turretSpawnPoint.Position;
-			//AddChild(MachineGunFighterTurret);
-		//}
 
-		// Debugging to see what type the scene is
-		//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
+		// Hide until the start game is called
+		Hide();
 
-		// Conversion IF statement to allow for different turret placements while preserving aiming in the fighter script
-		// Checking the type of the instantiated scene and converting it to a string
-
-
-		//FighterTurret = TurretScene.Instantiate<AutoCannon>();
-
-
-		// if (FighterTurret != null)
-		// {
-		// 	// Turret position is the marker position
-		// 	AddChild(FighterTurret);
-		// }
-
-		//FighterTurret.Position = turretSpawnPoint.Position;
-
-		// Here so the player is hidden at the beginning of the game
-		// Player is revealed when Start() function is accessed below
-		//Hide();
-		//GetTree().CallGroup("ProjectilesParent", "Hide");
 	}
 	#endregion
 	#region Process
@@ -188,7 +147,7 @@ public partial class Fighter : CharacterBody2D
 	public override void _Process(double delta)
 	{
 	
-		/**************************** Turret Aiming ************************************/
+		/**************************** Turret Mouse Aiming ************************************/
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
 
@@ -196,6 +155,27 @@ public partial class Fighter : CharacterBody2D
 		{
 			_fighterTurret.Rotation = GetAngleTo(mousePosition);
 		}
+
+		/****************************** Turret Controller Aiming ******************************/
+
+		Vector2 inputVector = new Vector2(
+			Input.GetJoyAxis(0, JoyAxis.RightX),
+			Input.GetJoyAxis(0, JoyAxis.RightY)
+		);
+
+		if (inputVector.Length() >= deadzone)
+		{
+			targetAngle = inputVector.Angle() + GlobalRotationDegrees;
+		}
+
+		if (_fighterTurret.GlobalRotation != targetAngle)
+		{
+			GlobalRotation = (float)targetAngle;
+			
+			double rotationLerpWeight = 1.0 - Math.Exp(-rotationSpeed * delta);
+			_fighterTurret.Rotation = (float)Mathf.LerpAngle(GlobalRotation, targetAngle, rotationLerpWeight);
+		}
+
 
 
 
@@ -294,12 +274,25 @@ public partial class Fighter : CharacterBody2D
 		//set dash timer to dash time
 		_dashTimeLeft = DashTime;
 
+
+		// Turn off the player's colllision, allows player to move through tower ship
+		SetCollisionMaskValue(3, false);
+		SetCollisionMaskValue(1, false);
+		SetCollisionLayerValue(2, false);
+
+
+
 		//Monitor the dashHitbox when dashing
 		_dashHitBox.Monitoring = true;
 	}
 
 	private void EndDash()
 	{
+		// Turn on the player's colllision, stops player from moving through tower ship
+		SetCollisionMaskValue(3, true);
+		SetCollisionMaskValue(1, true);
+		SetCollisionLayerValue(2, true);
+
 		//_set isDashing to false
 		_isDashing = false;
 		//Make sure timer is set back to 0;
@@ -310,17 +303,20 @@ public partial class Fighter : CharacterBody2D
 
 	private void OnDashHitboxAreaEntered(Area2D area)
 	{
-		GD.Print("OnDashHItboxAreaEntered called. ENEMY?: " + area);
+		//GD.Print("OnDashHItboxAreaEntered called. ENEMY?: " + area);
 
 		if (!_isDashing) return;
-		if (_isDashing && area.IsInGroup("Enemies"))
+		if (area.IsInGroup("Enemies"))
 		{
-			GD.Print("Enemy destroyed by Dash");
+			// Update the damage in event of an upgrade
+			DashDamage = Global.Instance.DashDamage;
+			var enemy = area.GetNode<Enemy>(".");
+			//GD.Print("Health Before Damage: " + enemy._health);
 			SpawnExplosion();
-			//remove the area2D from scene
-			area.QueueFree();
+			enemy.TakeDamage(DashDamage);
 		}
 	}
+
 	public async void DashCooldown()
 	{
 		_canDash = false;
@@ -360,7 +356,7 @@ public partial class Fighter : CharacterBody2D
 			return;
 		}
 
-		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+		Area2D explosion = ExplosionScene.Instantiate<Area2D>();
 
 		explosion.GlobalPosition = GlobalPosition;
 

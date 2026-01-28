@@ -5,7 +5,7 @@ public partial class BasicUi : CanvasLayer
 {
 	[Signal]
 	public delegate void StartGameEventHandler();
-	
+	[Export] public PackedScene UpgradeMenu;
 	private ProgressBar _xpBar;
 	
 	public override void _Ready()
@@ -23,6 +23,11 @@ public partial class BasicUi : CanvasLayer
 	{
 		_xpBar.MaxValue = max;
 		_xpBar.Value = current;
+
+		if (_xpBar.Value >= _xpBar.MaxValue)
+		{
+			UpgradeMenu.Instantiate<UpgradeMenu>();
+		}
 	}
 
 	public void ShowMessage(string text)
