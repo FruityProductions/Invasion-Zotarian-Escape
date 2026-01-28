@@ -18,6 +18,8 @@ public partial class Global : Node
 
 	/********************************************* Bullet Damages *********************************************************/
 
+	[Export] public float DashDamage {get; set;} = 10f;
+
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
 	[Export] public float BulDmgAutoTower {get; set;} = 10f; //
 	[Export] public float BulDmgAutoFighter {get; set;} = 10f; //

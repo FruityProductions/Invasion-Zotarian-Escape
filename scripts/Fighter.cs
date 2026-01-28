@@ -45,6 +45,8 @@ public partial class Fighter : CharacterBody2D
 	[Export]
 	public float FireRate { get; set; } = 0.2f;
 
+	public float DashDamage {get; set;}
+
 	/*************************************Variable Declarations ****************************************/
 	// projectile group variable
 
@@ -101,17 +103,12 @@ public partial class Fighter : CharacterBody2D
 
 		_dashHitBox = GetNode<Area2D>("DashHitbox");
 		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
-
-		// dashHitbox is on level3 like the enemies
-		_dashHitBox.SetCollisionMaskValue(3, true);
-
    		//Do not monitor this hitbox unless dashing
-   		 _dashHitBox.Monitoring = false;
-		TowerShip = GetParent().GetNodeOrNull<TowerShip1>("TowerShip1");
-		if(TowerShip == null)
-		{
-			GD.Print("TowerShip1 not found as a sibling of fighter.");
-		}
+   		_dashHitBox.Monitoring = false;	
+
+		// setting dash damage equal to global dash damage
+		DashDamage = Global.Instance.DashDamage;
+		
 
 
 
@@ -294,12 +291,25 @@ public partial class Fighter : CharacterBody2D
 		//set dash timer to dash time
 		_dashTimeLeft = DashTime;
 
+
+		// Turn off the player's colllision, allows player to move through tower ship
+		SetCollisionMaskValue(3, false);
+		SetCollisionMaskValue(1, false);
+		SetCollisionLayerValue(2, false);
+
+
+
 		//Monitor the dashHitbox when dashing
 		_dashHitBox.Monitoring = true;
 	}
 
 	private void EndDash()
 	{
+		// Turn on the player's colllision, stops player from moving through tower ship
+		SetCollisionMaskValue(3, true);
+		SetCollisionMaskValue(1, true);
+		SetCollisionLayerValue(2, true);
+
 		//_set isDashing to false
 		_isDashing = false;
 		//Make sure timer is set back to 0;
@@ -310,17 +320,20 @@ public partial class Fighter : CharacterBody2D
 
 	private void OnDashHitboxAreaEntered(Area2D area)
 	{
-		GD.Print("OnDashHItboxAreaEntered called. ENEMY?: " + area);
+		//GD.Print("OnDashHItboxAreaEntered called. ENEMY?: " + area);
 
 		if (!_isDashing) return;
-		if (_isDashing && area.IsInGroup("Enemies"))
+		if (area.IsInGroup("Enemies"))
 		{
-			GD.Print("Enemy destroyed by Dash");
+			// Update the damage in event of an upgrade
+			DashDamage = Global.Instance.DashDamage;
+			var enemy = area.GetNode<Enemy>(".");
+			//GD.Print("Health Before Damage: " + enemy._health);
 			SpawnExplosion();
-			//remove the area2D from scene
-			area.QueueFree();
+			enemy.TakeDamage(DashDamage);
 		}
 	}
+
 	public async void DashCooldown()
 	{
 		_canDash = false;

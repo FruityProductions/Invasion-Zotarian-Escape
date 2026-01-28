@@ -78,7 +78,6 @@ animations = [{
 scale = Vector2(0.2, 0.2)
 script = ExtResource("1_teb7g")
 LaserScene = ExtResource("2_7a0u3")
-FireRate = 0.5
 _laserSound = ExtResource("3_x0ymw")
 
 [node name="LaserSprite" type="AnimatedSprite2D" parent="."]
@@ -93,6 +92,7 @@ offset = Vector2(-50, -120)
 [node name="FireTimer" type="Timer" parent="."]
 
 [node name="LaserSoundPlayer" type="AudioStreamPlayer2D" parent="."]
+volume_db = -5.5
 
 [node name="Muzzle" type="Marker2D" parent="."]
 position = Vector2(398, 5)

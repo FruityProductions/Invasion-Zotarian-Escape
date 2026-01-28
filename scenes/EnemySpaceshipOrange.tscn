@@ -1,41 +1,46 @@
-[gd_scene load_steps=6 format=3 uid="uid://bjhfm84l0773g"]
+[gd_scene load_steps=8 format=3 uid="uid://bjhfm84l0773g"]
 
-[ext_resource type="Script" uid="uid://cr7mjhhu57uct" path="res://scripts/EnemySpaceshipOrange.cs" id="1_iqfvv"]
-[ext_resource type="Texture2D" uid="uid://cdr7ub4ofv744" path="res://assets/Enemies/Spaceship.png" id="2_iqfvv"]
+[ext_resource type="Script" uid="uid://bmidxu1jrnug6" path="res://scripts/EnemySpaceshipPurple.cs" id="1_iqfvv"]
+[ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/ScrapExplosion.tscn" id="2_1075l"]
+[ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion.wav" id="3_1075l"]
+[ext_resource type="Texture2D" uid="uid://ckfgnqnjixkv7" path="res://assets/Enemies/SpaceshipOrange.png" id="4_1075l"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nfrro"]
-atlas = ExtResource("2_iqfvv")
-region = Rect2(0, 0, 500, 500)
+[sub_resource type="AtlasTexture" id="AtlasTexture_iqfvv"]
+atlas = ExtResource("4_1075l")
+region = Rect2(0, 0, 70, 70)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_2pdqk"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_nfrro"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_nfrro")
+"texture": SubResource("AtlasTexture_iqfvv")
 }],
 "loop": true,
-"name": &"spider",
-"speed": 10.0
+"name": &"default",
+"speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7hmfj"]
-radius = 18.027756
+[sub_resource type="CircleShape2D" id="CircleShape2D_upgf8"]
+radius = 33.0
 
 [node name="EnemySpaceshipOrange" type="Area2D" groups=["Enemies"]]
-scale = Vector2(0.6, 0.6)
+rotation = 1.5707964
 collision_layer = 4
 collision_mask = 9
 script = ExtResource("1_iqfvv")
-metadata/_edit_group_ = true
+ExplosionScene = ExtResource("2_1075l")
+ExplosionSound = ExtResource("3_1075l")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, 0)
 rotation = -1.5707964
-sprite_frames = SubResource("SpriteFrames_2pdqk")
-animation = &"spider"
-autoplay = "spider"
-frame_progress = 0.76053035
+sprite_frames = SubResource("SpriteFrames_nfrro")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
-shape = SubResource("CircleShape2D_7hmfj")
+position = Vector2(-3, 1.3113416e-07)
+shape = SubResource("CircleShape2D_upgf8")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]
