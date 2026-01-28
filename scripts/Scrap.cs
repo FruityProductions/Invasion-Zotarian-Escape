@@ -3,12 +3,13 @@ using System;
 
 public partial class Scrap : Area2D
 {
-	public int XpValue = 5;
+	public int XpValue = 25;
 	
 	public override void _Ready()
 	{
-		//set an eventlistener for body entered
-		BodyEntered += OnBodyEntered;
+		// //set an eventlistener for body entered
+		// BodyEntered += OnBodyEntered;
+		// Commented out because it is hooked up to the method on 
 	}
 	public void OnBodyEntered(Node body)
 	{

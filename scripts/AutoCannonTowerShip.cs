@@ -8,7 +8,7 @@ public partial class AutoCannonTowerShip : Turret
 	[Export]
 	public float LaunchPower { get; set; } = 40000f;
 	[Export]
-	public float FireRate { get; private set; } = Global.Instance.FireRateAutoTower;
+	public float FireRate { get; private set; }
 	
 	public PackedScene ProjectileScene { get; set; } = GD.Load<PackedScene>("res://scenes/Weapons/Tower/AutoCannonBulletTower.tscn");
 	
@@ -20,6 +20,7 @@ public partial class AutoCannonTowerShip : Turret
 	{
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
+		FireRate = Global.Instance.FireRateAutoTower;
 		
 		if (ProjectileScene == null)
 		{
@@ -84,7 +85,7 @@ public partial class AutoCannonTowerShip : Turret
 		var bulletSpawnPoint = GetNode<Marker2D>("BulletSpawnPoint");
 		var bulletSpawnPointPosition = bulletSpawnPoint.GlobalPosition;
 		
-		var bullet = ProjectileScene.Instantiate<AutoCannonBullet>();
+		var bullet = ProjectileScene.Instantiate<AutoCannonBulletTower>();
 		bullet.Rotation = GlobalRotation;
 		
 		_aimDirection = (target.GlobalPosition - bulletSpawnPointPosition).Normalized();

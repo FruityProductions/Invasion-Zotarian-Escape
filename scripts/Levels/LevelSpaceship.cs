@@ -4,8 +4,8 @@ using System;
 public partial class LevelSpaceship : Node
 {
 	// Assign these in the LevelSpaceship scene Inspector
-	[Export] public PackedScene EnemySceneA { get; set; }  
-	[Export] public PackedScene EnemySceneB { get; set; }   
+	[Export] public PackedScene EnemySceneA { get; set; }
+	[Export] public PackedScene EnemySceneB { get; set; }
 
 	private int _currentWave;
 	private float _waveSpawnDuration = 45f;
@@ -105,6 +105,27 @@ public partial class LevelSpaceship : Node
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			gameController.LoadNextLevel();
 		}
+	}
+	public void GameOver()
+	{
+		var menuMusic = GetNode<AudioStreamPlayer2D>("/root/main/MenuMusic");
+		menuMusic.Play();
+
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		fightMusic.Stop();
+
+		GetNode<Timer>("SpiderTimer").Stop();
+		GetNode<Timer>("DifficultyTimer").Stop();
+		GetNode<Timer>("WaveTimer").Stop();
+		_currentWave = 0;
+
+		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
+		fighter.SpawnExplosion();
+		fighter.Hide();
+		fighter.Started = false;
+
+		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+
 	}
 
 	private void OnBreakTimerTimeout()

@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 using System.Reflection.PortableExecutable;
 using System.Threading.Tasks;
 
@@ -79,6 +80,11 @@ public partial class Fighter : CharacterBody2D
 	private TowerShip1 TowerShip;
 	private Area2D _dashHitBox;
 
+	/************************************* Controller aiming variables *******************************/
+	private double deadzone = 0.2;
+	private double rotationSpeed = 5.0;
+	private double targetAngle;
+
 
 
 	/**********************************Signals***********************************************/
@@ -110,6 +116,8 @@ public partial class Fighter : CharacterBody2D
 		DashDamage = Global.Instance.DashDamage;
 		
 
+		GD.Print(Input.GetConnectedJoypads());
+		
 
 
 		/********************* Turret Instantiation **********************/
@@ -128,56 +136,10 @@ public partial class Fighter : CharacterBody2D
 			AddChild(_fighterTurret);
 			
 		}
-		//// Using the resource loader to load the packed scene into the game
-		//var TurretInstance = ResourceLoader.Load<PackedScene>(TurretScene.ResourcePath).Instantiate();
-//
-		//_turretType = TurretInstance.GetType().ToString();
-		//if (_turretType == "AutoCannon")
-		//{
-			//AutoCannonFighterTurret = TurretInstance as AutoCannon;
-			//AutoCannonFighterTurret.Position = turretSpawnPoint.Position;
-			//AddChild(AutoCannonFighterTurret);
-			//GD.Print(_turretType);
-//
-			////FighterTurret = TurretInstance as AutoCannon;
-			////GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
-		//}
-		//else if (_turretType == "LaserCannon")
-		//{
-			//LaserCannonFighterTurret = TurretInstance as LaserCannon;
-			//LaserCannonFighterTurret.Position = turretSpawnPoint.Position;
-			//AddChild(LaserCannonFighterTurret);
-//
-		//}
-		//else if (_turretType == "MachineGun")
-		//{
-			//MachineGunFighterTurret = TurretInstance as MachineGun;
-			//MachineGunFighterTurret.Position = turretSpawnPoint.Position;
-			//AddChild(MachineGunFighterTurret);
-		//}
 
-		// Debugging to see what type the scene is
-		//GD.Print("Turret type is: " + FighterTurret.GetType().ToString());
+		// Hide until the start game is called
+		Hide();
 
-		// Conversion IF statement to allow for different turret placements while preserving aiming in the fighter script
-		// Checking the type of the instantiated scene and converting it to a string
-
-
-		//FighterTurret = TurretScene.Instantiate<AutoCannon>();
-
-
-		// if (FighterTurret != null)
-		// {
-		// 	// Turret position is the marker position
-		// 	AddChild(FighterTurret);
-		// }
-
-		//FighterTurret.Position = turretSpawnPoint.Position;
-
-		// Here so the player is hidden at the beginning of the game
-		// Player is revealed when Start() function is accessed below
-		//Hide();
-		//GetTree().CallGroup("ProjectilesParent", "Hide");
 	}
 	#endregion
 	#region Process
@@ -185,7 +147,7 @@ public partial class Fighter : CharacterBody2D
 	public override void _Process(double delta)
 	{
 	
-		/**************************** Turret Aiming ************************************/
+		/**************************** Turret Mouse Aiming ************************************/
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
 		Vector2 mousePosition = GetGlobalMousePosition();
 
@@ -193,6 +155,27 @@ public partial class Fighter : CharacterBody2D
 		{
 			_fighterTurret.Rotation = GetAngleTo(mousePosition);
 		}
+
+		/****************************** Turret Controller Aiming ******************************/
+
+		Vector2 inputVector = new Vector2(
+			Input.GetJoyAxis(0, JoyAxis.RightX),
+			Input.GetJoyAxis(0, JoyAxis.RightY)
+		);
+
+		if (inputVector.Length() >= deadzone)
+		{
+			targetAngle = inputVector.Angle() + GlobalRotationDegrees;
+		}
+
+		if (_fighterTurret.GlobalRotation != targetAngle)
+		{
+			GlobalRotation = (float)targetAngle;
+			
+			double rotationLerpWeight = 1.0 - Math.Exp(-rotationSpeed * delta);
+			_fighterTurret.Rotation = (float)Mathf.LerpAngle(GlobalRotation, targetAngle, rotationLerpWeight);
+		}
+
 
 
 
@@ -373,7 +356,7 @@ public partial class Fighter : CharacterBody2D
 			return;
 		}
 
-		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
+		Area2D explosion = ExplosionScene.Instantiate<Area2D>();
 
 		explosion.GlobalPosition = GlobalPosition;
 

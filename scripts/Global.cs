@@ -35,7 +35,7 @@ public partial class Global : Node
 
 
 	/**************************************************** Fire Rates *****************************************************/
-	[Export] public float FireRateAutoTower {get; set;} = 0.25f; //
+	[Export] public float FireRateAutoTower {get; set;} = 0.5f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
 	
 	[Export] public float FireRateLaserTower {get; set;} = .3f; //
@@ -82,7 +82,7 @@ public partial class Global : Node
 	{
 		XPCurrent += amount;
 		//Mathf.Min prevents the current value from exceeding the max value
-		XPCurrent = Mathf.Min(XPCurrent, XPMaxForLevelUp);
+		// XPCurrent = Mathf.Min(XPCurrent, XPMaxForLevelUp); - I am pretty sure this line was preventing levelups to happen -Laura
 		//XPChanged is signal at top of this class/OnXPChanged is in BasicUI is called. XPCurrent will be increased in BasicUI
 		EmitSignal(nameof(XPChanged), XPCurrent, XPMaxForLevelUp);
 	}

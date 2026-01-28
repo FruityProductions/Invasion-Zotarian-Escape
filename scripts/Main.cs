@@ -8,7 +8,7 @@ public partial class Main : Node
 	public override void _Ready()
 	{
 		var tower = GetNode<TowerShip1>("TowerShip1");
-		tower.GameOverTrigger += GameOver;
+		tower.GameOver += GameOver;
 	}
 
 	public void GameOver()
@@ -31,9 +31,14 @@ public partial class Main : Node
 	
 	public void NewGame()
 	{
+		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		menuMusic.Stop();
 		GD.Print("NewGame() called");
 		// Reset XP
 		_XP = 0;
+		
+		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
+		tower.currentHealth = tower.MaxHealth;
 
 		// Start Level 1 through GameController
 		var gameController = GetNode<GameController>("GameController");
