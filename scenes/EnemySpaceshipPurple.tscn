@@ -1,8 +1,9 @@
-[gd_scene load_steps=7 format=3 uid="uid://dw3ytr20xlyre"]
+[gd_scene load_steps=17 format=3 uid="uid://dw3ytr20xlyre"]
 
 [ext_resource type="Script" uid="uid://bmidxu1jrnug6" path="res://scripts/EnemySpaceshipPurple.cs" id="1_hi2sg"]
 [ext_resource type="Texture2D" uid="uid://xfn22s71mau3" path="res://assets/Enemies/SpaceshipPurple.png" id="2_hi2sg"]
 [ext_resource type="PackedScene" uid="uid://db11o8p8nmovi" path="res://scenes/Components/Health.tscn" id="3_w7u6j"]
+[ext_resource type="Texture2D" uid="uid://cqesbyx257nq3" path="res://assets/Nairan - Fighter - Engine.png" id="4_so8nx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_so8nx"]
 atlas = ExtResource("2_hi2sg")
@@ -21,6 +22,70 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_upgf8"]
 radius = 17.029387
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1075l"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o14h1"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fuoeb"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4al1"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xp3sm"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e8xyx"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y00t6"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qou5a"]
+atlas = ExtResource("4_so8nx")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w7u6j"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1075l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o14h1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fuoeb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n4al1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xp3sm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e8xyx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y00t6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qou5a")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="EnemySpaceshipPurple" type="Area2D" groups=["Enemies"]]
 rotation = 1.5707964
@@ -42,6 +107,12 @@ MaxHealth = 10.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_upgf8")
+
+[node name="ThrustFire" type="AnimatedSprite2D" parent="."]
+position = Vector2(-5, -5)
+rotation = 1.5707964
+sprite_frames = SubResource("SpriteFrames_w7u6j")
+autoplay = "default"
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]
