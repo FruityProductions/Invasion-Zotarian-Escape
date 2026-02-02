@@ -7,19 +7,19 @@
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_220im"]
 texture = ExtResource("4_xb4jl")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 5.0
-region_rect = Rect2(119, 139, 18, 18)
+texture_margin_left = 9.0
+texture_margin_top = 4.0
+texture_margin_right = 9.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(11, 159, 50, 18)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xb4jl"]
 texture = ExtResource("4_xb4jl")
-texture_margin_left = 5.0
-texture_margin_top = 5.0
-texture_margin_right = 5.0
-texture_margin_bottom = 5.0
-region_rect = Rect2(139, 139, 18, 18)
+texture_margin_left = 9.0
+texture_margin_top = 4.0
+texture_margin_right = 9.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(11, 139, 50, 18)
 
 [node name="UpgradeMenu" type="Control" node_paths=PackedStringArray("Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3")]
 process_mode = 3
