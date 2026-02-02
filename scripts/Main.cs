@@ -39,10 +39,10 @@ public partial class Main : Node
 		
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.currentHealth = tower.MaxHealth;
-
-		// Start Level 1 through GameController
-		var gameController = GetNode<GameController>("GameController");
-		gameController.StartGame();
+//BasicUI calls startGame. This method was being called twice. 
+		//// Start Level 1 through GameController
+		//var gameController = GetNode<GameController>("GameController");
+		//gameController.StartGame();
 	}
 
 	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////

@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=14 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="Texture2D" uid="uid://br6rojoo26lxq" path="res://assets/Background-3 (1).jpg" id="2_eb6dy"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://clqmusrt6adwu" path="res://scenes/UI/WeaponSelectionMenu.tscn" id="13_jbj1t"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
@@ -28,11 +29,11 @@ CurrentLevelIndex = 1
 LevelScenes = Array[PackedScene]([ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy")])
 LevelRoot = NodePath("../LevelRoot")
 MenuUi = NodePath("../BasicUI")
+WeaponSelectionMenuScene = ExtResource("13_jbj1t")
 
 [node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(674, 385)
 scale = Vector2(1.039684, 1.0009035)
-MaxHealth = 50
 
 [node name="Fighter" parent="." groups=["PlayerBullets"] instance=ExtResource("6_bjd11")]
 

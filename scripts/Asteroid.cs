@@ -4,7 +4,7 @@ using System;
 
 public partial class Asteroid : Enemy
 {//
-	[Export] public float Speed = 150f;
+	[Export] public float Speed = 100f;
 	[Export] public AudioStream ExplosionSound;
 	[Export] public PackedScene ExplosionParticles;
 	[Export] public PackedScene SmallerAsteroidScene { get; set; }
@@ -27,7 +27,7 @@ public override void _Ready()
 	Vector2 towardTower = (player.GlobalPosition - GlobalPosition).Normalized();
 	
 	//Trying to add variation so they don't move straight toward towership
-	float randomOffset = (GD.Randf()) * Mathf.Pi / 3; // -45° to +45°
+	float randomOffset = (GD.Randf()) * Mathf.Pi / 9; //the higher the number, the less the variation
 	_direction = towardTower.Rotated(randomOffset);
 }
 

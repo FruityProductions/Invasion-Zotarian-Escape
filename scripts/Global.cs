@@ -27,7 +27,7 @@ public partial class Global : Node
 
 	// Laser damage for laser (called bullet for consistant naming convention)
 	[Export] public float BulDmgLaserFighter {get; set;} = 5f; //
-	[Export] public float BulDmgLaserTower {get; set;} = 5f; //
+	[Export] public float BulDmgLaserTower {get; set;} = 55f; //
 
 	// Bullet damage for the machine gun
 	[Export] public float BulDmgMachineTower {get; set;} = 5f; //
@@ -39,7 +39,7 @@ public partial class Global : Node
 	[Export] public float FireRateAutoTower {get; set;} = 0.5f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
 	
-	[Export] public float FireRateLaserTower {get; set;} = .1f; //
+	[Export] public float FireRateLaserTower {get; set;} = 0.1f; //
 	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
 	
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //

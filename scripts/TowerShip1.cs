@@ -3,7 +3,7 @@ using System;
 
 public partial class TowerShip1 : StaticBody2D
 { 
-	public int MaxHealth = 1; 
+	public int MaxHealth = 500; 
 	
 	[Export] 
 	public int SpiderDamage { get; set; } = 15;
@@ -12,8 +12,8 @@ public partial class TowerShip1 : StaticBody2D
 	public PackedScene ExplosionScene;
 	
 	//Weapon scene
-	[Export] 
-	public PackedScene WeaponScene;
+	//[Export] 
+	//public PackedScene WeaponScene;
 	
 	//Node to hold the weapon
 	public Node2D Weapon { get; set; }
@@ -34,8 +34,8 @@ public partial class TowerShip1 : StaticBody2D
 	public override void _Ready()
 	{
 		//Instantiate weapon node
-		Weapon = WeaponScene.Instantiate<Node2D>();
-		AddChild(Weapon);
+		//Weapon = WeaponScene.Instantiate<Node2D>();
+		//AddChild(Weapon);
 
 		// Hide tower ship until NewGame is pressed.
 		Hide();
@@ -50,6 +50,10 @@ public partial class TowerShip1 : StaticBody2D
 	/******************************************************Process*******************************************************************************************/
 	public override void _Process(double delta)
 	{
+		//weapon is not assigned until it is selected in WeaponSelectionMenu, so 
+		//return until weapon is not null
+	 	if (Weapon == null)
+		return;
 		// Getting the enemy node tree
 		var enemies = GetTree().GetNodesInGroup("Enemies");
 		
@@ -88,6 +92,28 @@ public partial class TowerShip1 : StaticBody2D
 			Weapon.Call("SetAimDirection", _aimDirection);
 			}
 		}
+	}
+
+	public void EquipWeapon(PackedScene weaponScene)
+	{
+		if (weaponScene == null)
+		{
+			GD.PrintErr("EquipWeapon called with null scene.");
+			return;
+		}
+
+		// Remove old weapon
+		if (Weapon != null && IsInstanceValid(Weapon))
+		{
+			//clear weapon from scene
+			Weapon.QueueFree();
+			//make weapon completely empty
+			Weapon = null;
+		}
+
+		// Add new weapon
+		Weapon = weaponScene.Instantiate<Node2D>();
+		AddChild(Weapon);
 	}
 
 	public void TakeDamage(int amount)

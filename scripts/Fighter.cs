@@ -149,32 +149,32 @@ public partial class Fighter : CharacterBody2D
 	
 		/**************************** Turret Mouse Aiming ************************************/
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
-		/*
+	
 		Vector2 mousePosition = GetGlobalMousePosition();
 
 		if (_fighterTurret != null)
 		{
 			_fighterTurret.Rotation = GetAngleTo(mousePosition);
 		}
-		*/
+		
 
 		/****************************** Turret Controller Aiming ******************************/
 
-		Vector2 inputVector = new Vector2(
-			Input.GetJoyAxis(0, JoyAxis.RightX),
-			Input.GetJoyAxis(0, JoyAxis.RightY)
-		);
-
-		if (inputVector.Length() >= deadzone)
-		{
-			targetAngle = inputVector.Angle();
-		}
-
-		if (_fighterTurret.GlobalRotation != targetAngle)
-		{
-			double rotationLerpWeight = 1.0 - Math.Exp(-rotationSpeed * delta);
-			_fighterTurret.Rotation = (float)Mathf.LerpAngle((float)targetAngle, targetAngle, rotationLerpWeight) - Rotation;
-		}
+		//Vector2 inputVector = new Vector2(
+			//Input.GetJoyAxis(0, JoyAxis.RightX),
+			//Input.GetJoyAxis(0, JoyAxis.RightY)
+		//);
+//
+		//if (inputVector.Length() >= deadzone)
+		//{
+			//targetAngle = inputVector.Angle();
+		//}
+//
+		//if (_fighterTurret.GlobalRotation != targetAngle)
+		//{
+			//double rotationLerpWeight = 1.0 - Math.Exp(-rotationSpeed * delta);
+			//_fighterTurret.Rotation = (float)Mathf.LerpAngle((float)targetAngle, targetAngle, rotationLerpWeight) - Rotation;
+		//}
 
 
 
