@@ -15,15 +15,15 @@ region_rect = Rect2(2, 19, 124, 5)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eh831"]
 texture = ExtResource("7_oxc6f")
-region_rect = Rect2(63, 159, 50, 18)
+region_rect = Rect2(11, 159, 50, 18)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ha2v"]
 texture = ExtResource("7_oxc6f")
-region_rect = Rect2(63, 139, 50, 18)
+region_rect = Rect2(11, 139, 50, 18)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_srcoa"]
 texture = ExtResource("7_oxc6f")
-region_rect = Rect2(63, 139, 50, 18)
+region_rect = Rect2(11, 139, 50, 18)
 
 [node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("titleCard")]
 layer = 10
@@ -32,7 +32,7 @@ UpgradeMenu = ExtResource("2_jwvhw")
 titleCard = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(640, 360)
+position = Vector2(640, 318.00003)
 scale = Vector2(0.10958128, 0.10958127)
 texture = ExtResource("3_uwnbi")
 
@@ -127,7 +127,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_4ha2v")
 theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
 text = "Start"
 
-[node name="StartButton2" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+[node name="SettingsButton" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uwnbi")
@@ -138,7 +138,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
 text = "Settings
 "
 
-[node name="StartButton3" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+[node name="ControlsButton" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uwnbi")
@@ -151,5 +151,3 @@ text = "Controls
 
 [connection signal="timeout" from="MessageTimer" to="." method="OnMessageTimerTimeout"]
 [connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
-[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton2" to="." method="OnStartButtonPressed"]
-[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton3" to="." method="OnStartButtonPressed"]
