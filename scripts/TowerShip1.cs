@@ -17,6 +17,9 @@ public partial class TowerShip1 : StaticBody2D
 	
 	//Node to hold the weapon
 	public Node2D Weapon { get; set; }
+	
+	private Node2D _turretSpawnPoint1;
+	
 
 	[Signal] 
 	public delegate void GameOverEventHandler();
@@ -109,10 +112,11 @@ public partial class TowerShip1 : StaticBody2D
 			//make weapon completely empty
 			Weapon = null;
 		}
-
+	
 		// Add new weapon
 		Weapon = weaponScene.Instantiate<Node2D>();
-		AddChild(Weapon);
+		_turretSpawnPoint1 = GetNode<Marker2D>("TurretSpawnPoint1");
+		_turretSpawnPoint1.AddChild(Weapon);
 	}
 
 	public void TakeDamage(int amount)
