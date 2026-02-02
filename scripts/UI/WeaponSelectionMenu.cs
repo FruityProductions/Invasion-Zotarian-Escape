@@ -93,31 +93,23 @@ public partial class WeaponSelectionMenu : Control
 //after confirm is selected set game up for gameplay
 	private void ConfirmSelection()
 	{
-		//
+		//If no weapon is selected, do not continue with gameplay
 		if (_selectedWeaponScene == null)
 		{
 			GD.Print("No weapon selected");
 			return;
 		}
-		
-		GD.Print("ConfirmSelection - About to hide menu");
-		
-		// FIRST: Unpause game BEFORE doing anything else
+				
+		// Unpause game
 		GetTree().Paused = false;
 		
-		// SECOND: Hide menu immediately
+		// Hide menu 
 		Hide();
-		
-		GD.Print("Menu hidden, about to emit signal");
-		
-		// THIRD: Emit signal
+				
+		//Emit signal
 		EmitSignal(SignalName.WeaponConfirmed, _selectedWeaponScene);
-		
-		GD.Print("Signal emitted, queuing for deletion");
-		
-		// FOURTH: Queue for deletion
+				
+		// Clear menu from screen
 		QueueFree();
-		
-		GD.Print("ConfirmSelection finished");
-	}
+			}
 }

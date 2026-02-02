@@ -42,7 +42,6 @@ public partial class TowerShip1 : StaticBody2D
 		currentHealth = MaxHealth;
 		//Get the ProgressBar
 		//The Bar is a child of this node. If Bar is moved, update the path to the correct node
-		//Ex. If moved to the UI layer use: healthBar = GetNode<ProgressBar>("/root/Main/UI/health_bar");
 		healthBar = GetNode<ProgressBar>("health_bar");
 		
 		UpdateHealthBar();

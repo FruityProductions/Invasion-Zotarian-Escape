@@ -44,16 +44,14 @@ public partial class GameController : Node
 		_weaponMenu.Open();
 	}
 	
+	//Listens for WeaponConfirmed from WeaponSelectionMenu
+	//This receives weapon scene through the signal and equips it to the towership
 	private void OnWeaponConfirmed(PackedScene weaponScene)
 	{
-		GD.Print("=== OnWeaponConfirmed called ===");
-		GD.Print($"Weapon scene received: {weaponScene}");
-		
 		// Store the weapon choice
 		_selectedWeaponScene = weaponScene;
 		
-		// NOW load the level (this creates the enemies, etc.)
-		GD.Print("Loading level 1...");
+		//Load the first level
 		LoadLevel(1);
 		
 		// Find the TowerShip in the MAIN scene, not in the level
@@ -63,24 +61,21 @@ public partial class GameController : Node
 		
 		if (towerShip != null)
 		{
-			GD.Print("TowerShip found! Equipping weapon...");
+			//equip the weapon from the weapon sent from the signal
 			towerShip.EquipWeapon(_selectedWeaponScene);
 			GD.Print("Weapon equipped successfully");
 		}
 		else
 		{
-			GD.PrintErr("ERROR: TowerShip not found!");
+			GD.PrintErr("TowerShip not found!");
 		}
-		
-		GD.Print("=== OnWeaponConfirmed finished ===");
 	}
 
 	private void LoadLevel(int levelIndex)
-	{
-		GD.Print($"LoadLevel({levelIndex}) called");
-		
+	{		
 		int sceneArrayIndex = levelIndex - 1;
 		
+		//check to make sure levels are in bounds of the array
 		if (sceneArrayIndex < 0 || sceneArrayIndex >= LevelScenes.Length)
 		{
 			GD.PrintErr($"Level index {levelIndex} out of bounds!");
