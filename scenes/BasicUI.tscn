@@ -59,7 +59,9 @@ wait_time = 2.0
 one_shot = true
 
 [node name="XPBar" type="ProgressBar" parent="."]
-visibility_layer = 47
+top_level = true
+light_mask = 513
+visibility_layer = 559
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5

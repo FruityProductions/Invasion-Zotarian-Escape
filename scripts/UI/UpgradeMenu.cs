@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Reflection;
 
-public partial class UpgradeSelectionMenu : Control
+public partial class UpgradeMenu : Control
 {
 	private string _upgradeTitle;
 	private string _upgradeText;

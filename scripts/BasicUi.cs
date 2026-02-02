@@ -26,25 +26,35 @@ public partial class BasicUi : CanvasLayer
 		titleCard.Show();
 	}
 
-	private void OnXPChanged(float current, float max)
+private void OnXPChanged(float current, float max)
+{
+	// Update XP bar
+	_xpBar.MaxValue = max;
+	_xpBar.Value = current;
+	
+	// Check if player leveled up
+	if (current >= max)
 	{
-		_xpBar.MaxValue = max;
-		_xpBar.Value = current;
-
-		if (_xpBar.Value >= _xpBar.MaxValue)
+		GD.Print("Level up! Creating upgrade menu...");
+		
+		// Reset XP before creating menu to prevent infinite loop
+		Global.Instance.XPCurrent = 0;
+		
+		// Create and show upgrade menu
+		if (UpgradeMenu != null)
 		{
-			// IMPORTANT: instantiate AND add it to the tree, otherwise it won't appear
-			if (UpgradeMenu != null)
-			{
-				var upgrade = UpgradeMenu.Instantiate<Node>();
-				AddChild(upgrade); // or GetTree().CurrentScene.AddChild(upgrade);
-			}
-			else
-			{
-				GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
-			}
+			var upgrade = UpgradeMenu.Instantiate<Node>();
+			AddChild(upgrade);
+			
+			// Pause game while upgrade menu is open
+			GetTree().Paused = true;
+		}
+		else
+		{
+			GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
 		}
 	}
+}
 
 	public void ShowMessage(string text)
 	{
@@ -87,8 +97,13 @@ public partial class BasicUi : CanvasLayer
 	{
 		GetNode<MarginContainer>("StartMenu").Hide();
 		titleCard.Hide();
+
+		_xpBar.Show();          // ensure visible
+		_xpBar.ZIndex = 100;   // ensure on top
+
 		EmitSignal(SignalName.StartGame);
 	}
+
 
 	private void OnMessageTimerTimeout()
 	{

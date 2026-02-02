@@ -28,11 +28,6 @@ public partial class GameController : Node
 	{
 		GD.Print("StartGame() called");
 		
-		if (MenuUi != null)
-		{
-			MenuUi.Visible = false;
-		}
-		
 		// Create weapon selection menu
 		_weaponMenu = WeaponSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
 		GetTree().CurrentScene.AddChild(_weaponMenu);
@@ -52,7 +47,8 @@ public partial class GameController : Node
 		_selectedWeaponScene = weaponScene;
 		
 		//Load the first level
-		LoadLevel(1);
+		//Use this line for DEBUGGING to load any level at start
+		LoadLevel(3);
 		
 		// Find the TowerShip in the MAIN scene, not in the level
 		GD.Print("Searching for TowerShip in main scene...");
