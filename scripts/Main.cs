@@ -7,6 +7,9 @@ public partial class Main : Node
 	
 	public override void _Ready()
 	{
+
+		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
+
 		var tower = GetNode<TowerShip1>("TowerShip1");
 		tower.GameOver += GameOver;
 	}
@@ -39,25 +42,22 @@ public partial class Main : Node
 		
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.currentHealth = tower.MaxHealth;
-//BasicUI calls startGame. This method was being called twice. 
-		//// Start Level 1 through GameController
-		//var gameController = GetNode<GameController>("GameController");
-		//gameController.StartGame();
+
 	}
 
 	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////
 	
-	private void OnMenuMusicFinished()
-	{
-		var music = GetNode<AudioStreamPlayer2D>("MenuMusic");
-		music.Play();
-	}
-	
-	private void OnFightMusicFinished()
-	{
-		var music = GetNode<AudioStreamPlayer2D>("FightMusic");
-		music.Play();
-	}
+	//private void OnMenuMusicFinished()
+	//{
+		//var music = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		//music.Play();
+	//}
+	//
+	//private void OnFightMusicFinished()
+	//{
+		//var music = GetNode<AudioStreamPlayer2D>("FightMusic");
+		//music.Play();
+	//}
 
 	//private void OnAddXP()
 	//{

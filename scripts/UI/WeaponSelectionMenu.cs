@@ -7,6 +7,7 @@ public partial class WeaponSelectionMenu : Control
 	[Export] public PackedScene TowerWeapon2Scene;
 	[Export] public PackedScene TowerWeapon3Scene;
 	
+	
 	//Towership is now assigned in the 
 	// [Export] public TowerShip1 TowerShip;
 	
@@ -31,9 +32,11 @@ public partial class WeaponSelectionMenu : Control
 	
 	//Store currently selected weapon here
 	private PackedScene _selectedWeaponScene;
-	
+
+
 	public override void _Ready()
 	{
+
 		_weapon1Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button");
 		_weapon2Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button");
 		_weapon3Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button");
@@ -74,7 +77,6 @@ public partial class WeaponSelectionMenu : Control
 	public void Open()
 	{
 		Show();
-		GetTree().Paused = true;
 	}
 
 	//Handles weapon button clicks
@@ -99,9 +101,6 @@ public partial class WeaponSelectionMenu : Control
 			GD.Print("No weapon selected");
 			return;
 		}
-				
-		// Unpause game
-		GetTree().Paused = false;
 		
 		// Hide menu 
 		Hide();
