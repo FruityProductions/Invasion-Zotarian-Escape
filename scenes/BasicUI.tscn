@@ -25,10 +25,11 @@ region_rect = Rect2(63, 139, 50, 18)
 texture = ExtResource("7_oxc6f")
 region_rect = Rect2(63, 139, 50, 18)
 
-[node name="BasicUI" type="CanvasLayer"]
+[node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("StartButton")]
 layer = 10
 script = ExtResource("1_vplww")
 UpgradeMenu = ExtResource("2_jwvhw")
+StartButton = NodePath("StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 visible = false
@@ -72,26 +73,26 @@ size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxTexture_jwvhw")
 show_percentage = false
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="StartMenu" type="MarginContainer" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="StartMenu"]
 custom_minimum_size = Vector2(1000, 250)
 layout_mode = 2
 size_flags_vertical = 8
 
-[node name="ColorRect" type="ColorRect" parent="MarginContainer/MarginContainer"]
+[node name="ColorRect" type="ColorRect" parent="StartMenu/MarginContainer"]
 custom_minimum_size = Vector2(1120, 170)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(0.17254902, 0.21176471, 0.20392157, 1)
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/MarginContainer"]
+[node name="NinePatchRect" type="NinePatchRect" parent="StartMenu/MarginContainer"]
 clip_contents = true
 custom_minimum_size = Vector2(1100, 150)
 layout_mode = 2
@@ -100,7 +101,7 @@ size_flags_vertical = 4
 texture = ExtResource("5_4ha2v")
 region_rect = Rect2(45, 43, 182, 26)
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/NinePatchRect"]
+[node name="MarginContainer" type="MarginContainer" parent="StartMenu/MarginContainer/NinePatchRect"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -112,12 +113,12 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 20
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/NinePatchRect/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 14
 
-[node name="StartButton" type="Button" parent="MarginContainer/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+[node name="StartButton" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uwnbi")
@@ -127,7 +128,7 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_4ha2v")
 theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
 text = "Start"
 
-[node name="StartButton2" type="Button" parent="MarginContainer/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+[node name="StartButton2" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uwnbi")
@@ -138,7 +139,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
 text = "Settings
 "
 
-[node name="StartButton3" type="Button" parent="MarginContainer/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+[node name="StartButton3" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_uwnbi")
@@ -150,6 +151,6 @@ text = "Controls
 "
 
 [connection signal="timeout" from="MessageTimer" to="." method="OnMessageTimerTimeout"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton2" to="." method="OnStartButtonPressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton3" to="." method="OnStartButtonPressed"]
+[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
+[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton2" to="." method="OnStartButtonPressed"]
+[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton3" to="." method="OnStartButtonPressed"]

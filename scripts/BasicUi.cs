@@ -20,8 +20,8 @@ public partial class BasicUi : CanvasLayer
 		// Make sure Global is an AutoLoad so Instance exists before UI ready.
 		Global.Instance.XPChanged += OnXPChanged;
 
-		// Start button should be visible on menu
-		GetNode<Button>("StartButton").Show();
+		// Start menu should be visible on menu
+		GetNode<MarginContainer>("StartMenu").Show();
 	}
 
 	private void OnXPChanged(float current, float max)
@@ -56,7 +56,7 @@ public partial class BasicUi : CanvasLayer
 	public async void ShowGameOver()
 	{
 		// hide Start during game over sequence so it doesn't pop early
-		GetNode<Button>("StartButton").Hide();
+		GetNode<MarginContainer>("StartMenu").Hide();
 
 		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
 		ShowMessage("So close...");
@@ -76,14 +76,13 @@ public partial class BasicUi : CanvasLayer
 		EmitSignal(SignalName.ReturnToMenu);
 
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
-		GetNode<Button>("StartButton").Show();
+		GetNode<MarginContainer>("StartMenu").Show();
 	}
 
 	private void OnStartButtonPressed()
 	{
-		GetNode<Button>("StartButton").Hide();
+		GetNode<MarginContainer>("StartMenu").Hide();
 		EmitSignal(SignalName.StartGame);
-		GD.Print("Start Button pressed event hit");
 	}
 
 	private void OnMessageTimerTimeout()
