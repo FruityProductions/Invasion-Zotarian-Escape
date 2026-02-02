@@ -48,7 +48,7 @@ public partial class GameController : Node
 		
 		//Load the first level
 		//Use this line for DEBUGGING to load any level at start
-		LoadLevel(3);
+		LoadLevel(1);
 		
 		// Find the TowerShip in the MAIN scene, not in the level
 		GD.Print("Searching for TowerShip in main scene...");
