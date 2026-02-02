@@ -25,14 +25,13 @@ region_rect = Rect2(63, 139, 50, 18)
 texture = ExtResource("7_oxc6f")
 region_rect = Rect2(63, 139, 50, 18)
 
-[node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("StartButton")]
+[node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("titleCard")]
 layer = 10
 script = ExtResource("1_vplww")
 UpgradeMenu = ExtResource("2_jwvhw")
-StartButton = NodePath("StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton")
+titleCard = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-visible = false
 position = Vector2(640, 360)
 scale = Vector2(0.10958128, 0.10958127)
 texture = ExtResource("3_uwnbi")

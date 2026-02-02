@@ -8,6 +8,7 @@ public partial class BasicUi : CanvasLayer
 
 /*Signal named ReturnToMenu*/
 	[Export] public PackedScene UpgradeMenu;
+	[Export] public Sprite2D titleCard;
 
 	private ProgressBar _xpBar;
 
@@ -22,6 +23,7 @@ public partial class BasicUi : CanvasLayer
 
 		// Start menu should be visible on menu
 		GetNode<MarginContainer>("StartMenu").Show();
+		titleCard.Show();
 	}
 
 	private void OnXPChanged(float current, float max)
@@ -57,6 +59,7 @@ public partial class BasicUi : CanvasLayer
 	{
 		// hide Start during game over sequence so it doesn't pop early
 		GetNode<MarginContainer>("StartMenu").Hide();
+		titleCard.Hide();
 
 		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
 		ShowMessage("So close...");
@@ -77,11 +80,13 @@ public partial class BasicUi : CanvasLayer
 
 		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
 		GetNode<MarginContainer>("StartMenu").Show();
+		titleCard.Show();
 	}
 
 	private void OnStartButtonPressed()
 	{
 		GetNode<MarginContainer>("StartMenu").Hide();
+		titleCard.Hide();
 		EmitSignal(SignalName.StartGame);
 	}
 
