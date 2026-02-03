@@ -64,7 +64,9 @@ public partial class Global : Node
 	[Export] public float SpiderEnemySpeed {get; set;} = 150f;
 	[Export] public float AsteroidEnemySpeed {get; set;} = 150f;
 
-
+	/*************************************** Controller settings *******************************/
+	// This is to determine if the player is using controller or mouse/keyboard. True = controller, flase = mouse/keyboard
+	[Export] public bool Controller = false;
 
 
 

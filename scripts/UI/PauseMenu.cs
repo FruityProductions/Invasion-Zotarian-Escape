@@ -6,7 +6,22 @@ public partial class PauseMenu : CanvasLayer
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		GetTree().Paused = true;
+	}
 
+    public override void _Input(InputEvent @event)
+    {
+        if (@event.IsActionPressed("Pause"))
+		{
+			GetTree().Paused = false;
+			QueueFree();
+		}
+    }
+
+	public void OnResumeButtonPressed()
+	{
+		GetTree().Paused = false;
+		QueueFree();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

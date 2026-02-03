@@ -14,6 +14,12 @@ public partial class MachineGunFighter : Turret
 	private Vector2 _aimDirection;
 	private bool _canShoot = true;
 	private bool _isLeft = true;
+
+	/************************************* Controller aiming variables *******************************/
+	private double deadzone = 0.2;
+	private double rotationSpeed = 5.0;
+	private double targetAngle;
+
 	public override void _Ready()
 	{
 		// Find the projectiles parent node
@@ -53,12 +59,36 @@ public partial class MachineGunFighter : Turret
 				_isLeft = true;
 			}
 
+			// ****************************Mouse/Keyboard aiming*******************************
 			// Getting the global mouse position for use in bullet Direction calculation
-			Vector2 mousePosition = GetGlobalMousePosition();
+			if (!Global.Instance.Controller)
+			{
+				Vector2 mousePosition = GetGlobalMousePosition();
 
-			// Getting the direction to the global mouse position for bullet direction
-			_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+				// Getting the direction to the global mouse position for bullet direction
+				_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+			}
 
+			// ************************** Controller aiming ***********************************
+			else
+			{
+				Vector2 inputVector = new Vector2(
+					Input.GetJoyAxis(0, JoyAxis.RightX),
+					Input.GetJoyAxis(0, JoyAxis.RightY)
+				);
+
+
+				if (inputVector.Length() >= deadzone)
+				{
+					targetAngle = inputVector.Angle();
+				}
+
+				float x = Mathf.Cos((float)targetAngle);
+				// Sine of the angle gives the Y component
+				float y = Mathf.Sin((float)targetAngle);
+
+				_aimDirection = new Vector2(x, y);
+			}
 			// launch vector with the force of the launch
 			Vector2 launchVector = _aimDirection * LaunchPower;
 

@@ -16,13 +16,12 @@ public partial class Main : Node
 
 	public override void _Input(InputEvent @event)
 	{
-		/*
+		
 		if (@event.IsActionPressed("Pause"))
 		{
 			// If the player pauses the game pause the game
-			GetTree().Paused = true;
 			PauseMenu instance = pauseMenu.Instantiate<PauseMenu>();
-		}*/
+		}
 	}
 
 	public void GameOver()
@@ -53,6 +52,5 @@ public partial class Main : Node
 		
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.currentHealth = tower.MaxHealth;
-
 	}
 }

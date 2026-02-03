@@ -67,32 +67,34 @@ public partial class AutoCannon : Turret
 
 			// ****************************Mouse/Keyboard aiming*******************************
 			// Getting the global mouse position for use in bullet Direction calculation
-			/*
-			Vector2 mousePosition = GetGlobalMousePosition();
-
-			// Getting the direction to the global mouse position for bullet direction
-			_aimDirection = GlobalPosition.DirectionTo(mousePosition);
-			*/
-
-			// ************************** Controller aiming ***********************************
-
-			Vector2 inputVector = new Vector2(
-				Input.GetJoyAxis(0, JoyAxis.RightX),
-				Input.GetJoyAxis(0, JoyAxis.RightY)
-			);
-
-
-			if (inputVector.Length() >= deadzone)
+			if (!Global.Instance.Controller)
 			{
-				targetAngle = inputVector.Angle();
+				Vector2 mousePosition = GetGlobalMousePosition();
+
+				// Getting the direction to the global mouse position for bullet direction
+				_aimDirection = GlobalPosition.DirectionTo(mousePosition);
 			}
 
-			float x = Mathf.Cos((float)targetAngle);
-			// Sine of the angle gives the Y component
-			float y = Mathf.Sin((float)targetAngle);
+			// ************************** Controller aiming ***********************************
+			else
+			{
+				Vector2 inputVector = new Vector2(
+					Input.GetJoyAxis(0, JoyAxis.RightX),
+					Input.GetJoyAxis(0, JoyAxis.RightY)
+				);
 
-			_aimDirection = new Vector2(x,y);
 
+				if (inputVector.Length() >= deadzone)
+				{
+					targetAngle = inputVector.Angle();
+				}
+
+				float x = Mathf.Cos((float)targetAngle);
+				// Sine of the angle gives the Y component
+				float y = Mathf.Sin((float)targetAngle);
+
+				_aimDirection = new Vector2(x, y);
+			}
 			// launch vector with the force of the launch
 			Vector2 launchVector = _aimDirection * LaunchPower;
 

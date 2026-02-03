@@ -128,10 +128,7 @@ public partial class MachineGun : Turret
 		//Position the bullets at the spawn points
 		bullet1.GlobalPosition = bulletSpawnPoint1Position;
 		bullet2.GlobalPosition = bulletSpawnPoint2Position;
-
-		// Spawn bullet offset from turret in aim direction
-		float spawnOffset = 50f;
-
+		
 		// Add to scene tree
 		if (_projectilesParent != null)
 		{

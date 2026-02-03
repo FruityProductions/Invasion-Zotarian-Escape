@@ -46,7 +46,7 @@ public partial class Fighter : CharacterBody2D
 	[Export]
 	public float FireRate { get; set; } = 0.2f;
 
-	public float DashDamage {get; set;}
+	public float DashDamage { get; set; }
 
 	/*************************************Variable Declarations ****************************************/
 	// projectile group variable
@@ -57,8 +57,8 @@ public partial class Fighter : CharacterBody2D
 	//public MachineGun MachineGunFighterTurret { get; set; }
 	//public LaserCannon LaserCannonFighterTurret { get; set; }
 	//public Turret FighterTurret;
-	
-	
+
+
 	//All weapons are type turret now, so _fighterTurret will encompass all weapons that inherit from type "Turret"
 	//This will be the turret that is used in the PackedScene from above
 	private Turret _fighterTurret;
@@ -68,7 +68,7 @@ public partial class Fighter : CharacterBody2D
 	private bool _isDashing = false; //set dathing to false
 	private float _dashTimeLeft = 0f;
 	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
-	// Variable to prevent dashing during dash cooldown
+												   // Variable to prevent dashing during dash cooldown
 	private bool _canDash = true;
 
 	// Variable representing the amount of dashes left
@@ -109,20 +109,20 @@ public partial class Fighter : CharacterBody2D
 
 		_dashHitBox = GetNode<Area2D>("DashHitbox");
 		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
-   		//Do not monitor this hitbox unless dashing
-   		_dashHitBox.Monitoring = false;	
+		//Do not monitor this hitbox unless dashing
+		_dashHitBox.Monitoring = false;
 
 		// setting dash damage equal to global dash damage
 		DashDamage = Global.Instance.DashDamage;
-		
+
 
 		GD.Print(Input.GetConnectedJoypads());
-		
+
 
 
 		/********************* Turret Instantiation **********************/
 
-		if(TurretScene == null)
+		if (TurretScene == null)
 		{
 			GD.PrintErr("Error: Turret scene not assigned in the inspector");
 		}
@@ -134,7 +134,7 @@ public partial class Fighter : CharacterBody2D
 			_fighterTurret.Position = turretSpawnPoint.Position;
 			//Add to scene
 			AddChild(_fighterTurret);
-			
+
 		}
 
 		// Hide until the start game is called
@@ -146,36 +146,39 @@ public partial class Fighter : CharacterBody2D
 	/* ***************************************** Process ***********************************************************/
 	public override void _Process(double delta)
 	{
-	
+
 		/**************************** Turret Mouse Aiming ************************************/
 		// setting the vector of the mouse position vairable to the global mouse position method from godot
-	
-		Vector2 mousePosition = GetGlobalMousePosition();
 
-		if (_fighterTurret != null)
+		if (!Global.Instance.Controller)
 		{
-			_fighterTurret.Rotation = GetAngleTo(mousePosition);
+			Vector2 mousePosition = GetGlobalMousePosition();
+
+			if (_fighterTurret != null)
+			{
+				_fighterTurret.Rotation = GetAngleTo(mousePosition);
+			}
+
 		}
-		
-
 		/****************************** Turret Controller Aiming ******************************/
+		else
+		{
+			Vector2 inputVector = new Vector2(
+				Input.GetJoyAxis(0, JoyAxis.RightX),
+				Input.GetJoyAxis(0, JoyAxis.RightY)
+			);
 
-		//Vector2 inputVector = new Vector2(
-			//Input.GetJoyAxis(0, JoyAxis.RightX),
-			//Input.GetJoyAxis(0, JoyAxis.RightY)
-		//);
-//
-		//if (inputVector.Length() >= deadzone)
-		//{
-			//targetAngle = inputVector.Angle();
-		//}
-//
-		//if (_fighterTurret.GlobalRotation != targetAngle)
-		//{
-			//double rotationLerpWeight = 1.0 - Math.Exp(-rotationSpeed * delta);
-			//_fighterTurret.Rotation = (float)Mathf.LerpAngle((float)targetAngle, targetAngle, rotationLerpWeight) - Rotation;
-		//}
+			if (inputVector.Length() >= deadzone)
+			{
+				targetAngle = inputVector.Angle();
+			}
 
+			if (_fighterTurret.GlobalRotation != targetAngle)
+			{
+				double rotationLerpWeight = 1.0 - Math.Exp(-rotationSpeed * delta);
+				_fighterTurret.Rotation = (float)Mathf.LerpAngle((float)targetAngle, targetAngle, rotationLerpWeight) - Rotation;
+			}
+		}
 
 
 
@@ -191,7 +194,7 @@ public partial class Fighter : CharacterBody2D
 				EndDash();
 			}
 		}
-		
+
 		/*********************************** Process Inputs ***********************************/
 
 		/************************ Movement + Dash *************************/
@@ -236,7 +239,7 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			if(_fighterTurret is LaserCannonFighter laserTurret)
+			if (_fighterTurret is LaserCannonFighter laserTurret)
 			{
 				Vector2 mousePos = GetGlobalMousePosition();
 				laserTurret.Shoot();
@@ -342,8 +345,8 @@ public partial class Fighter : CharacterBody2D
 		Position = position;
 	}
 
-//called from weaponsceneFighterMenu
-// called from Fighter weapon selection menu
+	//called from weaponsceneFighterMenu
+	// called from Fighter weapon selection menu
 	public void EquipWeapon(PackedScene weaponScene)
 	{
 		if (weaponScene == null)
@@ -384,5 +387,5 @@ public partial class Fighter : CharacterBody2D
 
 		GetTree().Root.AddChild(explosion);
 	}
-#endregion
+	#endregion
 }

@@ -20,6 +20,7 @@ region_rect = Rect2(11, 139, 50, 18)
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
+layer = 20
 script = ExtResource("1_73e60")
 
 [node name="Message" type="Label" parent="."]

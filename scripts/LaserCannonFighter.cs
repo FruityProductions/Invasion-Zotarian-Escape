@@ -83,10 +83,17 @@ public partial class LaserCannonFighter : Turret
 			return;
 		}
 
+
+
+
 		Vector2 mousePos = GetGlobalMousePosition();
 		Vector2 muzzlePos = muzzle.GlobalPosition;
 		_aimDirection = (mousePos - muzzlePos).Normalized();
 		float angle = _aimDirection.Angle();
+
+
+
+
 
 		if (_activeLaser != null && IsInstanceValid(_activeLaser))
 			_activeLaser.QueueFree();
