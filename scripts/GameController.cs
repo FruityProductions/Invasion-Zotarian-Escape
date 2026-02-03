@@ -8,10 +8,14 @@ public partial class GameController : Node
 	[Export] public Node LevelRoot { get; set; }
 	[Export] public CanvasLayer MenuUi { get; set; }
 	[Export] public PackedScene WeaponSelectionMenuScene;
+	[Export] public PackedScene FighterSelectionMenuScene;
 	
 	private WeaponSelectionMenu _weaponMenu;
 	private Node _currentLevelInstance;
 	private PackedScene _selectedWeaponScene; // Store the weapon choice
+	private WeaponSelectionMenu _fighterMenu;
+	private PackedScene _selectedFighterWeaponScene;
+
 	
 	public override void _Ready()
 	{
@@ -43,33 +47,53 @@ public partial class GameController : Node
 	//This receives weapon scene through the signal and equips it to the towership
 	private void OnWeaponConfirmed(PackedScene weaponScene)
 	{
-		// Music stops after weapon has been selected
-		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
-		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-
-		if (menuMusic.Playing)
-			menuMusic.Stop();
-
-		if (!fightMusic.Playing)
-			fightMusic.Play();
-		// ------------------------
-
+		// Store the tower weapon choice
 		_selectedWeaponScene = weaponScene;
 
-		LoadLevel(1);
-
-		GD.Print("Searching for TowerShip in main scene...");
 		TowerShip1 towerShip = GetNode<TowerShip1>("/root/main/TowerShip1");
 
 		if (towerShip != null)
 		{
 			towerShip.EquipWeapon(_selectedWeaponScene);
-			GD.Print("Weapon equipped successfully");
 		}
 		else
 		{
-			GD.PrintErr("TowerShip not found!");
+			return;
 		}
+
+		_fighterMenu = FighterSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
+		GetTree().CurrentScene.AddChild(_fighterMenu);
+
+		_fighterMenu.WeaponConfirmed += OnFighterWeaponConfirmed;
+		_fighterMenu.Open();
+	}
+
+	private void OnFighterWeaponConfirmed(PackedScene weaponScene)
+	{
+
+		_selectedFighterWeaponScene = weaponScene;
+
+		// Equip fighter weapon using fighter.equipWeapon
+		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
+		if (fighter != null)
+		{
+			fighter.EquipWeapon(_selectedFighterWeaponScene);
+			GD.Print("Fighter weapon equipped successfully");
+		}
+		else
+		{
+			GD.PrintErr("Fighter not found!");
+			return;
+		}
+		//load first level
+		LoadLevel(5);
+
+		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic"); 
+
+		if (menuMusic.Playing) menuMusic.Stop();
+		menuMusic.Stop();
+		if (!fightMusic.Playing) fightMusic.Play();
 	}
 
 

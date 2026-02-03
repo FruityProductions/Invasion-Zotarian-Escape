@@ -22,12 +22,12 @@ public partial class Global : Node
 	[Export] public float DashDamage {get; set;} = 10f;
 
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
-	[Export] public float BulDmgAutoTower {get; set;} = 10f; //
-	[Export] public float BulDmgAutoFighter {get; set;} = 10f; //
+	[Export] public float BulDmgAutoTower {get; set;} = 20f; //
+	[Export] public float BulDmgAutoFighter {get; set;} = 20f; //
 
 	// Laser damage for laser (called bullet for consistant naming convention)
-	[Export] public float BulDmgLaserFighter {get; set;} = 5f; //
-	[Export] public float BulDmgLaserTower {get; set;} = 55f; //
+	[Export] public float BulDmgLaserFighter {get; set;} = 10f; //
+	[Export] public float BulDmgLaserTower {get; set;} = 10f; //
 
 	// Bullet damage for the machine gun
 	[Export] public float BulDmgMachineTower {get; set;} = 5f; //
@@ -36,10 +36,10 @@ public partial class Global : Node
 
 
 	/**************************************************** Fire Rates *****************************************************/
-	[Export] public float FireRateAutoTower {get; set;} = 0.5f; //
+	[Export] public float FireRateAutoTower {get; set;} = 0.7f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
 	
-	[Export] public float FireRateLaserTower {get; set;} = 0.75f; //
+	[Export] public float FireRateLaserTower {get; set;} = 0.5f; //
 	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
 	
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //
@@ -52,15 +52,15 @@ public partial class Global : Node
 
 	/******************************************* Enemy Health ************************************************************/
 	[Export]
-	public float SpiderHealth {get; set;} = 25f;
+	public float SpiderHealth {get; set;} = 20f;
 	[Export]
-	public float AsteroidHealth {get; set;} = 30f;
+	public float AsteroidHealth {get; set;} = 20f;
 	public float SmallAsteroidHealth {get; set;} = 5f;
 	[Export]
-	public float SpaceshipEnemyHealth {get; set; } = 25f;
+	public float SpaceshipEnemyHealth {get; set; } = 20f;
 	
 	/****************************************** Enemy Speed ******************************************************************/
-	[Export] public float SpaceshipEnemySpeed {get; set;} = 150f;
+	[Export] public float SpaceshipEnemySpeed {get; set;} = 200f;
 	[Export] public float SpiderEnemySpeed {get; set;} = 150f;
 	[Export] public float AsteroidEnemySpeed {get; set;} = 150f;
 

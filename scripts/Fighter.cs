@@ -342,6 +342,30 @@ public partial class Fighter : CharacterBody2D
 		Position = position;
 	}
 
+//called from weaponsceneFighterMenu
+// called from Fighter weapon selection menu
+	public void EquipWeapon(PackedScene weaponScene)
+	{
+		if (weaponScene == null)
+		{
+			GD.PrintErr("EquipWeapon: weaponScene is null");
+			return;
+		}
+
+		// Save choice so it persists (optional, but useful)
+		TurretScene = weaponScene;
+
+		// Remove current turret if it exists
+		if (_fighterTurret != null && IsInstanceValid(_fighterTurret))
+			_fighterTurret.QueueFree();
+
+		// Spawn new turret at your TurretSpawn marker
+		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
+
+		_fighterTurret = weaponScene.Instantiate<Turret>();
+		_fighterTurret.Position = turretSpawnPoint.Position;
+		AddChild(_fighterTurret);
+	}
 
 
 

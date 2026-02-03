@@ -18,8 +18,10 @@ public partial class LaserCannon : Turret
 	
 	private LaserBeamTower _activeLaser;
 
+//timer controllin ghow ofter laser fires
 	private Timer _fireTimer;
 	
+	//amount of laser flash
 	private Timer _laserDurationTimer;
 	
 	private Vector2 _aimDirection;
@@ -35,7 +37,9 @@ public partial class LaserCannon : Turret
 		};
 		_laserDurationTimer = new Timer
 		{
+			//oneshot because we only want one shot
 			OneShot = true,
+			//only start when 
 			Autostart = false
 		};
 		AddChild(_laserDurationTimer);

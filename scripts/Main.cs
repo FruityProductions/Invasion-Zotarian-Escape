@@ -44,23 +44,4 @@ public partial class Main : Node
 		tower.currentHealth = tower.MaxHealth;
 
 	}
-
-	// ////////////////////////////////////// MUSIC LOOP FUNCTIONS /////////////////////////////////////////////////////
-	
-	//private void OnMenuMusicFinished()
-	//{
-		//var music = GetNode<AudioStreamPlayer2D>("MenuMusic");
-		//music.Play();
-	//}
-	//
-	//private void OnFightMusicFinished()
-	//{
-		//var music = GetNode<AudioStreamPlayer2D>("FightMusic");
-		//music.Play();
-	//}
-
-	//private void OnAddXP()
-	//{
-		//_XP += 1;
-	//}
 }

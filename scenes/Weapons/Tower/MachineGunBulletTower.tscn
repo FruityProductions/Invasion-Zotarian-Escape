@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bjyyi"]
 size = Vector2(10, 3)
 
-[node name="MachineGunBullet" type="RigidBody2D"]
+[node name="MachineGunBulletTower" type="RigidBody2D"]
 collision_layer = 8
 collision_mask = 4
 gravity_scale = 0.0

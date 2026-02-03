@@ -183,7 +183,7 @@ theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 
 [node name="Weapon3Button" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3"]
-custom_minimum_size = Vector2(300, 80)
+custom_minimum_size = Vector2(300, 95)
 layout_mode = 2
 accessibility_name = "Weapon3Button"
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")

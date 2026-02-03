@@ -1,0 +1,241 @@
+[gd_scene load_steps=10 format=3 uid="uid://ys280yc4sthj"]
+
+[ext_resource type="Script" uid="uid://baermmkum12td" path="res://scripts/UI/WeaponSelectionMenu.cs" id="1_5swqm"]
+[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="2_5swqm"]
+[ext_resource type="PackedScene" uid="uid://y458m0ir8qde" path="res://scenes/MachineGunFighter.tscn" id="3_sf3pc"]
+[ext_resource type="PackedScene" uid="uid://rjdcq73318hq" path="res://scenes/LaserCannonFighter.tscn" id="4_bopeg"]
+[ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="5_vg7xr"]
+[ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="6_dghf0"]
+[ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="7_7kg8o"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_220im"]
+texture = ExtResource("7_7kg8o")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(119, 139, 18, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xb4jl"]
+texture = ExtResource("7_7kg8o")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+region_rect = Rect2(139, 139, 18, 18)
+
+[node name="FighterSelectionMenu" type="Control"]
+process_mode = 3
+visibility_layer = 512
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5swqm")
+TowerWeapon1Scene = ExtResource("2_5swqm")
+TowerWeapon2Scene = ExtResource("3_sf3pc")
+TowerWeapon3Scene = ExtResource("4_bopeg")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer"]
+custom_minimum_size = Vector2(400, 500)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MarginContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("5_vg7xr")
+region_rect = Rect2(0, 0, 100, 100)
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_dghf0")
+theme_override_font_sizes/font_size = 24
+text = "Choose an Upgrade:"
+
+[node name="WeaonSelection1" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Weapon1Button" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+accessibility_name = "Weapon1Button"
+theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
+toggle_mode = true
+action_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 80.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="Title1" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("6_dghf0")
+text = "Title"
+
+[node name="Description1" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("6_dghf0")
+text = "Description"
+
+[node name="WeaponSection2" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Weapon2Button" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+accessibility_name = "Weapon2Button"
+theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 80.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="Title2" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("6_dghf0")
+text = "Title"
+
+[node name="Description2" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("6_dghf0")
+text = "Description"
+
+[node name="WeaponSection3" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="Weapon3Button" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3"]
+custom_minimum_size = Vector2(300, 95)
+layout_mode = 2
+accessibility_name = "Weapon3Button"
+theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
+toggle_mode = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button"]
+custom_minimum_size = Vector2(300, 80)
+layout_mode = 0
+offset_right = 300.0
+offset_bottom = 80.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 5
+
+[node name="Title3" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("6_dghf0")
+text = "Title"
+
+[node name="Description3" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("6_dghf0")
+text = "Description"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+
+[node name="ConfirmButton" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(135, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_fonts/font = ExtResource("6_dghf0")
+theme_override_font_sizes/font_size = 16
+text = "Confirm"
+
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button" to="." method="OnUpgrade1Pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button" to="." method="OnUpgrade2Pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button" to="." method="OnUpgrade3Pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton" to="." method="OnConfirmPressed"]
