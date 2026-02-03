@@ -118,3 +118,5 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_3m1qe")
 theme_override_styles/hover = SubResource("StyleBoxTexture_77ihb")
 text = "Controls
 "
+
+[connection signal="pressed" from="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/ResumeButton" to="." method="OnResumeButtonPressed"]

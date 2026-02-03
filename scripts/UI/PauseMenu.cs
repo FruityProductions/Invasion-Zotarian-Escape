@@ -14,7 +14,7 @@ public partial class PauseMenu : CanvasLayer
         if (@event.IsActionPressed("Pause"))
 		{
 			GetTree().Paused = false;
-			QueueFree();
+			this.QueueFree();
 		}
     }
 

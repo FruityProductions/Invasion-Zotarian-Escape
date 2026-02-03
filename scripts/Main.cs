@@ -19,8 +19,12 @@ public partial class Main : Node
 		
 		if (@event.IsActionPressed("Pause"))
 		{
-			// If the player pauses the game pause the game
-			PauseMenu instance = pauseMenu.Instantiate<PauseMenu>();
+			if (GetNodeOrNull<PauseMenu>("PauseMenu") == null)
+			{
+				PauseMenu instance = pauseMenu.Instantiate<PauseMenu>();
+				AddChild(instance);				
+			}
+
 		}
 	}
 
