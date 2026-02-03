@@ -14,16 +14,16 @@ public partial class Main : Node
 		tower.GameOver += GameOver;
 	}
 
-    public override void _Input(InputEvent @event)
-    {
+	public override void _Input(InputEvent @event)
+	{
 		/*
-        if (@event.IsActionPressed("Pause"))
+		if (@event.IsActionPressed("Pause"))
 		{
 			// If the player pauses the game pause the game
 			GetTree().Paused = true;
 			PauseMenu instance = pauseMenu.Instantiate<PauseMenu>();
 		}*/
-    }
+	}
 
 	public void GameOver()
 	{

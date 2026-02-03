@@ -110,5 +110,5 @@ public partial class WeaponSelectionMenu : Control
 				
 		// Clear menu from screen
 		QueueFree();
-			}
+	}
 }

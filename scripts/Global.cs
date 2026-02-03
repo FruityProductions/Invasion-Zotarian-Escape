@@ -30,8 +30,8 @@ public partial class Global : Node
 	[Export] public float BulDmgLaserTower {get; set;} = 10f; //
 
 	// Bullet damage for the machine gun
-	[Export] public float BulDmgMachineTower {get; set;} = 5f; //
-	[Export] public float BulDmgMachineFighter {get; set;} = 5f; //
+	[Export] public float BulDmgMachineTower {get; set;} = 2.5f; //
+	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f; //
 
 
 
@@ -57,7 +57,7 @@ public partial class Global : Node
 	public float AsteroidHealth {get; set;} = 20f;
 	public float SmallAsteroidHealth {get; set;} = 5f;
 	[Export]
-	public float SpaceshipEnemyHealth {get; set; } = 20f;
+	public float SpaceshipEnemyHealth {get; set; } = 25f;
 	
 	/****************************************** Enemy Speed ******************************************************************/
 	[Export] public float SpaceshipEnemySpeed {get; set;} = 200f;
