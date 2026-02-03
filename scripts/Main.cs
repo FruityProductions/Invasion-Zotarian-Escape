@@ -8,7 +8,7 @@ public partial class Main : Node
 	public override void _Ready()
 	{
 
-		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
 
 		var tower = GetNode<TowerShip1>("TowerShip1");
 		tower.GameOver += GameOver;
@@ -16,7 +16,7 @@ public partial class Main : Node
 
 	public void GameOver()
 	{
-		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
+		var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
 		menuMusic.Play();
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
@@ -34,8 +34,8 @@ public partial class Main : Node
 	
 	public void NewGame()
 	{
-		var menuMusic = GetNode<AudioStreamPlayer2D>("MenuMusic");
-		menuMusic.Stop();
+		var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
+		//menuMusic.Stop();
 		GD.Print("NewGame() called");
 		// Reset XP
 		_XP = 0;

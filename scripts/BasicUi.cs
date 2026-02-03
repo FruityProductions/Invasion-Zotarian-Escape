@@ -96,10 +96,7 @@ private void OnXPChanged(float current, float max)
 	private void OnStartButtonPressed()
 	{
 		GetNode<MarginContainer>("StartMenu").Hide();
-		titleCard.Hide();
-
-		_xpBar.Show();          // ensure visible
-		_xpBar.ZIndex = 100;   // ensure on top
+		titleCard.Hide();	
 
 		EmitSignal(SignalName.StartGame);
 	}

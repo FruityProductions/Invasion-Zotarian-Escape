@@ -36,7 +36,7 @@ public partial class LevelSpider : Node
 		difficultyTimer.Timeout += OnDifficultyTimerTimeout;
 
 		// Stop menu music and play fight song. 
-		var menuMusic = GetNode<AudioStreamPlayer2D>("/root/main/MenuMusic");
+		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 		menuMusic.Stop();
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
@@ -110,7 +110,7 @@ public partial class LevelSpider : Node
 	}
 	public void GameOver()
 	{
-		var menuMusic = GetNode<AudioStreamPlayer2D>("/root/main/MenuMusic");
+		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 		menuMusic.Play();
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");

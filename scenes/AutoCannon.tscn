@@ -8,6 +8,7 @@ script = ExtResource("1_anj47")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(9, 0)
 scale = Vector2(0.545, 0.545)
 texture = ExtResource("1_jgyhu")
 

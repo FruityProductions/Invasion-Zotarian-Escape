@@ -43,21 +43,26 @@ public partial class GameController : Node
 	//This receives weapon scene through the signal and equips it to the towership
 	private void OnWeaponConfirmed(PackedScene weaponScene)
 	{
-		// Store the weapon choice
+		// Music stops after weapon has been selected
+		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+
+		if (menuMusic.Playing)
+			menuMusic.Stop();
+
+		if (!fightMusic.Playing)
+			fightMusic.Play();
+		// ------------------------
+
 		_selectedWeaponScene = weaponScene;
-		
-		//Load the first level
-		//Use this line for DEBUGGING to load any level at start
+
 		LoadLevel(1);
-		
-		// Find the TowerShip in the MAIN scene, not in the level
+
 		GD.Print("Searching for TowerShip in main scene...");
 		TowerShip1 towerShip = GetNode<TowerShip1>("/root/main/TowerShip1");
-		
-		
+
 		if (towerShip != null)
 		{
-			//equip the weapon from the weapon sent from the signal
 			towerShip.EquipWeapon(_selectedWeaponScene);
 			GD.Print("Weapon equipped successfully");
 		}
@@ -66,6 +71,7 @@ public partial class GameController : Node
 			GD.PrintErr("TowerShip not found!");
 		}
 	}
+
 
 	private void LoadLevel(int levelIndex)
 	{		

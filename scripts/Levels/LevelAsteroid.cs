@@ -72,7 +72,7 @@ public partial class LevelAsteroid : Node
 	public void GameOver()
 {
 	GD.Print("METHOD HIT");
-	var menuMusic = GetNode<AudioStreamPlayer2D>("/root/main/MenuMusic");
+	var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 	menuMusic.Play();
 
 	var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
