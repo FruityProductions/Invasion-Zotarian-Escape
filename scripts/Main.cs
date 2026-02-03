@@ -4,7 +4,7 @@ using System;
 public partial class Main : Node
 {
 	private int _XP;
-	
+	[Export] public PackedScene pauseMenu {get; set;}
 	public override void _Ready()
 	{
 
@@ -13,6 +13,17 @@ public partial class Main : Node
 		var tower = GetNode<TowerShip1>("TowerShip1");
 		tower.GameOver += GameOver;
 	}
+
+    public override void _Input(InputEvent @event)
+    {
+		/*
+        if (@event.IsActionPressed("Pause"))
+		{
+			// If the player pauses the game pause the game
+			GetTree().Paused = true;
+			PauseMenu instance = pauseMenu.Instantiate<PauseMenu>();
+		}*/
+    }
 
 	public void GameOver()
 	{
