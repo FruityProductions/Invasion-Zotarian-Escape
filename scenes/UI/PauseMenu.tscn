@@ -26,9 +26,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -240.0
-offset_top = -119.0
+offset_top = -106.0
 offset_right = 240.0
-offset_bottom = -55.0
+offset_bottom = -42.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_avwb0")
@@ -91,7 +91,7 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_onjwa")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_3m1qe")
 theme_override_styles/hover = SubResource("StyleBoxTexture_77ihb")
-text = "Start"
+text = "Resume"
 
 [node name="SettingsButton" type="Button" parent="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
