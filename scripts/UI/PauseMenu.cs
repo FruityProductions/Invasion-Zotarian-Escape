@@ -3,6 +3,7 @@ using System;
 
 public partial class PauseMenu : CanvasLayer
 {
+	[Export] public PackedScene settingsMenu {get; set;}
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
@@ -22,6 +23,12 @@ public partial class PauseMenu : CanvasLayer
 	{
 		GetTree().Paused = false;
 		QueueFree();
+	}
+
+	public void OnSettingsButtonPressed()
+	{
+		Settings settings = settingsMenu.Instantiate<Settings>();
+		AddChild(settings);
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

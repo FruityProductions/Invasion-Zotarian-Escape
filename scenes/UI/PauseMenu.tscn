@@ -1,9 +1,10 @@
-[gd_scene load_steps=9 format=3 uid="uid://d150k8li7lg6n"]
+[gd_scene load_steps=10 format=3 uid="uid://d150k8li7lg6n"]
 
 [ext_resource type="Texture2D" uid="uid://dpnoc07812a0j" path="res://assets/Ui/menubox.png" id="1_4r2wj"]
 [ext_resource type="Script" uid="uid://cttffuo1l70gg" path="res://scripts/UI/PauseMenu.cs" id="1_73e60"]
 [ext_resource type="FontFile" uid="uid://dlvy73ah41pis" path="res://assets/Fonts/Pixel12x10Mono-v1.1.0.ttf" id="1_avwb0"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_avwb0"]
+[ext_resource type="PackedScene" uid="uid://dscugo3apf7t8" path="res://scenes/UI/Settings.tscn" id="2_onjwa"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="3_73e60"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_onjwa"]
@@ -22,6 +23,7 @@ region_rect = Rect2(11, 139, 50, 18)
 process_mode = 3
 layer = 20
 script = ExtResource("1_73e60")
+settingsMenu = ExtResource("2_onjwa")
 
 [node name="Message" type="Label" parent="."]
 anchors_preset = 8
@@ -120,3 +122,4 @@ text = "Controls
 "
 
 [connection signal="pressed" from="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/ResumeButton" to="." method="OnResumeButtonPressed"]
+[connection signal="pressed" from="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/SettingsButton" to="." method="OnSettingsButtonPressed"]

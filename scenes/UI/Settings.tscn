@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://dscugo3apf7t8"]
+[gd_scene load_steps=7 format=3 uid="uid://dscugo3apf7t8"]
 
+[ext_resource type="Script" uid="uid://cm5xbtnrxh32w" path="res://scripts/UI/Settings.cs" id="1_fawbi"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="2_ghuma"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="3_q4o7v"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_ks2vq"]
@@ -20,7 +21,7 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="Settings" type="Control"]
+[node name="Settings" type="Control" node_paths=PackedStringArray("controllerButton", "keyboardMouseButton")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -28,6 +29,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fawbi")
+controllerButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Controller")
+keyboardMouseButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/MouseAndKeyboard")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -163,6 +167,6 @@ theme_override_fonts/font = ExtResource("3_q4o7v")
 theme_override_font_sizes/font_size = 16
 text = "Confirm"
 
-[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Controller" to="." method="OnUpgrade1Pressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/MouseAndKeyboard" to="." method="OnUpgrade1Pressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Confirm" to="." method="OnConfirmPressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Controller" to="." method="OnControllerButtonPressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/MouseAndKeyboard" to="." method="OnKeyboardButtonPressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Confirm" to="." method="OnConfirmButtonPressed"]

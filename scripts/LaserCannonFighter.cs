@@ -31,6 +31,11 @@ public partial class LaserCannonFighter : Turret
 	private bool _canShoot = true;
 	private Vector2 _aimDirection;
 
+	/****************** Controller aiming vairables ********************/
+	private double deadzone = 0.2;
+	private double rotationSpeed = 5.0;
+	private double targetAngle;
+
 	public override void _Ready()
 	{
 		// Pull values from Global in _Ready()
@@ -82,18 +87,39 @@ public partial class LaserCannonFighter : Turret
 			_canShoot = true;
 			return;
 		}
-
-
-
-
-		Vector2 mousePos = GetGlobalMousePosition();
 		Vector2 muzzlePos = muzzle.GlobalPosition;
-		_aimDirection = (mousePos - muzzlePos).Normalized();
+
+			// ****************************Mouse/Keyboard aiming*******************************
+			// Getting the global mouse position for use in bullet Direction calculation
+			if (!Global.Instance.Controller)
+			{
+				Vector2 mousePosition = GetGlobalMousePosition();
+
+				// Getting the direction to the global mouse position for bullet direction
+				_aimDirection = (mousePosition - muzzlePos).Normalized();			}
+
+			// ************************** Controller aiming ***********************************
+			else
+			{
+				Vector2 inputVector = new Vector2(
+					Input.GetJoyAxis(0, JoyAxis.RightX),
+					Input.GetJoyAxis(0, JoyAxis.RightY)
+				);
+
+
+				if (inputVector.Length() >= deadzone)
+				{
+					targetAngle = inputVector.Angle();
+				}
+
+				float x = Mathf.Cos((float)targetAngle);
+				// Sine of the angle gives the Y component
+				float y = Mathf.Sin((float)targetAngle);
+
+				_aimDirection = new Vector2(x, y);
+			}
+
 		float angle = _aimDirection.Angle();
-
-
-
-
 
 		if (_activeLaser != null && IsInstanceValid(_activeLaser))
 			_activeLaser.QueueFree();
