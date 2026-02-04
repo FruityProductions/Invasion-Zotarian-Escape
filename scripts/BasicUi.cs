@@ -173,6 +173,8 @@ public partial class BasicUi : CanvasLayer
 /*********************** Focus Functions For Controller Menu Navigation *****************************/
 	public void OnSettingsButtonPressed()
 	{	
+		//Load the scene here with filepath instead of in the inspector
+		//I don't know why the inspector doesn't work, but this does. ???
 		settingsMenu = GD.Load<PackedScene>("res://scenes/UI/Settings.tscn");
 	
 		Settings settings = settingsMenu.Instantiate<Settings>();
@@ -182,7 +184,7 @@ public partial class BasicUi : CanvasLayer
 
 	public void OnControlsButtonPressed()
 	{
-		//
+		//Load the scene here with filepath instead of in the inspector
 		controlsMenu = GD.Load<PackedScene>("res://scenes/UI/Controls.tscn");
 
 		Controls control = controlsMenu.Instantiate<Controls>();
