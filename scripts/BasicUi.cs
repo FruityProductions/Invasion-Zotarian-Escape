@@ -29,8 +29,8 @@ public partial class BasicUi : CanvasLayer
 		// Start menu should be visible on menu
 		GetNode<MarginContainer>("StartMenu").Show();
 		titleCard.Show();
-
-		//focusButton.GrabFocus();
+//This  line causes errors
+		focusButton.GrabFocus();
 
 	}
 
