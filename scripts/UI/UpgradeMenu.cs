@@ -16,8 +16,6 @@ public partial class UpgradeMenu : Control
 	[Export] public Button _upgrade1;
 	[Export] public Button _upgrade2;
 	[Export] public Button _upgrade3;
-	[Export] private float AllMachineUpgradeNum = 5f;
-	[Export] private float AllAutoUpgradeNum = 10f;
 	[Export] Button focusButton {get; set;}
 
 	private string _selected = "";
@@ -79,6 +77,32 @@ public partial class UpgradeMenu : Control
 		// Add upgrade to list index [3]
 		upgrades.Add(FireRateMachineUpgrade);
 
+		AllTypeUpgrade FireRateAutoUpgrade = new AllTypeUpgrade(
+			"Auto Cannon fire rate increase.",
+			"Upgrades the fire rate all Auto Cannons.",
+			5f,
+			Global.Instance.FireRateAutoTower,
+			Global.Instance.FireRateAutoFighter
+		);
+
+		// Add upgrade to list index [4]
+		upgrades.Add(FireRateAutoUpgrade);
+
+
+
+		AllTypeUpgrade FireRateLaserUpgrade = new AllTypeUpgrade(
+		"Laser Beam fire rate increase.",
+		"Upgrades the fire rate for all Lasers.",
+		5f,
+		Global.Instance.FireRateLaserTower,
+		Global.Instance.FireRateLaserFighter
+		);
+
+		// Add upgrade to list index [5]
+		upgrades.Add(FireRateLaserUpgrade);
+
+
+
 		
 
 
@@ -86,7 +110,7 @@ public partial class UpgradeMenu : Control
 		Random random = new Random();
 
 		// Replace this with the # of upgrade methods
-		int upperBound = 4;
+		int upperBound = 6;
 
 		// random number between 0 and 3, non-inclusive
 		int randNum1 = random.Next(0, upperBound);
