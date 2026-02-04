@@ -134,65 +134,26 @@ public partial class GameController : Node
 	
 	public void RestartLevel()
 	{
-		GD.Print("RestartLevel() called");
-		ReloadCurrentLevelOnly();
+		LoadLevel(CurrentLevelIndex);
 	}
-
-		
+	
 	public void ReturnToMenu()
 	{
 		GD.Print("ReturnToMenu() called");
-
-		// Remove gameplay only
+		
 		foreach (Node child in LevelRoot.GetChildren())
 			child.QueueFree();
-
+		
 		CurrentLevelIndex = 0;
-
-		// Show title UI again
+		
 		if (MenuUi != null)
 			MenuUi.Visible = true;
+			
+		GetTree().ReloadCurrentScene();
 
-		// Reset XP properly and notify UI
 		Global.Instance.XPCurrent = 0;
-		Global.Instance.EmitSignal(
-			nameof(Global.XPChanged),
-			Global.Instance.XPCurrent,
-			Global.Instance.XPMaxForLevelUp
-		);
-
-		// Stop gameplay music, resume menu music if needed
-		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
-
-		if (fightMusic.Playing) fightMusic.Stop();
-		if (!menuMusic.Playing) menuMusic.Play();
+		Global.Instance.EmitSignal(nameof(Global.XPChanged), Global.Instance.XPCurrent, Global.Instance.XPMaxForLevelUp);
 	}
-	private void ReloadCurrentLevelOnly()
-	{
-		// Clear current level
-		foreach (Node child in LevelRoot.GetChildren())
-			child.QueueFree();
-
-		// Reload same level
-		int sceneArrayIndex = CurrentLevelIndex - 1;
-		if (sceneArrayIndex < 0 || sceneArrayIndex >= LevelScenes.Length)
-			return;
-
-		Node newLevel = LevelScenes[sceneArrayIndex].Instantiate<Node>();
-		LevelRoot.AddChild(newLevel);
-		_currentLevelInstance = newLevel;
-
-		GD.Print($"Level {CurrentLevelIndex} reloaded");
-	}
-
-	//public void ReturnToMenu()
-	//{
-		//GD.Print("ReturnToMenu() called");
-//
-		//// Defer the reload so it doesn't happen during a physics callback (body_entered/area_entered/etc.)
-		//GetTree().CallDeferred(SceneTree.MethodName.ReloadCurrentScene);
-	//}
 
 
 }

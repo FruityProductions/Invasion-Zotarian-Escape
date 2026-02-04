@@ -18,24 +18,22 @@ public partial class BasicUi : CanvasLayer
 
 	private ProgressBar _xpBar;
 	private PauseMenu _pauseMenu;
+
 	public override void _Ready()
 	{
 		Layer = 10;
-
 		_xpBar = GetNode<ProgressBar>("XPBar");
-
-		// Make sure Global is an AutoLoad so Instance exists before UI ready.
-		Global.Instance.XPChanged += OnXPChanged;
-
+		
+		// Connect to XP signal
+		ConnectXPSignal();
+		
 		// Start menu should be visible on menu
 		GetNode<MarginContainer>("StartMenu").Show();
 		titleCard.Show();
-
 		focusButton.GrabFocus();
-
 	}
 
-		public override void _Input(InputEvent @event)
+	public override void _Input(InputEvent @event)
 	{
 		
 		if (@event.IsActionPressed("Pause"))
@@ -52,33 +50,64 @@ public partial class BasicUi : CanvasLayer
 		}
 	}
 
-private void OnXPChanged(float current, float max)
-{
-	// Update XP bar
-	_xpBar.MaxValue = max;
-	_xpBar.Value = current;
-	
-	// Check if player leveled up
-	if (current >= max)
+
+	private void ConnectXPSignal()
 	{
-		//GD.Print("Level up! Creating upgrade menu...");
-		
-		// Reset XP before creating menu to prevent infinite loop
-		Global.Instance.XPCurrent = 0;
-		
-		// Create and show upgrade menu
-		if (UpgradeMenu != null)
+		// Disconnect if already connected
+		if (Global.Instance.IsConnected(nameof(Global.XPChanged), new Callable(this, nameof(OnXPChanged))))
 		{
-			var upgrade = UpgradeMenu.Instantiate<Node>();
-			AddChild(upgrade);
-			
+			Global.Instance.XPChanged -= OnXPChanged;
 		}
-		else
+		
+		Global.Instance.XPChanged += OnXPChanged;
+	}
+
+	public override void _ExitTree()
+	{
+		//remove signal connection because this node is removed
+		if (Global.Instance != null)
 		{
-			GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
+			Global.Instance.XPChanged -= OnXPChanged;
 		}
 	}
-}
+
+	public void ResetForNewGame()
+	{
+		// Ensure signal is connected after getTree.ReloadCurrentScene();
+		ConnectXPSignal();
+		
+		// Reset XP bar visual
+		_xpBar.Value = 0;
+		_xpBar.MaxValue = Global.Instance.XPMaxForLevelUp;
+	}
+	private void OnXPChanged(float current, float max)
+	{
+
+		// Update XP bar
+		_xpBar.MaxValue = max;
+		_xpBar.Value = current;
+		
+		// Check if player leveled up
+		if (current >= max)
+		{
+			//GD.Print("Level up! Creating upgrade menu...");
+			
+			// Reset XP before creating menu to prevent infinite loop
+			Global.Instance.XPCurrent = 0;
+			
+			// Create and show upgrade menu
+			if (UpgradeMenu != null)
+			{
+				var upgrade = UpgradeMenu.Instantiate<Node>();
+				AddChild(upgrade);
+				
+			}
+			else
+			{
+				GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
+			}
+		}
+	}
 
 	public void ShowMessage(string text)
 	{
@@ -90,38 +119,38 @@ private void OnXPChanged(float current, float max)
 	}
 
 	public async void ShowGameOver()
-{
-	if (!IsInsideTree()) return;
+	{
+		if (!IsInsideTree()) return;
 
-	// hide Start during game over sequence so it doesn't pop early
-	GetNode<MarginContainer>("StartMenu").Hide();
-	titleCard.Hide();
+		// hide Start during game over sequence so it doesn't pop early
+		GetNode<MarginContainer>("StartMenu").Hide();
+		titleCard.Hide();
 
-	await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
-	if (!IsInsideTree()) return;
+		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
+		if (!IsInsideTree()) return;
 
-	ShowMessage("So close...");
+		ShowMessage("So close...");
 
-	var messageTimer = GetNode<Timer>("MessageTimer");
-	await ToSignal(messageTimer, Timer.SignalName.Timeout);
-	if (!IsInsideTree()) return;
+		var messageTimer = GetNode<Timer>("MessageTimer");
+		await ToSignal(messageTimer, Timer.SignalName.Timeout);
+		if (!IsInsideTree()) return;
 
-	ShowMessage("Game Over");
+		ShowMessage("Game Over");
 
-	messageTimer = GetNode<Timer>("MessageTimer");
-	await ToSignal(messageTimer, Timer.SignalName.Timeout);
-	if (!IsInsideTree()) return;
+		messageTimer = GetNode<Timer>("MessageTimer");
+		await ToSignal(messageTimer, Timer.SignalName.Timeout);
+		if (!IsInsideTree()) return;
 
-	var message = GetNode<Label>("Message");
-	message.Text = "Zotarian Escape";
-	message.Show();
+		var message = GetNode<Label>("Message");
+		message.Text = "Zotarian Escape";
+		message.Show();
 
-	// Trigger return to menu (scene reload)
-	EmitSignal(SignalName.ReturnToMenu);
+		// Trigger return to menu (scene reload)
+		EmitSignal(SignalName.ReturnToMenu);
 
-	// IMPORTANT: stop here — scene is reloading
-	return;
-}
+		// IMPORTANT: stop here — scene is reloading
+		return;
+	}
 
 
 	private void OnStartButtonPressed()
