@@ -7,7 +7,6 @@
 [node name="tower_ship_1" type="StaticBody2D" groups=["TowerShipGroup"]]
 collision_mask = 4
 script = ExtResource("1_m0c8v")
-SpiderDamage = 1555
 ExplosionScene = ExtResource("2_anxew")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
