@@ -39,7 +39,7 @@ public partial class Global : Node
 	[Export] public float FireRateAutoTower {get; set;} = 0.7f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
 	
-	[Export] public float FireRateLaserTower {get; set;} = 0.5f; //
+	[Export] public float FireRateLaserTower {get; set;} = 050f; //
 	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
 	
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //
@@ -83,6 +83,8 @@ public partial class Global : Node
 	/* ******************************** AddXP method so scrap from any enemy can be collected *******************************************/
 	public void AddXP(float amount)
 	{
+		GD.Print("XP added, XPChanged emitted");
+
 		XPCurrent += amount;
 		//Mathf.Min prevents the current value from exceeding the max value
 		// XPCurrent = Mathf.Min(XPCurrent, XPMaxForLevelUp); - I am pretty sure this line was preventing levelups to happen -Laura

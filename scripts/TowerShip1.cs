@@ -3,7 +3,7 @@ using System;
 
 public partial class TowerShip1 : StaticBody2D
 { 
-	public int MaxHealth = 500; 
+	public int MaxHealth = 5; 
 	
 	[Export] 
 	public int SpiderDamage { get; set; } = 15;

@@ -15,6 +15,7 @@ public partial class BasicUi : CanvasLayer
 	[Export] public Button focusButton {get; set;}
 
 
+
 	private ProgressBar _xpBar;
 	private PauseMenu _pauseMenu;
 	public override void _Ready()
@@ -89,32 +90,39 @@ private void OnXPChanged(float current, float max)
 	}
 
 	public async void ShowGameOver()
-	{
-		// hide Start during game over sequence so it doesn't pop early
-		GetNode<MarginContainer>("StartMenu").Hide();
-		titleCard.Hide();
+{
+	if (!IsInsideTree()) return;
 
-		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
-		ShowMessage("So close...");
+	// hide Start during game over sequence so it doesn't pop early
+	GetNode<MarginContainer>("StartMenu").Hide();
+	titleCard.Hide();
 
-		var messageTimer = GetNode<Timer>("MessageTimer");
-		await ToSignal(messageTimer, Timer.SignalName.Timeout);
+	await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
+	if (!IsInsideTree()) return;
 
-		ShowMessage("Game Over");
-		messageTimer = GetNode<Timer>("MessageTimer");
-		await ToSignal(messageTimer, Timer.SignalName.Timeout);
+	ShowMessage("So close...");
 
-		var message = GetNode<Label>("Message");
-		message.Text = "Zotarian Escape";
-		message.Show();
+	var messageTimer = GetNode<Timer>("MessageTimer");
+	await ToSignal(messageTimer, Timer.SignalName.Timeout);
+	if (!IsInsideTree()) return;
 
-		// Tell GameController to unload/reset the level(s) by emitting signal to run GameController.ReturnToMenu()
-		EmitSignal(SignalName.ReturnToMenu);
+	ShowMessage("Game Over");
 
-		await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
-		GetNode<MarginContainer>("StartMenu").Show();
-		titleCard.Show();
-	}
+	messageTimer = GetNode<Timer>("MessageTimer");
+	await ToSignal(messageTimer, Timer.SignalName.Timeout);
+	if (!IsInsideTree()) return;
+
+	var message = GetNode<Label>("Message");
+	message.Text = "Zotarian Escape";
+	message.Show();
+
+	// Trigger return to menu (scene reload)
+	EmitSignal(SignalName.ReturnToMenu);
+
+	// IMPORTANT: stop here — scene is reloading
+	return;
+}
+
 
 	private void OnStartButtonPressed()
 	{

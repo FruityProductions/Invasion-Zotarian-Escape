@@ -11,23 +11,46 @@ public partial class Main : Node
 	}
 
 
-	public void GameOver()
-	{
+	//public void GameOver()
+	//{
 		//var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
 		//menuMusic.Play();
+//
+		//var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
+		//fightMusic.Stop();
+//
+		//GetNode<BasicUi>("BasicUI").ShowGameOver();
+//
+		//Fighter fighter = GetNode<Fighter>("Fighter");
+		//fighter.SpawnExplosion();
+		//fighter.Hide();
+		//fighter.Started = false;
+		//var ui = GetNode<BasicUi>("/root/main/BasicUI");
+		//ui.EmitSignal(nameof(BasicUi.ReturnToMenu));
+		//GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+	//}
+	public void GameOver()
+{
+	// Music swap
+	var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
+	var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
 
-		var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
-		fightMusic.Stop();
+	if (fightMusic.Playing) fightMusic.Stop();
+	if (!menuMusic.Playing) menuMusic.Play();
 
-		GetNode<BasicUi>("BasicUI").ShowGameOver();
+	// Show Game Over overlay
+	var ui = GetNode<BasicUi>("BasicUI");
+	ui.ShowGameOver();
 
-		Fighter fighter = GetNode<Fighter>("Fighter");
-		fighter.SpawnExplosion();
-		fighter.Hide();
-		fighter.Started = false;
+	// Stop gameplay visuals
+	Fighter fighter = GetNode<Fighter>("Fighter");
+	fighter.SpawnExplosion();
+	fighter.Hide();
+	fighter.Started = false;
 
-		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-	}
+	GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+}
+
 	
 	public void NewGame()
 	{
