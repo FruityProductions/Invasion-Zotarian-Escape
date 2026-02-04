@@ -30,7 +30,7 @@ public partial class BasicUi : CanvasLayer
 		GetNode<MarginContainer>("StartMenu").Show();
 		titleCard.Show();
 
-		focusButton.GrabFocus();
+		//focusButton.GrabFocus();
 
 	}
 

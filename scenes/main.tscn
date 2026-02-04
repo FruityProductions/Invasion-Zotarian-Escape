@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=15 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_eb6dy"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://jcrj0sao3wqv" path="res://scenes/Levels/LevelSpaceship.tscn" id="6_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
+[ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://ys280yc4sthj" path="res://scenes/UI/FighterSelectionMenu.tscn" id="9_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://clqmusrt6adwu" path="res://scenes/UI/WeaponSelectionMenu.tscn" id="13_jbj1t"]
 
@@ -49,6 +50,11 @@ volume_db = 1.0
 settingsMenu = null
 controlsMenu = null
 pause = null
+
+[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_tipki")
+volume_db = 12.0
+autoplay = true
 
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]
 [connection signal="StartGame" from="BasicUI" to="." method="NewGame"]

@@ -85,10 +85,12 @@ public partial class GameController : Node
 			GD.PrintErr("Fighter not found!");
 			return;
 		}
+		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+
+		menuMusic.Stop();
 		//load first level
 		LoadLevel(5);
 
-		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic"); 
 
 		if (menuMusic.Playing) menuMusic.Stop();

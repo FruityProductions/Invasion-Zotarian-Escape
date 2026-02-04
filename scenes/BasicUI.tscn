@@ -1,17 +1,13 @@
-[gd_scene load_steps=17 format=3 uid="uid://xkguhpba8chr"]
+[gd_scene load_steps=13 format=3 uid="uid://xkguhpba8chr"]
 
 [ext_resource type="Script" uid="uid://cbrf8j55alps6" path="res://scripts/BasicUi.cs" id="1_vplww"]
-[ext_resource type="PackedScene" uid="uid://dscugo3apf7t8" path="res://scenes/UI/Settings.tscn" id="2_eh831"]
 [ext_resource type="PackedScene" uid="uid://elcbugk1148a" path="res://scenes/UI/UpgradeMenu.tscn" id="2_jwvhw"]
 [ext_resource type="FontFile" uid="uid://dlvy73ah41pis" path="res://assets/Fonts/Pixel12x10Mono-v1.1.0.ttf" id="3_mcfdn"]
-[ext_resource type="PackedScene" uid="uid://jr73fb13vdju" path="res://scenes/UI/Controls.tscn" id="3_srcoa"]
 [ext_resource type="Texture2D" uid="uid://cvndk8nw85cbk" path="res://assets/Ui/Zotarian Escape Title.png" id="3_uwnbi"]
 [ext_resource type="Texture2D" uid="uid://b82vn5k24f1ps" path="res://assets/XPBar.png" id="3_vplww"]
-[ext_resource type="PackedScene" uid="uid://d150k8li7lg6n" path="res://scenes/UI/PauseMenu.tscn" id="4_2400a"]
 [ext_resource type="Texture2D" uid="uid://dpnoc07812a0j" path="res://assets/Ui/menubox.png" id="5_4ha2v"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="6_uwnbi"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="7_oxc6f"]
-[ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_srcoa"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwvhw"]
 texture = ExtResource("3_vplww")
@@ -29,16 +25,11 @@ region_rect = Rect2(11, 139, 50, 18)
 texture = ExtResource("7_oxc6f")
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("startButton", "titleCard", "focusButton")]
+[node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("titleCard")]
 layer = 10
 script = ExtResource("1_vplww")
-settingsMenu = ExtResource("2_eh831")
-controlsMenu = ExtResource("3_srcoa")
-startButton = NodePath("StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton")
-pause = ExtResource("4_2400a")
 UpgradeMenu = ExtResource("2_jwvhw")
 titleCard = NodePath("Sprite2D")
-focusButton = NodePath("StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(640, 318.00003)
@@ -82,11 +73,6 @@ grow_horizontal = 2
 size_flags_horizontal = 4
 theme_override_styles/fill = SubResource("StyleBoxTexture_jwvhw")
 show_percentage = false
-
-[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("8_srcoa")
-volume_db = 12.0
-autoplay = true
 
 [node name="StartMenu" type="MarginContainer" parent="."]
 anchors_preset = 15
