@@ -3,15 +3,20 @@ using System;
 
 public partial class BasicUi : CanvasLayer
 {
+	[Export] public PackedScene settingsMenu {get; set;}
+	[Export] public PackedScene controlsMenu {get; set;}
 	[Signal] public delegate void StartGameEventHandler();
 	[Signal] public delegate void ReturnToMenuEventHandler();
+	[Export] public PackedScene pause {get; set;}
 
 /*Signal named ReturnToMenu*/
 	[Export] public PackedScene UpgradeMenu;
 	[Export] public Sprite2D titleCard;
+	[Export] public Button focusButton {get; set;}
+
 
 	private ProgressBar _xpBar;
-
+	private PauseMenu _pauseMenu;
 	public override void _Ready()
 	{
 		Layer = 10;
@@ -24,6 +29,26 @@ public partial class BasicUi : CanvasLayer
 		// Start menu should be visible on menu
 		GetNode<MarginContainer>("StartMenu").Show();
 		titleCard.Show();
+
+		focusButton.GrabFocus();
+
+	}
+
+		public override void _Input(InputEvent @event)
+	{
+		
+		if (@event.IsActionPressed("Pause"))
+		{
+			if (GetNodeOrNull<PauseMenu>("PauseMenu") == null)
+			{
+				_pauseMenu = pause.Instantiate<PauseMenu>();
+
+				// When the Pause Menu Queue's itself, call the OnPauseMenuQueueFree method
+				_pauseMenu.PauseMenuQueueFree += OnPauseMenuQueueFree;
+				AddChild(_pauseMenu);				
+			}
+
+		}
 	}
 
 private void OnXPChanged(float current, float max)
@@ -35,7 +60,7 @@ private void OnXPChanged(float current, float max)
 	// Check if player leveled up
 	if (current >= max)
 	{
-		GD.Print("Level up! Creating upgrade menu...");
+		//GD.Print("Level up! Creating upgrade menu...");
 		
 		// Reset XP before creating menu to prevent infinite loop
 		Global.Instance.XPCurrent = 0;
@@ -46,8 +71,6 @@ private void OnXPChanged(float current, float max)
 			var upgrade = UpgradeMenu.Instantiate<Node>();
 			AddChild(upgrade);
 			
-			// Pause game while upgrade menu is open
-			GetTree().Paused = true;
 		}
 		else
 		{
@@ -101,10 +124,42 @@ private void OnXPChanged(float current, float max)
 		EmitSignal(SignalName.StartGame);
 	}
 
-
 	private void OnMessageTimerTimeout()
 	{
 		GetNode<Label>("Message").Hide();
 		GD.Print("Message timer hit");
 	}
+
+/*********************** Focus Functions For Controller Menu Navigation *****************************/
+	public void OnSettingsButtonPressed()
+	{		
+		Settings settings = settingsMenu.Instantiate<Settings>();
+		settings.SettingsMenuQueueFree += OnSettingsMenuQueueFree;
+		AddChild(settings);
+	}
+
+	public void OnControlsButtonPressed()
+	{
+		Controls control = controlsMenu.Instantiate<Controls>();
+		control.ControlMenuQueueFree += OnControlMenuQueueFree;
+		AddChild(control);
+	}
+
+	private void OnPauseMenuQueueFree()
+	{
+		if (GetNode<MarginContainer>("StartMenu").IsVisibleInTree() == true)
+		{
+			focusButton.GrabFocus();
+		}
+	}
+	public void OnControlMenuQueueFree()
+	{
+		focusButton.GrabFocus();
+	}
+
+	public void OnSettingsMenuQueueFree()
+	{
+		focusButton.GrabFocus();
+	}
+
 }

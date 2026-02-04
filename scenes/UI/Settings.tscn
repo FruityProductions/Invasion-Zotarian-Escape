@@ -21,7 +21,7 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="Settings" type="Control" node_paths=PackedStringArray("controllerButton", "keyboardMouseButton")]
+[node name="Settings" type="Control" node_paths=PackedStringArray("focusButton", "controllerButton", "keyboardMouseButton")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -30,6 +30,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_fawbi")
+focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Controller")
 controllerButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer/Controller")
 keyboardMouseButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2/MouseAndKeyboard")
 
@@ -91,6 +92,7 @@ theme_override_constants/margin_bottom = 0
 [node name="Controller" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../../MarginContainer2/MouseAndKeyboard")
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
@@ -128,6 +130,8 @@ theme_override_constants/margin_bottom = 0
 [node name="MouseAndKeyboard" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/MarginContainer2"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
+focus_neighbor_top = NodePath("../../MarginContainer/Controller")
+focus_neighbor_bottom = NodePath("../../HBoxContainer/Confirm")
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
@@ -163,6 +167,7 @@ custom_minimum_size = Vector2(135, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../MarginContainer2/MouseAndKeyboard")
 theme_override_fonts/font = ExtResource("3_q4o7v")
 theme_override_font_sizes/font_size = 16
 text = "Confirm"

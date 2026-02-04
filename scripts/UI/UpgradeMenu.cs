@@ -17,21 +17,12 @@ public partial class UpgradeMenu : Control
 	[Export] public Button _upgrade3;
 	[Export] private float AllMachineUpgradeNum = 5f;
 	[Export] private float AllAutoUpgradeNum = 10f;
+	[Export] Button focusButton {get; set;}
+
 
 	public override void _Ready()
 	{
-		// _upgrade1 = GetNode<Button>("../UpgradeMenu/MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1");
-		// _upgrade2 = GetNode<Button>("../UpgradeMenu/MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2");
-		// _upgrade3 = GetNode<Button>("../UpgradeMenu/MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3");
-
-		// Title1 = _upgrade1.GetNode<Label>("MarginContainer/VBoxContainer/Title1");
-		// Title2 = _upgrade2.GetNode<Label>("MarginContainer/VBoxContainer/Title2");
-		// Title3 = _upgrade3.GetNode<Label>("MarginContainer/VBoxContainer/Title3");
-
-		// Description1 = _upgrade1.GetNode<Label>("MarginContainer/VBoxContainer/Description1");
-		// Description2 = _upgrade2.GetNode<Label>("MarginContainer/VBoxContainer/Description2");
-		// Description3 = _upgrade3.GetNode<Label>("MarginContainer/VBoxContainer/Description3");
-
+		focusButton.GrabFocus();
 		GetTree().Paused = true;
 
 		// new random number generator

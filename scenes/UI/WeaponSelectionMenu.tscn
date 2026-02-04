@@ -24,7 +24,7 @@ texture_margin_right = 5.0
 texture_margin_bottom = 5.0
 region_rect = Rect2(139, 139, 18, 18)
 
-[node name="WeaponSelectionMenu" type="Control"]
+[node name="WeaponSelectionMenu" type="Control" node_paths=PackedStringArray("focusButton")]
 process_mode = 3
 visibility_layer = 512
 layout_mode = 3
@@ -37,6 +37,7 @@ script = ExtResource("1_40lq4")
 TowerWeapon1Scene = ExtResource("2_oaady")
 TowerWeapon2Scene = ExtResource("3_iccs6")
 TowerWeapon3Scene = ExtResource("4_5hphm")
+focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -88,6 +89,7 @@ theme_override_constants/margin_bottom = 0
 [node name="Weapon1Button" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
+focus_neighbor_bottom = NodePath("../../WeaponSection2/Weapon2Button")
 accessibility_name = "Weapon1Button"
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
@@ -137,6 +139,8 @@ theme_override_constants/margin_bottom = 0
 [node name="Weapon2Button" type="Button" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2"]
 custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
+focus_neighbor_top = NodePath("../../WeaonSelection1/Weapon1Button")
+focus_neighbor_bottom = NodePath("../../WeaponSection3/Weapon3Button")
 accessibility_name = "Weapon2Button"
 theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
@@ -177,6 +181,8 @@ custom_minimum_size = Vector2(300, 80)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_top = NodePath("../WeaponSection2/Weapon2Button")
+focus_neighbor_bottom = NodePath("../HBoxContainer/ConfirmButton")
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
@@ -231,6 +237,7 @@ custom_minimum_size = Vector2(135, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_neighbor_top = NodePath("../../WeaponSection3/Weapon3Button")
 theme_override_fonts/font = ExtResource("3_ohngq")
 theme_override_font_sizes/font_size = 16
 text = "Confirm"

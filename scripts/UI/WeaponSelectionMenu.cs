@@ -6,7 +6,8 @@ public partial class WeaponSelectionMenu : Control
 	[Export] public PackedScene TowerWeapon1Scene;
 	[Export] public PackedScene TowerWeapon2Scene;
 	[Export] public PackedScene TowerWeapon3Scene;
-	
+
+	[Export] Button focusButton {get; set;}	
 	
 	//Towership is now assigned in the 
 	// [Export] public TowerShip1 TowerShip;
@@ -36,6 +37,7 @@ public partial class WeaponSelectionMenu : Control
 
 	public override void _Ready()
 	{
+		focusButton.GrabFocus();
 
 		_weapon1Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button");
 		_weapon2Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button");
@@ -67,11 +69,11 @@ public partial class WeaponSelectionMenu : Control
 		
 		//Text for buttons
 		_title1.Text = "Auto Cannon";
-		_description1.Text = "Balanced fire rate. \nHigher damage.";
+		_description1.Text = "Balanced fire rate\nMedium damage.";
 		_title2.Text = "Machine Gun";
-		_description2.Text = "Very fast fire rate. \nLower damage.";
+		_description2.Text = "Very fast fire rate\nLow damage.";
 		_title3.Text = "Laser Cannon";
-		_description3.Text = "Laser shoots as a \"flash\".\nAffecting all enemies\n Low Damage";
+		_description3.Text = "Laser shoots in a line \naffecting all enemies\nLow Damage";
 	}
 
 	public void Open()

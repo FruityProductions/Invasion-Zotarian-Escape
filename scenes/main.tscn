@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=14 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="PackedScene" uid="uid://d150k8li7lg6n" path="res://scenes/UI/PauseMenu.tscn" id="2_a8y0u"]
@@ -12,9 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://jcrj0sao3wqv" path="res://scenes/Levels/LevelSpaceship.tscn" id="6_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/BasicUI.tscn" id="6_tefeu"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
-[ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
-[ext_resource type="PackedScene" path="res://scenes/UI/FighterSelectionMenu.tscn" id="9_a8y0u"]
-[ext_resource type="PackedScene" path="res://scenes/UI/WeaponSelectionMenu.tscn" id="13_jbj1t"]
+[ext_resource type="PackedScene" uid="uid://clqmusrt6adwu" path="res://scenes/UI/WeaponSelectionMenu.tscn" id="13_jbj1t"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
@@ -34,7 +32,6 @@ LevelScenes = Array[PackedScene]([ExtResource("4_a8y0u"), ExtResource("4_trceg")
 LevelRoot = NodePath("../LevelRoot")
 MenuUi = NodePath("../BasicUI")
 WeaponSelectionMenuScene = ExtResource("13_jbj1t")
-FighterSelectionMenuScene = ExtResource("9_a8y0u")
 
 [node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(674, 385)
@@ -50,11 +47,5 @@ volume_db = 1.0
 
 [node name="BasicUI" parent="." instance=ExtResource("6_tefeu")]
 
-[node name="MenuMusic" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("8_tipki")
-volume_db = 12.0
-autoplay = true
-
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]
 [connection signal="StartGame" from="BasicUI" to="." method="NewGame"]
-[connection signal="finished" from="MenuMusic" to="." method="OnMenuMusicFinished"]

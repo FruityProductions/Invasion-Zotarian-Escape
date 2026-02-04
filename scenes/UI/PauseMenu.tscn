@@ -20,10 +20,11 @@ region_rect = Rect2(11, 139, 50, 18)
 texture = ExtResource("3_73e60")
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" node_paths=PackedStringArray("focusButton")]
 process_mode = 3
 layer = 20
 script = ExtResource("1_73e60")
+focusButton = NodePath("PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/ResumeButton")
 settingsMenu = ExtResource("2_onjwa")
 controlsMenu = ExtResource("3_3m1qe")
 
@@ -94,6 +95,7 @@ theme_override_constants/separation = 14
 [node name="ResumeButton" type="Button" parent="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
+focus_neighbor_right = NodePath("../SettingsButton")
 theme_override_fonts/font = ExtResource("2_avwb0")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_onjwa")
@@ -104,6 +106,8 @@ text = "Resume"
 [node name="SettingsButton" type="Button" parent="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
+focus_neighbor_left = NodePath("../ResumeButton")
+focus_neighbor_right = NodePath("../ControlsButton")
 theme_override_fonts/font = ExtResource("2_avwb0")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_onjwa")
@@ -115,6 +119,7 @@ text = "Settings
 [node name="ControlsButton" type="Button" parent="PauseMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(300, 100)
 layout_mode = 2
+focus_neighbor_left = NodePath("../SettingsButton")
 theme_override_fonts/font = ExtResource("2_avwb0")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxTexture_onjwa")

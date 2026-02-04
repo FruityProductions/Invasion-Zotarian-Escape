@@ -3,13 +3,17 @@ using System;
 
 public partial class Settings : Control
 {
+	[Export] Button focusButton {get; set;}
 	[Export] public Button controllerButton {get; set;}
 	[Export] public Button keyboardMouseButton {get; set;}
+	[Signal] public delegate void SettingsMenuQueueFreeEventHandler();
+
 	private string _selected = "Controller";
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
+		focusButton.GrabFocus();
 	}
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -42,5 +46,9 @@ public partial class Settings : Control
 		}
 		//remove menu
 		QueueFree();
+
+		// Emit Signal so we can pass focus to lower menu
+		EmitSignal(SignalName.SettingsMenuQueueFree);
+
 	}
 }
