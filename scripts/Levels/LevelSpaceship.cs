@@ -26,7 +26,7 @@ public partial class LevelSpaceship : Node
 		difficultyTimer.Timeout += OnDifficultyTimerTimeout;
 
 		// Setup persistent objects from main scene
-		GetNode<AudioStreamPlayer>("/root/main/MenuMusic").Stop();
+		//GetNode<AudioStreamPlayer>("/root/main/MenuMusic").Stop();
 		GetNode<AudioStreamPlayer2D>("/root/main/FightMusic").Play();
 
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
