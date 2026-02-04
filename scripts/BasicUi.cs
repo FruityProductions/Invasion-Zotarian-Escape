@@ -24,6 +24,9 @@ public partial class BasicUi : CanvasLayer
 		Layer = 10;
 		_xpBar = GetNode<ProgressBar>("XPBar");
 		
+		GD.Print($"settingsMenu: {settingsMenu}");
+		GD.Print($"controlsMenu: {controlsMenu}");
+		GD.Print($"pause: {pause}");
 		// Connect to XP signal
 		ConnectXPSignal();
 		
@@ -169,7 +172,9 @@ public partial class BasicUi : CanvasLayer
 
 /*********************** Focus Functions For Controller Menu Navigation *****************************/
 	public void OnSettingsButtonPressed()
-	{		
+	{	
+		settingsMenu = GD.Load<PackedScene>("res://scenes/UI/Settings.tscn");
+	
 		Settings settings = settingsMenu.Instantiate<Settings>();
 		settings.SettingsMenuQueueFree += OnSettingsMenuQueueFree;
 		AddChild(settings);
@@ -177,6 +182,9 @@ public partial class BasicUi : CanvasLayer
 
 	public void OnControlsButtonPressed()
 	{
+		//
+		controlsMenu = GD.Load<PackedScene>("res://scenes/UI/Controls.tscn");
+
 		Controls control = controlsMenu.Instantiate<Controls>();
 		control.ControlMenuQueueFree += OnControlMenuQueueFree;
 		AddChild(control);
