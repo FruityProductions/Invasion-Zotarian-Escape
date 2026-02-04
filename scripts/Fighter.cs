@@ -37,7 +37,7 @@ public partial class Fighter : CharacterBody2D
 
 	// Dash Cooldown for game balance
 	[Export]
-	public double DashCooldownTime { get; set; } = 1;//1 seconds between dashes
+	public double DashCooldownTime { get; set; } = 0.5f;//1 seconds between dashes
 
 	// Explosion scene
 	[Export]

@@ -7,7 +7,7 @@ public partial class BasicUi : CanvasLayer
 	[Export] public PackedScene controlsMenu {get; set;}
 	[Signal] public delegate void StartGameEventHandler();
 	[Signal] public delegate void ReturnToMenuEventHandler();
-	[Export] public PackedScene pause {get; set;}
+	public PackedScene pause;
 
 /*Signal named ReturnToMenu*/
 	[Export] public PackedScene UpgradeMenu;
@@ -43,11 +43,12 @@ public partial class BasicUi : CanvasLayer
 		{
 			if (GetNodeOrNull<PauseMenu>("PauseMenu") == null)
 			{
+				PackedScene pause = GD.Load<PackedScene>("res://scenes/UI/PauseMenu.tscn");
 				_pauseMenu = pause.Instantiate<PauseMenu>();
 
 				// When the Pause Menu Queue's itself, call the OnPauseMenuQueueFree method
 				_pauseMenu.PauseMenuQueueFree += OnPauseMenuQueueFree;
-				AddChild(_pauseMenu);				
+				AddChild(_pauseMenu);
 			}
 
 		}
@@ -103,6 +104,7 @@ public partial class BasicUi : CanvasLayer
 			{
 				var upgrade = UpgradeMenu.Instantiate<Node>();
 				AddChild(upgrade);
+				Global.Instance.XPMaxForLevelUp *= 2;
 				
 			}
 			else

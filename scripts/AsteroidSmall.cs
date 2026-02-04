@@ -7,7 +7,7 @@ public partial class AsteroidSmall : Enemy
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
 	[Export] public PackedScene ExplosionParticles;
-	[Export] public int Damage = 10;
+	[Export] public int Damage = 5;
 	public override float _health {get; protected set;} = Global.Instance.SmallAsteroidHealth;
 	
 	//This is set by the big asteroid when it spawns these children

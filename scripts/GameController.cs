@@ -89,7 +89,7 @@ public partial class GameController : Node
 
 		menuMusic.Stop();
 		//load first level
-		LoadLevel(3);
+		LoadLevel(1);
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic"); 
 

@@ -8,7 +8,7 @@ public partial class SpiderPurple : Enemy
 	[Export] public float speed = 150f;	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
 
-	public override float _health {get; protected set;}= Global.Instance.SpiderHealth;
+	public override float _health {get; protected set;} = Global.Instance.SpiderHealth;
 	private Node2D player;
 	private bool _isDead = false;
 

@@ -20,6 +20,7 @@ public partial class Global : Node
 	/********************************************* Bullet Damages *********************************************************/
 
 	[Export] public float DashDamage {get; set;} = 10f;
+	[Export] public float DashCooldown {get; set;} = 0.5f;
 
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
 	[Export] public float BulDmgAutoTower {get; set;} = 20f; //
@@ -37,13 +38,13 @@ public partial class Global : Node
 
 	/**************************************************** Fire Rates *****************************************************/
 	[Export] public float FireRateAutoTower {get; set;} = 0.7f; //
-	[Export] public float FireRateAutoFighter {get; set;} = 0.3f; //
+	[Export] public float FireRateAutoFighter {get; set;} = 0.7f; //
 	
 	[Export] public float FireRateLaserTower {get; set;} = .50f; //
 	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
 	
-	[Export] public float FireRateMachineTower {get; set;} = 0.2f; //
-	[Export] public float FireRateMachineFighter {get; set;} = 0.2f; //
+	[Export] public float FireRateMachineTower {get; set;} = 0.4f; //
+	[Export] public float FireRateMachineFighter {get; set;} = 0.4f; //
 
 	// ************************************Laser Variables **************************************************************/
 	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
