@@ -7,14 +7,13 @@ public partial class GameController : Node
 	[Export] public PackedScene[] LevelScenes { get; set; }
 	[Export] public Node LevelRoot { get; set; }
 	[Export] public CanvasLayer MenuUi { get; set; }
-	[Export] public PackedScene WeaponSelectionMenuScene;
-	[Export] public PackedScene FighterSelectionMenuScene;
+
 	
-	private WeaponSelectionMenu _weaponMenu;
-	private Node _currentLevelInstance;
-	private PackedScene _selectedWeaponScene; // Store the weapon choice
-	private WeaponSelectionMenu _fighterMenu;
-	private PackedScene _selectedFighterWeaponScene;
+	private PackedScene _weaponSelectionMenuScene; 
+	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. Reused for fighter and towership
+	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using <PackedScene>_selectedWeaponScene
+	private Node _currentLevelInstance; //Level Root node that contains non-constant scenes
+	private WeaponSelectionMenu _fighterMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using _weaponMenu. This is reused for fighter and towership
 
 	
 	public override void _Ready()
@@ -31,9 +30,12 @@ public partial class GameController : Node
 	public void StartGame()
 	{
 		GD.Print("StartGame() called");
-		
+		_weaponSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/WeaponSelectionMenu.tscn");
+		_fighterSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/FighterSelectionMenu.tscn");
+
+  
 		// Create weapon selection menu
-		_weaponMenu = WeaponSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
+		_weaponMenu = _weaponSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
 		GetTree().CurrentScene.AddChild(_weaponMenu);
 		
 		// Listen for when weapon is confirmed
@@ -45,23 +47,15 @@ public partial class GameController : Node
 	
 	//Listens for WeaponConfirmed from WeaponSelectionMenu
 	//This receives weapon scene through the signal and equips it to the towership
+	//private void OnWeaponConfirmed(PackedScene weaponScene)
 	private void OnWeaponConfirmed(PackedScene weaponScene)
 	{
-		// Store the tower weapon choice
-		_selectedWeaponScene = weaponScene;
-
 		TowerShip1 towerShip = GetNode<TowerShip1>("/root/main/TowerShip1");
+		if (towerShip == null) return;
 
-		if (towerShip != null)
-		{
-			towerShip.EquipWeapon(_selectedWeaponScene);
-		}
-		else
-		{
-			return;
-		}
+		towerShip.EquipWeapon(weaponScene);
 
-		_fighterMenu = FighterSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
+		_fighterMenu = _fighterSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
 		GetTree().CurrentScene.AddChild(_fighterMenu);
 
 		_fighterMenu.WeaponConfirmed += OnFighterWeaponConfirmed;
@@ -70,33 +64,25 @@ public partial class GameController : Node
 
 	private void OnFighterWeaponConfirmed(PackedScene weaponScene)
 	{
-
-		_selectedFighterWeaponScene = weaponScene;
-
-		// Equip fighter weapon using fighter.equipWeapon
 		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
-		if (fighter != null)
-		{
-			fighter.EquipWeapon(_selectedFighterWeaponScene);
-			GD.Print("Fighter weapon equipped successfully");
-		}
-		else
+		if (fighter == null)
 		{
 			GD.PrintErr("Fighter not found!");
 			return;
 		}
-		var menuMusic  = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 
-		menuMusic.Stop();
-		//load first level
+		fighter.EquipWeapon(weaponScene);
+		GD.Print("Fighter weapon equipped successfully");
+
+		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+		menuMusic?.Stop();
+
 		LoadLevel(1);
 
-		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic"); 
-
-		if (menuMusic.Playing) menuMusic.Stop();
-		menuMusic.Stop();
-		if (!fightMusic.Playing) fightMusic.Play();
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
 	}
+
 
 
 	private void LoadLevel(int levelIndex)
