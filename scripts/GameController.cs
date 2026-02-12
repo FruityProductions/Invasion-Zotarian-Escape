@@ -77,7 +77,7 @@ public partial class GameController : Node
 		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 		menuMusic?.Stop();
 
-		LoadLevel(1);
+		LoadLevel(3);
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
