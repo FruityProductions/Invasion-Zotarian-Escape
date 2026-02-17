@@ -10,10 +10,10 @@ public partial class GameController : Node
 
 	
 	private PackedScene _weaponSelectionMenuScene; 
-	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. Reused for fighter and towership
-	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using <PackedScene>_selectedWeaponScene
+	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. 
+	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be loaded in StartGame using <PackedScene>_selectedWeaponScene
 	private Node _currentLevelInstance; //Level Root node that contains non-constant scenes
-	private WeaponSelectionMenu _fighterMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using _weaponMenu. This is reused for fighter and towership
+	private WeaponSelectionMenu _fighterMenu; //WeaponSelectionMenu.tscn will be loaded in StartGame using _weaponMenu. 
 
 	
 	public override void _Ready()
@@ -30,15 +30,16 @@ public partial class GameController : Node
 	public void StartGame()
 	{
 		GD.Print("StartGame() called");
+		//Load scene during start game
 		_weaponSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/WeaponSelectionMenu.tscn");
 		_fighterSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/FighterSelectionMenu.tscn");
 
   
-		// Create weapon selection menu
+		// Fill <WeaponSelectionMenu>_weaponMenu with packed scene _WeaponSelectionMenu
 		_weaponMenu = _weaponSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
 		GetTree().CurrentScene.AddChild(_weaponMenu);
 		
-		// Listen for when weapon is confirmed
+		// Create listener for confirm button to be clicked
 		_weaponMenu.WeaponConfirmed += OnWeaponConfirmed;
 		
 		// Show menu
@@ -126,15 +127,16 @@ public partial class GameController : Node
 	public void ReturnToMenu()
 	{
 		GD.Print("ReturnToMenu() called");
-		
+		//Using QueueFree clear each child in LevelRoot
 		foreach (Node child in LevelRoot.GetChildren())
 			child.QueueFree();
 		
 		CurrentLevelIndex = 0;
 		
 		if (MenuUi != null)
+		//Set menu to visible
 			MenuUi.Visible = true;
-			
+		//ReloadCurrensScene to reload main
 		GetTree().ReloadCurrentScene();
 
 		Global.Instance.XPCurrent = 0;
