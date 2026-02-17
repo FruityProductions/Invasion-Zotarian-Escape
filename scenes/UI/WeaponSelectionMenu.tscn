@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://baermmkum12td" path="res://scripts/UI/WeaponSelectionMenu.cs" id="1_40lq4"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="2_bskqi"]
-[ext_resource type="PackedScene" uid="uid://c6comllf1hbq7" path="res://scenes/AutoCannonTowerShip.tscn" id="2_oaady"]
-[ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/MachineGun.tscn" id="3_iccs6"]
+[ext_resource type="PackedScene" uid="uid://c6comllf1hbq7" path="res://scenes/Weapons/Tower/AutoCannonTowerShip.tscn" id="2_oaady"]
+[ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/Weapons/Tower/MachineGun.tscn" id="3_iccs6"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="3_ohngq"]
-[ext_resource type="PackedScene" uid="uid://cx6m40k3vpu8v" path="res://scenes/LaserCannon.tscn" id="4_5hphm"]
+[ext_resource type="PackedScene" uid="uid://cx6m40k3vpu8v" path="res://scenes/Weapons/Tower/LaserCannon.tscn" id="4_5hphm"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_oaady"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_220im"]

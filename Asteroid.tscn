@@ -1,7 +1,6 @@
-[gd_scene load_steps=39 format=3 uid="uid://po8atbsvk7qy"]
+[gd_scene load_steps=38 format=3 uid="uid://po8atbsvk7qy"]
 
-[ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Asteroid.cs" id="1_fy88d"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Explosion.tscn" id="2_7twjd"]
+[ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Characters/Enemies/Asteroid.cs" id="1_fy88d"]
 [ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion.wav" id="3_uq7qh"]
 [ext_resource type="Texture2D" uid="uid://bptxx1sdvj7bh" path="res://assets/Enemies/animated_asteroid.png" id="4_1jdc1"]
 
@@ -242,7 +241,6 @@ radius = 29.068884
 
 [node name="Asteroid" type="Area2D"]
 script = ExtResource("1_fy88d")
-ExplosionScene = ExtResource("2_7twjd")
 ExplosionSound = ExtResource("3_uq7qh")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]

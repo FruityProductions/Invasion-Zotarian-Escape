@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b6pd3djbb3muq"]
+
+[ext_resource type="Script" uid="uid://cd3gh5x7hqwi0" path="res://scripts/Characters/Enemies/SkeletonMon.cs" id="1_ba8by"]
+[ext_resource type="Texture2D" uid="uid://di1uduwgkf6x" path="res://assets/Enemies/SkeletonSpineBone.png" id="1_dvwma"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5odlp"]
+
+[node name="SkeletonMon" type="Area2D"]
+script = ExtResource("1_ba8by")
+BoneTexture = ExtResource("1_dvwma")
+BoneCount = 21
+BoneSpacing = 15.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_5odlp")
+
+[node name="Skull" type="AnimatedSprite2D" parent="CollisionShape2D"]
+
+[node name="Bones" type="Node2D" parent="."]
