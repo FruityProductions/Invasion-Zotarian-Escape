@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3 uid="uid://tpir7xghgya4"]
+
+[ext_resource type="Script" uid="uid://d3et53fkg110p" path="res://scripts/Characters/Player/Fighter.cs" id="1_38ety"]
+[ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
+[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/Weapons/Fighter/AutoCannon.tscn" id="2_rsphg"]
+[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Effects/Explosion.tscn" id="3_w2163"]
+
+[node name="Fighter" type="CharacterBody2D"]
+position = Vector2(0, -5.684342e-14)
+scale = Vector2(1.75, 1.75)
+collision_layer = 130
+collision_mask = 5
+script = ExtResource("1_38ety")
+TurretScene = ExtResource("2_rsphg")
+ExplosionScene = ExtResource("3_w2163")
+metadata/_edit_group_ = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, 3.2481952e-14)
+scale = Vector2(0.9999998, 0.9999998)
+polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.4285717, -7.4285717, -4.571429, -4.5714283, -7.4285717, -4.5714283, -16.57143, 1.7142859, -16.57143, 18.285715, -9.142858, 22.285717, 9.142858, 22.285717, 16.57143, 18.285715, 16.57143, 1.7142859, 7.4285717, -4.5714283, 4.571429, -4.5714283, 7.4285717, -7.4285717, 7.4285717, -14.285714, 3.4285717, -22.285717)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.9999999, 0.9999999)
+texture = ExtResource("1_a4q2m")
+
+[node name="DashHitbox" type="Area2D" parent="."]
+scale = Vector2(0.99999994, 0.99999994)
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DashHitbox"]
+scale = Vector2(0.99999976, 0.99999976)
+polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.4285717, -7.4285717, -4.571429, -4.5714283, -7.4285717, -4.5714283, -16.57143, 1.7142859, -16.57143, 18.285715, -9.142858, 22.285717, 9.142858, 22.285717, 16.57143, 18.285715, 16.57143, 1.7142859, 7.4285717, -4.5714283, 4.571429, -4.5714283, 7.4285717, -7.4285717, 7.4285717, -14.285714, 3.4285717, -22.285717)
+
+[node name="AudioListener2D" type="AudioListener2D" parent="."]
+
+[node name="TurretSpawn" type="Marker2D" parent="."]
+position = Vector2(5.9604645e-08, 5.1428576)
+
+[connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]

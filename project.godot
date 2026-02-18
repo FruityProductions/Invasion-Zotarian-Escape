@@ -13,7 +13,7 @@ config_version=5
 config/name="Zotarian Escape"
 run/main_scene="uid://cgup4m7vpnf2"
 config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://assets/icon.svg"
 
 [autoload]
 

@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://jcrj0sao3wqv"]
 
 [ext_resource type="Script" uid="uid://doxol3wtpn3kf" path="res://scripts/Levels/LevelSpaceship.cs" id="1_7wl2k"]
-[ext_resource type="PackedScene" uid="uid://bjhfm84l0773g" path="res://scenes/EnemySpaceshipOrange.tscn" id="2_h1pjv"]
-[ext_resource type="PackedScene" uid="uid://dw3ytr20xlyre" path="res://scenes/EnemySpaceshipPurple.tscn" id="3_e6dmy"]
+[ext_resource type="PackedScene" uid="uid://bjhfm84l0773g" path="res://scenes/Characters/Enemies/EnemySpaceshipOrange.tscn" id="2_h1pjv"]
+[ext_resource type="PackedScene" uid="uid://dw3ytr20xlyre" path="res://scenes/Characters/Enemies/EnemySpaceshipPurple.tscn" id="3_e6dmy"]
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="4_n8fb1"]
 
 [sub_resource type="Curve2D" id="Curve2D_q4usi"]

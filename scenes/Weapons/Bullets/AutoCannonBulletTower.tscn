@@ -1,0 +1,69 @@
+[gd_scene load_steps=6 format=3 uid="uid://vsu35op1ou5y"]
+
+[ext_resource type="Script" uid="uid://b8bb66i0e262e" path="res://scripts/Weapons/Bullets/AutoCannonBulletTower.cs" id="1_vmukx"]
+[ext_resource type="Texture2D" uid="uid://by1tofl7vskc" path="res://assets/Weapons/AutoCannonBullet.png" id="2_6t1c8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbutp"]
+size = Vector2(20, 12.299961)
+
+[sub_resource type="Curve" id="Curve_vmukx"]
+_limits = [0.0, 3.5, 0.0, 1.0]
+_data = [Vector2(0, 3.5), 0.0, 0.0, 0, 0, Vector2(0.89682543, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_dnkjo"]
+offsets = PackedFloat32Array(0, 0.26106194, 0.7300885)
+colors = PackedColorArray(0.27058825, 0.9882353, 0.99215686, 1, 0.9225204, 0.9675004, 0.50258446, 1, 1, 1, 1, 1)
+
+[node name="AutoCannonBullet" type="RigidBody2D" groups=["PlayerBullets", "ProjectilesParent"]]
+rotation = -1.5707964
+collision_layer = 8
+collision_mask = 4
+gravity_scale = 0.0
+lock_rotation = true
+script = ExtResource("1_vmukx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1.1368684e-13, 0)
+rotation = 1.5707964
+scale = Vector2(0.2555131, 0.7097198)
+shape = SubResource("RectangleShape2D_lbutp")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1.7053026e-13, 0)
+rotation = 1.5707964
+scale = Vector2(1.7252853, 1.7252853)
+texture = ExtResource("2_6t1c8")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(8, 8)
+rect = Rect2(-8, -8, 0, 0)
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(-1.1368684e-13, 0)
+rotation = 1.5707964
+scale = Vector2(0.2555131, 0.7097198)
+shape = SubResource("RectangleShape2D_lbutp")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+position = Vector2(-7, -3.059797e-07)
+amount = 100
+lifetime = 0.7
+preprocess = 0.1
+local_coords = true
+emission_shape = 1
+emission_sphere_radius = 1.0
+direction = Vector2(-1, 0)
+spread = 0.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 50.0
+scale_amount_curve = SubResource("Curve_vmukx")
+color_ramp = SubResource("Gradient_dnkjo")
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]
+[connection signal="area_entered" from="Hitbox" to="." method="OnHitboxAreaEntered"]

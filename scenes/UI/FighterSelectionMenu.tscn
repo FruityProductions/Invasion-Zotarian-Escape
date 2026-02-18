@@ -1,9 +1,9 @@
 [gd_scene load_steps=10 format=3 uid="uid://ys280yc4sthj"]
 
 [ext_resource type="Script" uid="uid://baermmkum12td" path="res://scripts/UI/WeaponSelectionMenu.cs" id="1_5swqm"]
-[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/AutoCannon.tscn" id="2_5swqm"]
-[ext_resource type="PackedScene" uid="uid://y458m0ir8qde" path="res://scenes/MachineGunFighter.tscn" id="3_sf3pc"]
-[ext_resource type="PackedScene" uid="uid://rjdcq73318hq" path="res://scenes/LaserCannonFighter.tscn" id="4_bopeg"]
+[ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/Weapons/Fighter/AutoCannon.tscn" id="2_5swqm"]
+[ext_resource type="PackedScene" uid="uid://y458m0ir8qde" path="res://scenes/Weapons/Fighter/MachineGunFighter.tscn" id="3_sf3pc"]
+[ext_resource type="PackedScene" uid="uid://rjdcq73318hq" path="res://scenes/Weapons/Fighter/LaserCannonFighter.tscn" id="4_bopeg"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="5_vg7xr"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="6_dghf0"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="7_7kg8o"]

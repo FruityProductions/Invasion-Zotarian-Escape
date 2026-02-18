@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://derwuy410gbx4"]
 
 [ext_resource type="Script" uid="uid://c3xovgq7dol6s" path="res://scripts/Levels/LevelSpider.cs" id="1_03g3t"]
-[ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/SpiderPurple.tscn" id="2_q4usi"]
-[ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/SpiderOrange.tscn" id="3_0rfvu"]
+[ext_resource type="PackedScene" uid="uid://b476jvstp7rie" path="res://scenes/Characters/Enemies/SpiderPurple.tscn" id="2_q4usi"]
+[ext_resource type="PackedScene" uid="uid://pbn261flokgo" path="res://scenes/Characters/Enemies/SpiderOrange.tscn" id="3_0rfvu"]
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="4_q4usi"]
 
 [sub_resource type="Curve2D" id="Curve2D_q4usi"]

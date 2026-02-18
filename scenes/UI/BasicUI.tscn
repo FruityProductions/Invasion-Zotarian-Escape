@@ -1,0 +1,166 @@
+[gd_scene load_steps=15 format=3 uid="uid://xkguhpba8chr"]
+
+[ext_resource type="Script" uid="uid://cbrf8j55alps6" path="res://scripts/UI/BasicUi.cs" id="1_vplww"]
+[ext_resource type="PackedScene" uid="uid://dscugo3apf7t8" path="res://scenes/UI/Settings.tscn" id="2_eh831"]
+[ext_resource type="PackedScene" uid="uid://elcbugk1148a" path="res://scenes/UI/UpgradeMenu.tscn" id="2_jwvhw"]
+[ext_resource type="FontFile" uid="uid://dlvy73ah41pis" path="res://assets/Fonts/Pixel12x10Mono-v1.1.0.ttf" id="3_mcfdn"]
+[ext_resource type="PackedScene" uid="uid://jr73fb13vdju" path="res://scenes/UI/Controls.tscn" id="3_srcoa"]
+[ext_resource type="Texture2D" uid="uid://cvndk8nw85cbk" path="res://assets/Ui/Zotarian Escape Title.png" id="3_uwnbi"]
+[ext_resource type="Texture2D" uid="uid://b82vn5k24f1ps" path="res://assets/XPBar.png" id="3_vplww"]
+[ext_resource type="Texture2D" uid="uid://dpnoc07812a0j" path="res://assets/Ui/menubox.png" id="5_4ha2v"]
+[ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="6_uwnbi"]
+[ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="7_oxc6f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwvhw"]
+texture = ExtResource("3_vplww")
+region_rect = Rect2(2, 19, 124, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eh831"]
+texture = ExtResource("7_oxc6f")
+region_rect = Rect2(11, 159, 50, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4ha2v"]
+texture = ExtResource("7_oxc6f")
+region_rect = Rect2(11, 139, 50, 18)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_srcoa"]
+texture = ExtResource("7_oxc6f")
+region_rect = Rect2(11, 139, 50, 18)
+
+[node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("titleCard", "focusButton")]
+layer = 10
+script = ExtResource("1_vplww")
+settingsMenu = ExtResource("2_eh831")
+controlsMenu = ExtResource("3_srcoa")
+UpgradeMenu = ExtResource("2_jwvhw")
+titleCard = NodePath("Sprite2D")
+focusButton = NodePath("StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(640, 318.00003)
+scale = Vector2(0.10958128, 0.10958127)
+texture = ExtResource("3_uwnbi")
+
+[node name="Message" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -24.5
+offset_right = 240.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("3_mcfdn")
+theme_override_font_sizes/font_size = 64
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="MessageTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="XPBar" type="ProgressBar" parent="."]
+top_level = true
+light_mask = 513
+visibility_layer = 559
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -610.0
+offset_top = 30.0
+offset_right = 610.0
+offset_bottom = 60.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_styles/fill = SubResource("StyleBoxTexture_jwvhw")
+show_percentage = false
+
+[node name="StartMenu" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="StartMenu"]
+custom_minimum_size = Vector2(1000, 250)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="ColorRect" type="ColorRect" parent="StartMenu/MarginContainer"]
+custom_minimum_size = Vector2(1120, 170)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+color = Color(0.17254902, 0.21176471, 0.20392157, 1)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="StartMenu/MarginContainer"]
+clip_contents = true
+custom_minimum_size = Vector2(1100, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("5_4ha2v")
+region_rect = Rect2(45, 43, 182, 26)
+
+[node name="MarginContainer" type="MarginContainer" parent="StartMenu/MarginContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 14
+
+[node name="StartButton" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+focus_neighbor_right = NodePath("../SettingsButton")
+theme_override_fonts/font = ExtResource("6_uwnbi")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_eh831")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4ha2v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
+text = "Start"
+
+[node name="SettingsButton" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+focus_neighbor_left = NodePath("../StartButton")
+focus_neighbor_right = NodePath("../ControlsButton")
+theme_override_fonts/font = ExtResource("6_uwnbi")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_eh831")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4ha2v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
+text = "Settings
+"
+
+[node name="ControlsButton" type="Button" parent="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+focus_neighbor_left = NodePath("../SettingsButton")
+theme_override_fonts/font = ExtResource("6_uwnbi")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_eh831")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_4ha2v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
+text = "Controls
+"
+
+[connection signal="timeout" from="MessageTimer" to="." method="OnMessageTimerTimeout"]
+[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
+[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/SettingsButton" to="." method="OnSettingsButtonPressed"]
+[connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/ControlsButton" to="." method="OnControlsButtonPressed"]
