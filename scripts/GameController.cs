@@ -3,12 +3,11 @@ using System;
 
 public partial class GameController : Node
 {
-	[Export] public int CurrentLevelIndex { get; set; }
 	[Export] public PackedScene[] LevelScenes { get; set; }
-	[Export] public Node LevelRoot { get; set; }
-	[Export] public CanvasLayer MenuUi { get; set; }
-
 	
+	private int _currentLevelIndex;
+	private Node _levelRoot;
+	private CanvasLayer _menuUi;
 	private PackedScene _weaponSelectionMenuScene; 
 	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. 
 	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be loaded in StartGame using <PackedScene>_selectedWeaponScene
@@ -18,9 +17,10 @@ public partial class GameController : Node
 	
 	public override void _Ready()
 	{
-		CurrentLevelIndex = 0;
-		
-		if (MenuUi is BasicUi ui)
+		_currentLevelIndex = 0;
+		_levelRoot = GetParent().GetNode<Node>("LevelRoot");
+		_menuUi = GetParent().GetNode<CanvasLayer>("BasicUI");
+		if (_menuUi is BasicUi ui)
 		{
 			ui.StartGame += StartGame;
 			ui.ReturnToMenu += ReturnToMenu;
@@ -99,16 +99,16 @@ public partial class GameController : Node
 		}
 		
 		// Clear current level
-		foreach (Node child in LevelRoot.GetChildren())
+		foreach (Node child in _levelRoot.GetChildren())
 		{
 			child.QueueFree();
 		}
 		
 		// Load new level
 		Node newLevel = LevelScenes[sceneArrayIndex].Instantiate<Node>();
-		LevelRoot.AddChild(newLevel);
+		_levelRoot.AddChild(newLevel);
 		_currentLevelInstance = newLevel;
-		CurrentLevelIndex = levelIndex;
+		_currentLevelIndex = levelIndex;
 		
 		GD.Print($"Level {levelIndex} loaded successfully");
 	}
@@ -116,27 +116,27 @@ public partial class GameController : Node
 	public void LoadNextLevel()
 	{
 		GD.Print("LoadNextLevel() called");
-		int nextLevel = CurrentLevelIndex + 1;
+		int nextLevel = _currentLevelIndex + 1;
 		LoadLevel(nextLevel);
 	}
 	
 	public void RestartLevel()
 	{
-		LoadLevel(CurrentLevelIndex);
+		LoadLevel(_currentLevelIndex);
 	}
 	
 	public void ReturnToMenu()
 	{
 		GD.Print("ReturnToMenu() called");
 		//Using QueueFree clear each child in LevelRoot
-		foreach (Node child in LevelRoot.GetChildren())
+		foreach (Node child in _levelRoot.GetChildren())
 			child.QueueFree();
 		
-		CurrentLevelIndex = 0;
+		_currentLevelIndex = 0;
 		
-		if (MenuUi != null)
+		if (_menuUi != null)
 		//Set menu to visible
-			MenuUi.Visible = true;
+			_menuUi.Visible = true;
 		//ReloadCurrensScene to reload main
 		GetTree().ReloadCurrentScene();
 
