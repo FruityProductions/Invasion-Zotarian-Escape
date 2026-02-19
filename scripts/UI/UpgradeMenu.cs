@@ -32,8 +32,8 @@ public partial class UpgradeMenu : Control
 
 		AllTypeUpgrade BulDmgAutoUpgrade = new AllTypeUpgrade(
 			"Auto Cannon bullet damage increase.",
-			"Upgrades the damage for all Auto Cannons.",
-			5f,
+			"Upgrades the damage\n for all Auto Cannons.",
+			4f,
 			Global.Instance.BulDmgAutoTower,
 			Global.Instance.BulDmgAutoFighter
 		);
@@ -44,9 +44,9 @@ public partial class UpgradeMenu : Control
 
 
 		AllTypeUpgrade BulDmgLaserUpgrade = new AllTypeUpgrade(
-		"Laser Beam damage increase.",
-		"Upgrades the damage for all Lasers.",
-		5f,
+		"Laser Beam\ndamage increase.",
+		"Upgrades the damage\nfor all Lasers.",
+		4f,
 		Global.Instance.BulDmgLaserTower,
 		Global.Instance.BulDmgLaserFighter
 		);
@@ -56,8 +56,8 @@ public partial class UpgradeMenu : Control
 
 		AllTypeUpgrade BulDmgMachineUpgrade = new AllTypeUpgrade(
 		"Machine Gun damage increase.",
-		"Upgrades the damage for all Machine Guns.",
-		5f,
+		"Upgrades the damage\nfor all Machine Guns.",
+		4f,
 		Global.Instance.BulDmgMachineTower,
 		Global.Instance.BulDmgMachineFighter
 		);
@@ -68,8 +68,8 @@ public partial class UpgradeMenu : Control
 
 		AllTypeUpgrade FireRateMachineUpgrade = new AllTypeUpgrade(
 		"Machine Gun fire rate increase.",
-		"Upgrades the fire rate for all Machine Guns.",
-		5f,
+		"Upgrades the fire rate\nfor all Machine Guns.",
+		4f,
 		Global.Instance.FireRateMachineTower,
 		Global.Instance.FireRateMachineFighter
 		);
@@ -78,9 +78,9 @@ public partial class UpgradeMenu : Control
 		upgrades.Add(FireRateMachineUpgrade);
 
 		AllTypeUpgrade FireRateAutoUpgrade = new AllTypeUpgrade(
-			"Auto Cannon fire rate increase.",
-			"Upgrades the fire rate all Auto Cannons.",
-			5f,
+			"Auto Cannon fire rate increase. ",
+			"Upgrades the fire rate\nfor all Auto Cannons.",
+			4f,
 			Global.Instance.FireRateAutoTower,
 			Global.Instance.FireRateAutoFighter
 		);
@@ -93,7 +93,7 @@ public partial class UpgradeMenu : Control
 		AllTypeUpgrade FireRateLaserUpgrade = new AllTypeUpgrade(
 		"Laser Beam fire rate increase.",
 		"Upgrades the fire rate for all Lasers.",
-		5f,
+		4f,
 		Global.Instance.FireRateLaserTower,
 		Global.Instance.FireRateLaserFighter
 		);
