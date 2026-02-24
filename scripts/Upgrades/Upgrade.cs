@@ -1,77 +1,127 @@
-using System;
-using System.Collections.Generic;
-using System.Security.Cryptography.X509Certificates;
-using Godot;
-
-/// <summary>
-/// This class is used to upgrade all of a certain type of thing. Ex: All MachineGun bullet damage or all auto cannon fire rate
-/// Constructor: (title, description, increaseAmount, towerVariable, fighterVariable)
-/// </summary>
-
-public class AllTypeUpgrade
+public interface Upgrade
 {
-    public string Title {get; set;}
-    public string Description {get; set;}
-    public float IncreaseAmount {get; set;} 
-    public float TowerVar {get; set;}
-    public float FighterVar {get; set;}
-
-    void UpgradeMethod()
+    public int Level {get; set;}
+    public string Title {get; set;} // no more than 15 char
+    public string Description {get; set;} // no more than 30 char
+    public void GetDescription()
     {
-        TowerVar += IncreaseAmount;
-        FighterVar += IncreaseAmount;
-    }
-
-    public AllTypeUpgrade(string title, string description, float increaseAmount, float towerVar, float fighterVar)
-    {
-        Title = title;
-        Description = description;
-        IncreaseAmount = increaseAmount;
-        TowerVar = towerVar;
-        FighterVar = fighterVar;
-    }
-}
-
-// This class is used to upgrade all of something for weapons on the tower
-// Example would be: All tower weapon dmg increase
-public class TowerDmgUpgrade
-{
-    string Title {get; set;}
-    string Description {get; set;}
-    float IncreaseAmount {get; set;} = 2;
-    Turret turretType1 {get; set;}
-    Turret turretType2 {get; set;}
-    Turret turretType3 {get; set;}
-
-    void UpgradeMethod()
-    {
-        List<Turret> turretList = new List<Turret>();
-
-        foreach (Turret turret in turretList)
+        if (Level == 1)
         {
-            if (turret.GetType().ToString() == "AutoCannonTowerShip")
-            {
-                Global.Instance.BulDmgAutoTower += IncreaseAmount;
-            }
-            else if (turret.GetType().ToString() == "LaserCannon")
-            {
-                Global.Instance.BulDmgLaserTower += IncreaseAmount;
-            }
-            else if (turret.GetType().ToString() == "MachineGun")
-            {
-                Global.Instance.BulDmgMachineTower += IncreaseAmount;
-            }
+            Description = "";
+        }
+        else if (Level == 2)
+        {
+            Description = "";
+        }        
+        else if (Level == 3)
+        {
+            Description = "";
+        }        
+        else if (Level == 4)
+        {
+            Description = "";
+        }        
+        else if (Level == 5)
+        {
+            Description = "";
+        }
+        else if (Level == 6)
+        {
+            Description = "";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            
+        }
+        else if (Level == 2)
+        {
+            
+        }        
+        else if (Level == 3)
+        {
+            
+        }        
+        else if (Level == 4)
+        {
+            
+        }        
+        else if (Level == 5)
+        {
+            
+        }
+        else if (Level == 6)
+        {
+            
         }
 
+        // Here is where we will do the thing
     }
 
-    public TowerDmgUpgrade(string title, string description, float increaseAmount, Turret turret1, Turret turret2, Turret turret3)
+}
+
+public class MachineFighterUpgrade : Upgrade
+{
+    public int Level {get; set;} = 0;
+    public string Title {get; set;} = "Machine Gun"; // no more than 15 char
+    public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
+    public void GetDescription()
     {
-        Title = title;
-        Description = description;
-        IncreaseAmount = increaseAmount;
-        turretType1 = turret1;
-        turretType2 = turret2;
-        turretType2 = turret3;
+        if (Level == 1)
+        {
+            Description = "20% Damage increase";
+        }
+        else if (Level == 2)
+        {
+            Description = "+1 Projectile";
+        }        
+        else if (Level == 3)
+        {
+            Description = "Projectile Size Increase";
+        }        
+        else if (Level == 4)
+        {
+            Description = "20% Damage increase";
+        }        
+        else if (Level == 5)
+        {
+            Description = "Bullets Explode on Impact";
+        }
+        else if (Level == 6)
+        {
+            Description = "20% Explosion Radius Increase";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            // 20% damage increase
+            Global.Instance.BulDmgMachineFighter = (Global.Instance.BulDmgMachineFighter * 0.2f )+ Global.Instance.BulDmgMachineFighter;
+        }
+        else if (Level == 2)
+        {
+            Global.Instance.MachineFighterUpgrade = true;
+        }        
+        else if (Level == 3)
+        {
+            
+        }        
+        else if (Level == 4)
+        {
+            
+        }        
+        else if (Level == 5)
+        {
+            
+        }
+        else if (Level == 6)
+        {
+            
+        }
+
+        // Here is where we will do the thing
     }
 }

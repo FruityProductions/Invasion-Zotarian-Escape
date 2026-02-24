@@ -30,6 +30,7 @@ public partial class UpgradeMenu : Control
 		// This class is used to upgrade all of a certain type of thing. Ex: All MachineGun bullet damage or all auto cannon fire rate
 		// Constructor: (title, description, increaseAmount, towerVariable, fighterVariable)
 
+		/*
 		AllTypeUpgrade BulDmgAutoUpgrade = new AllTypeUpgrade(
 			"Auto Cannon bullet damage increase.",
 			"Upgrades the damage\n for all Auto Cannons.",
@@ -100,7 +101,7 @@ public partial class UpgradeMenu : Control
 
 		// Add upgrade to list index [5]
 		upgrades.Add(FireRateLaserUpgrade);
-
+		*/
 
 
 		

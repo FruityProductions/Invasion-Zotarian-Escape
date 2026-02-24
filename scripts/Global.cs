@@ -17,38 +17,58 @@ public partial class Global : Node
 	[Export]
 	public int XPTotal {get; set;}
 
-	/********************************************* Bullet Damages *********************************************************/
 
+
+
+	/*********************** Dash Variables ************************************/
 	[Export] public float DashDamage {get; set;} = 10f;
 	[Export] public float DashCooldown {get; set;} = 0.5f;
 
+
+
+
+	/*********************** AutoCannon Variables ******************************/
+
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
-	[Export] public float BulDmgAutoTower {get; set;} = 20f; //
-	[Export] public float BulDmgAutoFighter {get; set;} = 20f; //
+	[Export] public float BulDmgAutoTower {get; set;} = 20f;
+	[Export] public float BulDmgAutoFighter {get; set;} = 20f;
+
+	// Fire Rates
+	[Export] public float FireRateAutoTower {get; set;} = 0.7f;
+	[Export] public float FireRateAutoFighter {get; set;} = 0.7f;
+
+
+
+
+	/*********************** Laser Variables ***********************************/
 
 	// Laser damage for laser (called bullet for consistant naming convention)
-	[Export] public float BulDmgLaserFighter {get; set;} = 10f; //
-	[Export] public float BulDmgLaserTower {get; set;} = 10f; //
+	[Export] public float BulDmgLaserFighter {get; set;} = 10f;
+	[Export] public float BulDmgLaserTower {get; set;} = 10f;
 
-	// Bullet damage for the machine gun
-	[Export] public float BulDmgMachineTower {get; set;} = 2.5f; //
-	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f; //
+	// Fire Rates
+	[Export] public float FireRateLaserTower {get; set;} = .50f;
+	[Export] public float FireRateLaserFighter {get; set;} = 01f;
 
-
-
-	/**************************************************** Fire Rates *****************************************************/
-	[Export] public float FireRateAutoTower {get; set;} = 0.7f; //
-	[Export] public float FireRateAutoFighter {get; set;} = 0.7f; //
-	
-	[Export] public float FireRateLaserTower {get; set;} = .50f; //
-	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
-	
-	[Export] public float FireRateMachineTower {get; set;} = 0.4f; //
-	[Export] public float FireRateMachineFighter {get; set;} = 0.4f; //
-
-	// ************************************Laser Variables **************************************************************/
+	// Extra Vars
 	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
 	[Export] public float LaserPitchFighter {get; set;} = 2.0f;
+
+
+	/*********************** Machine Gun Variables ******************************/
+
+	// Bullet damage for the machine gun
+	[Export] public float BulDmgMachineTower {get; set;} = 2.5f;
+	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f;
+
+	// Fire Rate
+	[Export] public float FireRateMachineTower {get; set;} = 0.4f;
+	[Export] public float FireRateMachineFighter {get; set;} = 0.4f;
+
+	// Extra Vars
+	[Export] public bool MachineFighterUpgrade = false;
+
+
 
 
 	/******************************************* Enemy Health ************************************************************/
