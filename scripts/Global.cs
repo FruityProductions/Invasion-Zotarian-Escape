@@ -67,6 +67,7 @@ public partial class Global : Node
 
 	// Extra Vars
 	[Export] public bool MachineFighterUpgrade = false;
+	[Export] public bool MachineTowerUpgrade = false;
 
 
 
