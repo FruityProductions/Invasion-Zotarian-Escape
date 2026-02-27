@@ -1,8 +1,10 @@
+using Godot;
 public interface Upgrade
 {
     public int Level {get; set;}
     public string Title {get; set;} // no more than 15 char
     public string Description {get; set;} // no more than 30 char
+    public TextureRect Icon {get; set;}
     public void GetDescription()
     {
         if (Level == 1)
@@ -61,12 +63,13 @@ public interface Upgrade
     }
 
 }
-
+/**************************** Upgrade Classes ********************************/
 public class MachineFighterUpgrade : Upgrade
 {
     public int Level {get; set;} = 0;
     public string Title {get; set;} = "Machine Gun"; // no more than 15 char
     public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
+    public TextureRect Icon {get; set;}
     public void GetDescription()
     {
         if (Level == 1)
@@ -118,12 +121,12 @@ public class MachineFighterUpgrade : Upgrade
         else if (Level == 5)
         {
             // Bullet explosion functionality
-            
+            Global.Instance.MachineBulletExplosion = true;
         }
         else if (Level == 6)
         {
             // Explosion radius increased
-
+            
         }
 
         // Here is where we will do the thing
