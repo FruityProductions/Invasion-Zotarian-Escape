@@ -10,10 +10,10 @@ public partial class MachineGunFighter : Turret
 
 	private Node _projectilesParent;
 
-
 	private Vector2 _aimDirection;
 	private bool _canShoot = true;
 	private bool _isLeft = true;
+	private int count = 0;
 
 	/************************************* Controller aiming variables *******************************/
 	private double deadzone = 0.2;
@@ -36,7 +36,18 @@ public partial class MachineGunFighter : Turret
 	{
 		if (_canShoot == true)
 		{
-			_canShoot = false;
+			GD.Print(count);
+			if (Global.Instance.MachineFighterUpgrade == true && count == 1)
+			{
+				_canShoot = false;
+				count = 0;
+			}
+			else
+			{
+				count++;
+				_canShoot=false;
+			}
+
 
 			// This instantiate creates an instance of a bullet object that is defined as it's created
 			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
@@ -96,7 +107,10 @@ public partial class MachineGunFighter : Turret
 			projectileInstance.ApplyForce(launchVector);
 
 			// fire rate delay
-			await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+			if (!(Global.Instance.MachineFighterUpgrade == true && count == 0))
+			{
+				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+			}
 
 			_canShoot = true;
 		}

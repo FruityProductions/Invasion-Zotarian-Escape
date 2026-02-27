@@ -103,23 +103,27 @@ public class MachineFighterUpgrade : Upgrade
         }
         else if (Level == 2)
         {
+            // This one makes it so the MG shoots an additional projectile
             Global.Instance.MachineFighterUpgrade = true;
         }        
         else if (Level == 3)
         {
-            
+            // Increase Bullet Size
         }        
         else if (Level == 4)
         {
-            
+            // Damage increase
+            Global.Instance.BulDmgMachineFighter = (Global.Instance.BulDmgMachineFighter * 0.2f )+ Global.Instance.BulDmgMachineFighter;
         }        
         else if (Level == 5)
         {
+            // Bullet explosion functionality
             
         }
         else if (Level == 6)
         {
-            
+            // Explosion radius increased
+
         }
 
         // Here is where we will do the thing
