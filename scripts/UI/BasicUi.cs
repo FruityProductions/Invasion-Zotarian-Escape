@@ -125,14 +125,16 @@ public partial class BasicUi : CanvasLayer
 
 	public async void ShowGameOver()
 	{
+		GD.Print("BasicUI visible: ", Visible);
+		GD.Print("ShowGameOver started");
 		if (!IsInsideTree()) return;
-
+		Visible = true;
 		// hide Start during game over sequence so it doesn't pop early
 		GetNode<MarginContainer>("StartMenu").Hide();
 		titleCard.Hide();
 
 		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
-		if (!IsInsideTree()) return;
+		//if (!IsInsideTree()) return;
 
 		ShowMessage("So close...");
 
@@ -153,7 +155,6 @@ public partial class BasicUi : CanvasLayer
 		// Trigger return to menu (scene reload)
 		EmitSignal(SignalName.ReturnToMenu);
 
-		// IMPORTANT: stop here — scene is reloading
 		return;
 	}
 

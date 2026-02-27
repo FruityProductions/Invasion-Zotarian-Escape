@@ -17,6 +17,8 @@ public partial class UpgradeMenu : Control
 	[Export] public Button _upgrade2;
 	[Export] public Button _upgrade3;
 	[Export] Button focusButton {get; set;}
+	
+
 
 	private string _selected = "";
 	public override void _Ready()
@@ -100,11 +102,6 @@ public partial class UpgradeMenu : Control
 
 		// Add upgrade to list index [5]
 		upgrades.Add(FireRateLaserUpgrade);
-
-
-
-		
-
 
 		// new random number generator
 		Random random = new Random();
