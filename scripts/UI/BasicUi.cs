@@ -152,7 +152,7 @@ public partial class BasicUi : CanvasLayer
 		message.Text = "Zotarian Escape";
 		message.Show();
 
-		// Trigger return to menu (scene reload)
+		// Trigger return to menu (scene reload) in GameController.cs
 		EmitSignal(SignalName.ReturnToMenu);
 
 		return;
@@ -164,6 +164,7 @@ public partial class BasicUi : CanvasLayer
 		GetNode<MarginContainer>("StartMenu").Hide();
 		titleCard.Hide();	
 
+		//GameController has Method StartGame which is called here
 		EmitSignal(SignalName.StartGame);
 	}
 
