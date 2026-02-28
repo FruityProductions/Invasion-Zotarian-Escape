@@ -78,7 +78,7 @@ public partial class WeaponSelectionMenu : Control
 
 	public void Open()
 	{
-		Show();
+		//Show();
 	}
 
 	//Handles weapon button clicks
