@@ -132,6 +132,9 @@ public partial class LaserCannonFighter : Turret
 		_activeLaser.Scale = new Vector2(0.2f, 0.2f);
 
 		GetNodeOrNull<AnimatedSprite2D>("LaserSprite")?.Play("fire");
+		var sprite = GetNode<AnimatedSprite2D>("LaserSprite");
+GD.Print("Current animation: ", sprite.Animation);
+GD.Print("Frame count: ", sprite.SpriteFrames.GetFrameCount("idle"));
 
 		if (_laserSoundPlayer != null)
 		{

@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b1qmk3smcu3tq" path="res://assets/Unused_Assets/space_breaker_asset/Ships/Small/body_01.png" id="4_036o5"]
 
 [node name="Fighter" type="CharacterBody2D"]
-position = Vector2(0, -5.684342e-14)
+position = Vector2(0, -2.9999998)
 scale = Vector2(1.75, 1.75)
 collision_layer = 130
 collision_mask = 5
@@ -36,6 +36,5 @@ polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 
 [node name="TurretSpawn" type="Marker2D" parent="."]
-position = Vector2(5.9604645e-08, 5.1428576)
 
 [connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]

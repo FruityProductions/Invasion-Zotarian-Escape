@@ -1,17 +1,16 @@
 [gd_scene load_steps=3 format=3 uid="uid://8i0ddlyxd80w"]
 
 [ext_resource type="Script" uid="uid://kovth3gwetdl" path="res://scripts/Weapons/Fighter/AutoCannon.cs" id="1_yjd1d"]
-[ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/Unused_Assets/tower_ship/Turret02.png" id="2_ln7x3"]
+[ext_resource type="Texture2D" uid="uid://cqjq1hvk35uqa" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Small/Plasma/turret_04_mk1.png" id="2_yjd1d"]
 
 [node name="AutoCannon" type="Node2D"]
-scale = Vector2(0.6, 0.6)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("1_yjd1d")
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(9, 0)
-scale = Vector2(0.545, 0.545)
-texture = ExtResource("2_ln7x3")
+rotation = 1.5707964
+texture = ExtResource("2_yjd1d")
 
 [node name="BulletSpawnPoint" type="Marker2D" parent="."]
 position = Vector2(28, 0)

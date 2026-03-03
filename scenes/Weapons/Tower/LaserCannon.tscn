@@ -1,65 +1,23 @@
-[gd_scene load_steps=14 format=3 uid="uid://cx6m40k3vpu8v"]
+[gd_scene load_steps=8 format=3 uid="uid://cx6m40k3vpu8v"]
 
 [ext_resource type="Script" uid="uid://c17r3uxx7lmo8" path="res://scripts/Weapons/Tower/LaserCannon.cs" id="1_teb7g"]
 [ext_resource type="PackedScene" uid="uid://448ri8x4le6a" path="res://scenes/Weapons/Bullets/LaserBeamTower.tscn" id="2_7a0u3"]
 [ext_resource type="AudioStream" uid="uid://cs5nne0o26hl3" path="res://assets/SoundEffects/laserSound.wav" id="3_x0ymw"]
-[ext_resource type="Texture2D" uid="uid://qbr7rukxpk1i" path="res://assets/Weapons/laser_firing_spritesheet.png" id="4_j1svy"]
+[ext_resource type="Texture2D" uid="uid://r6wpk5gathtq" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Laser/turret_02_mk1.png" id="4_fr42i"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7a0u3"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(0, 0, 403, 651)
+[sub_resource type="AtlasTexture" id="AtlasTexture_hwmig"]
+atlas = ExtResource("4_fr42i")
+region = Rect2(0, 0, 64, 64)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_teb7g"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(403, 0, 403, 651)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bb1fk"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(806, 0, 403, 651)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_x0ymw"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(1209, 0, 403, 651)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j1svy"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(1612, 0, 403, 651)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_esikl"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(2015, 0, 403, 651)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fcqn8"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(2418, 0, 403, 651)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_leyrj"]
-atlas = ExtResource("4_j1svy")
-region = Rect2(2418, 0, 403, 651)
+[sub_resource type="AtlasTexture" id="AtlasTexture_q8m7k"]
+atlas = ExtResource("4_fr42i")
+region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ocu40"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7a0u3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_teb7g")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_bb1fk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_x0ymw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_j1svy")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_esikl")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_fcqn8")
+"texture": SubResource("AtlasTexture_hwmig")
 }],
 "loop": false,
 "name": &"fire",
@@ -67,7 +25,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_leyrj")
+"texture": SubResource("AtlasTexture_q8m7k")
 }],
 "loop": true,
 "name": &"idle",
@@ -75,19 +33,15 @@ animations = [{
 }]
 
 [node name="LaserCannon" type="Node2D" groups=["LasersParent"]]
-scale = Vector2(0.2, 0.2)
+scale = Vector2(0.75, 0.75)
 script = ExtResource("1_teb7g")
 LaserScene = ExtResource("2_7a0u3")
 _laserSound = ExtResource("3_x0ymw")
 
 [node name="LaserSprite" type="AnimatedSprite2D" parent="."]
-position = Vector2(-104.99999, 4.9999995)
 rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_ocu40")
-animation = &"fire"
-frame = 6
-frame_progress = 1.0
-offset = Vector2(-50, -120)
+animation = &"idle"
 
 [node name="FireTimer" type="Timer" parent="."]
 
@@ -95,5 +49,5 @@ offset = Vector2(-50, -120)
 volume_db = -5.5
 
 [node name="Muzzle" type="Marker2D" parent="."]
-position = Vector2(398, 5)
+position = Vector2(25, 5)
 scale = Vector2(0.25, 0.25)
