@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://bhlble3wxrgg8"]
 
-[ext_resource type="Texture2D" uid="uid://c4fpoxam1n0sr" path="res://assets/tower_ship/Destroyer.png" id="1_ra31u"]
+[ext_resource type="Texture2D" uid="uid://c4fpoxam1n0sr" path="res://assets/Unused_Assets/tower_ship/Destroyer.png" id="1_ra31u"]
 
 [node name="tower_ship_2" type="Area2D"]
 

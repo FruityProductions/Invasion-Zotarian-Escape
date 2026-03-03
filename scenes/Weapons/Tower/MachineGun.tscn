@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d38tagqrevur1" path="res://scripts/Weapons/Tower/MachineGun.cs" id="1_lnehh"]
 [ext_resource type="PackedScene" uid="uid://bhkosgbffqd7h" path="res://scenes/Weapons/Bullets/MachineGunBulletTower.tscn" id="2_4bsfa"]
-[ext_resource type="Texture2D" uid="uid://c3jarnaex35rr" path="res://assets/tower_ship/Turret01.png" id="2_4eht1"]
+[ext_resource type="Texture2D" uid="uid://c3jarnaex35rr" path="res://assets/Unused_Assets/tower_ship/Turret01.png" id="2_4eht1"]
 
 [node name="MachineGun" type="Node2D"]
 script = ExtResource("1_lnehh")

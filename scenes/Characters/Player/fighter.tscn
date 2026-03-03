@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://tpir7xghgya4"]
 
 [ext_resource type="Script" uid="uid://d3et53fkg110p" path="res://scripts/Characters/Player/Fighter.cs" id="1_38ety"]
-[ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/Weapons/Fighter/AutoCannon.tscn" id="2_rsphg"]
 [ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Effects/Explosion.tscn" id="3_w2163"]
+[ext_resource type="Texture2D" uid="uid://b1qmk3smcu3tq" path="res://assets/Unused_Assets/space_breaker_asset/Ships/Small/body_01.png" id="4_036o5"]
 
 [node name="Fighter" type="CharacterBody2D"]
 position = Vector2(0, -5.684342e-14)
@@ -22,7 +22,7 @@ polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("1_a4q2m")
+texture = ExtResource("4_036o5")
 
 [node name="DashHitbox" type="Area2D" parent="."]
 scale = Vector2(0.99999994, 0.99999994)

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c6comllf1hbq7"]
 
 [ext_resource type="Script" uid="uid://darlawwrnmyf5" path="res://scripts/Weapons/Tower/AutoCannonTowerShip.cs" id="1_aljpy"]
-[ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/tower_ship/Turret02.png" id="2_0t5bg"]
+[ext_resource type="Texture2D" uid="uid://tg4cwk3un4lk" path="res://assets/Unused_Assets/tower_ship/Turret02.png" id="2_0t5bg"]
 
 [node name="AutoCannonTowerShip" type="Node2D"]
 scale = Vector2(0.5, 0.5)
