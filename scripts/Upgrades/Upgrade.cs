@@ -67,7 +67,7 @@ public interface Upgrade
 public class MachineFighterUpgrade : Upgrade
 {
     public int Level {get; set;} = 0;
-    public string Title {get; set;} = "Machine Gun"; // no more than 15 char
+    public string Title {get; set;} = "Fighter Machine Gun"; // no more than 15 char
     public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
     public TextureRect Icon {get; set;}
     public void GetDescription()
