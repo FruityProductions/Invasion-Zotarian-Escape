@@ -68,8 +68,8 @@ public partial class Global : Node
 	// Extra Vars
 	[Export] public bool MachineFighterUpgrade = false;
 	[Export] public bool MachineTowerUpgrade = false;
-	[Export] public bool MachineBulletExplosion = true;
-	[Export] public bool MachineBulletExplosionRadiusIncrease = false;
+	[Export] public bool MachineFighterBulletExplosion = true;
+	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = false;
 
 
 

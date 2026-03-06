@@ -121,7 +121,7 @@ public class MachineFighterUpgrade : Upgrade
         else if (Level == 5)
         {
             // Bullet explosion functionality
-            Global.Instance.MachineBulletExplosion = true;
+            Global.Instance.MachineFighterBulletExplosion = true;
         }
         else if (Level == 6)
         {

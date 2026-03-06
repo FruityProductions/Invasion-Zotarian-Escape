@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://cingkadntikfd"]
 
-[ext_resource type="Script" uid="uid://harp3orev5s1" path="res://scripts/Weapons/Bullets/MachineBulletExplosion.cs" id="1_8y5xw"]
+[ext_resource type="Script" uid="uid://bavquyvy5vqrr" path="res://scripts/Weapons/Bullets/MachineFighterBulletExplosion.cs" id="1_8y5xw"]
 
 [sub_resource type="Curve" id="Curve_hksil"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -13,8 +13,10 @@ radius = 9.0
 script = ExtResource("1_8y5xw")
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
 amount = 30
 lifetime = 0.1
+one_shot = true
 explosiveness = 1.0
 emission_shape = 1
 emission_sphere_radius = 1.0

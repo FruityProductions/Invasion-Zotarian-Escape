@@ -22,7 +22,7 @@ public partial class MachineGunBullet : Bullet
 	public void OnHitboxAreaEntered(Area2D area)
 	{
 		//only damage things that are enemy and don't use bullet explosion
-		if (area.IsInGroup("Enemies") && Global.Instance.MachineBulletExplosion == false)
+		if (area.IsInGroup("Enemies") && Global.Instance.MachineFighterBulletExplosion == false)
 		{
 			var enemy = area.GetNode<Enemy>(".");
 			//GD.Print("Health Before Damage: " + enemy._health);
@@ -31,17 +31,16 @@ public partial class MachineGunBullet : Bullet
 		}
 
 		// if you have the upgrade, do this
-		else if (Global.Instance.MachineBulletExplosionRadiusIncrease)
+		else if (Global.Instance.MachineFighterBulletExplosionRadiusIncrease)
 		{
-			MachineBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineBulletExplosion>();
+			MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
 			CollisionShape2D radius = explosion.GetNode<CollisionShape2D>("CollisionShape2D");
 			radius.Scale = radius.Scale + radius.Scale*0.5f;
 			AddChild(explosion); // not currently working for some reason.
 		}
 		else
 		{
-			MachineBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineBulletExplosion>();
-			AddChild(explosion); // not currently workign for some reason
+			CallDeferred("SpawnBulletExplosion");
 		}
 
 	}
@@ -50,5 +49,11 @@ public partial class MachineGunBullet : Bullet
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
 		QueueFree();
+	}
+
+	private void SpawnBulletExplosion()
+	{
+		MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
+		AddChild(explosion); // not currently workign for some reason
 	}
 }

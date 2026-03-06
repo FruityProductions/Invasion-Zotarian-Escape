@@ -1,13 +1,14 @@
 using Godot;
 using System;
 
-public partial class MachineBulletExplosion : Node2D
+public partial class MachineFighterBulletExplosion : Node2D
 {
 	// Called when the node enters the scene tree for the first time.
 	public float _attackDamage {get; protected set;} = Global.Instance.BulDmgMachineFighter;
 	public override void _Ready()
 	{
 		AddToGroup("PlayerBullets");
+		QueueFree();
 	}
 
 	private void OnHitboxAreaEntered(Area2D area)
