@@ -1,281 +1,148 @@
 using Godot;
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 
 public partial class UpgradeMenu : Control
 {
-	private string _upgradeTitle;
-	private string _upgradeText;
-	[Export] public Label Title1;
-	[Export] public Label Description1;
-	[Export] public Label Title2;
-	[Export] public Label Description2;
-	[Export] public Label Title3;
-	[Export] public Label Description3;
-	[Export] public Button _upgrade1;
-	[Export] public Button _upgrade2;
-	[Export] public Button _upgrade3;
-	[Export] Button focusButton {get; set;}
-	
+	private Label Title1;
+	private Label Description1;
+	private Label Title2;
+	private Label Description2;
+	private Label Title3;
+	private Label Description3;
 
+	private Button Upgrade1;
+	private Button Upgrade2;
+	private Button Upgrade3;
+	private Button ConfirmButton;
 
-	private string _selected = "";
+	private Upgrade upgradeChoice1;
+	private Upgrade upgradeChoice2;
+	private Upgrade upgradeChoice3;
+
+	private Upgrade selectedUpgrade;
+
 	public override void _Ready()
 	{
-		focusButton.GrabFocus();
+		GD.Print("UpgradeMenu _Ready START");
+
+		ProcessMode = Node.ProcessModeEnum.WhenPaused;
+
+		// LABELS
+		Title1 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1");
+		Description1 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Description1");
+
+		Title2 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Title2");
+		Description2 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Description2");
+
+		Title3 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Title3");
+		Description3 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Description3");
+
+		// BUTTONS
+		Upgrade1 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1");
+		Upgrade2 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2");
+		Upgrade3 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3");
+
+		ConfirmButton = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/ConfirmButton");
+
+		GD.Print("Nodes retrieved successfully");
+
 		GetTree().Paused = true;
 
-		List<AllTypeUpgrade> upgrades = new List<AllTypeUpgrade>();
+		List<Upgrade> upgrades = CreateUpgradePool();
 
-		// Type upgrades
-		// This class is used to upgrade all of a certain type of thing. Ex: All MachineGun bullet damage or all auto cannon fire rate
-		// Constructor: (title, description, increaseAmount, towerVariable, fighterVariable)
+		Random rng = new Random();
 
-		AllTypeUpgrade BulDmgAutoUpgrade = new AllTypeUpgrade(
-			"Auto Cannon bullet damage increase.",
-			"Upgrades the damage\n for all Auto Cannons.",
-			4f,
-			Global.Instance.BulDmgAutoTower,
-			Global.Instance.BulDmgAutoFighter
-		);
+		upgradeChoice1 = upgrades[rng.Next(upgrades.Count)];
+		upgradeChoice2 = upgrades[rng.Next(upgrades.Count)];
+		upgradeChoice3 = upgrades[rng.Next(upgrades.Count)];
 
-		// Add upgrade to list index [0]
-		upgrades.Add(BulDmgAutoUpgrade);
+		Title1.Text = upgradeChoice1.Title;
+		Description1.Text = upgradeChoice1.Description;
 
+		Title2.Text = upgradeChoice2.Title;
+		Description2.Text = upgradeChoice2.Description;
 
+		Title3.Text = upgradeChoice3.Title;
+		Description3.Text = upgradeChoice3.Description;
 
-		AllTypeUpgrade BulDmgLaserUpgrade = new AllTypeUpgrade(
-		"Laser Beam\ndamage increase.",
-		"Upgrades the damage\nfor all Lasers.",
-		4f,
-		Global.Instance.BulDmgLaserTower,
-		Global.Instance.BulDmgLaserFighter
-		);
+		Upgrade1.Pressed += () => SelectUpgrade(upgradeChoice1);
+		Upgrade2.Pressed += () => SelectUpgrade(upgradeChoice2);
+		Upgrade3.Pressed += () => SelectUpgrade(upgradeChoice3);
 
-		// Add upgrade to list index [1]
-		upgrades.Add(BulDmgLaserUpgrade);
+		ConfirmButton.Pressed += OnConfirmPressed;
 
-		AllTypeUpgrade BulDmgMachineUpgrade = new AllTypeUpgrade(
-		"Machine Gun damage increase.",
-		"Upgrades the damage\nfor all Machine Guns.",
-		4f,
-		Global.Instance.BulDmgMachineTower,
-		Global.Instance.BulDmgMachineFighter
-		);
+		ConfirmButton.GrabFocus();
 
-		// Add upgrade to list index [2]
-		upgrades.Add(BulDmgMachineUpgrade);
+		GD.Print("UpgradeMenu _Ready END");
+	}
 
+	private List<Upgrade> CreateUpgradePool()
+	{
+		GD.Print("Creating upgrade pool");
 
-		AllTypeUpgrade FireRateMachineUpgrade = new AllTypeUpgrade(
-		"Machine Gun fire rate increase.",
-		"Upgrades the fire rate\nfor all Machine Guns.",
-		4f,
-		Global.Instance.FireRateMachineTower,
-		Global.Instance.FireRateMachineFighter
-		);
+		List<Upgrade> upgrades = new List<Upgrade>();
 
-		// Add upgrade to list index [3]
-		upgrades.Add(FireRateMachineUpgrade);
+		upgrades.Add(new Upgrade(
+			"Auto Cannon Damage",
+			"Increase Auto Cannon damage +4",
+			() => Global.Instance.BulDmgAutoTower += 4
+		));
 
-		AllTypeUpgrade FireRateAutoUpgrade = new AllTypeUpgrade(
-			"Auto Cannon fire rate increase. ",
-			"Upgrades the fire rate\nfor all Auto Cannons.",
-			4f,
-			Global.Instance.FireRateAutoTower,
-			Global.Instance.FireRateAutoFighter
-		);
+		upgrades.Add(new Upgrade(
+			"Laser Damage",
+			"Increase Laser damage +4",
+			() => Global.Instance.BulDmgLaserTower += 4
+		));
 
-		// Add upgrade to list index [4]
-		upgrades.Add(FireRateAutoUpgrade);
+		upgrades.Add(new Upgrade(
+			"Machine Gun Damage",
+			"Increase Machine Gun damage +4",
+			() => Global.Instance.BulDmgMachineTower += 4
+		));
 
+		upgrades.Add(new Upgrade(
+			"Machine Gun Fire Rate",
+			"Increase Machine Gun fire rate",
+			() => Global.Instance.FireRateMachineTower += 0.2f
+		));
 
+		upgrades.Add(new Upgrade(
+			"Auto Cannon Fire Rate",
+			"Increase Auto Cannon fire rate",
+			() => Global.Instance.FireRateAutoTower += 0.2f
+		));
 
-		AllTypeUpgrade FireRateLaserUpgrade = new AllTypeUpgrade(
-		"Laser Beam fire rate increase.",
-		"Upgrades the fire rate for all Lasers.",
-		4f,
-		Global.Instance.FireRateLaserTower,
-		Global.Instance.FireRateLaserFighter
-		);
+		upgrades.Add(new Upgrade(
+			"Laser Fire Rate",
+			"Increase Laser fire rate",
+			() => Global.Instance.FireRateLaserTower += 0.2f
+		));
 
-		// Add upgrade to list index [5]
-		upgrades.Add(FireRateLaserUpgrade);
+		GD.Print($"Upgrade pool created: {upgrades.Count}");
 
-		// new random number generator
-		Random random = new Random();
+		return upgrades;
+	}
 
-		// Replace this with the # of upgrade methods
-		int upperBound = 6;
+	private void SelectUpgrade(Upgrade upgrade)
+	{
+		selectedUpgrade = upgrade;
+		GD.Print("Upgrade selected: " + upgrade.Title);
+	}
 
-		// random number between 0 and 3, non-inclusive
-		int randNum1 = random.Next(0, upperBound);
-		int randNum2 = random.Next(0, upperBound);
-		int randNum3 = random.Next(0, upperBound);
-
-		// Set the labels to the appropraite upgrade
-		// Label group 1
-		Title1.Text = upgrades[randNum1].Title;
-		Description1.Text = upgrades[randNum1].Description;
-
-		// Label group 2
-		Title2.Text = upgrades[randNum2].Title;
-		Description2.Text = upgrades[randNum2].Description;
-
-		// Label group 3
-		Title3.Text = upgrades[randNum3].Title;
-		Description3.Text = upgrades[randNum3].Description;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		/* Pseudocode
-		
-
-		random number generated from 1 to the number of methods
-		stored in variable
-
-		another number generated
-		stored in variable
-
-		another number generated
-		stored in variable
-
-		upgrades are stored in objects
-		object.title = title
-		object.description = description
-		object.upgrade = upgrade method
-
-		Example object:
-		Upgrade BulDmgMachineGun
-		BulDmgMachineGun.Title = "Machine Gun bullet damage increase."
-		BulDmgMachineGun.Desc = "Upgrades the damage for all machine guns."
-		BulDmgMachineGun.Method(){
-			Global.Instance.BulDmgMachineGunFighter += BulDmgMachineGunIncrease
-			Global.Instance.BulDmgMachineGunTower += BulDmgMachineGunIncrease
+	private void OnConfirmPressed()
+	{
+		if (selectedUpgrade != null)
+		{
+			GD.Print("Applying upgrade: " + selectedUpgrade.Title);
+			selectedUpgrade.Apply.Invoke();
 		}
 
-		use an array of the Upgrade Objects to select from
-
-
-
-		button1.Title = array[RandomNumber1].title
-		button1.desc = array[RandomNumber1].desc
-		button1.method = array[RandomNumber1].upgradeMethod
-
-		each number cooresponds to titles and descriptions
-		if first number is 1,
-		button 1 title is equal to object.title
-
-
-
-
-
-
-
-		*/
-	}
-
-	public void OnUpgrade1Pressed()
-	{
-		_upgrade2.ButtonPressed = false;
-		_upgrade3.ButtonPressed = false;
-		_selected = "1";
-	}
-	public void OnUpgrade2Pressed()
-	{
-		_upgrade1.ButtonPressed = false;
-		_upgrade3.ButtonPressed = false;
-		_selected = "2";
-	
-	}
-	public void OnUpgrade3Pressed()
-	{
-		_upgrade2.ButtonPressed = false;
-		_upgrade1.ButtonPressed = false;
-		_selected = "3";
-	
-	}
-
-	public void OnConfirmPressed()
-	{
-		QueueFree();
 		GetTree().Paused = false;
+
+		var ui = GetNode<BasicUi>("/root/main/BasicUI");
+		ui.MenuClosed();
+
+		QueueFree();
 	}
 }
-
-	/*
-
-	Pseudocode:
-	When menu opens, pause game
-	need to randomly select an upgrade to display on each button
-	if one button is selected, should show that it's toggled and should also deselect the other two buttons
-	when confirm is clicked, upgrade is applied and game resumes
-
-	functions:
-	list of upgrade methods and text to go with
-
-
-/*
-	/****************************************** UPGRADES PEOPLE, UPGRADES ******************************************
-	// Machine Gun Damage Upgrade
-	public void BulDmgUpgradeMachineGuns(Button button)
-	{
-		string Title = "Machine Gun Damage Increase";
-		string Description = $"Increases Machine Gun damage by {AllMachineUpgradeNum}";
-		if (button == _upgrade1)
-		{
-
-		}
-		else if (button == _upgrade2)
-		{
-			Title2.Text = Title;
-			Description2.Text = Description;
-		}
-		else if (button == _upgrade3)
-		{
-			Title3.Text = Title;
-			Description3.Text = Description;
-		}
-		Global.Instance.BulDmgMachineFighter += AllMachineUpgradeNum;
-		Global.Instance.BulDmgMachineTower += AllMachineUpgradeNum;
-	}
-
-	// AutoCannon damage upgrade
-		public void BulDmgUpgradeAutoCannons(Button button)
-	{
-		string Title = "Auto Cannon Damage Increase";
-		string Description = $"Increases Auto Cannon damage by {AllMachineUpgradeNum}";
-		if (button == _upgrade1)
-		{
-			Title1.Text = Title;
-			Description1.Text = Description;
-		}
-		else if (button == _upgrade2)
-		{
-			Title2.Text = Title;
-			Description2.Text = Description;
-		}
-		else if (button == _upgrade3)
-		{
-			Title3.Text = Title;
-			Description3.Text = Description;
-		}
-		Global.Instance.BulDmgAutoFighter += AllAutoUpgradeNum;
-		Global.Instance.BulDmgAutoTower += AllAutoUpgradeNum;
-	}
-}
-*/
