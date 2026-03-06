@@ -71,7 +71,7 @@ public partial class LevelAsteroid : Node
 	//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
 {
-	GD.Print("METHOD HIT");
+	GD.Print("GameOverMETHOD HIT");
 	var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 	menuMusic.Play();
 

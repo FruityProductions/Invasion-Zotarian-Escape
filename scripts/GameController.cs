@@ -1,157 +1,145 @@
-
 using Godot;
 using System;
 
 public partial class GameController : Node
 {
-	//Array holds levels. Order of levels is assigned in inspector
+	[Export] public int CurrentLevelIndex { get; set; }
 	[Export] public PackedScene[] LevelScenes { get; set; }
+	[Export] public Node LevelRoot { get; set; }
+	[Export] public CanvasLayer MenuUi { get; set; }
 
-	//Keep track of the index of the array
-	private int _currentLevelIndex;
-	//Everything that is not constant throughout the game is reset in levelRoot
-	private Node _levelRoot;
-	//BasicUI scene to open ui.
-	private BasicUi _ui;
+	
+	private PackedScene _weaponSelectionMenuScene; 
+	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. Reused for fighter and towership
+	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using <PackedScene>_selectedWeaponScene
+	private Node _currentLevelInstance; //Level Root node that contains non-constant scenes
+	private WeaponSelectionMenu _fighterMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using _weaponMenu. This is reused for fighter and towership
 
-	//Scene to hold tower and fighter weapon selection menu
-	private PackedScene _towerMenuScene;
-	private PackedScene _fighterMenuScene;
-
-	//Instance of weapon and fighter selection menu
-	private WeaponSelectionMenu _towerMenuInstance;
-	private WeaponSelectionMenu _fighterMenuInstance;
-
+	
 	public override void _Ready()
 	{
-		//Set current level index to 0 for opening
-		_currentLevelIndex = 0;
-
-		//Get nodes from main scene: LevelRoot and BasicUI
-		_levelRoot = GetNode<Node>("../LevelRoot");
-		_ui = GetNode<BasicUi>("../BasicUI");
-
-		//Check to see if UI is null
-		if (_ui != null)
+		CurrentLevelIndex = 0;
+		
+		if (MenuUi is BasicUi ui)
 		{
-			//Connect signals StartGame and ReturnToMenu from BasicUI. 
-			_ui.StartGame += StartGame;
-			_ui.ReturnToMenu += ReturnToMenu;
+			ui.StartGame += StartGame;
+			ui.ReturnToMenu += ReturnToMenu;
 		}
-
-		// Load menu scenes, but do not do anything with them yet
-		_towerMenuScene = GD.Load<PackedScene>("res://scenes/UI/WeaponSelectionMenu.tscn");
-		_fighterMenuScene = GD.Load<PackedScene>("res://scenes/UI/FighterSelectionMenu.tscn");
 	}
-
+	
 	public void StartGame()
 	{
 		GD.Print("StartGame() called");
-		//Hide opening menu ui.
-		if (_ui != null)
-		{
-			_ui.Visible = false;
-		} 
-		//First we open tower weapon selection menu
-		OpenTowerWeaponMenu();
+		_weaponSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/WeaponSelectionMenu.tscn");
+		_fighterSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/FighterSelectionMenu.tscn");
+
+  
+		// Create weapon selection menu
+		_weaponMenu = _weaponSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
+		GetTree().CurrentScene.AddChild(_weaponMenu);
+		
+		// Listen for when weapon is confirmed
+		_weaponMenu.WeaponConfirmed += OnWeaponConfirmed;
+		
+		// Show menu
+		_weaponMenu.Open();
 	}
-
-	private void OpenTowerWeaponMenu()
+	
+	//Listens for WeaponConfirmed from WeaponSelectionMenu
+	//This receives weapon scene through the signal and equips it to the towership
+	//private void OnWeaponConfirmed(PackedScene weaponScene)
+	private void OnWeaponConfirmed(PackedScene weaponScene)
 	{
-		// cleanup in case something already exists
-		_towerMenuInstance?.QueueFree();
-		//set TowerMenuInstance to the scene loaded above
-		_towerMenuInstance = _towerMenuScene.Instantiate<WeaponSelectionMenu>();
-		//Add child to current scene.
-		GetTree().CurrentScene.AddChild(_towerMenuInstance);
+		TowerShip1 towerShip = GetNode<TowerShip1>("/root/main/TowerShip1");
+		if (towerShip == null) return;
 
-		// Subscribe to this signal so when confirm is clicked towerMenuInstance
-		_towerMenuInstance.WeaponConfirmed += OnTowerWeaponConfirmed;
-		//_towerMenuInstance.Open();
-	}
+		towerShip.EquipWeapon(weaponScene);
 
-	private void OnTowerWeaponConfirmed(PackedScene weaponScene)
-	{
-		var tower = GetTree().CurrentScene.GetNodeOrNull<TowerShip1>("TowerShip1");
-		if (tower == null)
-		{
-			GD.PrintErr("TowerShip1 not found in CurrentScene.");
-			return;
-		}
+		_fighterMenu = _fighterSelectionMenuScene.Instantiate<WeaponSelectionMenu>();
+		GetTree().CurrentScene.AddChild(_fighterMenu);
 
-		tower.EquipWeapon(weaponScene);
-
-		// Close tower menu after selection
-		_towerMenuInstance?.QueueFree();
-		_towerMenuInstance = null;
-
-		OpenFighterWeaponMenu();
-	}
-
-	private void OpenFighterWeaponMenu()
-	{
-		_fighterMenuInstance?.QueueFree();
-
-
-		_fighterMenuInstance = _fighterMenuScene.Instantiate<WeaponSelectionMenu>();
-		GetTree().CurrentScene.AddChild(_fighterMenuInstance);
-
-		_fighterMenuInstance.WeaponConfirmed += OnFighterWeaponConfirmed;
-		_fighterMenuInstance.Open();
+		_fighterMenu.WeaponConfirmed += OnFighterWeaponConfirmed;
+		_fighterMenu.Open();
 	}
 
 	private void OnFighterWeaponConfirmed(PackedScene weaponScene)
 	{
-		var fighter = GetTree().CurrentScene.GetNodeOrNull<Fighter>("Fighter");
+		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
 		if (fighter == null)
 		{
-			GD.PrintErr("Fighter not found in CurrentScene.");
+			GD.PrintErr("Fighter not found!");
 			return;
 		}
 
 		fighter.EquipWeapon(weaponScene);
+		GD.Print("Fighter weapon equipped successfully");
 
-		_fighterMenuInstance?.QueueFree();
-		_fighterMenuInstance = null;
-
-		// Music swap
-		GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer>("MenuMusic")?.Stop();
-		var fightMusic = GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer2D>("FightMusic");
-		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
+		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+		menuMusic?.Stop();
 
 		LoadLevel(1);
+
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
 	}
+
+
 
 	private void LoadLevel(int levelIndex)
-	{
-		int idx = levelIndex - 1;
-		if (idx < 0 || idx >= LevelScenes.Length)
+	{		
+		int sceneArrayIndex = levelIndex - 1;
+		
+		//check to make sure levels are in bounds of the array
+		if (sceneArrayIndex < 0 || sceneArrayIndex >= LevelScenes.Length)
 		{
-			GD.PrintErr($"Invalid level index {levelIndex}");
+			GD.PrintErr($"Level index {levelIndex} out of bounds!");
 			return;
 		}
-
-		// Clear current level content (ONLY place level nodes are deleted)
-		foreach (Node child in _levelRoot.GetChildren())
+		
+		// Clear current level
+		foreach (Node child in LevelRoot.GetChildren())
+		{
 			child.QueueFree();
-
-		Node level = LevelScenes[idx].Instantiate();
-		_levelRoot.AddChild(level);
-
-		_currentLevelIndex = levelIndex;
-		GD.Print($"Loaded level {levelIndex}");
+		}
+		
+		// Load new level
+		Node newLevel = LevelScenes[sceneArrayIndex].Instantiate<Node>();
+		LevelRoot.AddChild(newLevel);
+		_currentLevelInstance = newLevel;
+		CurrentLevelIndex = levelIndex;
+		
+		GD.Print($"Level {levelIndex} loaded successfully");
 	}
-
+	
 	public void LoadNextLevel()
 	{
-		LoadLevel(_currentLevelIndex + 1);
+		GD.Print("LoadNextLevel() called");
+		int nextLevel = CurrentLevelIndex + 1;
+		LoadLevel(nextLevel);
 	}
-
-
+	
+	public void RestartLevel()
+	{
+		LoadLevel(CurrentLevelIndex);
+	}
+	
 	public void ReturnToMenu()
 	{
-		GD.Print("ReturnToMenu()");
-		Global.Instance.XPCurrent = 0;
+		GD.Print("ReturnToMenu() called");
+		
+		foreach (Node child in LevelRoot.GetChildren())
+			child.QueueFree();
+		
+		CurrentLevelIndex = 0;
+		
+		if (MenuUi != null)
+			MenuUi.Visible = true;
+			
 		GetTree().ReloadCurrentScene();
+
+		Global.Instance.XPCurrent = 0;
+		Global.Instance.EmitSignal(nameof(Global.XPChanged), Global.Instance.XPCurrent, Global.Instance.XPMaxForLevelUp);
 	}
+
+
 }

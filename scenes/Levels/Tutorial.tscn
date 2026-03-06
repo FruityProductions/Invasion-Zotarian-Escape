@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3 uid="uid://ckl0gbviyf8r2"]
+
+[ext_resource type="Script" uid="uid://drvqwgnuf6ykc" path="res://scripts/Levels/Tutorial.cs" id="1_upcoe"]
+[ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_swl8n"]
+
+[node name="Tutorial" type="Node2D"]
+script = ExtResource("1_upcoe")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
+offset_left = -3.0
+offset_top = -4.0
+offset_right = 354.0
+offset_bottom = 346.0
+
+[node name="MessageLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer"]
+layout_mode = 2
+
+[node name="MessageTimer" type="Timer" parent="."]
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(306, 395)
+
+[node name="background_temporary" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(631.9892, 365.00003)
+scale = Vector2(0.19033737, 0.18123771)
+texture = ExtResource("2_swl8n")
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
