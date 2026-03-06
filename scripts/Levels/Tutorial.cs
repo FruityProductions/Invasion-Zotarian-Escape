@@ -31,10 +31,10 @@ public partial class Tutorial : Node
         var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
         
         fightMusic.Play();
-        // GameController gameController = GetNode<GameController>("/root/main/GameController");
-        // TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
-        // tower.Show();
-        // tower.GameOver += GameOver;
+        GameController gameController = GetNode<GameController>("/root/main/GameController");
+        TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
+        tower.Show();
+        tower.GameOver += GameOver;
         
         GetTree().CreateTimer(2).Timeout += () =>
         {
