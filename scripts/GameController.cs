@@ -8,7 +8,7 @@ public partial class GameController : Node
 	[Export] public Node LevelRoot { get; set; }
 	[Export] public CanvasLayer MenuUi { get; set; }
 
-	
+	private bool _tutorialComplete = false; //Tutorial was triggering LoadNextLevel more than once, so this helps guard against that 
 	private PackedScene _weaponSelectionMenuScene; 
 	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. Reused for fighter and towership
 	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using <PackedScene>_selectedWeaponScene
@@ -118,8 +118,9 @@ public partial class GameController : Node
 	{
 		GD.Print("LoadNextLevel() called");
 		int nextLevel = CurrentLevelIndex + 1;
-		if(CurrentLevelIndex == 1)
+		if(CurrentLevelIndex == 1 && !_tutorialComplete)
 		{
+			_tutorialComplete = true;
 			TutorialFinished();
 			return;
 		}

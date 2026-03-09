@@ -27,7 +27,6 @@ public partial class UpgradeMenuController : Control
 
 		GD.Print("Upgrade menu controller started");
 
-		//GetTree().Paused = true;
 
 		// BUTTONS
 		upgrade1 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1");
@@ -61,9 +60,23 @@ public partial class UpgradeMenuController : Control
 		title3.Text = upgradeChoice3.Title;
 		desc3.Text  = upgradeChoice3.Description;
 
-		upgrade1.Pressed += () => ApplyUpgrade(upgradeChoice1);
-		upgrade2.Pressed += () => ApplyUpgrade(upgradeChoice2);
-		upgrade3.Pressed += () => ApplyUpgrade(upgradeChoice3);
+		upgrade1.Pressed += () =>
+		{
+			GD.Print("Upgrade 1 button pressed");
+			ApplyUpgrade(upgradeChoice1);
+		};
+
+		upgrade2.Pressed += () =>
+		{
+			GD.Print("Upgrade 2 button pressed");
+			ApplyUpgrade(upgradeChoice2);
+		};
+
+		upgrade3.Pressed += () =>
+		{
+			GD.Print("Upgrade 3 button pressed");
+			ApplyUpgrade(upgradeChoice3);
+		};
 	}
 
 	private List<Upgrade> CreateUpgradePool()
@@ -109,14 +122,29 @@ public partial class UpgradeMenuController : Control
 		return upgrades;
 	}
 
+
 	private void ApplyUpgrade(Upgrade upgrade)
 	{
+		GD.Print("===============APPLY UPGRADE HIT==================");
 		GD.Print("Applying upgrade: " + upgrade.Title);
 
+		// Apply upgrade
 		upgrade.Apply.Invoke();
+
+		// Print weapon stats after upgrade
+		GD.Print("Auto Cannon Damage: ", Global.Instance.BulDmgAutoTower);
+		GD.Print("Machine Gun Damage: ", Global.Instance.BulDmgMachineTower);
+		GD.Print("Laser Damage: ", Global.Instance.BulDmgLaserTower);
+
+		GD.Print("Auto Cannon Fire Rate: ", Global.Instance.FireRateAutoTower);
+		GD.Print("Machine Gun Fire Rate: ", Global.Instance.FireRateMachineTower);
+		GD.Print("Laser Fire Rate: ", Global.Instance.FireRateLaserTower);
+
+		GD.Print("=================================");
 
 		CloseMenu();
 	}
+
 
 	private void CloseMenu()
 	{

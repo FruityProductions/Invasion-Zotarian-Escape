@@ -2,7 +2,7 @@ using Godot;
 using System;
 using System.Collections.Generic;
 
-public partial class UpgradeMenu : Control
+public partial class UpgradeMenu : CanvasLayer
 {
 	private Label Title1;
 	private Label Description1;
@@ -22,12 +22,14 @@ public partial class UpgradeMenu : Control
 
 	private Upgrade selectedUpgrade;
 
+
 	public override void _Ready()
 	{
-		GD.Print("UpgradeMenu _Ready START");
-
-		ProcessMode = Node.ProcessModeEnum.WhenPaused;
-
+		GD.Print("===== UPGRADE MENU READY =====");
+		GD.Print("Tree paused state: " + GetTree().Paused);
+		GD.Print("Node path: " + GetPath());
+		GD.Print("Process mode: " + ProcessMode);
+		ProcessMode = Node.ProcessModeEnum.Always;
 		// LABELS
 		Title1 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1");
 		Description1 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Description1");
@@ -43,11 +45,9 @@ public partial class UpgradeMenu : Control
 		Upgrade2 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2");
 		Upgrade3 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3");
 
-		ConfirmButton = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/ConfirmButton");
+		ConfirmButton = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Confirm");
 
 		GD.Print("Nodes retrieved successfully");
-
-		GetTree().Paused = true;
 
 		List<Upgrade> upgrades = CreateUpgradePool();
 
@@ -134,6 +134,16 @@ public partial class UpgradeMenu : Control
 	{
 		if (selectedUpgrade != null)
 		{
+					// Print weapon stats after upgrade
+		GD.Print("Auto Cannon Damage: ", Global.Instance.BulDmgAutoTower);
+		GD.Print("Machine Gun Damage: ", Global.Instance.BulDmgMachineTower);
+		GD.Print("Laser Damage: ", Global.Instance.BulDmgLaserTower);
+
+		GD.Print("Auto Cannon Fire Rate: ", Global.Instance.FireRateAutoTower);
+		GD.Print("Machine Gun Fire Rate: ", Global.Instance.FireRateMachineTower);
+		GD.Print("Laser Fire Rate: ", Global.Instance.FireRateLaserTower);
+
+		GD.Print("=================================");
 			GD.Print("Applying upgrade: " + selectedUpgrade.Title);
 			selectedUpgrade.Apply.Invoke();
 		}

@@ -115,35 +115,47 @@ public partial class BasicUi : CanvasLayer
 	// }
 	private void OnXPChanged(float current, float max)
 	{
-		GD.Print($"XPChanged fired: {current}/{max}");
+		GD.Print("=== XP SIGNAL RECEIVED ===");
+		GD.Print($"Current XP: {current}");
+		GD.Print($"Max XP: {max}");
+		GD.Print($"UpgradeMenuOpen flag: {_upgradeMenuOpen}");
 
 		_xpBar.MaxValue = max;
 		_xpBar.Value = current;
 
 		if (current >= max && !_upgradeMenuOpen)
 		{
-			GD.Print("XP reached max — attempting to open upgrade menu");
+			GD.Print("XP reached max condition TRUE");
 
 			_upgradeMenuOpen = true;
 
-			GD.Print("Resetting XP");
+			GD.Print("Resetting XP to 0");
 			Global.Instance.XPCurrent = 0;
 
 			if (UpgradeMenu != null)
 			{
-				GD.Print("Instantiating upgrade menu");
+				GD.Print("UpgradeMenu PackedScene exists");
 
-				var upgrade = UpgradeMenu.Instantiate<UpgradeMenuController>();
+				GD.Print("Pausing tree...");
+				GetTree().Paused = true;
 
-				GD.Print("Adding upgrade menu to scene tree");
+				GD.Print("Instantiating UpgradeMenu...");
+				var upgrade = UpgradeMenu.Instantiate();
+
+				GD.Print("Instance created: " + upgrade);
+
 				AddChild(upgrade);
+				GD.Print("Children of BasicUI:");
+				foreach (Node child in GetChildren())
+				{
+					GD.Print(child.Name);
+				}
 
-				GD.Print("Pausing game");
-				// GetTree().Paused = true;
-				GD.Print("Upgrade menu opened (game NOT paused)");			}
+				GD.Print("Upgrade menu added to scene tree");
+			}
 			else
 			{
-				GD.PrintErr("UpgradeMenu PackedScene not assigned!");
+				GD.PrintErr("UpgradeMenu PackedScene is NULL!");
 			}
 
 			GD.Print("Doubling XP requirement");

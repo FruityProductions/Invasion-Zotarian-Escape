@@ -39,7 +39,7 @@ public partial class WeaponSelectionMenu : Control
 	{
 		focusButton.GrabFocus();
 
-		_weapon1Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaonSelection1/Weapon1Button");
+		_weapon1Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSelection1/Weapon1Button");
 		_weapon2Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button");
 		_weapon3Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button");
 		_confirmBtn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton");
