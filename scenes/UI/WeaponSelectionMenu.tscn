@@ -95,7 +95,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_220im")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_xb4jl")
 theme_override_styles/hover = SubResource("StyleBoxTexture_xb4jl")
 toggle_mode = true
-action_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSelection1/Weapon1Button"]
 custom_minimum_size = Vector2(300, 80)

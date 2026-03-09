@@ -44,6 +44,9 @@ public partial class WeaponSelectionMenu : Control
 		_weapon3Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button");
 		_confirmBtn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton");
 		
+		_weapon1Btn.Pressed += () => GD.Print("Weapon 1 pressed");
+		_weapon2Btn.Pressed += () => GD.Print("Weapon 2 pressed");
+		_weapon3Btn.Pressed += () => GD.Print("Weapon 3 pressed");
 		//set labels and descriptions to variables to assign values later
 		_title1 = _weapon1Btn.GetNode<Label>("MarginContainer/VBoxContainer/Title1");
 		_description1 = _weapon1Btn.GetNode<Label>("MarginContainer/VBoxContainer/Description1");
