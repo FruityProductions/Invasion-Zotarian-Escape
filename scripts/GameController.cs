@@ -8,7 +8,7 @@ public partial class GameController : Node
 	[Export] public Node LevelRoot { get; set; }
 	[Export] public CanvasLayer MenuUi { get; set; }
 
-	
+	private bool _tutorialComplete = false; //Tutorial was triggering LoadNextLevel more than once, so this helps guard against that 
 	private PackedScene _weaponSelectionMenuScene; 
 	private PackedScene _fighterSelectionMenuScene;//scene to store the fighter weapon menu. Reused for fighter and towership
 	private WeaponSelectionMenu _weaponMenu; //WeaponSelectionMenu.tscn will be defined in StartGame using <PackedScene>_selectedWeaponScene
@@ -29,7 +29,11 @@ public partial class GameController : Node
 	
 	public void StartGame()
 	{
-		GD.Print("StartGame() called");
+		MenuUi.Visible = false;
+		LoadLevel(1); // Load tutorial level
+	}
+	public void TutorialFinished()
+	{
 		_weaponSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/WeaponSelectionMenu.tscn");
 		_fighterSelectionMenuScene = GD.Load<PackedScene>("res://scenes/UI/FighterSelectionMenu.tscn");
 
@@ -44,7 +48,6 @@ public partial class GameController : Node
 		// Show menu
 		_weaponMenu.Open();
 	}
-	
 	//Listens for WeaponConfirmed from WeaponSelectionMenu
 	//This receives weapon scene through the signal and equips it to the towership
 	//private void OnWeaponConfirmed(PackedScene weaponScene)
@@ -77,7 +80,7 @@ public partial class GameController : Node
 		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 		menuMusic?.Stop();
 
-		LoadLevel(1);
+		LoadLevel(2);
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
@@ -115,6 +118,12 @@ public partial class GameController : Node
 	{
 		GD.Print("LoadNextLevel() called");
 		int nextLevel = CurrentLevelIndex + 1;
+		if(CurrentLevelIndex == 1 && !_tutorialComplete)
+		{
+			_tutorialComplete = true;
+			TutorialFinished();
+			return;
+		}
 		LoadLevel(nextLevel);
 	}
 	

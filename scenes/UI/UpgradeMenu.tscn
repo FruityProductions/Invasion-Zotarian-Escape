@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://elcbugk1148a"]
 
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="1_5v8xb"]
-[ext_resource type="Script" uid="uid://qbcsavnrd1fd" path="res://scripts/UI/UpgradeMenu.cs" id="1_aeklq"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="1_rtfka"]
+[ext_resource type="Script" uid="uid://qbcsavnrd1fd" path="res://scripts/UI/UpgradeMenu.cs" id="1_xb4jl"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_xb4jl"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_220im"]
@@ -21,28 +21,11 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="UpgradeMenu" type="Control" node_paths=PackedStringArray("Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton")]
+[node name="UpgradeMenu" type="CanvasLayer"]
 process_mode = 3
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_aeklq")
-Title1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1")
-Description1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Description1")
-Title2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Title2")
-Description2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Description2")
-Title3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Title3")
-Description3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Description3")
-_upgrade1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1")
-_upgrade2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2")
-_upgrade3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3")
-focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1")
+script = ExtResource("1_xb4jl")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -235,7 +218,4 @@ theme_override_fonts/font = ExtResource("1_5v8xb")
 theme_override_font_sizes/font_size = 16
 text = "Confirm"
 
-[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1" to="." method="OnUpgrade1Pressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2" to="." method="OnUpgrade2Pressed"]
-[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3" to="." method="OnUpgrade3Pressed"]
 [connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Confirm" to="." method="OnConfirmPressed"]

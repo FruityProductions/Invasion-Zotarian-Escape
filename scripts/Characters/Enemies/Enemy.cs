@@ -5,6 +5,7 @@ public partial class Enemy : Area2D
 {
 	[Export]
 	public virtual float _health {get; protected set;}
+	public bool ImmuneToTowerDamage { get; set; } = false;//Only used for tutorial level so the player can learn how to collect scrap
 	
 	private bool _isDead = false;
 

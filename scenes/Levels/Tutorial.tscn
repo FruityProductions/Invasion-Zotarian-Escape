@@ -1,7 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://ckl0gbviyf8r2"]
+[gd_scene load_steps=5 format=3 uid="uid://ltpfpt4rmbph"]
 
 [ext_resource type="Script" uid="uid://drvqwgnuf6ykc" path="res://scripts/Levels/Tutorial.cs" id="1_upcoe"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_swl8n"]
+[ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_wco3g"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wco3g"]
 
 [node name="Tutorial" type="Node2D"]
 script = ExtResource("1_upcoe")
@@ -9,13 +12,21 @@ script = ExtResource("1_upcoe")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="PanelContainer" type="PanelContainer" parent="CanvasLayer"]
-offset_left = -3.0
-offset_top = -4.0
-offset_right = 354.0
-offset_bottom = 346.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -616.0
+offset_top = 20.0
+offset_right = 613.0
+offset_bottom = 370.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wco3g")
 
 [node name="MessageLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer"]
 layout_mode = 2
+theme_override_fonts/normal_font = ExtResource("2_wco3g")
+theme_override_font_sizes/normal_font_size = 24
+horizontal_alignment = 1
 
 [node name="MessageTimer" type="Timer" parent="."]
 

@@ -15,7 +15,7 @@ public partial class BasicUi : CanvasLayer
 	[Export] public Button focusButton {get; set;}
 
 
-
+	private bool _upgradeMenuOpen = false;
 	private ProgressBar _xpBar;
 	private PauseMenu _pauseMenu;
 
@@ -84,33 +84,82 @@ public partial class BasicUi : CanvasLayer
 		_xpBar.Value = 0;
 		_xpBar.MaxValue = Global.Instance.XPMaxForLevelUp;
 	}
+	// private void OnXPChanged(float current, float max)
+	// {
+
+	// 	// Update XP bar
+	// 	_xpBar.MaxValue = max;
+	// 	_xpBar.Value = current;
+		
+	// 	// Check if player leveled up
+	// 	if (current >= max)
+	// 	{
+	// 		//GD.Print("Level up! Creating upgrade menu...");
+			
+	// 		// Reset XP before creating menu to prevent infinite loop
+	// 		Global.Instance.XPCurrent = 0;
+			
+	// 		// Create and show upgrade menu
+	// 		if (UpgradeMenu != null)
+	// 		{
+	// 			var upgrade = UpgradeMenu.Instantiate<Node>();
+	// 			AddChild(upgrade);
+	// 			Global.Instance.XPMaxForLevelUp *= 2;
+				
+	// 		}
+	// 		else
+	// 		{
+	// 			GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
+	// 		}
+	// 	}
+	// }
 	private void OnXPChanged(float current, float max)
 	{
+		GD.Print("=== XP SIGNAL RECEIVED ===");
+		GD.Print($"Current XP: {current}");
+		GD.Print($"Max XP: {max}");
+		GD.Print($"UpgradeMenuOpen flag: {_upgradeMenuOpen}");
 
-		// Update XP bar
 		_xpBar.MaxValue = max;
 		_xpBar.Value = current;
-		
-		// Check if player leveled up
-		if (current >= max)
+
+		if (current >= max && !_upgradeMenuOpen)
 		{
-			//GD.Print("Level up! Creating upgrade menu...");
-			
-			// Reset XP before creating menu to prevent infinite loop
+			GD.Print("XP reached max condition TRUE");
+
+			_upgradeMenuOpen = true;
+
+			GD.Print("Resetting XP to 0");
 			Global.Instance.XPCurrent = 0;
-			
-			// Create and show upgrade menu
+
 			if (UpgradeMenu != null)
 			{
-				var upgrade = UpgradeMenu.Instantiate<Node>();
+				GD.Print("UpgradeMenu PackedScene exists");
+
+				GD.Print("Pausing tree...");
+				GetTree().Paused = true;
+
+				GD.Print("Instantiating UpgradeMenu...");
+				var upgrade = UpgradeMenu.Instantiate();
+
+				GD.Print("Instance created: " + upgrade);
+
 				AddChild(upgrade);
-				Global.Instance.XPMaxForLevelUp *= 2;
-				
+				GD.Print("Children of BasicUI:");
+				foreach (Node child in GetChildren())
+				{
+					GD.Print(child.Name);
+				}
+
+				GD.Print("Upgrade menu added to scene tree");
 			}
 			else
 			{
-				GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
+				GD.PrintErr("UpgradeMenu PackedScene is NULL!");
 			}
+
+			GD.Print("Doubling XP requirement");
+			Global.Instance.XPMaxForLevelUp *= 2;
 		}
 	}
 
@@ -212,5 +261,12 @@ public partial class BasicUi : CanvasLayer
 	{
 		focusButton.GrabFocus();
 	}
-
+	public void SetUpgradeMenuClosed()
+	{
+		_upgradeMenuOpen = false;
+	}
+	public void MenuClosed()
+	{
+		_upgradeMenuOpen = false;
+	}
 }

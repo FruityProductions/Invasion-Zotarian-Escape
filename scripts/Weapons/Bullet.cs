@@ -28,7 +28,7 @@ public partial class Bullet : RigidBody2D
 		if (area.IsInGroup("Enemies"))
 		{
 			var enemy = area.GetNode<Enemy>(".");
-			GD.Print("Health Before Damage: " + enemy._health);
+			//GD.Print("Health Before Damage: " + enemy._health);
 			enemy.TakeDamage(_attackDamage);
 			QueueFree();
 		}
