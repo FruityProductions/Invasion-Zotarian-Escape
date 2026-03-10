@@ -16,51 +16,49 @@ public partial class LevelAsteroid : Node
 	private int _currentWave;
 	
 	private float _waveSpawnDuration = 10f;
-	// Called when the node enters the scene tree for the first time.
+
 	public override void _Ready()
-{
-
-
-	var waveTimer = GetNode<Timer>("WaveTimer");
-	waveTimer.Timeout += OnWaveTimerTimeout;
-
-	var startTimer = GetNode<Timer>("StartTimer");
-	startTimer.Timeout += OnStartTimerTimeout;
-
-	var asteroidTimer = GetNode<Timer>("AsteroidTimer");
-	asteroidTimer.Timeout += OnAsteroidTimerTimeout;        
-
-	var difficultyTimer = GetNode<Timer>("DifficultyTimer");
-	difficultyTimer.Timeout += OnDifficultyTimerTimerout;    
-	difficultyTimer.Start();
-
-	// Nodes that live in main (scene root is "main")
-	var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-	
-	fightMusic.Play();
-
-	GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-
-	TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
-	tower.Show();
-	tower.GameOver += GameOver;
-	
-	GetTree().CreateTimer(0.1).Timeout += () =>
 	{
-		if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
-			tower.Weapon.Call("StartFiring");
-	};
+		var waveTimer = GetNode<Timer>("WaveTimer");
+		waveTimer.Timeout += OnWaveTimerTimeout;
 
-	_currentWave = 0;
+		var startTimer = GetNode<Timer>("StartTimer");
+		startTimer.Timeout += OnStartTimerTimeout;
 
-	var fighter = GetNode<Fighter>("/root/main/Fighter");
-	var startPosition = GetNode<Marker2D>("StartPosition");   
-	fighter.Start(startPosition.Position);
+		var asteroidTimer = GetNode<Timer>("AsteroidTimer");
+		asteroidTimer.Timeout += OnAsteroidTimerTimeout;        
 
-	GetNode<Timer>("StartTimer").Start();                     
+		var difficultyTimer = GetNode<Timer>("DifficultyTimer");
+		difficultyTimer.Timeout += OnDifficultyTimerTimerout;    
+		difficultyTimer.Start();
 
-	var hud = GetNode<BasicUi>("/root/main/BasicUI");
-}
+		// Nodes that live in main (scene root is "main")
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		
+		fightMusic.Play();
+
+		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+
+		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
+		tower.Show();
+		tower.GameOver += GameOver;
+		
+		GetTree().CreateTimer(0.1).Timeout += () =>
+		{
+			if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
+				tower.Weapon.Call("StartFiring");
+		};
+
+		_currentWave = 0;
+
+		var fighter = GetNode<Fighter>("/root/main/Fighter");
+		var startPosition = GetNode<Marker2D>("StartPosition");   
+		fighter.Start(startPosition.Position);
+
+		GetNode<Timer>("StartTimer").Start();                     
+
+		var hud = GetNode<BasicUi>("/root/main/BasicUI");
+	}
 
 		
 
@@ -71,12 +69,14 @@ public partial class LevelAsteroid : Node
 	//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
 {
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+	fightMusic.Stop();
+	
 	GD.Print("GameOverMETHOD HIT");
 	var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 	menuMusic.Play();
 
-	var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-	fightMusic.Stop();
+
 
 	GetNode<Timer>("AsteroidTimer").Stop();
 	GetNode<Timer>("DifficultyTimer").Stop();
@@ -106,9 +106,6 @@ public partial class LevelAsteroid : Node
 		//set current wave to first or next number
 		_currentWave = waveNumber;
 
-		// Show wave message
-		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage($"Wave {waveNumber}!");
-
 		// Reset spawn timer
 		GetNode<Timer>("AsteroidTimer").WaitTime = 1.0f;
 		GetNode<Timer>("AsteroidTimer").Start();
@@ -121,43 +118,26 @@ public partial class LevelAsteroid : Node
 		waveTimer.Start();
 	}
 	private void OnWaveTimerTimeout()
-{
-	// Stop spawning asteroids
-	GetNode<Timer>("AsteroidTimer").Stop();
-
-	if (_currentWave < 3)
 	{
-		var waveTimer = GetNode<Timer>("WaveTimer");
-		waveTimer.WaitTime = 5f;
-		waveTimer.Start();
-		waveTimer.Timeout -= OnWaveTimerTimeout;
-		waveTimer.Timeout += OnBreakTimerTimeout;
+		Timer asteroidTimer = GetNode<Timer>("AsteroidTimer");
+		asteroidTimer.Stop();
+		if (_currentWave < 3)
+		{
+			StartWave(_currentWave + 1);
+		}
+		else
+		{
+			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
+			var gameController = GetNode<GameController>("/root/main/GameController");
+			gameController.LoadNextLevel();
+		}
 	}
-	else
-	{
-		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
-		var gameController = GetNode<GameController>("/root/main/GameController");
-		gameController.LoadNextLevel();
-	}
-}
 
-
-	
-	//*******************************************OnBreakTimerTimeout****************************************************************/
-	private void OnBreakTimerTimeout()
-	{
-		// Switch back to wave timer
-		var waveTimer = GetNode<Timer>("WaveTimer");
-		waveTimer.Timeout -= OnBreakTimerTimeout;
-		waveTimer.Timeout += OnWaveTimerTimeout;
-		
-		// Start next wave
-		StartWave(_currentWave + 1);
-	}
 	
 	//*******************************************OnDifficultyTimerTimeout****************************************************************/
 private void OnDifficultyTimerTimerout()
 {
+//The timeout gets a little shorter every time until it gets to the cap of  1 asteroid every .15 seconds
 	var asteroidTimer = GetNode<Timer>("AsteroidTimer");
 	asteroidTimer.WaitTime -= 0.11;
 
@@ -167,21 +147,20 @@ private void OnDifficultyTimerTimerout()
 
 
 //*/*******************************************OnAsteroidTimerTimeout****************************************************************/
-
+//Spawn an asteroid every timeout
 	private void OnAsteroidTimerTimeout()
 	{
 		Node2D asteroid = AsteroidScene.Instantiate<Asteroid>();
 
+//AsteroidSpawnLocation is somewhere on asteroidPath. Choose a random location on the path to spawn asteroid
 		var asteroidSpawnLocation = GetNode<PathFollow2D>("AsteroidPath/AsteroidSpawnLocation");
+		//Choose a random spot on the path
 		asteroidSpawnLocation.ProgressRatio = GD.Randf();
-
+//Set position to the spawnlocation's position
 		asteroid.Position = asteroidSpawnLocation.Position;
-
+//Add child to tree
 		AddChild(asteroid);
 	}
 
-	public void OnAsteroidDestroyed()
-	{
-		
-	}
+
 }
