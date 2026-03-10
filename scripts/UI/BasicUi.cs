@@ -7,6 +7,7 @@ public partial class BasicUi : CanvasLayer
 	[Export] public PackedScene controlsMenu {get; set;}
 	[Signal] public delegate void StartGameEventHandler();
 	[Signal] public delegate void ReturnToMenuEventHandler();
+	[Signal] public delegate void StartTutorialEventHandler();
 	public PackedScene pause;
 
 /*Signal named ReturnToMenu*/
@@ -84,35 +85,7 @@ public partial class BasicUi : CanvasLayer
 		_xpBar.Value = 0;
 		_xpBar.MaxValue = Global.Instance.XPMaxForLevelUp;
 	}
-	// private void OnXPChanged(float current, float max)
-	// {
 
-	// 	// Update XP bar
-	// 	_xpBar.MaxValue = max;
-	// 	_xpBar.Value = current;
-		
-	// 	// Check if player leveled up
-	// 	if (current >= max)
-	// 	{
-	// 		//GD.Print("Level up! Creating upgrade menu...");
-			
-	// 		// Reset XP before creating menu to prevent infinite loop
-	// 		Global.Instance.XPCurrent = 0;
-			
-	// 		// Create and show upgrade menu
-	// 		if (UpgradeMenu != null)
-	// 		{
-	// 			var upgrade = UpgradeMenu.Instantiate<Node>();
-	// 			AddChild(upgrade);
-	// 			Global.Instance.XPMaxForLevelUp *= 2;
-				
-	// 		}
-	// 		else
-	// 		{
-	// 			GD.PrintErr("UpgradeMenu PackedScene is not assigned!");
-	// 		}
-	// 	}
-	// }
 	private void OnXPChanged(float current, float max)
 	{
 		GD.Print("=== XP SIGNAL RECEIVED ===");
@@ -162,7 +135,13 @@ public partial class BasicUi : CanvasLayer
 			Global.Instance.XPMaxForLevelUp *= 2;
 		}
 	}
+	private void OnTutorialButtonPressed()
+	{
+		GetNode<Control>("StartMenu").Hide();
+		titleCard.Hide();
 
+		EmitSignal(SignalName.StartTutorial);
+	}
 	public void ShowMessage(string text)
 	{
 		var message = GetNode<Label>("Message");

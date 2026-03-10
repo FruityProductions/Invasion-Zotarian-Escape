@@ -37,6 +37,7 @@ public partial class GameController : Node
 			//Connect signals StartGame and ReturnToMenu from BasicUI. 
 			_ui.StartGame += StartGame;
 			_ui.ReturnToMenu += ReturnToMenu;
+			_ui.StartTutorial += StartTutorial;
 		}
 
 		// Load menu scenes, but do not do anything with them yet
@@ -119,7 +120,7 @@ public partial class GameController : Node
 		var fightMusic = GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer2D>("FightMusic");
 		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
 
-		LoadLevel(1);
+		LoadLevel(2);
 	}
 
 	private void LoadLevel(int levelIndex)
@@ -153,5 +154,10 @@ public partial class GameController : Node
 		GD.Print("ReturnToMenu()");
 		Global.Instance.XPCurrent = 0;
 		GetTree().ReloadCurrentScene();
+	}
+	public void StartTutorial()
+	{
+		_ui.Visible = false;
+		LoadLevel(1); // assuming level 1 is tutorial
 	}
 }
