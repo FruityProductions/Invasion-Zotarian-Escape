@@ -31,29 +31,32 @@ public partial class MachineGunBullet : Bullet
 		}
 
 		// if you have the upgrade, do this
-		else if (Global.Instance.MachineFighterBulletExplosionRadiusIncrease)
+		else if (area.IsInGroup("Enemies") && Global.Instance.MachineFighterBulletExplosionRadiusIncrease)
 		{
 			MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
-			CollisionShape2D radius = explosion.GetNode<CollisionShape2D>("CollisionShape2D");
+			Area2D hitbox = explosion.GetNode<Area2D>("Hitbox");
+			CollisionShape2D radius = hitbox.GetNode<CollisionShape2D>("CollisionShape2D");
 			radius.Scale = radius.Scale + radius.Scale*0.5f;
-			AddChild(explosion); // not currently working for some reason.
+			explosion.Position = GlobalPosition;
+			GetTree().CurrentScene.AddChild(explosion);
 		}
 		else
 		{
-			CallDeferred("SpawnBulletExplosion");
+			CallDeferred("SpawnExplosion");
 		}
+	}
 
+	private void SpawnExplosion()
+	{
+
+		MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
+		explosion.Position = GlobalPosition;
+		GetTree().CurrentScene.AddChild(explosion);
 	}
 	
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
 		QueueFree();
-	}
-
-	private void SpawnBulletExplosion()
-	{
-		MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
-		AddChild(explosion); // not currently workign for some reason
 	}
 }

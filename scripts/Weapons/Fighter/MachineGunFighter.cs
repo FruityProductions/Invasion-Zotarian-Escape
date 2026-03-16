@@ -36,15 +36,18 @@ public partial class MachineGunFighter : Turret
 	{
 		if (_canShoot == true)
 		{
-			GD.Print(count);
 			if (Global.Instance.MachineFighterUpgrade == true && count == 1)
 			{
 				_canShoot = false;
 				count = 0;
 			}
-			else
+			else if (Global.Instance.MachineFighterUpgrade == true)
 			{
 				count++;
+				_canShoot=false;
+			}
+			else
+			{
 				_canShoot=false;
 			}
 

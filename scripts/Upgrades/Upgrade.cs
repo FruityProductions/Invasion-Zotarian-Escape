@@ -126,7 +126,7 @@ public class MachineFighterUpgrade : Upgrade
         else if (Level == 6)
         {
             // Explosion radius increased
-            
+            Global.Instance.MachineFighterBulletExplosionRadiusIncrease = true;
         }
 
         // Here is where we will do the thing
