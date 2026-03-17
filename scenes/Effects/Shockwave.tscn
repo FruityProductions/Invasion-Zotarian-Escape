@@ -45,4 +45,10 @@ explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_evir8")
 
 [node name="ShockwaveTimer" type="Timer" parent="."]
+wait_time = 5.0
 autostart = true
+
+[node name="ShockwaveProgressBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(200, 20)
+offset_right = 4.0
+offset_bottom = 27.0

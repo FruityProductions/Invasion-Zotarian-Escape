@@ -3,16 +3,19 @@ using System;
 
 public partial class Shockwave : Node2D
 {
-	private GpuParticles2D _shockwaveParticles;
 	public Timer ShockwaveTimer;
 	public int ShockwaveCount = 0;
 	
+	private GpuParticles2D _shockwaveParticles;
+	private ProgressBar _shockProgressBar;
+	
 	public override void _Ready()
 	{
-		_shockwaveParticles = GetNode<GpuParticles2D>("ShockwaveParticles");
-
 		ShockwaveTimer = GetNode<Timer>("ShockwaveTimer");
 		ShockwaveTimer.Timeout += OnShockwaveTimerTimeout;
+		
+		_shockProgressBar = GetNode<ProgressBar>("ShockwaveProgressBar");
+		_shockwaveParticles = GetNode<GpuParticles2D>("ShockwaveParticles");
 	}
 	//Process is just for debugging right now. It triggers shockwave every time spacebar is pressed
 	public override void _Process(double delta)
@@ -21,6 +24,11 @@ public partial class Shockwave : Node2D
 		{
 			GD.Print("Space pressed");
 			UseShockwave();
+		}
+		if (ShockwaveTimer != null && ShockwaveTimer.WaitTime > 0)
+		{
+			float fillAmount = (float)((ShockwaveTimer.WaitTime - ShockwaveTimer.TimeLeft) / ShockwaveTimer.WaitTime);
+			_shockProgressBar.Value = fillAmount * 100.0f;
 		}
 	}
 	public void OnShockwaveTimerTimeout()
