@@ -5,7 +5,7 @@ public partial class MachineGunFighter : Turret
 {
 	[Export] public PackedScene ProjectileScene;
 	[Export] public float LaunchPower { get; set; } = 5000f;
-	[Export] public float FireRate { get; set; } = Global.Instance.FireRateMachineFighter;
+	public float FireRate { get; set; } = Global.Instance.FireRateMachineFighter;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 
 	private Node _projectilesParent;
@@ -22,6 +22,7 @@ public partial class MachineGunFighter : Turret
 
 	public override void _Ready()
 	{
+		FireRate = Global.Instance.FireRateMachineFighter;
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 
@@ -36,86 +37,148 @@ public partial class MachineGunFighter : Turret
 	{
 		if (_canShoot == true)
 		{
-			if (Global.Instance.MachineFighterUpgrade == true && count == 1)
+			// Double Shoot upgrade logic
+			if (Global.Instance.MachineFighterUpgrade)
 			{
 				_canShoot = false;
-				count = 0;
-			}
-			else if (Global.Instance.MachineFighterUpgrade == true)
-			{
-				count++;
-				_canShoot=false;
-			}
-			else
-			{
-				_canShoot=false;
-			}
+				if (ProjectileScene == null) return;
+			
+				//Set bullet spawn point to global position
+				var bulletSpawnPoint1 = GetNode<Marker2D>("BulletSpawnPoint1");
+				var bulletSpawnPoint1Position = bulletSpawnPoint1.GlobalPosition;
+				
+				//Set bullet spawn point to global position
+				var bulletSpawnPoint2 = GetNode<Marker2D>("BulletSpawnPoint2");
+				var bulletSpawnPoint2Position = bulletSpawnPoint2.GlobalPosition;
+								
+				//Instantiate both bullets
+				var bullet1 = ProjectileScene.Instantiate<Bullet>();
+				var bullet2 = ProjectileScene.Instantiate<Bullet>();
 
+				bullet1.Rotation = GlobalRotation;
+				bullet2.Rotation = GlobalRotation;
 
-			// This instantiate creates an instance of a bullet object that is defined as it's created
-			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
-
-			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
-			projectileInstance.Rotation = GlobalRotation;
-
-			// Adding the projectile to shoot to the parent group of projectiles
-			GetTree().Root.AddChild(projectileInstance);
-
-			/**************************************** Left/Right Shoot Action ****************************************/
-			if (_isLeft == true)
-			{
-				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
-				_isLeft = false;
-			}
-			else
-			{
-				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
-				_isLeft = true;
-			}
-
-			// ****************************Mouse/Keyboard aiming*******************************
-			// Getting the global mouse position for use in bullet Direction calculation
-			if (!Global.Instance.Controller)
-			{
-				Vector2 mousePosition = GetGlobalMousePosition();
-
-				// Getting the direction to the global mouse position for bullet direction
-				_aimDirection = GlobalPosition.DirectionTo(mousePosition);
-			}
-
-			// ************************** Controller aiming ***********************************
-			else
-			{
-				Vector2 inputVector = new Vector2(
-					Input.GetJoyAxis(0, JoyAxis.RightX),
-					Input.GetJoyAxis(0, JoyAxis.RightY)
-				);
-
-
-				if (inputVector.Length() >= deadzone)
+								// ****************************Mouse/Keyboard aiming*******************************
+				// Getting the global mouse position for use in bullet Direction calculation
+				if (!Global.Instance.Controller)
 				{
-					targetAngle = inputVector.Angle();
+					Vector2 mousePosition = GetGlobalMousePosition();
+
+					// Getting the direction to the global mouse position for bullet direction
+					_aimDirection = GlobalPosition.DirectionTo(mousePosition);
 				}
 
-				float x = Mathf.Cos((float)targetAngle);
-				// Sine of the angle gives the Y component
-				float y = Mathf.Sin((float)targetAngle);
+				// ************************** Controller aiming ***********************************
+				else
+				{
+					Vector2 inputVector = new Vector2(
+						Input.GetJoyAxis(0, JoyAxis.RightX),
+						Input.GetJoyAxis(0, JoyAxis.RightY)
+					);
 
-				_aimDirection = new Vector2(x, y);
-			}
-			// launch vector with the force of the launch
-			Vector2 launchVector = _aimDirection * LaunchPower;
 
-			// applying the force with the vector to the projectile
-			projectileInstance.ApplyForce(launchVector);
+					if (inputVector.Length() >= deadzone)
+					{
+						targetAngle = inputVector.Angle();
+					}
 
-			// fire rate delay
-			if (!(Global.Instance.MachineFighterUpgrade == true && count == 0))
-			{
+					float x = Mathf.Cos((float)targetAngle);
+					// Sine of the angle gives the Y component
+					float y = Mathf.Sin((float)targetAngle);
+
+					_aimDirection = new Vector2(x, y);
+				}
+
+
+								//Position the bullets at the spawn points
+				bullet1.GlobalPosition = bulletSpawnPoint1Position;
+				bullet2.GlobalPosition = bulletSpawnPoint2Position;
+				
+				// Add to scene tree
+				if (_projectilesParent != null)
+				{
+					_projectilesParent.AddChild(bullet1);
+					_projectilesParent.AddChild(bullet2);
+				}
+				else
+				{
+					AddChild(bullet1);
+					AddChild(bullet2);
+				}
+				
+				// Apply force
+				bullet1.ApplyForce(_aimDirection * LaunchPower);
+				bullet2.ApplyForce(_aimDirection * LaunchPower);
 				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				_canShoot = true;
 			}
 
-			_canShoot = true;
+			// Alternating fire before double shoot upgrade
+			else
+			{
+				_canShoot=false;
+
+				// This instantiate creates an instance of a bullet object that is defined as it's created
+				Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
+
+				// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
+				projectileInstance.Rotation = GlobalRotation;
+
+				// Adding the projectile to shoot to the parent group of projectiles
+				GetTree().Root.AddChild(projectileInstance);
+
+				/**************************************** Left/Right Shoot Action ****************************************/
+				if (_isLeft == true)
+				{
+					projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
+					_isLeft = false;
+				}
+				else
+				{
+					projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
+					_isLeft = true;
+				}
+
+				// ****************************Mouse/Keyboard aiming*******************************
+				// Getting the global mouse position for use in bullet Direction calculation
+				if (!Global.Instance.Controller)
+				{
+					Vector2 mousePosition = GetGlobalMousePosition();
+
+					// Getting the direction to the global mouse position for bullet direction
+					_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+				}
+
+				// ************************** Controller aiming ***********************************
+				else
+				{
+					Vector2 inputVector = new Vector2(
+						Input.GetJoyAxis(0, JoyAxis.RightX),
+						Input.GetJoyAxis(0, JoyAxis.RightY)
+					);
+
+
+					if (inputVector.Length() >= deadzone)
+					{
+						targetAngle = inputVector.Angle();
+					}
+
+					float x = Mathf.Cos((float)targetAngle);
+					// Sine of the angle gives the Y component
+					float y = Mathf.Sin((float)targetAngle);
+
+					_aimDirection = new Vector2(x, y);
+				}
+				// launch vector with the force of the launch
+				Vector2 launchVector = _aimDirection * LaunchPower;
+
+				// applying the force with the vector to the projectile
+				projectileInstance.ApplyForce(launchVector);
+
+				// fire rate delay
+				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				_canShoot = true;
+			}
 		}
 	}
 

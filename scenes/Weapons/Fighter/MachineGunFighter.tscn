@@ -9,7 +9,7 @@ scale = Vector2(0.3, 0.3)
 script = ExtResource("1_h8gqi")
 ProjectileScene = ExtResource("2_u8wry")
 LaunchPower = 50000.0
-FireRate = 0.1
+FireRate = 0.2
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]

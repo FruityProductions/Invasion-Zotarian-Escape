@@ -59,15 +59,15 @@ public partial class Global : Node
 
 	// Bullet damage for the machine gun
 	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f;
-	[Export] public float FireRateMachineFighter {get; set;} = 0.4f;
+	[Export] public float FireRateMachineFighter {get; set;} = 0.2f;
 	// Extra Vars
-	[Export] public bool MachineFighterUpgrade = false;
+	[Export] public bool MachineFighterUpgrade = true;
 	[Export] public bool MachineFighterBulletExplosion = false;
 	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = false;
 
 	/*********************** Machine Gun Tower Variables ******************************/
 	[Export] public float BulDmgMachineTower {get; set;} = 2.5f;
-	[Export] public float FireRateMachineTower {get; set;} = 0.4f;
+	[Export] public float FireRateMachineTower {get; set;} = 0.2f;
 	// Double fire upgrade
 	[Export] public bool MachineTowerUpgrade = false;
 
