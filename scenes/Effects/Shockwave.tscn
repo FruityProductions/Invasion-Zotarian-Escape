@@ -1,4 +1,6 @@
-[gd_scene load_steps=6 format=3 uid="uid://btwp8h8b3cwd4"]
+[gd_scene load_steps=7 format=3 uid="uid://btwp8h8b3cwd4"]
+
+[ext_resource type="Script" uid="uid://br7qi2ej7t3j" path="res://scripts/Effects/Shockwave.cs" id="1_q1gun"]
 
 [sub_resource type="Gradient" id="Gradient_gxlou"]
 
@@ -30,11 +32,17 @@ alpha_curve = SubResource("CurveTexture_gxlou")
 emission_curve = SubResource("CurveTexture_q1gun")
 
 [node name="Shockwave" type="Node2D"]
+script = ExtResource("1_q1gun")
 
-[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+[node name="ShockwaveParticles" type="GPUParticles2D" parent="."]
+emitting = false
 amount = 800
 texture = SubResource("GradientTexture2D_q1gun")
 lifetime = 1.5
-speed_scale = 2.7800000000000002
+one_shot = true
+speed_scale = 2.78
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_evir8")
+
+[node name="ShockwaveTimer" type="Timer" parent="."]
+autostart = true
