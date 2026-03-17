@@ -38,7 +38,6 @@ public partial class MachineGunBullet : Bullet
 		}
 		else
 		{
-			CallDeferred("QueueFree");
 			CallDeferred("SpawnExplosion");
 		}
 	}
