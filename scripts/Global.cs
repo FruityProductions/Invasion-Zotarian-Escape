@@ -39,9 +39,9 @@ public partial class Global : Node
 
 	[Export] public float BulDmgAutoFighter {get; set;} = 20f;
 	[Export] public float FireRateAutoFighter {get; set;} = 0.7f;
-	[Export] public bool AutoFighterBulletExplosion {get; set;} = false;
+	[Export] public bool AutoFighterBulletExplosion {get; set;} = true;
 	[Export] public bool AutoFighterBulletExplosionRadiusIncrease {get; set;} = false;
-	[Export] public bool AutoFighterBurstFire {get; set;} = false;
+	[Export] public bool AutoFighterBurstFire {get; set;} = true;
 
 
 
