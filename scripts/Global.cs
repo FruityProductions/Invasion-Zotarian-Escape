@@ -66,10 +66,10 @@ public partial class Global : Node
 	[Export] public float FireRateMachineFighter {get; set;} = 0.4f;
 
 	// Extra Vars
-	[Export] public bool MachineFighterUpgrade = false;
+	[Export] public bool MachineFighterUpgrade = true;
 	[Export] public bool MachineTowerUpgrade = false;
-	[Export] public bool MachineFighterBulletExplosion = false;
-	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = false;
+	[Export] public bool MachineFighterBulletExplosion = true;
+	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = true;
 
 
 

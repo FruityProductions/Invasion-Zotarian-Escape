@@ -34,14 +34,13 @@ public partial class MachineGunBullet : Bullet
 		else if (area.IsInGroup("Enemies") && Global.Instance.MachineFighterBulletExplosionRadiusIncrease)
 		{
 			MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
-			Area2D hitbox = explosion.GetNode<Area2D>("Hitbox");
-			CollisionShape2D radius = hitbox.GetNode<CollisionShape2D>("CollisionShape2D");
-			radius.Scale = radius.Scale + radius.Scale*0.5f;
+
 			explosion.Position = GlobalPosition;
-			GetTree().CurrentScene.AddChild(explosion);
+			CallDeferred("SpawnExplosion");
 		}
 		else
 		{
+			CallDeferred("QueueFree");
 			CallDeferred("SpawnExplosion");
 		}
 	}
@@ -50,6 +49,14 @@ public partial class MachineGunBullet : Bullet
 	{
 
 		MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
+
+		// If we have the explosion radius upgrade, do it here
+		if (Global.Instance.MachineFighterBulletExplosionRadiusIncrease)
+		{
+			Area2D hitbox = explosion.GetNode<Area2D>("Hitbox");
+			CollisionShape2D radius = hitbox.GetNode<CollisionShape2D>("CollisionShape2D");
+			radius.Scale = radius.Scale + radius.Scale*0.5f;
+		}
 		explosion.Position = GlobalPosition;
 		GetTree().CurrentScene.AddChild(explosion);
 	}
