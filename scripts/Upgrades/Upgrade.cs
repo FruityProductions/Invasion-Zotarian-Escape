@@ -1,4 +1,5 @@
 using Godot;
+#region Interface
 public interface Upgrade
 {
     public int Level {get; set;}
@@ -63,8 +64,10 @@ public interface Upgrade
     }
 
 }
+#endregion
 /**************************** Upgrade Classes ********************************/
 
+#region MachineF
 /**************************** Machine Gun Fighter ****************************/
 public class MachineFighterUpgrade : Upgrade
 {
@@ -84,7 +87,7 @@ public class MachineFighterUpgrade : Upgrade
         }        
         else if (Level == 3)
         {
-            Description = "Projectile Size Increase";
+            Description = "Fire Rate Increase";
         }        
         else if (Level == 4)
         {
@@ -113,7 +116,8 @@ public class MachineFighterUpgrade : Upgrade
         }        
         else if (Level == 3)
         {
-            // Increase Bullet Size
+            // Fire Rate increase
+            Global.Instance.FireRateMachineFighter = 0.1f;
         }        
         else if (Level == 4)
         {
@@ -134,7 +138,8 @@ public class MachineFighterUpgrade : Upgrade
         // Here is where we will do the thing
     }
 }
-
+#endregion
+#region MachineT
 /**************************** Machine Gun Tower ****************************/
 public class MachineTowerUpgrade : Upgrade
 {
@@ -154,7 +159,7 @@ public class MachineTowerUpgrade : Upgrade
         }        
         else if (Level == 3)
         {
-            Description = "Projectile Size Increase";
+            Description = "Fire Rate Increase";
         }        
         else if (Level == 4)
         {
@@ -183,7 +188,8 @@ public class MachineTowerUpgrade : Upgrade
         }        
         else if (Level == 3)
         {
-            // Increase Bullet Size
+            // FireRateIncrease
+            Global.Instance.FireRateMachineTower = 0.1f;
         }        
         else if (Level == 4)
         {
@@ -204,3 +210,5 @@ public class MachineTowerUpgrade : Upgrade
         // Here is where we will do the thing
     }
 }
+#endregion
+
