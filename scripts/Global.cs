@@ -27,16 +27,21 @@ public partial class Global : Node
 
 
 
-	/*********************** AutoCannon Variables ******************************/
+	/*********************** AutoCannon Tower Variables ******************************/
 
 	// Bullet damage for the auto cannon bullets. BulDmg shorthand
 	[Export] public float BulDmgAutoTower {get; set;} = 20f;
-	[Export] public float BulDmgAutoFighter {get; set;} = 20f;
 
 	// Fire Rates
 	[Export] public float FireRateAutoTower {get; set;} = 0.7f;
-	[Export] public float FireRateAutoFighter {get; set;} = 0.7f;
 
+	/*********************** AutoCannon Fighter Variables ******************************/
+
+	[Export] public float BulDmgAutoFighter {get; set;} = 20f;
+	[Export] public float FireRateAutoFighter {get; set;} = 0.7f;
+	[Export] public bool AutoFighterBulletExplosion {get; set;} = false;
+	[Export] public bool AutoFighterBulletExplosionRadiusIncrease {get; set;} = false;
+	[Export] public bool AutoFighterBurstFire {get; set;} = false;
 
 
 

@@ -3,7 +3,7 @@ using Godot;
 public interface Upgrade
 {
     public int Level {get; set;}
-    public string Title {get; set;} // no more than 15 char
+    public string Title {get; set;} // no more than 20 char
     public string Description {get; set;} // no more than 30 char
     public TextureRect Icon {get; set;}
     public void GetDescription()
@@ -72,7 +72,7 @@ public interface Upgrade
 public class MachineFighterUpgrade : Upgrade
 {
     public int Level {get; set;} = 0;
-    public string Title {get; set;} = "Fighter Machine Gun"; // no more than 15 char
+    public string Title {get; set;} = "Fighter Machine Gun"; // no more than 20 char
     public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
     public TextureRect Icon {get; set;}
     public void GetDescription()
@@ -210,5 +210,80 @@ public class MachineTowerUpgrade : Upgrade
         // Here is where we will do the thing
     }
 }
+#endregion
+#region AutoCannonF
+
+public class AutoFighterUpgrade
+{
+    public int Level {get; set;}
+    public string Title {get; set;} = "Fighter Auto Cannon";// no more than 20 char
+    public string Description {get; set;} = "Low Fire Rate, High Damage"; // no more than 30 char
+    public TextureRect Icon {get; set;}
+    public void GetDescription()
+    {
+        if (Level == 1)
+        {
+            Description = "20% Damage increase";
+        }
+        else if (Level == 2)
+        {
+            Description = "20% Fire Rate increase";
+        }        
+        else if (Level == 3)
+        {
+            Description = "Bullets Explode on Impact";
+        }        
+        else if (Level == 4)
+        {
+            Description = "20% Damage increase";
+        }        
+        else if (Level == 5)
+        {
+            Description = "20% Explosion Radius Increase";
+        }
+        else if (Level == 6)
+        {
+            Description = "Burst Fire";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            // 20% damage increase
+            Global.Instance.BulDmgAutoFighter = Global.Instance.BulDmgAutoFighter * 1.2f;
+        }
+        else if (Level == 2)
+        {
+            // 20% fire rate increase
+            Global.Instance.FireRateAutoFighter = Global.Instance.FireRateAutoFighter - Global.Instance.FireRateAutoFighter*0.2f;
+        }        
+        else if (Level == 3)
+        {
+            // bullets explode on impact
+            Global.Instance.AutoFighterBulletExplosion = true;
+        }        
+        else if (Level == 4)
+        {
+            // damage increase by 20%
+            Global.Instance.BulDmgAutoFighter = Global.Instance.BulDmgAutoFighter * 1.2f;
+        }        
+        else if (Level == 5)
+        {
+            // bullet explosion radius increased by 20%
+            Global.Instance.AutoFighterBulletExplosionRadiusIncrease = true;
+        }
+        else if (Level == 6)
+        {
+            Global.Instance.AutoFighterBurstFire = true;
+            // burst fire
+        }
+
+        // Here is where we will do the thing
+    }
+}
+
+
+
 #endregion
 
