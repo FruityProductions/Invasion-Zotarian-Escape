@@ -5,62 +5,60 @@ public partial class LevelAsteroid : Node
 {
 	
 	public PackedScene AsteroidScene {get; set;}
-	
-	private int _XP;
-	
 	//3 waves per level
 	private int _currentWave;
-	
 	//Time between asteroid spawns at start of wave 1
 	private float _waveSpawnDuration = 10f;
-
+	private Timer _asteroidTimer;
+	private Timer _waveTimer;
+	private Timer _difficultyTimer;
 	public override void _Ready()
 	{
+		// Cache timers
+		_asteroidTimer = GetNode<Timer>("AsteroidTimer");
+		_waveTimer = GetNode<Timer>("WaveTimer");
+		_difficultyTimer = GetNode<Timer>("DifficultyTimer");
+
+		// Connect signals (ONLY once)
+		_waveTimer.Timeout += OnWaveTimerTimeout;
+		_asteroidTimer.Timeout += OnAsteroidTimerTimeout;
+		_difficultyTimer.Timeout += OnDifficultyTimerTimerout;
+
+		// Start difficulty scaling
+		_difficultyTimer.Start();
+
+		// Load asteroid scene
 		AsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/Asteroid.tscn");
-		var waveTimer = GetNode<Timer>("WaveTimer");
-		waveTimer.Timeout += OnWaveTimerTimeout;
 
-		var asteroidTimer = GetNode<Timer>("AsteroidTimer");
-		asteroidTimer.Timeout += OnAsteroidTimerTimeout;        
+		// Play fight music safely
+		var fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
+		fightMusic?.Play();
 
-		var difficultyTimer = GetNode<Timer>("DifficultyTimer");
-		difficultyTimer.Timeout += OnDifficultyTimerTimerout;    
-		difficultyTimer.Start();
-
-		// Nodes that live in main (scene root is "main")
-		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-		
-		fightMusic.Play();
-
+		// Clear any leftover enemies
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
 
-		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
+		// Setup tower
+		var tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 		tower.Show();
 		tower.GameOver += GameOver;
-		
+
+		// Start tower firing (slight delay to ensure weapon exists)
 		GetTree().CreateTimer(0.1).Timeout += () =>
 		{
 			if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
 				tower.Weapon.Call("StartFiring");
 		};
 
+		// Reset wave state
 		_currentWave = 0;
 
+		// Setup fighter
 		var fighter = GetNode<Fighter>("/root/main/Fighter");
-		var startPosition = GetNode<Marker2D>("StartPosition");   
+		var startPosition = GetNode<Marker2D>("StartPosition");
 		fighter.Start(startPosition.Position);
 
-		GetNode<Timer>("StartTimer").Start();                     
-
-		var hud = GetNode<BasicUi>("/root/main/BasicUI");
+		// Start first wave
 		StartWave(1);
-	}
-
-		
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
 	}
 	//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
@@ -68,11 +66,8 @@ public partial class LevelAsteroid : Node
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 	fightMusic.Stop();
 	
-	GD.Print("GameOverMETHOD HIT");
 	var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
 	menuMusic.Play();
-
-
 
 	GetNode<Timer>("AsteroidTimer").Stop();
 	GetNode<Timer>("DifficultyTimer").Stop();

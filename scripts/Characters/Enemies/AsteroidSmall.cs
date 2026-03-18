@@ -4,8 +4,8 @@ using System;
 public partial class AsteroidSmall : Enemy
 {
 	public float Speed = 75f;
-	public PackedScene ExplosionScene;
-	public AudioStream ExplosionSound;
+	private PackedScene ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
+	private AudioStream ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_small_explosion.wav");
 	public int Damage = 5;
 	public override float _health {get; protected set;} = Global.Instance.SmallAsteroidHealth;
 	
@@ -15,8 +15,7 @@ public partial class AsteroidSmall : Enemy
 	
 	public override void _Ready()
 	{
-		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
-		ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_small_explosion.wav");
+
 		AddToGroup("Enemies");
 		
 		if(_health <= 0f) _health = 1f;
@@ -47,15 +46,12 @@ public partial class AsteroidSmall : Enemy
 	}
 	public void SpawnExplosion()
 	{
-		if(ExplosionScene != null)
-		{
-			var explosion = ExplosionScene.Instantiate<Node2D>();
-			explosion.Scale = new Vector2(.25f, .25f);
-			explosion.GlobalPosition = GlobalPosition;
-			GetTree().Root.AddChild(explosion);
-
-		}
-
+		if(ExplosionScene == null) return;
+		
+		var explosion = ExplosionScene.Instantiate<Node2D>();
+		explosion.GlobalPosition = GlobalPosition;
+		explosion.Scale = new Vector2(0.2f, 0.2f);
+		GetTree().CurrentScene.AddChild(explosion);
 	}
 	private void PlayExplosionSound()
 	{

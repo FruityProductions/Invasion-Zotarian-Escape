@@ -4,10 +4,10 @@ using System;
 
 public partial class Asteroid : Enemy
 {
-	public AudioStream ExplosionSound { get; set; }
-	public PackedScene ExplosionParticles { get; set; }
-	public PackedScene SmallerAsteroidScene { get; set; }
-	public int Damage { get; set; } = 1;
+	private  PackedScene ExplosionParticles = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
+	private  PackedScene SmallerAsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/AsteroidSmall.tscn");
+	private  AudioStream ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_explosion.wav");
+	private int _damage = 5;
 	public float Speed { get; set; } = 100f;
 	public override float _health {get; protected set;} = Global.Instance.AsteroidHealth;
 
@@ -21,10 +21,7 @@ public partial class Asteroid : Enemy
 
 public override void _Ready()
 {
-	SmallerAsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/AsteroidSmall.tscn");
-	ExplosionParticles = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
-	player = GetNode<Node2D>("/root/main/TowerShip1");
-	ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_explosion.wav");
+	player = GetNodeOrNull<Node2D>("/root/main/TowerShip1");
 
 	AddToGroup("Enemies");
 	
@@ -50,7 +47,7 @@ public override void _Ready()
 	{
 		if(body is TowerShip1 tower)
 		{
-			tower.TakeDamage(5);
+			tower.TakeDamage(_damage);
 			//Enemy is superclass. Enemy.TakeDamage(int);
 			TakeDamage(_health); //force health to 0 for Die() after hitting tower
 		}
@@ -64,16 +61,13 @@ public override void _Ready()
 	private void SpawnExplosion()
 	{
 		if (ExplosionParticles == null) return;
-		if(ExplosionParticles != null)
-		{
-			//Instantiate particle explosion
-			var explosionParticles = ExplosionParticles.Instantiate<Node2D>();
-			//Set globalPosition to asteriod
-			explosionParticles.GlobalPosition = GlobalPosition;
-			//Add explosion to scene
-			GetTree().CurrentScene.AddChild(explosionParticles);
-		}
-
+		
+		//Instantiate particle explosion
+		var explosionParticles = ExplosionParticles.Instantiate<Node2D>();
+		//Set globalPosition to asteriod
+		explosionParticles.GlobalPosition = GlobalPosition;
+		//Add explosion to scene
+		GetTree().CurrentScene.AddChild(explosionParticles);
 	}
 	
 	private void PlayExplosionSound()
@@ -94,8 +88,11 @@ public override void _Ready()
 		soundPlayer.Finished += () => soundPlayer.QueueFree();
 	}
 
-		public override void Die()
+	public override void Die()
 	{
+		if (_isDead) return;
+		_isDead = true;
+
 		SpawnExplosion();
 		PlayExplosionSound();
 		
