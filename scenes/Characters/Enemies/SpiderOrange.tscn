@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dog8uruycg0c2" path="res://scripts/Characters/Enemies/SpiderOrange.cs" id="1_8ymtm"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/Enemies/spidrbot-sheet-alpha.png" id="1_upgf8"]
 [ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/Effects/ScrapExplosion.tscn" id="2_u2ewp"]
-[ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion.wav" id="3_u2ewp"]
+[ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion1.wav" id="3_u2ewp"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ymtm"]
 atlas = ExtResource("1_upgf8")

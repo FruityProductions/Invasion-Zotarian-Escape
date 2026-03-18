@@ -3,31 +3,37 @@ using System;
 
 
 public partial class Asteroid : Enemy
-{//
-	[Export] public float Speed = 100f;
-	[Export] public AudioStream ExplosionSound;
-	[Export] public PackedScene ExplosionParticles;
-	[Export] public PackedScene SmallerAsteroidScene { get; set; }
-	[Export] public int Damage { get; set; } = 1;
-
+{
+	public AudioStream ExplosionSound { get; set; }
+	public PackedScene ExplosionParticles { get; set; }
+	public PackedScene SmallerAsteroidScene { get; set; }
+	public int Damage { get; set; } = 1;
+	public float Speed { get; set; } = 100f;
 	public override float _health {get; protected set;} = Global.Instance.AsteroidHealth;
 
 
 //variable to make sure enemies die only once and play only one explosion
 	private bool _isDead = false;
+	//Node to find towership
 	private Node2D player;
+	//Set direction of asteroid
 	private Vector2 _direction;
 
 public override void _Ready()
 {
-	AddToGroup("Enemies");
+	SmallerAsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/AsteroidSmall.tscn");
+	ExplosionParticles = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
 	player = GetNode<Node2D>("/root/main/TowerShip1");
+	ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_explosion.wav");
+
+	AddToGroup("Enemies");
 	
 	// Get direction toward tower
 	Vector2 towardTower = (player.GlobalPosition - GlobalPosition).Normalized();
 	
 	//Trying to add variation so they don't move straight toward towership
 	float randomOffset = (GD.Randf()) * Mathf.Pi / 9; //the higher the number, the less the variation
+	//TowardTower is a vector pointing at tower
 	_direction = towardTower.Rotated(randomOffset);
 }
 
@@ -45,12 +51,12 @@ public override void _Ready()
 		if(body is TowerShip1 tower)
 		{
 			tower.TakeDamage(5);
-			//Tower impact always destroys asteroid
-			TakeDamage(_health); //force health to 0 for Die()
+			//Enemy is superclass. Enemy.TakeDamage(int);
+			TakeDamage(_health); //force health to 0 for Die() after hitting tower
 		}
 		if (body.IsInGroup("PlayerBullets"))
 		{
-			//TakeDamage(1f);   // Not needed. Bullets deal damage to enemies and will call the TakeDamage method
+			//Bullet script handles damage
 			body.QueueFree(); // remove bullet
 		}
 	}
@@ -60,9 +66,11 @@ public override void _Ready()
 		if (ExplosionParticles == null) return;
 		if(ExplosionParticles != null)
 		{
-			GD.Print("ExplosionParticles hit");
+			//Instantiate particle explosion
 			var explosionParticles = ExplosionParticles.Instantiate<Node2D>();
+			//Set globalPosition to asteriod
 			explosionParticles.GlobalPosition = GlobalPosition;
+			//Add explosion to scene
 			GetTree().CurrentScene.AddChild(explosionParticles);
 		}
 

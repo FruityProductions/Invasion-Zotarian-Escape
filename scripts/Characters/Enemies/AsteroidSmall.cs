@@ -3,11 +3,10 @@ using System;
 
 public partial class AsteroidSmall : Enemy
 {
-	[Export] public float Speed = 75f;
-	[Export] public PackedScene ExplosionScene;
-	[Export] public AudioStream ExplosionSound;
-	[Export] public PackedScene ExplosionParticles;
-	[Export] public int Damage = 5;
+	public float Speed = 75f;
+	public PackedScene ExplosionScene;
+	public AudioStream ExplosionSound;
+	public int Damage = 5;
 	public override float _health {get; protected set;} = Global.Instance.SmallAsteroidHealth;
 	
 	//This is set by the big asteroid when it spawns these children
@@ -16,6 +15,8 @@ public partial class AsteroidSmall : Enemy
 	
 	public override void _Ready()
 	{
+		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
+		ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_small_explosion.wav");
 		AddToGroup("Enemies");
 		
 		if(_health <= 0f) _health = 1f;
@@ -54,12 +55,7 @@ public partial class AsteroidSmall : Enemy
 			GetTree().Root.AddChild(explosion);
 
 		}
-		if(ExplosionParticles != null)
-		{
-			var explosionParticles = ExplosionParticles.Instantiate<Node2D>();
-			explosionParticles.GlobalPosition = GlobalPosition;
-			GetTree().CurrentScene.AddChild(explosionParticles);
-		}
+
 	}
 	private void PlayExplosionSound()
 	{

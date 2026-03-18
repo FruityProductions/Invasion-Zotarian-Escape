@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bmidxu1jrnug6" path="res://scripts/Characters/Enemies/EnemySpaceshipPurple.cs" id="1_hi2sg"]
 [ext_resource type="Texture2D" uid="uid://xfn22s71mau3" path="res://assets/Enemies/SpaceshipPurple.png" id="2_hi2sg"]
 [ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/Effects/ScrapExplosion.tscn" id="2_so8nx"]
-[ext_resource type="AudioStream" uid="uid://ddbl2iq140lnr" path="res://assets/SoundEffects/explosion_1.wav" id="3_w7u6j"]
+[ext_resource type="AudioStream" uid="uid://ddbl2iq140lnr" path="res://assets/SoundEffects/asteroid_explosion.wav" id="3_w7u6j"]
 [ext_resource type="Texture2D" uid="uid://cqesbyx257nq3" path="res://assets/Nairan - Fighter - Engine.png" id="4_so8nx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_so8nx"]

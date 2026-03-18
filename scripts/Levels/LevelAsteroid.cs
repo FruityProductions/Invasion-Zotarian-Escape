@@ -3,27 +3,22 @@ using System;
 
 public partial class LevelAsteroid : Node
 {
-	[Export]
+	
 	public PackedScene AsteroidScene {get; set;}
 	
-	[Export]
-	public PackedScene EnemyScene { get; set; }
-	
-
 	private int _XP;
 	
 	//3 waves per level
 	private int _currentWave;
 	
+	//Time between asteroid spawns at start of wave 1
 	private float _waveSpawnDuration = 10f;
 
 	public override void _Ready()
 	{
+		AsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/Asteroid.tscn");
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout += OnWaveTimerTimeout;
-
-		var startTimer = GetNode<Timer>("StartTimer");
-		startTimer.Timeout += OnStartTimerTimeout;
 
 		var asteroidTimer = GetNode<Timer>("AsteroidTimer");
 		asteroidTimer.Timeout += OnAsteroidTimerTimeout;        
@@ -58,6 +53,7 @@ public partial class LevelAsteroid : Node
 		GetNode<Timer>("StartTimer").Start();                     
 
 		var hud = GetNode<BasicUi>("/root/main/BasicUI");
+		StartWave(1);
 	}
 
 		
@@ -92,13 +88,6 @@ public partial class LevelAsteroid : Node
 	GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
 	
 }
-
-// **************************************** Start Timer **********************************************************************/
-	private void OnStartTimerTimeout()
-	{
-		//Start first wave
-		StartWave(1);
-	}
 
 		//**/*******************************************Start Wave****************************************************************/
 	private void StartWave(int waveNumber)
@@ -137,12 +126,12 @@ public partial class LevelAsteroid : Node
 	//*******************************************OnDifficultyTimerTimeout****************************************************************/
 private void OnDifficultyTimerTimerout()
 {
-//The timeout gets a little shorter every time until it gets to the cap of  1 asteroid every .15 seconds
+	//The timeout gets a little shorter every time until it gets to the cap of  1 asteroid every .15 seconds
 	var asteroidTimer = GetNode<Timer>("AsteroidTimer");
-	asteroidTimer.WaitTime -= 0.11;
+	asteroidTimer.WaitTime -= 0.05;
 
-	if (asteroidTimer.WaitTime <= 0.15)
-		asteroidTimer.WaitTime = 0.15;
+	if (asteroidTimer.WaitTime <= 0.4)
+		asteroidTimer.WaitTime = 0.4;
 }
 
 
@@ -152,15 +141,13 @@ private void OnDifficultyTimerTimerout()
 	{
 		Node2D asteroid = AsteroidScene.Instantiate<Asteroid>();
 
-//AsteroidSpawnLocation is somewhere on asteroidPath. Choose a random location on the path to spawn asteroid
+		//AsteroidSpawnLocation is somewhere on asteroidPath. Choose a random location on the path to spawn asteroid
 		var asteroidSpawnLocation = GetNode<PathFollow2D>("AsteroidPath/AsteroidSpawnLocation");
 		//Choose a random spot on the path
 		asteroidSpawnLocation.ProgressRatio = GD.Randf();
-//Set position to the spawnlocation's position
+		//Set position to the spawnlocation's position
 		asteroid.Position = asteroidSpawnLocation.Position;
-//Add child to tree
+		//Add child to tree
 		AddChild(asteroid);
 	}
-
-
 }

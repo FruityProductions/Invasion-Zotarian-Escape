@@ -12,7 +12,7 @@ _data = {
 }
 point_count = 5
 
-[node name="Level02" type="Node"]
+[node name="LevelAsteroid" type="Node"]
 script = ExtResource("2_wmr07")
 AsteroidScene = ExtResource("2_x8yxs")
 

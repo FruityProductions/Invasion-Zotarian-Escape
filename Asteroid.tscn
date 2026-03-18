@@ -1,7 +1,7 @@
 [gd_scene load_steps=38 format=3 uid="uid://po8atbsvk7qy"]
 
 [ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Characters/Enemies/Asteroid.cs" id="1_fy88d"]
-[ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion.wav" id="3_uq7qh"]
+[ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion1.wav" id="3_uq7qh"]
 [ext_resource type="Texture2D" uid="uid://bptxx1sdvj7bh" path="res://assets/Enemies/animated_asteroid.png" id="4_1jdc1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_f35hr"]

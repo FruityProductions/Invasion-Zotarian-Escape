@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dn4h3rlwbgg4t"
-path="res://.godot/imported/explosion_2.wav-a648d5f57095f793ebde8b7749fb44ec.sample"
+path="res://.godot/imported/asteroid_small_explosion.wav-67841acf5a44a65b459d25be42a3bb18.sample"
 
 [deps]
 
-source_file="res://assets/SoundEffects/explosion_2.wav"
-dest_files=["res://.godot/imported/explosion_2.wav-a648d5f57095f793ebde8b7749fb44ec.sample"]
+source_file="res://assets/SoundEffects/asteroid_small_explosion.wav"
+dest_files=["res://.godot/imported/asteroid_small_explosion.wav-67841acf5a44a65b459d25be42a3bb18.sample"]
 
 [params]
 

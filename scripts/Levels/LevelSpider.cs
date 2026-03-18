@@ -3,10 +3,10 @@ using System;
 
 public partial class LevelSpider : Node
 {
-	[Export]
-	public PackedScene SpiderScene { get; set; }
+	
+	public PackedScene SpiderSceneOrange { get; set; }
 
-	[Export]
+	
 	public PackedScene SpiderScenePurple { get; set; }
 
 
@@ -19,6 +19,8 @@ public partial class LevelSpider : Node
 
 	public override void _Ready()
 	{
+		SpiderScenePurple = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
+		SpiderSceneOrange = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderOrange.tscn");
 		// Connect all timers
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout += OnWaveTimerTimeout;
@@ -199,7 +201,7 @@ public partial class LevelSpider : Node
 		}
 		else
 		{
-			spider = SpiderScene.Instantiate<SpiderOrange>();
+			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
 		}
 
 		// Choose a random location on Path2D.
