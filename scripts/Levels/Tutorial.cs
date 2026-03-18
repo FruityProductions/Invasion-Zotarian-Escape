@@ -12,13 +12,14 @@ public partial class Tutorial : Node
 		Shooting,
 		Dashing,
 		Upgrades,
+		Shockwave,
 		Complete
 	};
 	private TutorialState _currentState;
 	private int _XP;
 
-	private float _textSpeed = 30f;// Characters per second for tutorial text. 
-	private float _typeTimer; //Timer to track when to add the next character to the tutorial message
+	private double _textSpeed = 30f;// Characters per second for tutorial text. 
+	private double _typeTimer; //Timer to track when to add the next character to the tutorial message
 	private string _fullText = "";//placeholder for text to be displayed in the tutorial messages
 
 	private RichTextLabel _messageLabel;// Reference to the label that displays tutorial messages. This is used in the ShowTypingText function to create the typing effect.
@@ -60,9 +61,11 @@ public partial class Tutorial : Node
 	}
 	public override void _Process(double delta)
 	{
+		//Check to see if in bounds of text
 		if (_messageLabel.VisibleCharacters < _fullText.Length)
 		{
-			_typeTimer += (float)delta * _textSpeed;
+			//Time since last frame * Text speed
+			_typeTimer += delta * _textSpeed;
 			_messageLabel.VisibleCharacters = (int)_typeTimer;
 		}
 		// This checks for player input and moves to the next tutorial message and section when the player presses the continue button (START or "C").
@@ -85,12 +88,15 @@ public partial class Tutorial : Node
 					_currentState = TutorialState.Upgrades;
 					break;
 				case TutorialState.Upgrades:
+					_currentState = TutorialState.Shockwave;
+					break;
+				case TutorialState.Shockwave:
 					_currentState = TutorialState.Complete;
 					break;
 				case TutorialState.Complete:
 					ShowTypingText("That's the basics! Defend against the waves of enemies and try to survive as long as you can! \n\nPress START or \"C\"  to start playing!");
 					GameController gameController = GetNode<GameController>("/root/main/GameController");
-					gameController.LoadNextLevel();
+					gameController.ReturnToMenu();
 					break;
 			};
 		}
