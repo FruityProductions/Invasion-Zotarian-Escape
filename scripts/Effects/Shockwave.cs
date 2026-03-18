@@ -11,6 +11,8 @@ public partial class Shockwave : Node2D
 	//get particles to display on screen
 	private GpuParticles2D _shockwaveParticles;
 	private AudioStreamPlayer2D _shockwaveSounds;
+	private AudioStreamPlayer2D _shockwaveFired
+	;
 	
 	public override void _Ready()
 	{
@@ -24,6 +26,7 @@ public partial class Shockwave : Node2D
 		//stop timer until game strats
 		ShockwaveTimer.Stop();
 		_shockwaveSounds = GetNode<AudioStreamPlayer2D>("ShockwaveAddedSound");
+		_shockwaveFired = GetNode<AudioStreamPlayer2D>("ShockwaveFiredSound");
 		//Get shockwaveparticles to display particle effect
 		_shockwaveParticles = GetNode<GpuParticles2D>("ShockwaveParticles");
 	}
@@ -69,6 +72,7 @@ public partial class Shockwave : Node2D
 
 	private void TriggerShockwave()
 	{
+		_shockwaveFired.Play();
 		//restart particle effect so it shows on screen
 		_shockwaveParticles.Restart();
 
