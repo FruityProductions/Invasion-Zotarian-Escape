@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://dasbemi8tv1fq"]
+[gd_scene load_steps=16 format=3 uid="uid://xkguhpba8chr"]
 
 [ext_resource type="Script" uid="uid://cbrf8j55alps6" path="res://scripts/UI/BasicUi.cs" id="1_vplww"]
 [ext_resource type="PackedScene" uid="uid://dscugo3apf7t8" path="res://scenes/UI/Settings.tscn" id="2_eh831"]
@@ -10,10 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dpnoc07812a0j" path="res://assets/Ui/menubox.png" id="5_4ha2v"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="6_uwnbi"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="7_oxc6f"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwvhw"]
-texture = ExtResource("3_vplww")
-region_rect = Rect2(2, 19, 124, 5)
+[ext_resource type="Texture2D" uid="uid://b2hrv1m12p8io" path="res://assets/Ui/tutorialButton.png" id="11_srcoa"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eh831"]
 texture = ExtResource("7_oxc6f")
@@ -27,6 +24,10 @@ region_rect = Rect2(11, 139, 50, 18)
 texture = ExtResource("7_oxc6f")
 region_rect = Rect2(11, 139, 50, 18)
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jwvhw"]
+texture = ExtResource("3_vplww")
+region_rect = Rect2(2, 19, 124, 5)
+
 [node name="BasicUI" type="CanvasLayer" node_paths=PackedStringArray("titleCard", "focusButton")]
 layer = 10
 script = ExtResource("1_vplww")
@@ -35,19 +36,6 @@ controlsMenu = ExtResource("3_srcoa")
 UpgradeMenu = ExtResource("2_jwvhw")
 titleCard = NodePath("Sprite2D")
 focusButton = NodePath("StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton")
-metadata/_edit_vertical_guides_ = [-272.0]
-
-[node name="Button" type="Button" parent="."]
-visibility_layer = 513
-z_index = 15
-offset_right = 321.0
-offset_bottom = 216.0
-toggle_mode = true
-button_pressed = true
-text = "Tutorial"
-icon = ExtResource("5_4ha2v")
-icon_alignment = 1
-expand_icon = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(640, 318.00003)
@@ -75,22 +63,6 @@ autowrap_mode = 2
 [node name="MessageTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
-
-[node name="XPBar" type="ProgressBar" parent="."]
-top_level = true
-light_mask = 513
-visibility_layer = 559
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -610.0
-offset_top = 30.0
-offset_right = 610.0
-offset_bottom = 60.0
-grow_horizontal = 2
-size_flags_horizontal = 4
-theme_override_styles/fill = SubResource("StyleBoxTexture_jwvhw")
-show_percentage = false
 
 [node name="StartMenu" type="MarginContainer" parent="."]
 anchors_preset = 15
@@ -173,8 +145,55 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_srcoa")
 text = "Controls
 "
 
-[connection signal="pressed" from="Button" to="." method="OnTutorialButtonPressed"]
+[node name="TutorialButton" type="Button" parent="."]
+offset_left = 41.0
+offset_top = 65.0
+offset_right = 192.0
+offset_bottom = 146.0
+theme_override_fonts/font = ExtResource("6_uwnbi")
+text = "Tutorial"
+icon = ExtResource("11_srcoa")
+expand_icon = true
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="XPBar" type="ProgressBar" parent="HUD"]
+top_level = true
+light_mask = 513
+visibility_layer = 559
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -610.0
+offset_top = 30.0
+offset_right = 610.0
+offset_bottom = 60.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_styles/fill = SubResource("StyleBoxTexture_jwvhw")
+show_percentage = false
+
+[node name="ShockwaveProgressBar" type="ProgressBar" parent="HUD"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 68.0
+offset_right = 169.0
+offset_bottom = 95.0
+
+[node name="ShockwaveCountLabel" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 194.0
+offset_top = 73.0
+offset_right = 234.0
+offset_bottom = 96.0
+
 [connection signal="timeout" from="MessageTimer" to="." method="OnMessageTimerTimeout"]
 [connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/StartButton" to="." method="OnStartButtonPressed"]
 [connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/SettingsButton" to="." method="OnSettingsButtonPressed"]
 [connection signal="pressed" from="StartMenu/MarginContainer/NinePatchRect/MarginContainer/HBoxContainer/ControlsButton" to="." method="OnControlsButtonPressed"]
+[connection signal="pressed" from="TutorialButton" to="." method="OnTutorialButtonPressed"]

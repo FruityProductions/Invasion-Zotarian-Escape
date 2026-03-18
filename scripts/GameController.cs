@@ -30,7 +30,7 @@ public partial class GameController : Node
 		//Get nodes from main scene: LevelRoot and BasicUI
 		_levelRoot = GetNode<Node>("../LevelRoot");
 		_ui = GetNode<BasicUi>("../BasicUI");
-
+	
 		//Check to see if UI is null
 		if (_ui != null)
 		{
@@ -99,6 +99,7 @@ public partial class GameController : Node
 
 		_fighterMenuInstance.WeaponConfirmed += OnFighterWeaponConfirmed;
 		_fighterMenuInstance.Open();
+
 	}
 
 	private void OnFighterWeaponConfirmed(PackedScene weaponScene)
@@ -119,7 +120,14 @@ public partial class GameController : Node
 		GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer>("MenuMusic")?.Stop();
 		var fightMusic = GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer2D>("FightMusic");
 		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
-
+		_ui.Visible = true;     // re-show BasicUI if you hid it
+		_ui.ShowHUD();
+		
+		var shockwave = GetTree().CurrentScene.GetNodeOrNull<Shockwave>("Shockwave");
+		if (shockwave?.ShockwaveTimer != null)
+		{
+			shockwave.ShockwaveTimer.Start();
+		}
 		LoadLevel(2);
 	}
 

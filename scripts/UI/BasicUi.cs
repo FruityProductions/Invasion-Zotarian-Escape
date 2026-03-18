@@ -19,11 +19,17 @@ public partial class BasicUi : CanvasLayer
 	private bool _upgradeMenuOpen = false;
 	private ProgressBar _xpBar;
 	private PauseMenu _pauseMenu;
+	//progressBar for the shockwave
+	private ProgressBar _shockwaveProgressBar;
+	private Shockwave _shockwave;
+	private Label _shockwaveCountLabel;
 
 	public override void _Ready()
 	{
+		//Hide nodes in HUD for the start menu to show up
+		GetNode<Control>("HUD").Hide();
 		Layer = 10;
-		_xpBar = GetNode<ProgressBar>("XPBar");
+		_xpBar = GetNode<ProgressBar>("HUD/XPBar");
 		
 		GD.Print($"settingsMenu: {settingsMenu}");
 		GD.Print($"controlsMenu: {controlsMenu}");
@@ -35,6 +41,13 @@ public partial class BasicUi : CanvasLayer
 		GetNode<MarginContainer>("StartMenu").Show();
 		titleCard.Show();
 		focusButton.GrabFocus();
+		
+		_shockwaveCountLabel = GetNode<Label>("HUD/ShockwaveCountLabel");
+		//Get progress bar node for shockwave
+		_shockwaveProgressBar = GetNode<ProgressBar>("HUD/ShockwaveProgressBar");
+		_shockwave = GetNode<Shockwave>("/root/main/Shockwave");
+		_shockwave.ShockwaveCooldownChanged += OnShockwaveCooldownChanged;
+
 	}
 
 	public override void _Input(InputEvent @event)
@@ -189,8 +202,10 @@ public partial class BasicUi : CanvasLayer
 
 	private void OnStartButtonPressed()
 	{
+		//show nodes in HUD for gameplay
 		GetNode<MarginContainer>("StartMenu").Hide();
 		titleCard.Hide();	
+		
 
 		//GameController has Method StartGame which is called here
 		EmitSignal(SignalName.StartGame);
@@ -247,5 +262,23 @@ public partial class BasicUi : CanvasLayer
 	public void MenuClosed()
 	{
 		_upgradeMenuOpen = false;
+	}
+	public void ShowHUD()
+	{
+		GetNode<Button>("TutorialButton").Hide();
+		GetNode<Control>("HUD").Show();
+
+		// Hide menu UI
+		GetNode<MarginContainer>("StartMenu").Hide();
+		titleCard.Hide();
+	}
+	private void OnShockwaveCooldownChanged(float value, float max, int count)
+	{
+
+		//set current value of progressbar to visual representation of that number
+		_shockwaveProgressBar.MaxValue = max;
+		_shockwaveProgressBar.Value = value;
+		
+		_shockwaveCountLabel.Text = $"x{count}";
 	}
 }

@@ -18,6 +18,7 @@ public partial class SpiderPurple : Enemy
 		//_health = Global.Instance.SpiderHealth; Double assigned. Does not need to be assigned here
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Spiders");
+		AddToGroup("Enemies");
 	}
 	
 	public override void _PhysicsProcess(double delta)
