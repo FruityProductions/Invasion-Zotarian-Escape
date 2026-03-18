@@ -27,19 +27,18 @@ initial_velocity_min = 900.0
 initial_velocity_max = 1100.0
 gravity = Vector3(0, 98, 0)
 scale_min = 0.049999997
-color = Color(0.94077456, 0.9053657, 0, 1)
+color = Color(0, 0.7137255, 1, 1)
 alpha_curve = SubResource("CurveTexture_gxlou")
 emission_curve = SubResource("CurveTexture_q1gun")
+anim_speed_max = 15.25
 
 [node name="Shockwave" type="Node2D"]
 script = ExtResource("1_q1gun")
 
 [node name="ShockwaveParticles" type="GPUParticles2D" parent="."]
-emitting = false
 amount = 800
 texture = SubResource("GradientTexture2D_q1gun")
 lifetime = 1.5
-one_shot = true
 speed_scale = 2.78
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_evir8")
