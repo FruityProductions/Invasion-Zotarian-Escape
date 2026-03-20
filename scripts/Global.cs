@@ -48,19 +48,31 @@ public partial class Global : Node
 
 
 
-	/*********************** Laser Variables ***********************************/
+	/*********************** Laser Fighter Variables ***********************************/
 
 	// Laser damage for laser (called bullet for consistant naming convention)
 	[Export] public float BulDmgLaserFighter {get; set;} = 10f;
-	[Export] public float BulDmgLaserTower {get; set;} = 10f;
 
 	// Fire Rates
-	[Export] public float FireRateLaserTower {get; set;} = .50f;
 	[Export] public float FireRateLaserFighter {get; set;} = 01f;
-
 	// Extra Vars
 	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
 	[Export] public float LaserPitchFighter {get; set;} = 2.0f;
+
+	[Export] public bool LaserFighterSizeUp1 {get; set;} = true;
+	[Export] public bool LaserFighter1Extra {get; set;} = false;
+	[Export] public bool LaserFighterSizeUp2 {get; set;} = false;
+	[Export] public bool LaserFighterAllEnemies {get; set;} = false;
+	[Export] public bool LaserFighterConstant {get; set;} = false;
+
+
+
+
+	/*********************** Laser Tower Variables ***********************************/
+
+	[Export] public float BulDmgLaserTower {get; set;} = 10f;
+	[Export] public float FireRateLaserTower {get; set;} = .50f;
+
 
 
 	/*********************** Machine Gun Fighter Variables ******************************/

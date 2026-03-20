@@ -400,22 +400,27 @@ public class LaserFighterUpgrade
         else if (Level == 2)
         {
             // beam size increase
+            Global.Instance.LaserFighterSizeUp1 = true;
         }        
         else if (Level == 3)
         {
             // additional enemy hit
+            Global.Instance.LaserFighter1Extra = true;
         }        
         else if (Level == 4)
         {
             // beam size increase 2
+            Global.Instance.LaserFighterSizeUp2 = true;
         }        
         else if (Level == 5)
         {
             // beam hits all enemies in area
+            Global.Instance.LaserFighterAllEnemies = true;
         }
         else if (Level == 6)
         {
             // beam constantly active
+            Global.Instance.LaserFighterConstant = true;
         }
 
         // Here is where we will do the thing
