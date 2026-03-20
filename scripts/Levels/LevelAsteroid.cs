@@ -12,8 +12,12 @@ public partial class LevelAsteroid : Node
 	private Timer _asteroidTimer;
 	private Timer _waveTimer;
 	private Timer _difficultyTimer;
+	private AudioStreamPlayer2D _fightMusic;
+	private AudioStreamPlayer _menuMusic;
 	public override void _Ready()
 	{
+		_fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
+		_menuMusic = GetNodeOrNull<AudioStreamPlayer>("/root/main/MenuMusic");
 		// Cache timers
 		_asteroidTimer = GetNode<Timer>("AsteroidTimer");
 		_waveTimer = GetNode<Timer>("WaveTimer");
@@ -63,25 +67,20 @@ public partial class LevelAsteroid : Node
 	//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
 	{
-			var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-		fightMusic.Stop();
-		
-		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
-		menuMusic.Play();
+		_fightMusic.Stop();
+		_menuMusic.Play();
 
-		GetNode<Timer>("AsteroidTimer").Stop();
-		GetNode<Timer>("DifficultyTimer").Stop();
-		GetNode<Timer>("WaveTimer").Stop();
+		_asteroidTimer.Stop();
+		_difficultyTimer.Stop();
+		_waveTimer.Stop();
 		_currentWave = 0;
 
-
-		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
+		var fighter = GetNode<Fighter>("/root/main/Fighter");
 		fighter.SpawnExplosion();
 		fighter.Hide();
 		fighter.Started = false;
 
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-		
 	}
 
 		//**/*******************************************Start Wave****************************************************************/
@@ -123,15 +122,13 @@ public partial class LevelAsteroid : Node
 
 	
 	//*******************************************OnDifficultyTimerTimeout****************************************************************/
-private void OnDifficultyTimerTimerout()
-{
-	//The timeout gets a little shorter every time until it gets to the cap of  1 asteroid every .15 seconds
-	var asteroidTimer = GetNode<Timer>("AsteroidTimer");
-	asteroidTimer.WaitTime -= 0.05;
+	private void OnDifficultyTimerTimerout()
+	{
+		_asteroidTimer.WaitTime -= 0.05f;
 
-	if (asteroidTimer.WaitTime <= 0.4)
-		asteroidTimer.WaitTime = 0.4;
-}
+		if (_asteroidTimer.WaitTime <= 0.4f)
+			_asteroidTimer.WaitTime = 0.4f;
+	}
 
 
 //*/*******************************************OnAsteroidTimerTimeout****************************************************************/
