@@ -63,7 +63,10 @@ public partial class AutoCannonBullet : Bullet
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
-		CallDeferred("SpawnExplosion");
+		if (Global.Instance.AutoFighterBulletExplosion)
+		{
+			CallDeferred("SpawnExplosion");
+		}
 		QueueFree();
 	}
 }

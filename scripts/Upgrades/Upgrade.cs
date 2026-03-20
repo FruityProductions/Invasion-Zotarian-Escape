@@ -144,7 +144,7 @@ public class MachineFighterUpgrade : Upgrade
 public class MachineTowerUpgrade : Upgrade
 {
     public int Level {get; set;} = 0;
-    public string Title {get; set;} = "Tower Machine Gun"; // no more than 15 char
+    public string Title {get; set;} = "Frigate Machine Gun"; // no more than 15 char
     public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
     public TextureRect Icon {get; set;}
     public void GetDescription()
@@ -211,7 +211,7 @@ public class MachineTowerUpgrade : Upgrade
     }
 }
 #endregion
-#region AutoCannonF
+#region AutoFighter
 
 public class AutoFighterUpgrade
 {
@@ -283,6 +283,144 @@ public class AutoFighterUpgrade
     }
 }
 
+#endregion
+#region AutoTower
+public class AutoTowerUpgrade
+{
+    public int Level {get; set;}
+    public string Title {get; set;} = "Frigate Auto Cannon";// no more than 20 char
+    public string Description {get; set;} = "Low Fire Rate, High Damage"; // no more than 30 char
+    public TextureRect Icon {get; set;}
+    public void GetDescription()
+    {
+        if (Level == 1)
+        {
+            Description = "20% Damage increase";
+        }
+        else if (Level == 2)
+        {
+            Description = "20% Fire Rate increase";
+        }        
+        else if (Level == 3)
+        {
+            Description = "Bullets Explode on Impact";
+        }        
+        else if (Level == 4)
+        {
+            Description = "20% Damage increase";
+        }        
+        else if (Level == 5)
+        {
+            Description = "20% Explosion Radius Increase";
+        }
+        else if (Level == 6)
+        {
+            Description = "Burst Fire";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            // 20% damage increase
+            Global.Instance.BulDmgAutoTower = Global.Instance.BulDmgAutoTower * 1.2f;
+        }
+        else if (Level == 2)
+        {
+            // 20% fire rate increase
+            Global.Instance.FireRateAutoTower = Global.Instance.FireRateAutoTower - Global.Instance.FireRateAutoTower*0.2f;
+        }        
+        else if (Level == 3)
+        {
+            // bullets explode on impact
+            Global.Instance.AutoTowerBulletExplosion = true;
+        }        
+        else if (Level == 4)
+        {
+            // damage increase by 20%
+            Global.Instance.BulDmgAutoTower = Global.Instance.BulDmgAutoTower * 1.2f;
+        }        
+        else if (Level == 5)
+        {
+            // bullet explosion radius increased by 20%
+            Global.Instance.AutoTowerBulletExplosionRadiusIncrease = true;
+        }
+        else if (Level == 6)
+        {
+            Global.Instance.AutoTowerBurstFire = true;
+            // burst fire
+        }
+
+        // Here is where we will do the thing
+    }
+}
+
+#endregion
+#region LaserFighter
+public class LaserFighterUpgrade
+{
+    public int Level {get; set;} = 0;
+    public string Title {get; set;} = "Fighter Laser Beam"; // no more than 20 char
+    public string Description {get; set;} = "Beam weapon, hurts first enemy"; // no more than 30 char
+    public TextureRect Icon {get; set;}
+    public void GetDescription()
+    {
+        if (Level == 1)
+        {
+            Description = "Damage increase by 20%";
+        }
+        else if (Level == 2)
+        {
+            Description = "Beam Size increase";
+        }        
+        else if (Level == 3)
+        {
+            Description = "Beam hits additional enemy";
+        }        
+        else if (Level == 4)
+        {
+            Description = "Beam size increase";
+        }        
+        else if (Level == 5)
+        {
+            Description = "Beam hits all enemies";
+        }
+        else if (Level == 6)
+        {
+            Description = "Beam constantly active";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            // 20% damage increase
+            Global.Instance.BulDmgLaserFighter = Global.Instance.BulDmgLaserFighter*1.2f;
+        }
+        else if (Level == 2)
+        {
+            // beam size increase
+        }        
+        else if (Level == 3)
+        {
+            // additional enemy hit
+        }        
+        else if (Level == 4)
+        {
+            // beam size increase 2
+        }        
+        else if (Level == 5)
+        {
+            // beam hits all enemies in area
+        }
+        else if (Level == 6)
+        {
+            // beam constantly active
+        }
+
+        // Here is where we will do the thing
+    }
+}
 
 
 #endregion
