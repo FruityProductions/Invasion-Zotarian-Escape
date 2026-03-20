@@ -8,7 +8,7 @@ public partial class LevelAsteroid : Node
 	//3 waves per level
 	private int _currentWave;
 	//Time between asteroid spawns at start of wave 1
-	private float _waveSpawnDuration = 10f;
+	private float _waveSpawnDuration = 30f;
 	private Timer _asteroidTimer;
 	private Timer _waveTimer;
 	private Timer _difficultyTimer;
@@ -62,55 +62,59 @@ public partial class LevelAsteroid : Node
 	}
 	//**/*******************************************Game Over****************************************************************/
 	public void GameOver()
-{
-		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
-	fightMusic.Stop();
-	
-	var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
-	menuMusic.Play();
+	{
+			var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		fightMusic.Stop();
+		
+		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+		menuMusic.Play();
 
-	GetNode<Timer>("AsteroidTimer").Stop();
-	GetNode<Timer>("DifficultyTimer").Stop();
-	GetNode<Timer>("WaveTimer").Stop();
-	_currentWave = 0;
+		GetNode<Timer>("AsteroidTimer").Stop();
+		GetNode<Timer>("DifficultyTimer").Stop();
+		GetNode<Timer>("WaveTimer").Stop();
+		_currentWave = 0;
 
 
-	Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
-	fighter.SpawnExplosion();
-	fighter.Hide();
-	fighter.Started = false;
+		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
+		fighter.SpawnExplosion();
+		fighter.Hide();
+		fighter.Started = false;
 
-	GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-	
-}
+		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
+		
+	}
 
 		//**/*******************************************Start Wave****************************************************************/
 	private void StartWave(int waveNumber)
 	{
-		//set current wave to first or next number
 		_currentWave = waveNumber;
 
-		// Reset spawn timer
-		GetNode<Timer>("AsteroidTimer").WaitTime = 1.0f;
-		GetNode<Timer>("AsteroidTimer").Start();
-		
-		// Set how long this wave lasts
-		var waveTimer = GetNode<Timer>("WaveTimer");
-		//Set timer to _waveSpawnDuration variable
-		waveTimer.WaitTime = _waveSpawnDuration;
-		//Start the timer
-		waveTimer.Start();
+		_asteroidTimer.WaitTime = 1.0f;
+		_asteroidTimer.Start();
+
+		_difficultyTimer.Stop();   
+		_difficultyTimer.Start();  
+
+		_waveTimer.WaitTime = _waveSpawnDuration;
+		_waveTimer.Start();
+
+		GD.Print("Starting wave: " + waveNumber);
 	}
 	private void OnWaveTimerTimeout()
 	{
-		Timer asteroidTimer = GetNode<Timer>("AsteroidTimer");
-		asteroidTimer.Stop();
+		GD.Print("WaveTimer triggered. Current wave: " + _currentWave);
+		_asteroidTimer.Stop();
+		_difficultyTimer.Stop();
+
 		if (_currentWave < 3)
 		{
+			GD.Print("Next wave...");
 			StartWave(_currentWave + 1);
 		}
 		else
 		{
+			GD.Print("Victory reached");
+
 			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			gameController.LoadNextLevel();

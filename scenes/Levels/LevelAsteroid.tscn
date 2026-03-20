@@ -1,10 +1,8 @@
-[gd_scene load_steps=7 format=3 uid="uid://dmutxdp1wbamq"]
+[gd_scene load_steps=5 format=3 uid="uid://dmutxdp1wbamq"]
 
 [ext_resource type="Script" uid="uid://dn0gawacgsob3" path="res://scripts/Levels/LevelAsteroid.cs" id="2_wmr07"]
-[ext_resource type="PackedScene" uid="uid://7v6s85c17csx" path="res://scenes/Characters/Enemies/Asteroid.tscn" id="2_x8yxs"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="3_gcu44"]
 [ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Characters/Enemies/Asteroid.cs" id="4_hhuns"]
-[ext_resource type="PackedScene" uid="uid://dyupyi6oqc8jg" path="res://scenes/Effects/ExplosionAsteroid.tscn" id="5_gcu44"]
 
 [sub_resource type="Curve2D" id="Curve2D_hhuns"]
 _data = {
@@ -14,7 +12,6 @@ point_count = 5
 
 [node name="LevelAsteroid" type="Node"]
 script = ExtResource("2_wmr07")
-AsteroidScene = ExtResource("2_x8yxs")
 
 [node name="background_temporary" type="Sprite2D" parent="."]
 z_index = -5
@@ -23,8 +20,7 @@ scale = Vector2(0.19302556, 0.19302553)
 texture = ExtResource("3_gcu44")
 
 [node name="WaveTimer" type="Timer" parent="."]
-wait_time = 0.405
-one_shot = true
+wait_time = 30.0
 
 [node name="StartTimer" type="Timer" parent="."]
 wait_time = 2.0
@@ -41,7 +37,6 @@ position = Vector2(306, 395)
 
 [node name="Asteroids" type="Area2D" parent="." groups=["Enemies"]]
 script = ExtResource("4_hhuns")
-ExplosionParticles = ExtResource("5_gcu44")
 
 [node name="AsteroidPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_hhuns")

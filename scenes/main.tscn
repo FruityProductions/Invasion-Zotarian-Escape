@@ -13,7 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/UI/BasicUI.tscn" id="12_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://btwp8h8b3cwd4" path="res://scenes/Effects/Shockwave.tscn" id="14_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://df2xxa6itcnto" path="res://scenes/Effects/Shockwave.tscn" id="14_a8y0u"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
@@ -49,6 +49,6 @@ volume_db = 12.0
 autoplay = true
 
 [node name="Shockwave" parent="." instance=ExtResource("14_a8y0u")]
-position = Vector2(690, 382)
+position = Vector2(693, 387)
 
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]

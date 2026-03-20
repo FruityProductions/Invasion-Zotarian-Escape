@@ -38,7 +38,6 @@ public partial class Tutorial : Node
 		//GameController gameController = GetNode<GameController>("/root/main/GameController");
 		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 		tower.Show();
-		tower.GameOver += GameOver;
 
 
 		var machineGunScene = GD.Load<PackedScene>("res://scenes/Weapons/Tower/MachineGun.tscn");

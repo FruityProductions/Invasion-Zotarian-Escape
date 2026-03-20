@@ -99,6 +99,7 @@ public partial class LevelSpider : Node
 		Fighter fighter = GetNode<Fighter>("/root/main/Fighter");
 		fighter.SpawnExplosion();
 		fighter.Hide();
+		//set to false fo 
 		fighter.Started = false;
 		//clear enemies from level
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://btwp8h8b3cwd4"]
+[gd_scene load_steps=9 format=3 uid="uid://df2xxa6itcnto"]
 
 [ext_resource type="Script" uid="uid://br7qi2ej7t3j" path="res://scripts/Effects/Shockwave.cs" id="1_q1gun"]
 [ext_resource type="AudioStream" uid="uid://bqhcb8kvt56t5" path="res://assets/SoundEffects/shockwave_added.wav" id="2_evir8"]
@@ -51,11 +51,6 @@ process_material = SubResource("ParticleProcessMaterial_evir8")
 
 [node name="ShockwaveAddedSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("2_evir8")
-
-[node name="ShockwaveProgressBar" type="ProgressBar" parent="."]
-custom_minimum_size = Vector2(200, 20)
-offset_right = 4.0
-offset_bottom = 27.0
 
 [node name="ShockwaveFiredSound" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("3_jr7r0")
