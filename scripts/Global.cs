@@ -41,7 +41,7 @@ public partial class Global : Node
 	[Export] public float FireRateAutoFighter {get; set;} = 0.7f; //
 	
 	[Export] public float FireRateLaserTower {get; set;} = .50f; //
-	[Export] public float FireRateLaserFighter {get; set;} = 01f; //
+	[Export] public float FireRateLaserFighter {get; set;} = .50f; //
 	
 	[Export] public float FireRateMachineTower {get; set;} = 0.4f; //
 	[Export] public float FireRateMachineFighter {get; set;} = 0.4f; //
@@ -92,8 +92,30 @@ public partial class Global : Node
 		//XPChanged is signal at top of this class/OnXPChanged is in BasicUI is called. XPCurrent will be increased in BasicUI
 		EmitSignal(nameof(XPChanged), XPCurrent, XPMaxForLevelUp);
 	}
-	//This needs to be async because the basicui is not it's own level. It needs to wait for the level to clear first. 
-	
+
+	public void ResetUpgrades()
+	{
+		// Damage
+		BulDmgAutoTower = 20f;
+		BulDmgLaserTower = 10f;
+		BulDmgMachineTower = 2.5f;
+
+		// Fire rate
+		FireRateAutoTower = .7f;
+		FireRateLaserTower = .50f;
+		FireRateMachineTower = .40f;
+
+		// If you also have fighter stats, reset those too
+		BulDmgAutoFighter = 20f;
+		BulDmgLaserFighter = 10f;
+		BulDmgMachineFighter = 2.5f;
+
+		FireRateAutoFighter = .70f;
+		FireRateLaserFighter = .50f;
+		FireRateMachineFighter = .40f;
+
+		GD.Print("Upgrades reset to default");
+	}
 
 
 }

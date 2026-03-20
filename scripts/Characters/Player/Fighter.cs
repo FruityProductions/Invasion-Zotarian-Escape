@@ -6,69 +6,28 @@ using System.Threading.Tasks;
 
 public partial class Fighter : CharacterBody2D
 {
-	/*****************************Exports for interaction in Godot inspector **************************************/
-	// Speed of the player (pixels/sec)
-	[Export]
+	public PackedScene TurretScene;
+	public PackedScene ExplosionScene;
+	public float FireRate { get; set; } = 0.2f;
 	public int Speed { get; set; } = 400;
 
-	// Turret node, exported to be selectable in the client. Can be any weapon that inherits from type "Turret"
-	[Export]
-	public PackedScene TurretScene { get; set; }
 
-	// String name shoot action to be called from project settings.
-	[Export]
-	public string ShootAction { get; private set; } = "Shoot";
 
-	// String name of group for projectiles
-	[Export]
-	public StringName ProjectilesParentGroup { get; private set; } = "ProjectilesParent";
-
-	//Dash variables are float to use fractions of seconds for precision
-	//DashTime controls duration of the dash action 
-	[Export]
 	public float DashTime { get; set; } = 0.25f;
-
-	//DashSpeed controls the speed of the dash
-	[Export]
 	public float DashSpeed { get; set; } = 1200f;
-
-	// Amount of Dashes available before cooldown
+// Amount of Dashes available before cooldown
 	public int DashCountMax { get; set; } = 2;
-
-	// Dash Cooldown for game balance
-	[Export]
-	public double DashCooldownTime { get; set; } = 0.5f;//1 seconds between dashes
-
-	// Explosion scene
-	[Export]
-	public PackedScene ExplosionScene;
-
-	[Export]
-	public float FireRate { get; set; } = 0.2f;
-
+	public double DashCooldownTime { get; set; } = 0.5f;
 	public float DashDamage { get; set; }
 
-	/*************************************Variable Declarations ****************************************/
-	// projectile group variable
-
-	public Vector2 ScreenSize; // size of the game window 
-	public StringName TowerShipGroup { get; private set; } = "TowerShipGroup";
-	//public AutoCannon AutoCannonFighterTurret { get; set; }
-	//public MachineGun MachineGunFighterTurret { get; set; }
-	//public LaserCannon LaserCannonFighterTurret { get; set; }
-	//public Turret FighterTurret;
-
-
-	//All weapons are type turret now, so _fighterTurret will encompass all weapons that inherit from type "Turret"
-	//This will be the turret that is used in the PackedScene from above
 	private Turret _fighterTurret;
 
-
-
-	private bool _isDashing = false; //set dathing to false
+	//set dathing to false
+	private bool _isDashing = false; 
 	private float _dashTimeLeft = 0f;
-	private Vector2 _dashDirection = Vector2.Zero; // Store the dash direction at (0,0)
-												   // Variable to prevent dashing during dash cooldown
+	// Store the dash direction at (0,0)
+	private Vector2 _dashDirection = Vector2.Zero; 
+	// Variable to prevent dashing during dash cooldown
 	private bool _canDash = true;
 
 	// Variable representing the amount of dashes left
@@ -80,66 +39,39 @@ public partial class Fighter : CharacterBody2D
 	private TowerShip1 TowerShip;
 	private Area2D _dashHitBox;
 
-	/************************************* Controller aiming variables *******************************/
+	//Controller aiming variables
 	private double deadzone = 0.2;
 	private double rotationSpeed = 5.0;
 	private double targetAngle;
-
-
-
-	/**********************************Signals***********************************************/
-	// Hit signal incase we want to use HP for the craft
-	[Signal]
-	public delegate void HitEventHandler();
-
-
-	/***************************************Override funcitons************************************************/
 
 	#region Ready
 	/*************************************** Ready ************************************************/
 	public override void _Ready()
 	{
-		// Determining the screen size
-		ScreenSize = GetViewportRect().Size;
-
-		//GetNode<AudioListener2D>("AudioListener2D").MakeCurrent();
+		//Autocannon is set to default. This uses laser in the tutorial
+		TurretScene = GD.Load<PackedScene>("res://scenes/Weapons/Fighter/LaserCannonFighter.tscn");
+		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/Explosion.tscn");
 
 		// Get the turret spawn point
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
 
+		//set up collision for dash
 		_dashHitBox = GetNode<Area2D>("DashHitbox");
 		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
 		//Do not monitor this hitbox unless dashing
 		_dashHitBox.Monitoring = false;
-
 		// setting dash damage equal to global dash damage
 		DashDamage = Global.Instance.DashDamage;
 
-
-		GD.Print(Input.GetConnectedJoypads());
-
-
-
-		/********************* Turret Instantiation **********************/
-
-		if (TurretScene == null)
-		{
-			GD.PrintErr("Error: Turret scene not assigned in the inspector");
-		}
-		else
-		{
-			//Set _fighterTurret to the PackedScene
-			_fighterTurret = TurretScene.Instantiate<Turret>();
-			//TurretSpawnPoint is Marker2D and is where the turret will spawn
-			_fighterTurret.Position = turretSpawnPoint.Position;
-			//Add to scene
-			AddChild(_fighterTurret);
-
-		}
-
+		if (TurretScene == null) return;
+		//Set _fighterTurret to the PackedScene
+		_fighterTurret = TurretScene.Instantiate<Turret>();
+		//TurretSpawnPoint is Marker2D and is where the turret will spawn
+		_fighterTurret.Position = turretSpawnPoint.Position;
+		//Add to scene
+		AddChild(_fighterTurret);
 		// Hide until the start game is called
 		Hide();
-
 	}
 	#endregion
 	#region Process
@@ -147,11 +79,10 @@ public partial class Fighter : CharacterBody2D
 	public override void _Process(double delta)
 	{
 
-		/**************************** Turret Mouse Aiming ************************************/
-		// setting the vector of the mouse position vairable to the global mouse position method from godot
-
+		/****************************** Turret Mouse Aiming ******************************/
 		if (!Global.Instance.Controller)
 		{
+			// setting the vector of the mouse position vairable to the global mouse position method from godot
 			Vector2 mousePosition = GetGlobalMousePosition();
 
 			if (_fighterTurret != null)
@@ -179,10 +110,6 @@ public partial class Fighter : CharacterBody2D
 				_fighterTurret.Rotation = (float)Mathf.LerpAngle((float)targetAngle, targetAngle, rotationLerpWeight) - Rotation;
 			}
 		}
-
-
-
-
 		//**/********************************* Dash Timer **********************************/
 		if (_isDashing)
 		{
@@ -195,9 +122,7 @@ public partial class Fighter : CharacterBody2D
 			}
 		}
 
-		/*********************************** Process Inputs ***********************************/
-
-		/************************ Movement + Dash *************************/
+		/************************ Movement *************************/
 
 		Vector2 inputDir = Vector2.Zero;
 
@@ -227,13 +152,6 @@ public partial class Fighter : CharacterBody2D
 		}
 		//CollisionShape2D uses MoveAndSlide();
 		MoveAndSlide();
-
-
-		Position = new Vector2(
-			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
-			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
-		);
-
 
 		/************************ Shooting *************************/
 
@@ -277,13 +195,10 @@ public partial class Fighter : CharacterBody2D
 		//set dash timer to dash time
 		_dashTimeLeft = DashTime;
 
-
 		// Turn off the player's colllision, allows player to move through tower ship
 		SetCollisionMaskValue(3, false);
 		SetCollisionMaskValue(1, false);
 		SetCollisionLayerValue(2, false);
-
-
 
 		//Monitor the dashHitbox when dashing
 		_dashHitBox.Monitoring = true;
@@ -306,15 +221,12 @@ public partial class Fighter : CharacterBody2D
 
 	private void OnDashHitboxAreaEntered(Area2D area)
 	{
-		//GD.Print("OnDashHItboxAreaEntered called. ENEMY?: " + area);
-
 		if (!_isDashing) return;
 		if (area.IsInGroup("Enemies"))
 		{
 			// Update the damage in event of an upgrade
 			DashDamage = Global.Instance.DashDamage;
 			var enemy = area.GetNode<Enemy>(".");
-			//GD.Print("Health Before Damage: " + enemy._health);
 			SpawnExplosion();
 			enemy.TakeDamage(DashDamage);
 		}
@@ -376,11 +288,7 @@ public partial class Fighter : CharacterBody2D
 
 	public void SpawnExplosion()
 	{
-		if (ExplosionScene == null)
-		{
-			GD.PrintErr("ERROR: ExplosionScene is not assigned in the inspector!");
-			return;
-		}
+		if (ExplosionScene == null) return;
 
 		Node2D explosion = ExplosionScene.Instantiate<Node2D>();
 		explosion.GlobalPosition = GlobalPosition;

@@ -110,7 +110,6 @@ public partial class GameController : Node
 			GD.PrintErr("Fighter not found in CurrentScene.");
 			return;
 		}
-
 		fighter.EquipWeapon(weaponScene);
 
 		_fighterMenuInstance?.QueueFree();
@@ -128,7 +127,7 @@ public partial class GameController : Node
 		{
 			shockwave.ShockwaveTimer.Start();
 		}
-		LoadLevel(2);
+		LoadLevel(4);
 	}
 
 	private void LoadLevel(int levelIndex)
@@ -161,6 +160,7 @@ public partial class GameController : Node
 	{
 		GD.Print("ReturnToMenu()");
 		Global.Instance.XPCurrent = 0;
+		Global.Instance.ResetUpgrades();
 		GetTree().ReloadCurrentScene();
 	}
 	public void StartTutorial()

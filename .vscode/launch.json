@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run Godot Project",
+      "name": "Run Godot Project (Debug)",
       "type": "coreclr",
       "request": "launch",
       "program": "C:\\Program Files (x86)\\Godot_v4.5-stable_mono_win64\\Godot_v4.5-stable_mono_win64.exe",
@@ -11,6 +11,7 @@
         "${workspaceFolder}"
       ],
       "cwd": "${workspaceFolder}",
+      "stopAtEntry": false,
       "console": "internalConsole"
     }
   ]

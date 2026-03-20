@@ -25,10 +25,6 @@ public partial class LevelSpider : Node
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout += OnWaveTimerTimeout;
 
-		//Delays the start of wave 1
-		var startTimer = GetNode<Timer>("StartTimer");
-		startTimer.Timeout += OnStartTimerTimeout;
-
 		//Sets time between spiders spawning. Every timeout spawns 1 spider
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
 		spiderTimer.Timeout += OnSpiderTimerTimeout;
@@ -59,42 +55,19 @@ public partial class LevelSpider : Node
 		var startPosition = GetNode<Marker2D>("StartPosition");
 		fighter.Start(startPosition.Position);
 
-		//start the start timer 
-		startTimer.Start();
+		StartWave(1);
 
 		var hud = GetNode<BasicUi>("/root/main/BasicUI");
 	}
 
-	////**/*******************************************OnSpiderDeath****************************************************************/
-	private void OnSpiderDeath()
-	{
-	}
-
-	//**/*******************************************OnStartTimerTimeout****************************************************************/
-	private void OnStartTimerTimeout()
-	{
-		//Start timer finished. Begin first wave
-		StartWave(1);
-	}
-
-	//**/*******************************************Start Wave****************************************************************/
-
-
 	private void StartWave(int waveNumber)
 	{
-		//float _startingSpeed = 1f;
 		//set current wave to first or next number
 		_currentWave = waveNumber;
 		if (_currentWave == 1)
 		{
-			_startingSpeed = 3f;
+			_startingSpeed = 1.5f;//1.5 seconds between enemy spawns
 		}
-
-		/*This makes spiders start slow */
-		////decrease spider timer per wave
-		//float baseSpawnTime = 2.5f;
-		//float decreasePerWave = 0.4f; 
-		//float startingSpeed = baseSpawnTime - (waveNumber - 1) * decreasePerWave;
 
 		// Reset spawn timer to starting speed for this wave. Spider timer is time between spawns. This should increase every wave
 		GetNode<Timer>("SpiderTimer").WaitTime = _startingSpeed;
@@ -127,9 +100,8 @@ public partial class LevelSpider : Node
 		fighter.SpawnExplosion();
 		fighter.Hide();
 		fighter.Started = false;
-
+		//clear enemies from level
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-
 	}
 
 	//*******************************************OnWaveTimerTimeout****************************************************************/
@@ -213,7 +185,5 @@ public partial class LevelSpider : Node
 
 		// Spawn the spider by adding it to the Main scene.
 		AddChild(spider);
-		//Call signal from SpiderOrange or SpiderPurple 
-		spider.Connect("SpiderDeathPoint", Callable.From(OnSpiderDeath));
 	}
 }
