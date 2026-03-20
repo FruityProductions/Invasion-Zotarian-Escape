@@ -5,19 +5,14 @@ public partial class Spider : Enemy
 {
 	public PackedScene ExplosionScene;
 	public AudioStream ExplosionSound;
-	//public Area2D SpiderOrange;
-	[Export] public float speed = 150f;	
-	[Signal] public delegate void SpiderDeathPointEventHandler();
-
+	public PackedScene ScrapScene;
+	public float speed = 150f;	
 	public override float _health {get; protected set;} = Global.Instance.SpiderHealth;
 	private Node2D player;
 	private bool _isDead = false;
-
-	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Items/Scrap.tscn");
 	public override void _Ready()
 	{
-		//SpiderOrange = GetNode<Area2D>("spider_orange");
-		//SpiderOrange.body_entered += OnBodyEntered;
+		ScrapScene = GD.Load<PackedScene>("res://scenes/Items/Scrap.tscn");
 		ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/spider_explosion.wav");
 		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/ScrapExplosion.tscn");
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");

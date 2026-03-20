@@ -3,6 +3,7 @@ using System;
 
 public partial class Main : Node
 {
+	
 	private int _XP;
 	public override void _Ready()
 	{
@@ -10,25 +11,6 @@ public partial class Main : Node
 		tower.GameOver += GameOver;
 	}
 
-
-	//public void GameOver()
-	//{
-		//var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
-		//menuMusic.Play();
-//
-		//var fightMusic = GetNode<AudioStreamPlayer2D>("FightMusic");
-		//fightMusic.Stop();
-//
-		//GetNode<BasicUi>("BasicUI").ShowGameOver();
-//
-		//Fighter fighter = GetNode<Fighter>("Fighter");
-		//fighter.SpawnExplosion();
-		//fighter.Hide();
-		//fighter.Started = false;
-		//var ui = GetNode<BasicUi>("/root/main/BasicUI");
-		//ui.EmitSignal(nameof(BasicUi.ReturnToMenu));
-		//GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
-	//}
 	/* Player dies
 	Gameover UI is displayed
 	player presses a button

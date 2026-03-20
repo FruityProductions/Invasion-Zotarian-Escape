@@ -4,8 +4,8 @@ using System;
 public partial class LevelSpaceship : Node
 {
 
-	public PackedScene EnemySceneA { get; set; }
-	public PackedScene EnemySceneB { get; set; }
+	public PackedScene EnemySceneA;
+	public PackedScene EnemySceneB;
 
 	private int _currentWave;
 	private float _waveSpawnDuration = 45f;
@@ -18,17 +18,13 @@ public partial class LevelSpaceship : Node
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout += OnWaveTimerTimeout;
 
-		var startTimer = GetNode<Timer>("StartTimer");
-		startTimer.Timeout += OnStartTimerTimeout;
-
-		var enemyTimer = GetNode<Timer>("EnemyTimer"); 
+		var enemyTimer = GetNode<Timer>("SpiderTimer"); 
 		enemyTimer.Timeout += OnEnemyTimerTimeout;
 
 		var difficultyTimer = GetNode<Timer>("DifficultyTimer");
 		difficultyTimer.Timeout += OnDifficultyTimerTimeout;
 
 		// Setup persistent objects from main scene
-		//GetNode<AudioStreamPlayer>("/root/main/MenuMusic").Stop();
 		GetNode<AudioStreamPlayer2D>("/root/main/FightMusic").Play();
 
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
@@ -41,28 +37,13 @@ public partial class LevelSpaceship : Node
 			if (tower.Weapon != null && tower.Weapon.HasMethod("StartFiring"))
 				tower.Weapon.Call("StartFiring");
 		};
-
+		
 		tower.currentHealth = 500;
 		tower.MaxHealth = 500;
-
 		_currentWave = 0;
-
 		var fighter = GetNode<Fighter>("/root/main/Fighter");
 		var startPosition = GetNode<Marker2D>("StartPosition");
 		fighter.Start(startPosition.Position);
-
-		startTimer.Start();
-
-		var hud = GetNode<BasicUi>("/root/main/BasicUI");
-	}
-
-	private void OnEnemyDeath()
-	{
-		// Optional: wave scoring, etc.
-	}
-
-	private void OnStartTimerTimeout()
-	{
 		StartWave(1);
 	}
 
@@ -150,29 +131,14 @@ public partial class LevelSpaceship : Node
 
 	private void OnEnemyTimerTimeout()
 	{
-		if (EnemySceneA == null || EnemySceneB == null)
-		{
-			GD.PrintErr("ERROR: EnemySceneA / EnemySceneB not assigned in the LevelSpaceship inspector.");
-			return;
-		}
-
-		bool spawnB = GD.Randf() > 0.5f;
-
-		// No generic casts: avoids InvalidCastException entirely
-		Node2D enemy = (spawnB ? EnemySceneB : EnemySceneA).Instantiate<Node2D>();
-
-		var spawn = GetNode<PathFollow2D>("SpiderPath/SpiderSpawnLocation"); // keep path names
-		spawn.ProgressRatio = GD.Randf();
-
-		enemy.Position = spawn.Position;
-
+		if (EnemySceneA == null || EnemySceneB == null) return;
+		
+		bool spawnA = GD.Randf() > 0.5f;
+		Node2D enemy = (spawnA ? EnemySceneB : EnemySceneA).Instantiate<Node2D>();
+		var spawnB = GetNode<PathFollow2D>("SpiderPath/SpiderSpawnLocation");
+		spawnB.ProgressRatio = GD.Randf();
+		enemy.Position = spawnB.Position;
 		AddChild(enemy);
 
-		// Optional: connect a death signal if your new enemy scenes emit it.
-		// Replace "EnemyDeathPoint" with your actual signal name, or delete this block.
-		if (enemy.HasSignal("EnemyDeathPoint"))
-		{
-			enemy.Connect("EnemyDeathPoint", Callable.From(OnEnemyDeath));
-		}
 	}
 }

@@ -4,30 +4,15 @@ using System;
 public partial class TowerShip1 : StaticBody2D
 { 
 	public int MaxHealth = 500; 
-	
-	[Export] 
-	public int SpiderDamage { get; set; } = 15;
-
-	[Export] 
+	public int SpiderDamage = 1500;
 	public PackedScene ExplosionScene;
-	
-	//Weapon scene
-	//[Export] 
-	//public PackedScene WeaponScene;
-	
-	//Node to hold the weapon
-	public Node2D Weapon { get; set; }
-	
+	public Node2D Weapon;
 	private Node2D _turretSpawnPoint1;
+	public int currentHealth;
+	private bool _isDead = false;
 	
-
 	[Signal] 
 	public delegate void GameOverEventHandler();
-	
-	[Signal]
-	public delegate void TowerDestroyedEventHandler();
-	
-	public int currentHealth;
 	
 	/********************************************** private global variables *****************************************************************/
 	//reference to UI bar
@@ -36,6 +21,7 @@ public partial class TowerShip1 : StaticBody2D
 
 	public override void _Ready()
 	{
+		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/TowerExplosion.tscn");
 		//Instantiate weapon node
 		//Weapon = WeaponScene.Instantiate<Node2D>();
 		//AddChild(Weapon);
@@ -43,7 +29,6 @@ public partial class TowerShip1 : StaticBody2D
 		// Hide tower ship until NewGame is pressed.
 		Hide();
 		currentHealth = MaxHealth;
-		//Get the ProgressBar
 		//The Bar is a child of this node. If Bar is moved, update the path to the correct node
 		healthBar = GetNode<ProgressBar>("health_bar");
 		
@@ -52,7 +37,6 @@ public partial class TowerShip1 : StaticBody2D
 	/******************************************************Process*******************************************************************************************/
 	public override void _Process(double delta)
 	{
-		//weapon is not assigned until it is selected in WeaponSelectionMenu, so 
 		//return until weapon is not null
 	 	if (Weapon == null)
 		return;
@@ -151,8 +135,11 @@ private void UpdateHealthBar()
 
 	private void Die()
 	{
+		if (_isDead) return; 
+		_isDead = true;
+
 		GD.Print("Tower destroyed!");
-		// Signals to other scrips that the Game Over function should be called
+
 		EmitSignal(SignalName.GameOver);
 		CallDeferred("SpawnExplosion");
 		Hide(); 

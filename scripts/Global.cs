@@ -40,7 +40,7 @@ public partial class Global : Node
 	[Export] public float FireRateAutoTower {get; set;} = 0.7f; //
 	[Export] public float FireRateAutoFighter {get; set;} = 0.7f; //
 	
-	[Export] public float FireRateLaserTower {get; set;} = .50f; //
+	[Export] public float FireRateLaserTower {get; set;} = 50f; //
 	[Export] public float FireRateLaserFighter {get; set;} = .50f; //
 	
 	[Export] public float FireRateMachineTower {get; set;} = 0.4f; //
@@ -58,7 +58,7 @@ public partial class Global : Node
 	public float AsteroidHealth {get; set;} = 20f;
 	public float SmallAsteroidHealth {get; set;} = 5f;
 	[Export]
-	public float SpaceshipEnemyHealth {get; set; } = 25f;
+	public float SpaceshipEnemyHealth {get; set; } = 500f;
 	
 	/****************************************** Enemy Speed ******************************************************************/
 	[Export] public float SpaceshipEnemySpeed {get; set;} = 200f;

@@ -152,7 +152,11 @@ public partial class Fighter : CharacterBody2D
 		}
 		//CollisionShape2D uses MoveAndSlide();
 		MoveAndSlide();
-
+		if (Input.IsActionJustPressed("Dash") && _canDash && _dashCount > 0)
+		{
+			StartDash();
+			DashCooldown();
+		}
 		/************************ Shooting *************************/
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
@@ -164,27 +168,12 @@ public partial class Fighter : CharacterBody2D
 			}
 			else
 			{
-				// Turret was previously assigned earlier in the process method
 				_fighterTurret.Shoot();
 			}
-
 		}
 	}
 	#endregion
 
-	#region Input
-	/************************************************ Input ********************************************/
-
-	public override void _Input(InputEvent @event)
-	{
-		// Checking the input, making sure the dash isn't cooling down, and making sure there are dashes available still.
-		if (@event.IsActionPressed("Dash") && _canDash == true && _dashCount > 0)
-		{
-			StartDash();
-			DashCooldown();
-		}
-	}
-	#endregion
 	#region Functions
 	/************************************************Functions********************************************/
 	private void StartDash()
@@ -261,12 +250,7 @@ public partial class Fighter : CharacterBody2D
 	// called from Fighter weapon selection menu
 	public void EquipWeapon(PackedScene weaponScene)
 	{
-		if (weaponScene == null)
-		{
-			GD.PrintErr("EquipWeapon: weaponScene is null");
-			return;
-		}
-
+		if (weaponScene == null) return;
 		// Save choice so it persists (optional, but useful)
 		TurretScene = weaponScene;
 
@@ -276,16 +260,11 @@ public partial class Fighter : CharacterBody2D
 
 		// Spawn new turret at your TurretSpawn marker
 		Marker2D turretSpawnPoint = GetNode<Marker2D>("TurretSpawn");
-
 		_fighterTurret = weaponScene.Instantiate<Turret>();
 		_fighterTurret.Position = turretSpawnPoint.Position;
 		AddChild(_fighterTurret);
 	}
-
-
-
-
-
+	
 	public void SpawnExplosion()
 	{
 		if (ExplosionScene == null) return;
