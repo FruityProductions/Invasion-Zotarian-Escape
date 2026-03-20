@@ -3,15 +3,17 @@ using System;
 
 public partial class LevelSpaceship : Node
 {
-	// Assign these in the LevelSpaceship scene Inspector
-	[Export] public PackedScene EnemySceneA { get; set; }
-	[Export] public PackedScene EnemySceneB { get; set; }
+
+	public PackedScene EnemySceneA { get; set; }
+	public PackedScene EnemySceneB { get; set; }
 
 	private int _currentWave;
 	private float _waveSpawnDuration = 45f;
 
 	public override void _Ready()
 	{
+		EnemySceneA = GD.Load<PackedScene>("res://scenes/Characters/Enemies/EnemySpaceshipOrange.tscn");
+		EnemySceneB = GD.Load<PackedScene>("res://scenes/Characters/Enemies/EnemySpaceshipPurple.tscn");
 		// Connect all timers
 		var waveTimer = GetNode<Timer>("WaveTimer");
 		waveTimer.Timeout += OnWaveTimerTimeout;
@@ -19,7 +21,7 @@ public partial class LevelSpaceship : Node
 		var startTimer = GetNode<Timer>("StartTimer");
 		startTimer.Timeout += OnStartTimerTimeout;
 
-		var enemyTimer = GetNode<Timer>("SpiderTimer"); // keep node name to avoid scene changes
+		var enemyTimer = GetNode<Timer>("EnemyTimer"); 
 		enemyTimer.Timeout += OnEnemyTimerTimeout;
 
 		var difficultyTimer = GetNode<Timer>("DifficultyTimer");

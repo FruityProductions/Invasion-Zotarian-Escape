@@ -9,7 +9,7 @@ public partial class LevelSpider : Node
 	
 	public PackedScene SpiderScenePurple { get; set; }
 
-
+	private Timer _spiderTimer;
 	//Keep track of the current wave
 	private int _currentWave;
 
