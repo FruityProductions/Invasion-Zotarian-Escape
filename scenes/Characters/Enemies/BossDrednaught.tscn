@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://0l5b61mojrt4"]
+
+[ext_resource type="Texture2D" uid="uid://dt805x3ged6cn" path="res://assets/Enemies/BossDreadnaught.png" id="1_lmjvw"]
+
+[node name="BossDrednaught" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(134, 141)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("1_lmjvw")

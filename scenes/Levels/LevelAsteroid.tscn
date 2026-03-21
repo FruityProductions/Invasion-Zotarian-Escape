@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dmutxdp1wbamq"]
+[gd_scene load_steps=6 format=3 uid="uid://dmutxdp1wbamq"]
 
 [ext_resource type="Script" uid="uid://dn0gawacgsob3" path="res://scripts/Levels/LevelAsteroid.cs" id="2_wmr07"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="3_gcu44"]
+[ext_resource type="PackedScene" uid="uid://b6pd3djbb3muq" path="res://scenes/Characters/Enemies/SkeletonMon.tscn" id="4_82tf5"]
 [ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Characters/Enemies/Asteroid.cs" id="4_hhuns"]
 
 [sub_resource type="Curve2D" id="Curve2D_hhuns"]
@@ -42,3 +43,6 @@ script = ExtResource("4_hhuns")
 curve = SubResource("Curve2D_hhuns")
 
 [node name="AsteroidSpawnLocation" type="PathFollow2D" parent="AsteroidPath"]
+
+[node name="SkeletonMon" parent="." instance=ExtResource("4_82tf5")]
+position = Vector2(165, 446)
