@@ -26,7 +26,11 @@ public partial class BossDrednaught : Area2D
 			body.QueueFree(); // destroy bullet
 		}
 	}
-
+//I just want to see the object on screen and spawning bullets. Need to redo process.
+	public override void _Process(double delta)
+	{
+		Position += new Vector2(0, 50 * (float)delta); 
+	}
 	private void OnAttackTimerTimeout()
 	{
 		Shoot();
