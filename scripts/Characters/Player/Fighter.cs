@@ -26,7 +26,7 @@ public partial class Fighter : CharacterBody2D
 	//Dash variables are float to use fractions of seconds for precision
 	//DashTime controls duration of the dash action 
 	[Export]
-	public float DashTime { get; set; } = 0.25f;
+	public float DashTime { get; set; } = Global.Instance.DashDistanceTime;
 
 	//DashSpeed controls the speed of the dash
 	[Export]
@@ -114,7 +114,7 @@ public partial class Fighter : CharacterBody2D
 
 		// setting dash damage equal to global dash damage
 		DashDamage = Global.Instance.DashDamage;
-
+		DashTime = Global.Instance.DashDistanceTime;
 
 		GD.Print(Input.GetConnectedJoypads());
 

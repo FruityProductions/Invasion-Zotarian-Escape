@@ -26,7 +26,7 @@ public partial class Global : Node
 	/*********************** Dash Variables ************************************/
 	[Export] public float DashDamage {get; set;} = 10f;
 	[Export] public float DashCooldown {get; set;} = 0.5f;
-
+	[Export] public float DashDistanceTime {get; set;} = 0.25f;
 
 
 

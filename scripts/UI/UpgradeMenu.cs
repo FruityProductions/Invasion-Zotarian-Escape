@@ -24,21 +24,22 @@ public partial class UpgradeMenu : Control
 		focusButton.GrabFocus();
 		GetTree().Paused = true;
 
+		List<Upgrade> upgrades = new List<Upgrade>();
 		if (Global.Instance.TowerSlot1 != null)
 		{
-			
+			upgrades.Add(Global.Instance.TowerSlot1);
 		}
 		if (Global.Instance.TowerSlot2 != null)
 		{
-			
+			upgrades.Add(Global.Instance.TowerSlot2);
 		}
 		if (Global.Instance.TowerSlot3 != null)
 		{
-			
+			upgrades.Add(Global.Instance.TowerSlot3);
 		}
 		if (Global.Instance.FighterSlot != null)
 		{
-			
+			upgrades.Add(Global.Instance.FighterSlot);
 		}
 		
 
@@ -47,7 +48,9 @@ public partial class UpgradeMenu : Control
 		Random random = new Random();
 
 		// Replace this with the # of upgrade methods
-		int upperBound = 6;
+		int upperBound = 7;
+
+		
 
 		// random number between 0 and 3, non-inclusive
 		int randNum1 = random.Next(0, upperBound);

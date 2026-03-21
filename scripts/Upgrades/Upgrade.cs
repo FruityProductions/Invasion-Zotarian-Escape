@@ -213,7 +213,7 @@ public class MachineTowerUpgrade : Upgrade
 #endregion
 #region AutoFighter
 
-public class AutoFighterUpgrade
+public class AutoFighterUpgrade : Upgrade
 {
     public int Level {get; set;}
     public string Title {get; set;} = "Fighter Auto Cannon";// no more than 20 char
@@ -285,7 +285,7 @@ public class AutoFighterUpgrade
 
 #endregion
 #region AutoTower
-public class AutoTowerUpgrade
+public class AutoTowerUpgrade : Upgrade
 {
     public int Level {get; set;}
     public string Title {get; set;} = "Frigate Auto Cannon";// no more than 20 char
@@ -357,7 +357,7 @@ public class AutoTowerUpgrade
 
 #endregion
 #region LaserFighter
-public class LaserFighterUpgrade
+public class LaserFighterUpgrade : Upgrade
 {
     public int Level {get; set;} = 0;
     public string Title {get; set;} = "Fighter Laser Beam"; // no more than 20 char
@@ -367,7 +367,7 @@ public class LaserFighterUpgrade
     {
         if (Level == 1)
         {
-            Description = "Damage increase by 20%";
+            Description = "20% Damage increase";
         }
         else if (Level == 2)
         {
@@ -375,7 +375,7 @@ public class LaserFighterUpgrade
         }        
         else if (Level == 3)
         {
-            Description = "Fire Rate increase by 20%";
+            Description = "20% Fire Rate increase";
         }        
         else if (Level == 4)
         {
@@ -383,7 +383,7 @@ public class LaserFighterUpgrade
         }        
         else if (Level == 5)
         {
-            Description = "Damage increase by 20%";
+            Description = "20% Damage increase";
         }
         else if (Level == 6)
         {
@@ -431,7 +431,7 @@ public class LaserFighterUpgrade
 #endregion
 
 #region LaserTower
-public class LaserTowerUpgrade
+public class LaserTowerUpgrade : Upgrade
 {
     public int Level {get; set;} = 0;
     public string Title {get; set;} = "Tower Laser Beam"; // no more than 20 char
@@ -441,7 +441,7 @@ public class LaserTowerUpgrade
     {
         if (Level == 1)
         {
-            Description = "Damage increase by 20%";
+            Description = "20% Damage increase";
         }
         else if (Level == 2)
         {
@@ -449,7 +449,7 @@ public class LaserTowerUpgrade
         }        
         else if (Level == 3)
         {
-            Description = "Fire Rate increase by 20%";
+            Description = "20% Fire Rate increase";
         }        
         else if (Level == 4)
         {
@@ -457,7 +457,7 @@ public class LaserTowerUpgrade
         }        
         else if (Level == 5)
         {
-            Description = "Damage increase by 20%";
+            Description = "20% Damage increase";
         }
         else if (Level == 6)
         {
@@ -500,4 +500,77 @@ public class LaserTowerUpgrade
         // Here is where we will do the thing
     }
 }
+#endregion
+
+#region DashUpgrade
+
+public class DashUpgrade : Upgrade
+{
+    public int Level {get; set;}
+    public string Title {get; set;} = "Fighter Dash";// no more than 20 char
+    public string Description {get; set;} = "Fighter can dash, deals damage"; // no more than 30 char
+    public TextureRect Icon {get; set;}
+    public void GetDescription()
+    {
+        if (Level == 1)
+        {
+            Description = "20% Damage increase";
+        }
+        else if (Level == 2)
+        {
+            Description = "Cooldown reduced";
+        }        
+        else if (Level == 3)
+        {
+            Description = "Distance Increase";
+        }        
+        else if (Level == 4)
+        {
+            Description = "Cooldown reduced";
+        }        
+        else if (Level == 5)
+        {
+            Description = "20% Damage increase";
+        }
+        else if (Level == 6)
+        {
+            Description = "+1 Dash Count";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            // Damage increase
+            Global.Instance.DashDamage = Global.Instance.DashDamage*1.2f;
+        }
+        else if (Level == 2)
+        {
+            // Cooldown reduced
+            Global.Instance.DashCooldown = Global.Instance.DashCooldown*0.8f;
+        }        
+        else if (Level == 3)
+        {
+            // Distance Increase
+            Global.Instance.DashDistanceTime = Global.Instance.DashDistanceTime*1.2f;
+        }        
+        else if (Level == 4)
+        {
+            // Cooldown reduced
+        }        
+        else if (Level == 5)
+        {
+            // Damage increase
+        }
+        else if (Level == 6)
+        {
+            // +1 Dash
+        }
+
+        // Here is where we will do the thing
+    }
+
+}
+
+
 #endregion
