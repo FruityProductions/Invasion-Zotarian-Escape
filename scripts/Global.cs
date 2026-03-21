@@ -17,7 +17,10 @@ public partial class Global : Node
 	[Export]
 	public int XPTotal {get; set;}
 
-
+	public Upgrade TowerSlot1;
+	public Upgrade TowerSlot2;
+	public Upgrade TowerSlot3;
+	public Upgrade FighterSlot;
 
 
 	/*********************** Dash Variables ************************************/
@@ -54,24 +57,20 @@ public partial class Global : Node
 	[Export] public float BulDmgLaserFighter {get; set;} = 10f;
 
 	// Fire Rates
-	[Export] public float FireRateLaserFighter {get; set;} = 01f;
+	[Export] public float FireRateLaserFighter {get; set;} = 0.7f;
 	// Extra Vars
 	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
 	[Export] public float LaserPitchFighter {get; set;} = 2.0f;
 
-	[Export] public bool LaserFighterSizeUp1 {get; set;} = true;
-	[Export] public bool LaserFighter1Extra {get; set;} = false;
+	[Export] public bool LaserFighterSizeUp1 {get; set;} = false;
 	[Export] public bool LaserFighterSizeUp2 {get; set;} = false;
-	[Export] public bool LaserFighterAllEnemies {get; set;} = false;
-	[Export] public bool LaserFighterConstant {get; set;} = false;
-
-
-
 
 	/*********************** Laser Tower Variables ***********************************/
 
 	[Export] public float BulDmgLaserTower {get; set;} = 10f;
-	[Export] public float FireRateLaserTower {get; set;} = .50f;
+	[Export] public float FireRateLaserTower {get; set;} = 0.7f;
+	[Export] public bool LaserTowerSizeUp1 {get; set;} = false;
+	[Export] public bool LaserTowerSizeUp2 {get; set;} = false;
 
 
 
@@ -81,9 +80,9 @@ public partial class Global : Node
 	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f;
 	[Export] public float FireRateMachineFighter {get; set;} = 0.2f;
 	// Extra Vars
-	[Export] public bool MachineFighterUpgrade = false;
-	[Export] public bool MachineFighterBulletExplosion = false;
-	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = false;
+	[Export] public bool MachineFighterUpgrade = true;
+	[Export] public bool MachineFighterBulletExplosion = true;
+	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = true;
 
 	/*********************** Machine Gun Tower Variables ******************************/
 	[Export] public float BulDmgMachineTower {get; set;} = 2.5f;
@@ -129,7 +128,7 @@ public partial class Global : Node
 	/* ******************************** AddXP method so scrap from any enemy can be collected *******************************************/
 	public void AddXP(float amount)
 	{
-		GD.Print("XP added, XPChanged emitted");
+		//GD.Print("XP added, XPChanged emitted");
 
 		XPCurrent += amount;
 		//Mathf.Min prevents the current value from exceeding the max value

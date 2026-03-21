@@ -24,86 +24,22 @@ public partial class UpgradeMenu : Control
 		focusButton.GrabFocus();
 		GetTree().Paused = true;
 
-		List<AllTypeUpgrade> upgrades = new List<AllTypeUpgrade>();
-
-		// Type upgrades
-		// This class is used to upgrade all of a certain type of thing. Ex: All MachineGun bullet damage or all auto cannon fire rate
-		// Constructor: (title, description, increaseAmount, towerVariable, fighterVariable)
-
-		/*
-		AllTypeUpgrade BulDmgAutoUpgrade = new AllTypeUpgrade(
-			"Auto Cannon bullet damage increase.",
-			"Upgrades the damage\n for all Auto Cannons.",
-			4f,
-			Global.Instance.BulDmgAutoTower,
-			Global.Instance.BulDmgAutoFighter
-		);
-
-		// Add upgrade to list index [0]
-		upgrades.Add(BulDmgAutoUpgrade);
-
-
-
-		AllTypeUpgrade BulDmgLaserUpgrade = new AllTypeUpgrade(
-		"Laser Beam\ndamage increase.",
-		"Upgrades the damage\nfor all Lasers.",
-		4f,
-		Global.Instance.BulDmgLaserTower,
-		Global.Instance.BulDmgLaserFighter
-		);
-
-		// Add upgrade to list index [1]
-		upgrades.Add(BulDmgLaserUpgrade);
-
-		AllTypeUpgrade BulDmgMachineUpgrade = new AllTypeUpgrade(
-		"Machine Gun damage increase.",
-		"Upgrades the damage\nfor all Machine Guns.",
-		4f,
-		Global.Instance.BulDmgMachineTower,
-		Global.Instance.BulDmgMachineFighter
-		);
-
-		// Add upgrade to list index [2]
-		upgrades.Add(BulDmgMachineUpgrade);
-
-
-		AllTypeUpgrade FireRateMachineUpgrade = new AllTypeUpgrade(
-		"Machine Gun fire rate increase.",
-		"Upgrades the fire rate\nfor all Machine Guns.",
-		4f,
-		Global.Instance.FireRateMachineTower,
-		Global.Instance.FireRateMachineFighter
-		);
-
-		// Add upgrade to list index [3]
-		upgrades.Add(FireRateMachineUpgrade);
-
-		AllTypeUpgrade FireRateAutoUpgrade = new AllTypeUpgrade(
-			"Auto Cannon fire rate increase. ",
-			"Upgrades the fire rate\nfor all Auto Cannons.",
-			4f,
-			Global.Instance.FireRateAutoTower,
-			Global.Instance.FireRateAutoFighter
-		);
-
-		// Add upgrade to list index [4]
-		upgrades.Add(FireRateAutoUpgrade);
-
-
-
-		AllTypeUpgrade FireRateLaserUpgrade = new AllTypeUpgrade(
-		"Laser Beam fire rate increase.",
-		"Upgrades the fire rate for all Lasers.",
-		4f,
-		Global.Instance.FireRateLaserTower,
-		Global.Instance.FireRateLaserFighter
-		);
-
-		// Add upgrade to list index [5]
-		upgrades.Add(FireRateLaserUpgrade);
-		*/
-
-
+		if (Global.Instance.TowerSlot1 != null)
+		{
+			
+		}
+		if (Global.Instance.TowerSlot2 != null)
+		{
+			
+		}
+		if (Global.Instance.TowerSlot3 != null)
+		{
+			
+		}
+		if (Global.Instance.FighterSlot != null)
+		{
+			
+		}
 		
 
 

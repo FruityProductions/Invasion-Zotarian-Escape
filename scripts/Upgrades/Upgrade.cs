@@ -371,23 +371,23 @@ public class LaserFighterUpgrade
         }
         else if (Level == 2)
         {
-            Description = "Beam Size increase";
+            Description = "Beam width doubled";
         }        
         else if (Level == 3)
         {
-            Description = "Beam hits additional enemy";
+            Description = "Fire Rate increase by 20%";
         }        
         else if (Level == 4)
         {
-            Description = "Beam size increase";
+            Description = "Beam width doubled";
         }        
         else if (Level == 5)
         {
-            Description = "Beam hits all enemies";
+            Description = "Damage increase by 20%";
         }
         else if (Level == 6)
         {
-            Description = "Beam constantly active";
+            Description = "Double Fire Rate";
         }
     }
     public void ApplyUpgrade()
@@ -404,8 +404,8 @@ public class LaserFighterUpgrade
         }        
         else if (Level == 3)
         {
-            // additional enemy hit
-            Global.Instance.LaserFighter1Extra = true;
+            // Fire rate increase
+            Global.Instance.FireRateLaserFighter = Global.Instance.FireRateLaserFighter*0.8f;
         }        
         else if (Level == 4)
         {
@@ -414,13 +414,13 @@ public class LaserFighterUpgrade
         }        
         else if (Level == 5)
         {
-            // beam hits all enemies in area
-            Global.Instance.LaserFighterAllEnemies = true;
+            // damage increase
+            Global.Instance.BulDmgLaserFighter = Global.Instance.BulDmgLaserFighter*1.2f;
         }
         else if (Level == 6)
         {
-            // beam constantly active
-            Global.Instance.LaserFighterConstant = true;
+            // Fire Rate Increase
+            Global.Instance.FireRateLaserFighter = Global.Instance.FireRateLaserFighter/2f;
         }
 
         // Here is where we will do the thing
@@ -430,3 +430,74 @@ public class LaserFighterUpgrade
 
 #endregion
 
+#region LaserTower
+public class LaserTowerUpgrade
+{
+    public int Level {get; set;} = 0;
+    public string Title {get; set;} = "Tower Laser Beam"; // no more than 20 char
+    public string Description {get; set;} = "Beam weapon, hurts first enemy"; // no more than 30 char
+    public TextureRect Icon {get; set;}
+    public void GetDescription()
+    {
+        if (Level == 1)
+        {
+            Description = "Damage increase by 20%";
+        }
+        else if (Level == 2)
+        {
+            Description = "Beam width doubled";
+        }        
+        else if (Level == 3)
+        {
+            Description = "Fire Rate increase by 20%";
+        }        
+        else if (Level == 4)
+        {
+            Description = "Beam width doubled";
+        }        
+        else if (Level == 5)
+        {
+            Description = "Damage increase by 20%";
+        }
+        else if (Level == 6)
+        {
+            Description = "Double Fire Rate";
+        }
+    }
+    public void ApplyUpgrade()
+    {
+        if (Level == 1)
+        {
+            // 20% damage increase
+            Global.Instance.BulDmgLaserTower = Global.Instance.BulDmgLaserTower*1.2f;
+        }
+        else if (Level == 2)
+        {
+            // beam size increase
+            Global.Instance.LaserTowerSizeUp1 = true;
+        }        
+        else if (Level == 3)
+        {
+            // Fire rate increase
+            Global.Instance.FireRateLaserTower = Global.Instance.FireRateLaserTower*0.8f;
+        }        
+        else if (Level == 4)
+        {
+            // beam size increase 2
+            Global.Instance.LaserTowerSizeUp2 = true;
+        }        
+        else if (Level == 5)
+        {
+            // damage increase
+            Global.Instance.BulDmgLaserTower = Global.Instance.BulDmgLaserTower*1.2f;
+        }
+        else if (Level == 6)
+        {
+            // Fire Rate Increase
+            Global.Instance.FireRateLaserTower = Global.Instance.FireRateLaserTower/2f;
+        }
+
+        // Here is where we will do the thing
+    }
+}
+#endregion
