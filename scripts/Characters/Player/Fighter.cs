@@ -11,9 +11,25 @@ public partial class Fighter : CharacterBody2D
 	public float FireRate { get; set; } = 0.2f;
 	public int Speed { get; set; } = 400;
 
+	// Turret node, exported to be selectable in the client. Can be any weapon that inherits from type "Turret"
+	[Export]
+	public PackedScene TurretScene { get; set; }
 
+	// String name shoot action to be called from project settings.
+	[Export]
+	public string ShootAction { get; private set; } = "Shoot";
 
-	public float DashTime { get; set; } = 0.25f;
+	// String name of group for projectiles
+	[Export]
+	public StringName ProjectilesParentGroup { get; private set; } = "ProjectilesParent";
+
+	//Dash variables are float to use fractions of seconds for precision
+	//DashTime controls duration of the dash action 
+	[Export]
+	public float DashTime { get; set; }
+
+	//DashSpeed controls the speed of the dash
+	[Export]
 	public float DashSpeed { get; set; } = 1200f;
 // Amount of Dashes available before cooldown
 	public int DashCountMax { get; set; } = 2;
@@ -62,14 +78,36 @@ public partial class Fighter : CharacterBody2D
 		_dashHitBox.Monitoring = false;
 		// setting dash damage equal to global dash damage
 		DashDamage = Global.Instance.DashDamage;
+		DashTime = Global.Instance.DashDistanceTime;
 
-		if (TurretScene == null) return;
-		//Set _fighterTurret to the PackedScene
-		_fighterTurret = TurretScene.Instantiate<Turret>();
-		//TurretSpawnPoint is Marker2D and is where the turret will spawn
-		_fighterTurret.Position = turretSpawnPoint.Position;
-		//Add to scene
-		AddChild(_fighterTurret);
+		GD.Print(Input.GetConnectedJoypads());
+
+		// making a new upgrade instance, adding the dash to the upgrades
+		DashUpgrade dash = new DashUpgrade();
+
+
+
+		Global.Instance.Upgrades.Add(dash);
+
+
+
+		/********************* Turret Instantiation **********************/
+
+		if (TurretScene == null)
+		{
+			GD.PrintErr("Error: Turret scene not assigned in the inspector");
+		}
+		else
+		{
+			//Set _fighterTurret to the PackedScene
+			_fighterTurret = TurretScene.Instantiate<Turret>();
+			//TurretSpawnPoint is Marker2D and is where the turret will spawn
+			_fighterTurret.Position = turretSpawnPoint.Position;
+			//Add to scene
+			AddChild(_fighterTurret);
+
+		}
+
 		// Hide until the start game is called
 		Hide();
 	}
