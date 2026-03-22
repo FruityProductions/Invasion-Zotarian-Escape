@@ -20,7 +20,7 @@ public partial class UpgradeMenu : Control
 	private int _num1;
 	private int _num2;
 	private int _num3;
-	private string _selected = "";
+	private int _numSelected;
 	public override void _Ready()
 	{
 		// grabbing focus for controller support
@@ -160,27 +160,43 @@ public partial class UpgradeMenu : Control
 	{
 		_upgrade2.ButtonPressed = false;
 		_upgrade3.ButtonPressed = false;
-		_selected = "1";
+		_numSelected = 1;
 	}
 	public void OnUpgrade2Pressed()
 	{
 		_upgrade1.ButtonPressed = false;
 		_upgrade3.ButtonPressed = false;
-		_selected = "2";
+		_numSelected = 2;
 	
 	}
 	public void OnUpgrade3Pressed()
 	{
 		_upgrade2.ButtonPressed = false;
 		_upgrade1.ButtonPressed = false;
-		_selected = "3";
+		_numSelected = 3;
 	
 	}
 
 	public void OnConfirmPressed()
 	{
-		QueueFree();
+		if (_numSelected == 1)
+		{
+			Global.Instance.Upgrades[_num1].ApplyUpgrade();
+			Global.Instance.Upgrades[_num1].Level += 1;
+		}
+		if (_numSelected == 1)
+		{
+			Global.Instance.Upgrades[_num2].ApplyUpgrade();
+			Global.Instance.Upgrades[_num2].Level += 1;
+		}
+		if (_numSelected == 1)
+		{
+			Global.Instance.Upgrades[_num3].ApplyUpgrade();
+			Global.Instance.Upgrades[_num3].Level += 1;
+		}
+		
 		GetTree().Paused = false;
+		QueueFree();
 	}
 }
 

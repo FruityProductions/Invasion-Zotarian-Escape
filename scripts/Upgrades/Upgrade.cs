@@ -506,7 +506,7 @@ public class LaserTowerUpgrade : Upgrade
 
 public class DashUpgrade : Upgrade
 {
-    public int Level {get; set;}
+    public int Level {get; set;} = 1;
     public string Title {get; set;} = "Fighter Dash";// no more than 20 char
     public string Description {get; set;} = "Fighter can dash, deals damage"; // no more than 30 char
     public TextureRect Icon {get; set;}
