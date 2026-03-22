@@ -29,6 +29,7 @@ public partial class AutoCannon : Turret
 
 	// private variable to prevent multiple shots while awaiting fireRateTimer
 	private bool _canShoot = true;
+	private bool _canBurst = true;
 	private double deadzone = 0.2;
 	private double rotationSpeed = 5.0;
 	private double targetAngle;
@@ -49,62 +50,136 @@ public partial class AutoCannon : Turret
 	// Using new keyword to hide the previous method
 	async public override void Shoot()
 	{
-		if (_canShoot == true)
+		// No burst fire
+		if (!Global.Instance.AutoFighterBurstFire)
 		{
-			_canShoot = false;
-			// This instantiate creates an instance of a bullet object that is defined as it's created
-			Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
-
-			// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
-			//setting Rotation to GlobalRotation
-			projectileInstance.Rotation = GlobalRotation;
-
-			// Adding the projectile to shoot to the parent group of projecetiles
-			GetTree().Root.AddChild(projectileInstance);
-
-			// Projectile Starts at the global position of the bullet spawn point
-			projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
-
-			// ****************************Mouse/Keyboard aiming*******************************
-			// Getting the global mouse position for use in bullet Direction calculation
-			if (!Global.Instance.Controller)
+			if (_canShoot == true)
 			{
-				Vector2 mousePosition = GetGlobalMousePosition();
+				_canShoot = false;
+				// This instantiate creates an instance of a bullet object that is defined as it's created
+				Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
 
-				// Getting the direction to the global mouse position for bullet direction
-				_aimDirection = GlobalPosition.DirectionTo(mousePosition);
-			}
+				// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
+				//setting Rotation to GlobalRotation
+				projectileInstance.Rotation = GlobalRotation;
 
-			// ************************** Controller aiming ***********************************
-			else
-			{
-				Vector2 inputVector = new Vector2(
-					Input.GetJoyAxis(0, JoyAxis.RightX),
-					Input.GetJoyAxis(0, JoyAxis.RightY)
-				);
+				// Adding the projectile to shoot to the parent group of projecetiles
+				GetTree().Root.AddChild(projectileInstance);
 
+				// Projectile Starts at the global position of the bullet spawn point
+				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
 
-				if (inputVector.Length() >= deadzone)
+				// ****************************Mouse/Keyboard aiming*******************************
+				// Getting the global mouse position for use in bullet Direction calculation
+				if (!Global.Instance.Controller)
 				{
-					targetAngle = inputVector.Angle();
+					Vector2 mousePosition = GetGlobalMousePosition();
+
+					// Getting the direction to the global mouse position for bullet direction
+					_aimDirection = GlobalPosition.DirectionTo(mousePosition);
 				}
 
-				float x = Mathf.Cos((float)targetAngle);
-				// Sine of the angle gives the Y component
-				float y = Mathf.Sin((float)targetAngle);
+				// ************************** Controller aiming ***********************************
+				else
+				{
+					Vector2 inputVector = new Vector2(
+						Input.GetJoyAxis(0, JoyAxis.RightX),
+						Input.GetJoyAxis(0, JoyAxis.RightY)
+					);
 
-				_aimDirection = new Vector2(x, y);
+
+					if (inputVector.Length() >= deadzone)
+					{
+						targetAngle = inputVector.Angle();
+					}
+
+					float x = Mathf.Cos((float)targetAngle);
+					// Sine of the angle gives the Y component
+					float y = Mathf.Sin((float)targetAngle);
+
+					_aimDirection = new Vector2(x, y);
+				}
+				// launch vector with the force of the launch
+				Vector2 launchVector = _aimDirection * LaunchPower;
+
+				// applying the force with the vector to the projectile
+				projectileInstance.ApplyForce(launchVector);
+
+				// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
+				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+
+				_canShoot = true;
 			}
-			// launch vector with the force of the launch
-			Vector2 launchVector = _aimDirection * LaunchPower;
+		}
+		// burst fire logic
+		else
+		{
+			if (_canShoot == true)
+			{
+				_canShoot = false;
+				// This instantiate creates an instance of a bullet object that is defined as it's created
+				Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();
 
-			// applying the force with the vector to the projectile
-			projectileInstance.ApplyForce(launchVector);
+				// Set the rotation of the bullet to the rotation of the turret, so that it points the correct direction
+				//setting Rotation to GlobalRotation
+				projectileInstance.Rotation = GlobalRotation;
 
-			// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
-			await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				// Adding the projectile to shoot to the parent group of projecetiles
+				GetTree().Root.AddChild(projectileInstance);
 
-			_canShoot = true;
+				// Projectile Starts at the global position of the bullet spawn point
+				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
+
+				// ****************************Mouse/Keyboard aiming*******************************
+				// Getting the global mouse position for use in bullet Direction calculation
+				if (!Global.Instance.Controller)
+				{
+					Vector2 mousePosition = GetGlobalMousePosition();
+
+					// Getting the direction to the global mouse position for bullet direction
+					_aimDirection = GlobalPosition.DirectionTo(mousePosition);
+				}
+
+				// ************************** Controller aiming ***********************************
+				else
+				{
+					Vector2 inputVector = new Vector2(
+						Input.GetJoyAxis(0, JoyAxis.RightX),
+						Input.GetJoyAxis(0, JoyAxis.RightY)
+					);
+
+
+					if (inputVector.Length() >= deadzone)
+					{
+						targetAngle = inputVector.Angle();
+					}
+
+					float x = Mathf.Cos((float)targetAngle);
+					// Sine of the angle gives the Y component
+					float y = Mathf.Sin((float)targetAngle);
+
+					_aimDirection = new Vector2(x, y);
+				}
+				// launch vector with the force of the launch
+				Vector2 launchVector = _aimDirection * LaunchPower;
+
+				// applying the force with the vector to the projectile
+				projectileInstance.ApplyForce(launchVector);
+
+				// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
+				
+				if (_canBurst == true)
+				{
+					await ToSignal(GetTree().CreateTimer(0.1f), SceneTreeTimer.SignalName.Timeout);
+					_canBurst = false;
+					_canShoot = true;
+					Shoot();
+				}
+				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+
+				_canBurst = true;
+				_canShoot = true;
+			}
 		}
 	}
 }

@@ -15,6 +15,7 @@ public partial class AutoCannonTowerShip : Turret
 	private Timer FireTimer;
 	private Node _projectilesParent;
 	private Vector2 _aimDirection;
+	private bool _canBurst = true;
 	
 	public override void _Ready()
 	{
@@ -75,7 +76,7 @@ public partial class AutoCannonTowerShip : Turret
 		}
 	}
 	
-	public new void Shoot()
+	public new async void Shoot()
 	{
 		if (ProjectileScene == null) return;
 		
@@ -97,6 +98,15 @@ public partial class AutoCannonTowerShip : Turret
 			AddChild(bullet);
 		
 		bullet.ApplyForce(_aimDirection * LaunchPower);
+
+		if (_canBurst == true && Global.Instance.AutoTowerBurstFire)
+		{
+			await ToSignal(GetTree().CreateTimer(0.1f), SceneTreeTimer.SignalName.Timeout);
+			_canBurst = false;
+			Shoot();
+			_canBurst = true;
+		}
+
 	}
 	
 	private Node2D FindClosestEnemy()
