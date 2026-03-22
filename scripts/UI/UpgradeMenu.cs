@@ -17,7 +17,9 @@ public partial class UpgradeMenu : Control
 	[Export] public Button _upgrade2;
 	[Export] public Button _upgrade3;
 	[Export] Button focusButton {get; set;}
-
+	private int _num1;
+	private int _num2;
+	private int _num3;
 	private string _selected = "";
 	public override void _Ready()
 	{
@@ -26,6 +28,9 @@ public partial class UpgradeMenu : Control
 
 		// Pausing the game during upgrade menu
 		GetTree().Paused = true;
+
+		// Random Number generator
+		Random rand = new Random();
 
 		/*
 		Using the global list of upgrades, we need to pick 3 random upgrades.
@@ -54,6 +59,42 @@ public partial class UpgradeMenu : Control
 			Description3.Text = healthIncrease.Description;
 
 		}
+		else if (Global.Instance.Upgrades.Count > 2)
+		{
+			// Getting the # of upgrades
+			int UpgradeAmount = Global.Instance.Upgrades.Count;
+			_num1 = rand.Next(0, UpgradeAmount);
+			// do while loops to prevent duplicate responses
+			do
+			{
+				_num2 = rand.Next(0, UpgradeAmount);
+			}while (_num1 == _num2);
+			
+			int num3;
+			do
+			{
+			_num3 = rand.Next(0, UpgradeAmount);
+			}while (_num3==_num1 || _num3 == _num2);
+
+			// Now that we have the random numbers, we can update the descriptions
+
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title1.Text = Global.Instance.Upgrades[_num1].Title;
+			Global.Instance.Upgrades[_num1].GetDescription(); // this line updates the decsription before getting it
+			Description1.Text = Global.Instance.Upgrades[_num1].Description;
+
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title2.Text = Global.Instance.Upgrades[_num2].Title;
+			Global.Instance.Upgrades[_num2].GetDescription(); // this line updates the decsription before getting it
+			Description2.Text = Global.Instance.Upgrades[_num2].Description;
+
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title3.Text = Global.Instance.Upgrades[_num3].Title;
+			Global.Instance.Upgrades[_num3].GetDescription(); // this line updates the decsription before getting it
+			Description3.Text = Global.Instance.Upgrades[_num3].Description;
+		}
+
+
 
 
 
