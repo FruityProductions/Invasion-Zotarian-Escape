@@ -5,7 +5,6 @@ public partial class MachineGunFighter : Turret
 {
 	[Export] public PackedScene ProjectileScene;
 	[Export] public float LaunchPower { get; set; } = 5000f;
-	public float FireRate { get; set; } = Global.Instance.FireRateMachineFighter;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 
 	private Node _projectilesParent;
@@ -22,7 +21,6 @@ public partial class MachineGunFighter : Turret
 
 	public override void _Ready()
 	{
-		FireRate = Global.Instance.FireRateMachineFighter;
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 
@@ -109,7 +107,7 @@ public partial class MachineGunFighter : Turret
 				// Apply force
 				bullet1.ApplyForce(_aimDirection * LaunchPower);
 				bullet2.ApplyForce(_aimDirection * LaunchPower);
-				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateMachineFighter), SceneTreeTimer.SignalName.Timeout);
 				_canShoot = true;
 			}
 
@@ -176,7 +174,7 @@ public partial class MachineGunFighter : Turret
 				projectileInstance.ApplyForce(launchVector);
 
 				// fire rate delay
-				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateMachineFighter), SceneTreeTimer.SignalName.Timeout);
 				_canShoot = true;
 			}
 		}
