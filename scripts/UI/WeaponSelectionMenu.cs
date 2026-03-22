@@ -126,16 +126,19 @@ public partial class WeaponSelectionMenu : Control
 		if (_num == 1)
 		{
 			AutoTowerUpgrade upgrade = new AutoTowerUpgrade();
+			upgrade.Level = 1;
 			Global.Instance.Upgrades.Add(upgrade);
 		}
 		else if (_num == 2)
 		{
 			MachineTowerUpgrade upgrade = new MachineTowerUpgrade();
+			upgrade.Level = 1;
 			Global.Instance.Upgrades.Add(upgrade);		
 			}
 		else if (_num == 3)
 		{
 			LaserTowerUpgrade upgrade = new LaserTowerUpgrade();
+			upgrade.Level = 1;
 			Global.Instance.Upgrades.Add(upgrade);		
 			}
 

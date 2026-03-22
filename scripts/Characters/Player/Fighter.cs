@@ -59,10 +59,13 @@ public partial class Fighter : CharacterBody2D
 	private double rotationSpeed = 5.0;
 	private double targetAngle;
 
+	private Vector2 ScreenSize;
+
 	#region Ready
 	/*************************************** Ready ************************************************/
 	public override void _Ready()
 	{
+		ScreenSize = GetViewportRect().Size;
 		//Autocannon is set to default. This uses laser in the tutorial
 		TurretScene = GD.Load<PackedScene>("res://scenes/Weapons/Fighter/LaserCannonFighter.tscn");
 		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/Explosion.tscn");
@@ -208,6 +211,11 @@ public partial class Fighter : CharacterBody2D
 				_fighterTurret.Shoot();
 			}
 		}
+		
+		Position = new Vector2(
+			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
+			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
+		);
 	}
 	#endregion
 
