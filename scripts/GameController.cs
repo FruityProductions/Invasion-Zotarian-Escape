@@ -160,7 +160,7 @@ public partial class GameController : Node
 	{
 		GD.Print("ReturnToMenu()");
 		Global.Instance.XPCurrent = 0;
-		Global.Instance.ResetUpgrades();
+		//Global.Instance.ResetUpgrades();
 		GetTree().ReloadCurrentScene();
 	}
 	public void StartTutorial()

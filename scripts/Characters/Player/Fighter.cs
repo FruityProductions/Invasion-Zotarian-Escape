@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 public partial class Fighter : CharacterBody2D
 {
-	public PackedScene TurretScene;
 	public PackedScene ExplosionScene;
 	public float FireRate { get; set; } = 0.2f;
 	public int Speed { get; set; } = 400;
