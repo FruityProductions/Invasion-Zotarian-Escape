@@ -23,17 +23,12 @@ public partial class Fighter : CharacterBody2D
 	public StringName ProjectilesParentGroup { get; private set; } = "ProjectilesParent";
 
 	//Dash variables are float to use fractions of seconds for precision
-	//DashTime controls duration of the dash action 
-	[Export]
-	public float DashTime { get; set; }
 
 	//DashSpeed controls the speed of the dash
 	[Export]
 	public float DashSpeed { get; set; } = 1200f;
 // Amount of Dashes available before cooldown
 	public int DashCountMax { get; set; } = 2;
-	public double DashCooldownTime { get; set; } = 0.5f;
-	public float DashDamage { get; set; }
 
 	private Turret _fighterTurret;
 
@@ -78,9 +73,6 @@ public partial class Fighter : CharacterBody2D
 		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
 		//Do not monitor this hitbox unless dashing
 		_dashHitBox.Monitoring = false;
-		// setting dash damage equal to global dash damage
-		DashDamage = Global.Instance.DashDamage;
-		DashTime = Global.Instance.DashDistanceTime;
 
 		GD.Print(Input.GetConnectedJoypads());
 
@@ -227,7 +219,7 @@ public partial class Fighter : CharacterBody2D
 		_isDashing = true;
 		_dashCount -= 1;
 		//set dash timer to dash time
-		_dashTimeLeft = DashTime;
+		_dashTimeLeft = Global.Instance.DashDistanceTime;// Using global here so it will update with upgrades
 
 		// Turn off the player's colllision, allows player to move through tower ship
 		SetCollisionMaskValue(3, false);
@@ -258,18 +250,16 @@ public partial class Fighter : CharacterBody2D
 		if (!_isDashing) return;
 		if (area.IsInGroup("Enemies"))
 		{
-			// Update the damage in event of an upgrade
-			DashDamage = Global.Instance.DashDamage;
 			var enemy = area.GetNode<Enemy>(".");
 			SpawnExplosion();
-			enemy.TakeDamage(DashDamage);
+			enemy.TakeDamage(Global.Instance.DashDamage);
 		}
 	}
 
 	public async void DashCooldown()
 	{
 		_canDash = false;
-		await ToSignal(GetTree().CreateTimer(DashCooldownTime + DashTime), SceneTreeTimer.SignalName.Timeout);
+		await ToSignal(GetTree().CreateTimer(Global.Instance.DashCooldown + Global.Instance.DashDistanceTime), SceneTreeTimer.SignalName.Timeout);
 		// Add a dash after cooldown happens
 		_dashCount += 1;
 
