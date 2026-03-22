@@ -577,5 +577,22 @@ public class DashUpgrade : Upgrade
 
 }
 
+// Health increase needs tower ship health global var
+public class HealthIncrease : Upgrade
+{
+    public int Level {get; set;}
+    public string Title {get; set;} = "Health Increase";// no more than 20 char
+    public string Description {get; set;} = "Heals 20% colony ship health"; // no more than 30 char
+    public TextureRect Icon {get; set;}
+    public void GetDescription()
+    {
+        Description = "Heals 20% colony ship health";
+    }
+    public void ApplyUpgrade()
+    {
+        //Global.Instance.TowerShipHealth += TowerShipHealthMax*0.2f;
+    }
+
+}
 
 #endregion

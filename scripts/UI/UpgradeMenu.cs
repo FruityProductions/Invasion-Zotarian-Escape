@@ -21,55 +21,39 @@ public partial class UpgradeMenu : Control
 	private string _selected = "";
 	public override void _Ready()
 	{
+		// grabbing focus for controller support
 		focusButton.GrabFocus();
+
+		// Pausing the game during upgrade menu
 		GetTree().Paused = true;
 
-		List<Upgrade> upgrades = new List<Upgrade>();
-		if (Global.Instance.TowerSlot1 != null)
+		/*
+		Using the global list of upgrades, we need to pick 3 random upgrades.
+		If the list is shorter than 3, we give them a health boost or a passive
+		Ideally, the player will have a fighter upgrade at the very beginning, 
+		Upgrades[0] will always be the dash and Upgrade[1] will always be the fighter upgrade
+
+		*/
+
+		// if the array is only 2 long (length before getting tower ship turret)
+		if (Global.Instance.Upgrades.Count == 2)
 		{
-			upgrades.Add(Global.Instance.TowerSlot1);
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title1.Text = Global.Instance.Upgrades[0].Title;
+			Global.Instance.Upgrades[0].GetDescription(); // this line updates the decsription before getting it
+			Description1.Text = Global.Instance.Upgrades[0].Description;
+
+			// This block does the same as the previous
+			Title2.Text = Global.Instance.Upgrades[1].Title;
+			Global.Instance.Upgrades[1].GetDescription();
+			Description2.Text = Global.Instance.Upgrades[1].Description;
+
+			// Making a new health upgrade obj
+			HealthIncrease healthIncrease = new HealthIncrease();
+			Title3.Text = healthIncrease.Title;
+			Description3.Text = healthIncrease.Description;
+
 		}
-		if (Global.Instance.TowerSlot2 != null)
-		{
-			upgrades.Add(Global.Instance.TowerSlot2);
-		}
-		if (Global.Instance.TowerSlot3 != null)
-		{
-			upgrades.Add(Global.Instance.TowerSlot3);
-		}
-		if (Global.Instance.FighterSlot != null)
-		{
-			upgrades.Add(Global.Instance.FighterSlot);
-		}
-		
-
-
-		// new random number generator
-		Random random = new Random();
-
-		// Replace this with the # of upgrade methods
-		int upperBound = 7;
-
-		
-
-		// random number between 0 and 3, non-inclusive
-		int randNum1 = random.Next(0, upperBound);
-		int randNum2 = random.Next(0, upperBound);
-		int randNum3 = random.Next(0, upperBound);
-
-		// Set the labels to the appropraite upgrade
-		// Label group 1
-		Title1.Text = upgrades[randNum1].Title;
-		Description1.Text = upgrades[randNum1].Description;
-
-		// Label group 2
-		Title2.Text = upgrades[randNum2].Title;
-		Description2.Text = upgrades[randNum2].Description;
-
-		// Label group 3
-		Title3.Text = upgrades[randNum3].Title;
-		Description3.Text = upgrades[randNum3].Description;
-
 
 
 

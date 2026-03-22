@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 [GlobalClass]
 public partial class Global : Node
@@ -16,11 +17,9 @@ public partial class Global : Node
 
 	[Export]
 	public int XPTotal {get; set;}
-
-	public Upgrade TowerSlot1;
-	public Upgrade TowerSlot2;
-	public Upgrade TowerSlot3;
-	public Upgrade FighterSlot;
+	/****************************** Upgrade slots to keep persistant *******************/
+	
+	public List<Upgrade> Upgrades;
 
 
 	/*********************** Dash Variables ************************************/
@@ -124,6 +123,7 @@ public partial class Global : Node
 	public override void _Ready()
 	{
 		Instance = this;
+		Upgrades = new List<Upgrade>();
 	}
 	
 	/* ******************************** AddXP method so scrap from any enemy can be collected *******************************************/
