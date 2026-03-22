@@ -10,10 +10,12 @@ public partial class Global : Node
 	//BasicUI calls OnXPChanged
 	[Signal]
 	public delegate void XPChangedEventHandler(float current, float max);
-
+	public static Global Instance {get; private set;}
+	
+	/*************************** XP variables ********************************************/
 	public float XPCurrent = 0; 
 	public float XPMaxForLevelUp = 100;
-	public static Global Instance {get; private set;}
+
 
 	[Export]
 	public int XPTotal {get; set;}
