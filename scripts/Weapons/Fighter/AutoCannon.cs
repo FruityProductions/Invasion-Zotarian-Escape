@@ -17,7 +17,6 @@ public partial class AutoCannon : Turret
 
 	// String name shoot action to be called from project settings.
 	[Export]
-	public float FireRate { get; private set; } = Global.Instance.FireRateAutoFighter;
 
 	/**************************************************Private Variable Declaration*************************/
 
@@ -106,7 +105,7 @@ public partial class AutoCannon : Turret
 				projectileInstance.ApplyForce(launchVector);
 
 				// This one line should create a timer and wait for it to time out. This allows for auto-shooting when method is called in _process.
-				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateAutoFighter), SceneTreeTimer.SignalName.Timeout);
 
 				_canShoot = true;
 			}
@@ -175,7 +174,7 @@ public partial class AutoCannon : Turret
 					_canShoot = true;
 					Shoot();
 				}
-				await ToSignal(GetTree().CreateTimer(FireRate), SceneTreeTimer.SignalName.Timeout);
+				await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateAutoFighter), SceneTreeTimer.SignalName.Timeout);
 
 				_canBurst = true;
 				_canShoot = true;
