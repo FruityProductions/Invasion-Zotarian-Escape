@@ -27,6 +27,7 @@ public partial class Global : Node
 	[Export] public float DashDamage {get; set;} = 10f;
 	[Export] public float DashCooldown {get; set;} = 0.5f;
 	[Export] public float DashDistanceTime {get; set;} = 0.25f;
+	[Export] public bool DashExtra {get; set;} = false;
 
 
 
@@ -37,17 +38,17 @@ public partial class Global : Node
 
 	// Fire Rates
 	[Export] public float FireRateAutoTower {get; set;} = 0.7f;
-	[Export] public bool AutoTowerBulletExplosion {get; set;} = true;
-	[Export] public bool AutoTowerBulletExplosionRadiusIncrease {get; set;} = true;
-	[Export] public bool AutoTowerBurstFire {get; set;} = true;
+	[Export] public bool AutoTowerBulletExplosion {get; set;} = false;
+	[Export] public bool AutoTowerBulletExplosionRadiusIncrease {get; set;} = false;
+	[Export] public bool AutoTowerBurstFire {get; set;} = false;
 
 	/*********************** AutoCannon Fighter Variables ******************************/
 
 	[Export] public float BulDmgAutoFighter {get; set;} = 20f;
 	[Export] public float FireRateAutoFighter {get; set;} = 0.7f;
-	[Export] public bool AutoFighterBulletExplosion {get; set;} = true;
-	[Export] public bool AutoFighterBulletExplosionRadiusIncrease {get; set;} = true;
-	[Export] public bool AutoFighterBurstFire {get; set;} = true;
+	[Export] public bool AutoFighterBulletExplosion {get; set;} = false;
+	[Export] public bool AutoFighterBulletExplosionRadiusIncrease {get; set;} = false;
+	[Export] public bool AutoFighterBurstFire {get; set;} = false;
 
 
 
@@ -80,19 +81,19 @@ public partial class Global : Node
 	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f;
 	[Export] public float FireRateMachineFighter {get; set;} = 0.2f;
 	// Extra Vars
-	[Export] public bool MachineFighterUpgrade = true;
-	[Export] public bool MachineFighterBulletExplosion = true;
-	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = true;
+	[Export] public bool MachineFighterUpgrade = false;
+	[Export] public bool MachineFighterBulletExplosion = false;
+	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = false;
 
 	/*********************** Machine Gun Tower Variables ******************************/
 	[Export] public float BulDmgMachineTower {get; set;} = 2.5f;
 	[Export] public float FireRateMachineTower {get; set;} = 0.2f;
 	// Double fire upgrade
-	[Export] public bool MachineTowerUpgrade = true;
+	[Export] public bool MachineTowerUpgrade = false;
 
 	// Explosive upgrade booleans
-	[Export] public bool MachineTowerBulletExplosion = true;
-	[Export] public bool MachineTowerBulletExplosionRadiusIncrease = true;
+	[Export] public bool MachineTowerBulletExplosion = false;
+	[Export] public bool MachineTowerBulletExplosionRadiusIncrease = false;
 
 
 	/******************************************* Enemy Health ************************************************************/

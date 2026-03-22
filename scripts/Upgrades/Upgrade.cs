@@ -557,14 +557,19 @@ public class DashUpgrade : Upgrade
         else if (Level == 4)
         {
             // Cooldown reduced
+            Global.Instance.DashCooldown = Global.Instance.DashCooldown*0.8f;
+
         }        
         else if (Level == 5)
         {
             // Damage increase
+            Global.Instance.DashDamage = Global.Instance.DashDamage*1.2f;
+
         }
         else if (Level == 6)
         {
             // +1 Dash
+            Global.Instance.DashExtra = true;
         }
 
         // Here is where we will do the thing
