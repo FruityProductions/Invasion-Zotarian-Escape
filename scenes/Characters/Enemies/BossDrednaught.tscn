@@ -15,3 +15,9 @@ texture = ExtResource("1_lmjvw")
 polygon = PackedVector2Array(65, 75, 134, 40, 203, 75, 206, 213, 159, 235, 111, 236, 62, 211)
 
 [node name="AttackTimer" type="Timer" parent="."]
+
+[node name="BulletSpawnPoint1" type="Marker2D" parent="."]
+position = Vector2(74, 69)
+
+[node name="BulletSpawnPoint2" type="Marker2D" parent="."]
+position = Vector2(192, 69)
