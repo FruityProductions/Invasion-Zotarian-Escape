@@ -93,67 +93,6 @@ public partial class UpgradeMenu : Control
 			Description3.Text = Global.Instance.Upgrades[_num3].Description;
 		}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		/* Pseudocode
-		
-
-		random number generated from 1 to the number of methods
-		stored in variable
-
-		another number generated
-		stored in variable
-
-		another number generated
-		stored in variable
-
-		upgrades are stored in objects
-		object.title = title
-		object.description = description
-		object.upgrade = upgrade method
-
-		Example object:
-		Upgrade BulDmgMachineGun
-		BulDmgMachineGun.Title = "Machine Gun bullet damage increase."
-		BulDmgMachineGun.Desc = "Upgrades the damage for all machine guns."
-		BulDmgMachineGun.Method(){
-			Global.Instance.BulDmgMachineGunFighter += BulDmgMachineGunIncrease
-			Global.Instance.BulDmgMachineGunTower += BulDmgMachineGunIncrease
-		}
-
-		use an array of the Upgrade Objects to select from
-
-
-
-		button1.Title = array[RandomNumber1].title
-		button1.desc = array[RandomNumber1].desc
-		button1.method = array[RandomNumber1].upgradeMethod
-
-		each number cooresponds to titles and descriptions
-		if first number is 1,
-		button 1 title is equal to object.title
-
-
-
-
-
-
-
-		*/
 	}
 
 	public void OnUpgrade1Pressed()
@@ -184,17 +123,17 @@ public partial class UpgradeMenu : Control
 			Global.Instance.Upgrades[_num1].ApplyUpgrade();
 			Global.Instance.Upgrades[_num1].Level += 1;
 		}
-		if (_numSelected == 1)
+		if (_numSelected == 2)
 		{
 			Global.Instance.Upgrades[_num2].ApplyUpgrade();
 			Global.Instance.Upgrades[_num2].Level += 1;
 		}
-		if (_numSelected == 1)
+		if (_numSelected == 3)
 		{
 			Global.Instance.Upgrades[_num3].ApplyUpgrade();
 			Global.Instance.Upgrades[_num3].Level += 1;
 		}
-		
+
 		GetTree().Paused = false;
 		QueueFree();
 	}
