@@ -20,7 +20,7 @@ public partial class GameController : Node
 
 	//Instance of weapon and fighter selection menu
 	private WeaponSelectionMenu _towerMenuInstance;
-	private WeaponSelectionMenu _fighterMenuInstance;
+	private FighterSelectionMenu _fighterMenuInstance;
 
 	public override void _Ready()
 	{
@@ -94,7 +94,7 @@ public partial class GameController : Node
 		_fighterMenuInstance?.QueueFree();
 
 
-		_fighterMenuInstance = _fighterMenuScene.Instantiate<WeaponSelectionMenu>();
+		_fighterMenuInstance = _fighterMenuScene.Instantiate<FighterSelectionMenu>();
 		GetTree().CurrentScene.AddChild(_fighterMenuInstance);
 
 		_fighterMenuInstance.WeaponConfirmed += OnFighterWeaponConfirmed;

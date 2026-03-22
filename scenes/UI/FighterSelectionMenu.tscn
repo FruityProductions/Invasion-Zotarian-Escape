@@ -1,6 +1,6 @@
 [gd_scene load_steps=10 format=3 uid="uid://ys280yc4sthj"]
 
-[ext_resource type="Script" uid="uid://baermmkum12td" path="res://scripts/UI/WeaponSelectionMenu.cs" id="1_5swqm"]
+[ext_resource type="Script" uid="uid://bg1pbaw0i6a2m" path="res://scripts/UI/FighterSelectionMenu.cs" id="1_1a0ni"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/Weapons/Fighter/AutoCannon.tscn" id="2_5swqm"]
 [ext_resource type="PackedScene" uid="uid://y458m0ir8qde" path="res://scenes/Weapons/Fighter/MachineGunFighter.tscn" id="3_sf3pc"]
 [ext_resource type="PackedScene" uid="uid://rjdcq73318hq" path="res://scenes/Weapons/Fighter/LaserCannonFighter.tscn" id="4_bopeg"]
@@ -33,10 +33,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_5swqm")
-TowerWeapon1Scene = ExtResource("2_5swqm")
-TowerWeapon2Scene = ExtResource("3_sf3pc")
-TowerWeapon3Scene = ExtResource("4_bopeg")
+script = ExtResource("1_1a0ni")
+FighterWeapon1Scene = ExtResource("2_5swqm")
+FighterWeapon2Scene = ExtResource("3_sf3pc")
+FighterWeapon3Scene = ExtResource("4_bopeg")
 focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSelection1/Weapon1Button")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
