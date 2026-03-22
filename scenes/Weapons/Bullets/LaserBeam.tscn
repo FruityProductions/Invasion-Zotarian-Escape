@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cy57r028qsp0p" path="res://assets/Weapons/Lazer.png" id="2_h8430"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h8430"]
-size = Vector2(7680, 6)
+size = Vector2(7719.25, 5.5)
 
 [node name="LaserBeam" type="Area2D" groups=["PlayerLasers", "ProjectilesParent"]]
 collision_layer = 8
@@ -12,13 +12,13 @@ collision_mask = 5
 script = ExtResource("1_tuomb")
 
 [node name="LaserSprite" type="Sprite2D" parent="."]
-position = Vector2(0, -3)
-scale = Vector2(60, 1)
+position = Vector2(0, -52)
+scale = Vector2(60.195313, 1)
 texture = ExtResource("2_h8430")
 centered = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["PlayerLasers"]]
 light_mask = 5
 visibility_layer = 9
-position = Vector2(3840, 0)
+position = Vector2(3861.375, -2.75)
 shape = SubResource("RectangleShape2D_h8430")

@@ -12,21 +12,6 @@ public partial class LaserBeamTower : Area2D
 	{
 		AddToGroup("PlayerBullets");
 
-		//Size upgrade section
-		CollisionShape2D hitbox = GetNode<CollisionShape2D>("CollisionShape2D");
-		Sprite2D sprite = GetNode<Sprite2D>("LaserSprite");
-		if (Global.Instance.LaserTowerSizeUp1)
-		{
-			hitbox.Scale = new Vector2(1f, 2f);
-			sprite.Scale = new Vector2(60f, 2f);
-			sprite.Position = new Vector2(0, -6);
-		}
-		if (Global.Instance.LaserTowerSizeUp2)
-		{
-			hitbox.Scale = new Vector2(1f, 4f);
-			sprite.Scale = new Vector2(60f, 4f);
-			sprite.Position = new Vector2(0, -12);
-		}
 		
 		// These are needed for Area2D collisions
 		Monitoring = true;

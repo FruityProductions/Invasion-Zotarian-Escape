@@ -118,7 +118,7 @@ public partial class LaserCannonFighter : Turret
 
 				_aimDirection = new Vector2(x, y);
 			}
-		
+
 		float angle = _aimDirection.Angle();
 
 		if (_activeLaser != null && IsInstanceValid(_activeLaser))
