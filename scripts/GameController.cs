@@ -127,7 +127,7 @@ public partial class GameController : Node
 		{
 			shockwave.ShockwaveTimer.Start();
 		}
-		LoadLevel(2);
+		LoadLevel(3);
 	}
 
 	private void LoadLevel(int levelIndex)
@@ -160,7 +160,7 @@ public partial class GameController : Node
 	{
 		GD.Print("ReturnToMenu()");
 		Global.Instance.XPCurrent = 0;
-		//Global.Instance.ResetUpgrades();
+		Global.Instance.ResetUpgrades(); // Doesn't do anything right now, but will be set up before State
 		GetTree().ReloadCurrentScene();
 	}
 	public void StartTutorial()

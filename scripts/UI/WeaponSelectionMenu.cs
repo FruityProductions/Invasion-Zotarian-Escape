@@ -30,6 +30,9 @@ public partial class WeaponSelectionMenu : Control
 	private Button _weapon2Btn;
 	private Button _weapon3Btn;
 	private Button _confirmBtn;
+
+	// Number to decide which type of upgrade is added to Global Upgrades list
+	private int _num;
 	
 	//Store currently selected weapon here
 	private PackedScene _selectedWeaponScene;
@@ -44,9 +47,21 @@ public partial class WeaponSelectionMenu : Control
 		_weapon3Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button");
 		_confirmBtn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton");
 		
-		_weapon1Btn.Pressed += () => GD.Print("Weapon 1 pressed");
-		_weapon2Btn.Pressed += () => GD.Print("Weapon 2 pressed");
-		_weapon3Btn.Pressed += () => GD.Print("Weapon 3 pressed");
+		_weapon1Btn.Pressed += () => 
+		{
+			_num = 1;
+			GD.Print($"Weapon {_num} pressed");
+		};
+		_weapon2Btn.Pressed += () =>
+		{
+			_num = 2;
+			GD.Print($"Weapon {_num} pressed");
+		} ;
+		_weapon3Btn.Pressed += () => 
+		{
+			_num = 3;
+			GD.Print($"Weapon {_num} pressed");
+		};
 		//set labels and descriptions to variables to assign values later
 		_title1 = _weapon1Btn.GetNode<Label>("MarginContainer/VBoxContainer/Title1");
 		_description1 = _weapon1Btn.GetNode<Label>("MarginContainer/VBoxContainer/Description1");
@@ -107,12 +122,28 @@ public partial class WeaponSelectionMenu : Control
 			return;
 		}
 		
+		// Upgrade that will be added to the Upgrades List based on which turret is added.
+		if (_num == 1)
+		{
+			AutoTowerUpgrade upgrade = new AutoTowerUpgrade();
+			Global.Instance.Upgrades.Add(upgrade);
+		}
+		else if (_num == 2)
+		{
+			MachineTowerUpgrade upgrade = new MachineTowerUpgrade();
+			Global.Instance.Upgrades.Add(upgrade);		
+			}
+		else if (_num == 3)
+		{
+			LaserTowerUpgrade upgrade = new LaserTowerUpgrade();
+			Global.Instance.Upgrades.Add(upgrade);		
+			}
+
 		// Hide menu 
 		Hide();
 				
 		//Emit signal
 		EmitSignal(SignalName.WeaponConfirmed, _selectedWeaponScene);
-				
 		// Clear menu from screen
 		QueueFree();
 	}

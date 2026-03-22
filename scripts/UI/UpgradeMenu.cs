@@ -70,7 +70,6 @@ public partial class UpgradeMenu : Control
 				_num2 = rand.Next(0, UpgradeAmount);
 			}while (_num1 == _num2);
 			
-			int num3;
 			do
 			{
 			_num3 = rand.Next(0, UpgradeAmount);

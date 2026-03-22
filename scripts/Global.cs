@@ -139,6 +139,9 @@ public partial class Global : Node
 	}
 	//This needs to be async because the basicui is not it's own level. It needs to wait for the level to clear first. 
 	
-
+	public void ResetUpgrades()
+	{
+		// Here we just reset all variables to equal the base value set here in global
+	}
 
 }
