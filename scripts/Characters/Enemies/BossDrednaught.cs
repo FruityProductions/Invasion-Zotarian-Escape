@@ -175,8 +175,10 @@ public partial class BossDrednaught : Enemy
 	}
 
 
-	private void Shoot()
+	private async void Shoot()
 	{
+		await ToSignal(GetTree().CreateTimer(2.0f), "timeout");
+		Die();
 		if (BulletScene == null || BulletSpawnPoint1 == null || BulletSpawnPoint2 == null)
 			return;
 
@@ -249,6 +251,10 @@ public partial class BossDrednaught : Enemy
 	private void Die()
 	{
 		GD.Print("Boss defeated");
+		var ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+		var Explosion = ExplosionScene.Instantiate<Node2D>();
+		Explosion.GlobalPosition = GlobalPosition; 
+		GetParent().AddChild(Explosion);
 		QueueFree();
 	}
 }
