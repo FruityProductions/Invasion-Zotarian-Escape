@@ -54,7 +54,7 @@ public partial class BossDrednaught : Area2D
 		_stateTimer.Timeout += OnStateTimerTimeout;
 
 		//Load bullet and spawn points
-		BulletScene = GD.Load<PackedScene>("res://scenes/Weapons/Bullets/AutoCannonBullet.tscn");
+		BulletScene = GD.Load<PackedScene>("res://scenes/Weapons/Bullets/BossBullet.tscn");
 		BulletSpawnPoint1 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint1");
 		BulletSpawnPoint2 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint2");
 		BulletSpawnPoint3 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint3");
@@ -67,14 +67,6 @@ public partial class BossDrednaught : Area2D
 
 	public override void _Process(double delta)
 	{
-		foreach (Node child in GetChildren())
-		{
-			if (child is Node2D bullet && bullet.IsInGroup("PlayerBullets"))
-			{
-				Vector2 forward = new Vector2(Mathf.Cos(bullet.Rotation), Mathf.Sin(bullet.Rotation));
-				bullet.GlobalPosition += forward * _bulletSpeed * (float)delta;
-			}
-		}
 		if (!_isMoving) return;
 
 		Vector2 moveDirection = _targetPosition - GlobalPosition;
@@ -177,6 +169,7 @@ public partial class BossDrednaught : Area2D
 
 	private void FaceTarget(Vector2 target)
 	{
+		//Create a vector pointing to the target(next corner) and rotate sprite to that vector
 		Vector2 direction = (target - GlobalPosition).Normalized();
 		_sprite.Rotation = direction.Angle() + Mathf.Pi / 2;
 	}
@@ -187,10 +180,10 @@ public partial class BossDrednaught : Area2D
 		if (BulletScene == null || BulletSpawnPoint1 == null || BulletSpawnPoint2 == null)
 			return;
 
-		var bullet1 = BulletScene.Instantiate<Bullet>();
-		var bullet2 = BulletScene.Instantiate<Bullet>();		
-		var bullet3 = BulletScene.Instantiate<Bullet>();
-		var bullet4 = BulletScene.Instantiate<Bullet>();
+		var bullet1 = BulletScene.Instantiate<BossBullet>();
+		var bullet2 = BulletScene.Instantiate<BossBullet>();		
+		var bullet3 = BulletScene.Instantiate<BossBullet>();
+		var bullet4 = BulletScene.Instantiate<BossBullet>();
 		
 		bullet1.AddToGroup("PlayerBullets");
 		bullet2.AddToGroup("PlayerBullets");
@@ -202,24 +195,31 @@ public partial class BossDrednaught : Area2D
 		bullet3.GlobalPosition = BulletSpawnPoint3.GlobalPosition;
 		bullet4.GlobalPosition = BulletSpawnPoint4.GlobalPosition;
 		
+		//If we want the bullets to move toward the towership and intersect in the center of the screen
+		//uncomment out the following 3 lines and set up the variables for direction and rotation accordingly
 		//set direction towards towership
 		Vector2 dir1 = (_towership.GlobalPosition - bullet1.GlobalPosition).Normalized();
-		Vector2 dir2 = (_towership.GlobalPosition - bullet2.GlobalPosition).Normalized();		
-		Vector2 dir3 = (_towership.GlobalPosition - bullet1.GlobalPosition).Normalized();
-		Vector2 dir4 = (_towership.GlobalPosition - bullet2.GlobalPosition).Normalized();
-
+		//Vector2 dir2 = (_towership.GlobalPosition - bullet2.GlobalPosition).Normalized();		
+		//Vector2 dir3 = (_towership.GlobalPosition - bullet3.GlobalPosition).Normalized();
+		//Vector2 dir4 = (_towership.GlobalPosition - bullet4.GlobalPosition).Normalized();
+		
+		bullet1.Direction = dir1;
+		bullet2.Direction = dir1;
+		bullet3.Direction = dir1;
+		bullet4.Direction = dir1;
+		
 		//rotate bullet to face towership
 		bullet1.Rotation = dir1.Angle();
-		bullet2.Rotation = dir2.Angle();     
+		bullet2.Rotation = dir1.Angle();     
 		bullet3.Rotation = dir1.Angle();
-		bullet4.Rotation = dir2.Angle();
+		bullet4.Rotation = dir1.Angle();
 
-		//Add bullet to scene
-		AddChild(bullet1);
-		AddChild(bullet2);		
-		AddChild(bullet3);
-		AddChild(bullet4);
-	}
+		//GetParent is necessary because the rotation of the bullet
+		GetParent().AddChild(bullet1);
+		GetParent().AddChild(bullet2);
+		GetParent().AddChild(bullet3);
+		GetParent().AddChild(bullet4);
+			}
 
 	private void OnBodyEntered(Node body)
 	{
