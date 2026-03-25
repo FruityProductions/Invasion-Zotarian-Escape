@@ -1,18 +1,19 @@
-[gd_scene load_steps=15 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=16 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://derwuy410gbx4" path="res://scenes/Levels/LevelSpider.tscn" id="3_choun"]
 [ext_resource type="PackedScene" uid="uid://dmutxdp1wbamq" path="res://scenes/Levels/LevelAsteroid.tscn" id="4_a8y0u"]
 [ext_resource type="Script" uid="uid://d3hq44axfa07x" path="res://scripts/GameController.cs" id="4_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://ckl0gbviyf8r2" path="res://scenes/Levels/Tutorial.tscn" id="4_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://ltpfpt4rmbph" path="res://scenes/Levels/Tutorial.tscn" id="4_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://rgy0l772y3kr" path="res://scenes/Levels/NextLevelScene.tscn" id="4_trceg"]
 [ext_resource type="PackedScene" uid="uid://dbbmyvhirg8eq" path="res://scenes/Characters/Player/TowerShip1.tscn" id="5_wp0k4"]
 [ext_resource type="PackedScene" uid="uid://tpir7xghgya4" path="res://scenes/Characters/Player/fighter.tscn" id="6_bjd11"]
 [ext_resource type="PackedScene" uid="uid://jcrj0sao3wqv" path="res://scenes/Levels/LevelSpaceship.tscn" id="6_eb6dy"]
 [ext_resource type="AudioStream" uid="uid://dsriepxo4wx5m" path="res://assets/SoundTrack/WARmaster1.0.wav" id="7_o6xl0"]
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
-[ext_resource type="PackedScene" uid="uid://dasbemi8tv1fq" path="res://scenes/UI/BasicUI.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://f7xasfeswgry" path="res://scenes/Levels/LevelBoss.tscn" id="9_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/UI/BasicUI.tscn" id="12_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://df2xxa6itcnto" path="res://scenes/Effects/Shockwave.tscn" id="14_a8y0u"]
 
 [node name="main" type="Node"]
@@ -27,7 +28,7 @@ texture = ExtResource("2_eb6dy")
 
 [node name="GameController" type="Node" parent="."]
 script = ExtResource("4_eb6dy")
-LevelScenes = Array[PackedScene]([ExtResource("4_jkv2x"), ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy"), ExtResource("4_trceg"), null])
+LevelScenes = Array[PackedScene]([ExtResource("4_jkv2x"), ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy"), ExtResource("4_trceg"), ExtResource("9_jkv2x")])
 
 [node name="BasicUI" parent="." instance=ExtResource("12_eb6dy")]
 

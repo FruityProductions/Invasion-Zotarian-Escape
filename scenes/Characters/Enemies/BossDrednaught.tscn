@@ -1,23 +1,33 @@
 [gd_scene load_steps=3 format=3 uid="uid://0l5b61mojrt4"]
 
 [ext_resource type="Script" uid="uid://dtwmqibejqdri" path="res://scripts/Characters/Enemies/BossDrednaught.cs" id="1_j8rmv"]
-[ext_resource type="Texture2D" uid="uid://dt805x3ged6cn" path="res://assets/Enemies/BossDreadnaught.png" id="1_lmjvw"]
+[ext_resource type="Texture2D" uid="uid://bktqmgfxyedy2" path="res://assets/Enemies/boss_spider.png" id="2_j8rmv"]
 
 [node name="BossDrednaught" type="Area2D"]
 script = ExtResource("1_j8rmv")
 
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(116, 81, 116, 121, 123, 102, 135, 90, 148, 104, 154, 121, 154, 81, 174, 94, 203, 104, 211, 128, 237, 166, 250, 179, 263, 212, 230, 190, 211, 158, 214, 166, 213, 170, 218, 184, 218, 215, 200, 187, 196, 157, 195, 169, 194, 185, 187, 210, 182, 195, 180, 202, 170, 219, 161, 198, 161, 177, 155, 181, 149, 197, 136, 199, 120, 196, 116, 181, 109, 178, 109, 199, 101, 218, 89, 198, 85, 210, 77, 186, 75, 157, 72, 187, 52, 215, 53, 185, 57, 163, 42, 189, 7, 213, 20, 180, 34, 162, 60, 125, 67, 103, 97, 93)
+
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(134, 141)
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("1_lmjvw")
+texture = ExtResource("2_j8rmv")
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(65, 75, 134, 40, 203, 75, 206, 213, 159, 235, 111, 236, 62, 211)
+[node name="BulletSpawnPoint3" type="Marker2D" parent="Sprite2D"]
+position = Vector2(112.5, -189.99998)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="BulletSpawnPoint4" type="Marker2D" parent="Sprite2D"]
+position = Vector2(159.99997, -164.99998)
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="BulletSpawnPoint1" type="Marker2D" parent="Sprite2D"]
+position = Vector2(-147.49998, -162.49997)
+scale = Vector2(2.4999993, 2.4999993)
+
+[node name="BulletSpawnPoint2" type="Marker2D" parent="Sprite2D"]
+position = Vector2(-99.999985, -187.49998)
+scale = Vector2(2.4999995, 2.4999995)
 
 [node name="AttackTimer" type="Timer" parent="."]
-
-[node name="BulletSpawnPoint1" type="Marker2D" parent="."]
-position = Vector2(74, 69)
-
-[node name="BulletSpawnPoint2" type="Marker2D" parent="."]
-position = Vector2(192, 69)

@@ -127,7 +127,7 @@ public partial class GameController : Node
 		{
 			shockwave.ShockwaveTimer.Start();
 		}
-		LoadLevel(2);
+		LoadLevel(8);
 	}
 
 	private void LoadLevel(int levelIndex)
