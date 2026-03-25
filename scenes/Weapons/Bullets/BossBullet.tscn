@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://grl05agiv1ip"]
+[gd_scene load_steps=9 format=3 uid="uid://bxchhxpjh66vm"]
 
 [ext_resource type="Script" uid="uid://di6d15db4eaxb" path="res://scripts/Weapons/Bullets/BossBullet.cs" id="1_wowf4"]
 [ext_resource type="Texture2D" uid="uid://elvsmo6y3qja" path="res://assets/Enemies/BossBulletGreen.png" id="2_hox22"]
@@ -47,7 +47,8 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_berli"]
 size = Vector2(14, 14)
 
-[node name="BossBullet" type="Node2D"]
+[node name="BossBullet" type="Area2D"]
+visibility_layer = 4
 script = ExtResource("1_wowf4")
 
 [node name="BulletAnimation" type="AnimatedSprite2D" parent="."]
@@ -59,4 +60,5 @@ frame_progress = 0.6489284
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-3, 0)
 shape = SubResource("RectangleShape2D_berli")
-disabled = true
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

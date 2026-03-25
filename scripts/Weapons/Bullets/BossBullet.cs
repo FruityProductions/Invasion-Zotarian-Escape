@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class BossBullet : Node2D
+public partial class BossBullet : Area2D
 {
 	public Double Speed = 500f; //pixels per second
 	public Vector2 Direction = Vector2.Down;
@@ -10,11 +10,12 @@ public partial class BossBullet : Node2D
 	
 	public override void _Ready()
 	{
+		GD.Print("Bullet ready, connecting signal");
 		_bulletAnimation = GetNode<AnimatedSprite2D>("BulletAnimation");
 		_bulletAnimation.AnimationFinished += OnAnimationFinished;
 		_bulletAnimation.Play("fire");
 		
-		
+		BodyEntered += OnBodyEntered;
 	}
 	public override void _Process(double delta)
 	{
@@ -27,5 +28,15 @@ public partial class BossBullet : Node2D
 		{
 			_bulletAnimation.Play("Charged"); 
 		}
+	}
+	public void OnBodyEntered(Node body)
+	{
+		GD.Print("HIT SOMETHING: " + body.Name);
+		if(body.IsInGroup("TowerShipGroup"))
+		{
+		body.Call("TakeDamage", 10);
+		QueueFree();
+		}
+		//if body.isingroup towershiup...
 	}
 }

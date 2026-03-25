@@ -1,7 +1,7 @@
 using Godot;
 using System;
 
-public partial class BossDrednaught : Area2D
+public partial class BossDrednaught : Enemy
 {
 	public enum BossState
 	{
