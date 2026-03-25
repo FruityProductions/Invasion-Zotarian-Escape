@@ -4,7 +4,7 @@ using System;
 public partial class TowerShip1 : StaticBody2D
 { 
 	public int MaxHealth = 500; 
-	public int SpiderDamage = 1500;
+	public int SpiderDamage = 15;
 	public PackedScene ExplosionScene;
 	public Node2D Weapon;
 	private Node2D _turretSpawnPoint1;
