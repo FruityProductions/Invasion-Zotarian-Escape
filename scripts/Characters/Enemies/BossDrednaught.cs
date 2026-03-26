@@ -255,7 +255,7 @@ public partial class BossDrednaught : Enemy
 			{
 
 				TakeDamage(bullet._attackDamage);
-				UpdateHealthBar()
+				UpdateHealthBar();
 				body.QueueFree();
 			}
 		}
