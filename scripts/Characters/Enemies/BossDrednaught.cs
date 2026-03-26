@@ -70,7 +70,7 @@ public partial class BossDrednaught : Enemy
 		//repeat timer until stopped
 		_spiderSpawnTimer.OneShot = false;
 		//1 seconds between each spawn
-		_spiderSpawnTimer.WaitTime = .1f;
+		_spiderSpawnTimer.WaitTime = 1f;
 		_spiderSpawnTimer.Timeout += OnSpiderSpawnTimerTimeout;
 
 		//Get towership node
@@ -285,13 +285,33 @@ public partial class BossDrednaught : Enemy
 		GD.Print("Phase 2!");
 	}
 
-	public override void Die()
+	public override async void Die()
 	{
 		GD.Print("Boss defeated");
-		var ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-		var Explosion = ExplosionScene.Instantiate<Node2D>();
-		Explosion.GlobalPosition = GlobalPosition;
-		GetParent().AddChild(Explosion);
+
+		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+		var explosion = explosionScene.Instantiate<Node2D>();
+		explosion.GlobalPosition = GlobalPosition;
+		GetParent().AddChild(explosion);
+
+		//Make boss disappear during explosion
+		Visible = false;
+		SetProcess(false);
+		SetPhysicsProcess(false);
+
+		await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
+
+		var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
+		if (gameController != null)
+		{
+			gameController.ReturnToMenu();
+		}
+		else
+		{
+			GD.Print("GameController not found");
+		}
+
 		QueueFree();
 	}
+	
 }
