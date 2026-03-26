@@ -175,10 +175,8 @@ public partial class BossDrednaught : Enemy
 	}
 
 
-	private async void Shoot()
+	private void Shoot()
 	{
-		await ToSignal(GetTree().CreateTimer(2.0f), "timeout");
-		Die();
 		if (BulletScene == null || BulletSpawnPoint1 == null || BulletSpawnPoint2 == null)
 			return;
 

@@ -19,7 +19,7 @@ public partial class BossBullet : Area2D
 	}
 	public override void _Process(double delta)
 	{
-		Position += Direction.Normalized() * (float)Speed * (float)delta;
+		//Position += Direction.Normalized() * (float)Speed * (float)delta;
 	}
 	private void OnAnimationFinished()
 	{
@@ -36,6 +36,11 @@ public partial class BossBullet : Area2D
 		{
 		body.Call("TakeDamage", 10);
 		QueueFree();
+		}
+		if(body.IsInGroup("PlayerBullets"))
+		{
+			GD.Print(this);
+			QueueFree();
 		}
 		//if body.isingroup towershiup...
 	}
