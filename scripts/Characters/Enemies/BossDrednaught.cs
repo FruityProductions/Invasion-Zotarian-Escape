@@ -17,8 +17,6 @@ public partial class BossDrednaught : Enemy
 	public Marker2D BulletSpawnPoint2;
 	public Marker2D BulletSpawnPoint3;
 	public Marker2D BulletSpawnPoint4;
-
-	public int MaxHealth = 1000;
 	
 	private PackedScene SpiderScenePurple;
 	private PackedScene SpiderSceneOrange;
@@ -26,16 +24,19 @@ public partial class BossDrednaught : Enemy
 
 	//Towership is accessed so the boss can aim at it
 	private Node2D _towership;
+	
 	//Using sprite for rotation instead of boss node to preserve smooth movement. 
 	private Node2D _sprite;
 
 	//Corners the boss will move to
 	private Vector2 _targetPosition;
+	
 	//Only do certain things in process while moving
 	private bool _isMoving = false;
 	
+	public int MaxHealth = 1000;
 	private ProgressBar _healthBar;
-	private int _currentHealth;
+	
 	//Keep track of the state of the boss fight
 	private BossState _currentState;
 
@@ -43,23 +44,24 @@ public partial class BossDrednaught : Enemy
 	private Timer _stateTimer;
 
 	private int _speed = 150;
-	private int _bulletSpeed = 600;
+	private int _bulletSpeed = 300;
 
 	public override void _Ready()
 	{
-		GD.Print("Boss collision layer: ", CollisionLayer);
-		GD.Print("Boss collision mask: ", CollisionMask);
 		BodyEntered += OnBodyEntered;
+		
 		//Get node HealthBar and start at max health
 		_healthBar = GetNode<ProgressBar>("HealthBar");
-		_health = MaxHealth; // use Enemy's _health
+		_health = MaxHealth; // use Enemy's _health (Parent Class)
 		_healthBar.MaxValue = MaxHealth;
 		_healthBar.Value = MaxHealth;
+
 		SpiderScenePurple = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
 		SpiderSceneOrange = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderOrange.tscn");
 
 		var hitArea = GetNode<Area2D>("Sprite2D/HitArea");
 		hitArea.BodyEntered += OnBodyEntered;
+		
 		//Get the sprite for rotation to preserve direction and position when moving. Children stay in place this way
 		_sprite = GetNode<Node2D>("Sprite2D");
 		
@@ -67,8 +69,8 @@ public partial class BossDrednaught : Enemy
 		_spiderSpawnTimer = GetNode<Timer>("SpiderSpawnTimer");
 		//repeat timer until stopped
 		_spiderSpawnTimer.OneShot = false;
-		//.5 seconds between each spawn
-		_spiderSpawnTimer.WaitTime = .75f;
+		//1 seconds between each spawn
+		_spiderSpawnTimer.WaitTime = .1f;
 		_spiderSpawnTimer.Timeout += OnSpiderSpawnTimerTimeout;
 
 		//Get towership node
@@ -88,7 +90,6 @@ public partial class BossDrednaught : Enemy
 		BulletSpawnPoint3 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint3");
 		BulletSpawnPoint4 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint4");
 
-		_currentHealth = MaxHealth;
 		//Start boss flow by calling ChangeState for Intro
 		ChangeState(BossState.intro);
 	}
@@ -116,37 +117,41 @@ public partial class BossDrednaught : Enemy
 			_stateTimer.Start(2f);
 			return;
 		}
-
+		//Normalize movement
 		moveDirection = moveDirection.Normalized();
+		//Add movement by multiplying direction by speed
 		GlobalPosition += moveDirection * _speed * (float)delta;
 	}
 
 	private void ChangeState(BossState newState)
 	{
+		//Only spawn spiders when moving
 		_spiderSpawnTimer.Stop();
+		//Change to the new state passed in and use switch to perform specified actions
 		_currentState = newState;
 
 		switch (_currentState)
 		{
 			case BossState.intro:
-				GlobalPosition = new Vector2(-50, -400);
+				GlobalPosition = new Vector2(-50, -400);//Off screen above top left corner
+				//Move to top left corner
 				Move(new Vector2(-50, -40));
 				break;
 
 			case BossState.firstCorner:
-				Move(new Vector2(-50, -40));
+				Move(new Vector2(-50, -40));//Top left corner
 				break;
 
 			case BossState.secondCorner:
-				Move(new Vector2(1050, -40));
+				Move(new Vector2(1050, -40));//Top right corner
 				break;
 
 			case BossState.thirdCorner:
-				Move(new Vector2(1050, 470));
+				Move(new Vector2(1050, 470));//Bottom right corner
 				break;
 
 			case BossState.lastCorner:
-				Move(new Vector2(-50, 470));
+				Move(new Vector2(-50, 470));//Bottom left corner
 				break;
 		}
 	}
