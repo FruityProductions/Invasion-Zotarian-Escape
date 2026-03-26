@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://o7niewdnk50s"]
+
+[ext_resource type="Script" uid="uid://cer5ot4jmc53y" path="res://scripts/Weapons/Bullets/AutoFighterBulletExplosion.cs" id="1_wmpsk"]
+
+[sub_resource type="Curve" id="Curve_hksil"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.99588484, 0.34831464), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_vt027"]
+colors = PackedColorArray(0.023529412, 0.41960785, 0.84313726, 1, 0.9910273, 0.89457494, 0.9016661, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ah1ei"]
+radius = 79.0
+
+[node name="AutoFighterBulletExplosion" type="Node2D"]
+script = ExtResource("1_wmpsk")
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 60
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 200.0
+scale_amount_min = 3.0
+scale_amount_max = 4.0
+scale_amount_curve = SubResource("Curve_hksil")
+color_ramp = SubResource("Gradient_vt027")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+shape = SubResource("CircleShape2D_ah1ei")
+
+[connection signal="finished" from="CPUParticles2D" to="." method="OnExplosionFinished"]
+[connection signal="area_entered" from="Hitbox" to="." method="OnHitboxAreaEntered"]

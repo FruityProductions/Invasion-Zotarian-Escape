@@ -6,19 +6,29 @@ using System.Threading.Tasks;
 
 public partial class Fighter : CharacterBody2D
 {
-	public PackedScene TurretScene;
 	public PackedScene ExplosionScene;
 	public float FireRate { get; set; } = 0.2f;
 	public int Speed { get; set; } = 400;
 
+	// Turret node, exported to be selectable in the client. Can be any weapon that inherits from type "Turret"
+	[Export]
+	public PackedScene TurretScene { get; set; }
 
+	// String name shoot action to be called from project settings.
+	[Export]
+	public string ShootAction { get; private set; } = "Shoot";
 
-	public float DashTime { get; set; } = 0.25f;
+	// String name of group for projectiles
+	[Export]
+	public StringName ProjectilesParentGroup { get; private set; } = "ProjectilesParent";
+
+	//Dash variables are float to use fractions of seconds for precision
+
+	//DashSpeed controls the speed of the dash
+	[Export]
 	public float DashSpeed { get; set; } = 1200f;
 // Amount of Dashes available before cooldown
 	public int DashCountMax { get; set; } = 2;
-	public double DashCooldownTime { get; set; } = 0.5f;
-	public float DashDamage { get; set; }
 
 	private Turret _fighterTurret;
 
@@ -44,10 +54,13 @@ public partial class Fighter : CharacterBody2D
 	private double rotationSpeed = 5.0;
 	private double targetAngle;
 
+	private Vector2 ScreenSize;
+
 	#region Ready
 	/*************************************** Ready ************************************************/
 	public override void _Ready()
 	{
+		ScreenSize = GetViewportRect().Size;
 		//Autocannon is set to default. This uses laser in the tutorial
 		TurretScene = GD.Load<PackedScene>("res://scenes/Weapons/Fighter/LaserCannonFighter.tscn");
 		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/Explosion.tscn");
@@ -60,16 +73,35 @@ public partial class Fighter : CharacterBody2D
 		_dashHitBox.AreaEntered += OnDashHitboxAreaEntered;
 		//Do not monitor this hitbox unless dashing
 		_dashHitBox.Monitoring = false;
-		// setting dash damage equal to global dash damage
-		DashDamage = Global.Instance.DashDamage;
 
-		if (TurretScene == null) return;
-		//Set _fighterTurret to the PackedScene
-		_fighterTurret = TurretScene.Instantiate<Turret>();
-		//TurretSpawnPoint is Marker2D and is where the turret will spawn
-		_fighterTurret.Position = turretSpawnPoint.Position;
-		//Add to scene
-		AddChild(_fighterTurret);
+		GD.Print(Input.GetConnectedJoypads());
+
+		// making a new upgrade instance, adding the dash to the upgrades
+		DashUpgrade dash = new DashUpgrade();
+
+
+
+		Global.Instance.Upgrades.Add(dash);
+
+
+
+		/********************* Turret Instantiation **********************/
+
+		if (TurretScene == null)
+		{
+			GD.PrintErr("Error: Turret scene not assigned in the inspector");
+		}
+		else
+		{
+			//Set _fighterTurret to the PackedScene
+			_fighterTurret = TurretScene.Instantiate<Turret>();
+			//TurretSpawnPoint is Marker2D and is where the turret will spawn
+			_fighterTurret.Position = turretSpawnPoint.Position;
+			//Add to scene
+			AddChild(_fighterTurret);
+
+		}
+
 		// Hide until the start game is called
 		Hide();
 	}
@@ -161,16 +193,13 @@ public partial class Fighter : CharacterBody2D
 
 		if (Input.IsActionPressed("Shoot") && Started == true)
 		{
-			if (_fighterTurret is LaserCannonFighter laserTurret)
-			{
-				Vector2 mousePos = GetGlobalMousePosition();
-				laserTurret.Shoot();
-			}
-			else
-			{
-				_fighterTurret.Shoot();
-			}
+			_fighterTurret.Shoot();
 		}
+		
+		Position = new Vector2(
+			x: Mathf.Clamp(Position.X, 0, ScreenSize.X),
+			y: Mathf.Clamp(Position.Y, 0, ScreenSize.Y)
+		);
 	}
 	#endregion
 
@@ -182,7 +211,7 @@ public partial class Fighter : CharacterBody2D
 		_isDashing = true;
 		_dashCount -= 1;
 		//set dash timer to dash time
-		_dashTimeLeft = DashTime;
+		_dashTimeLeft = Global.Instance.DashDistanceTime;// Using global here so it will update with upgrades
 
 		// Turn off the player's colllision, allows player to move through tower ship
 		SetCollisionMaskValue(3, false);
@@ -213,18 +242,16 @@ public partial class Fighter : CharacterBody2D
 		if (!_isDashing) return;
 		if (area.IsInGroup("Enemies"))
 		{
-			// Update the damage in event of an upgrade
-			DashDamage = Global.Instance.DashDamage;
 			var enemy = area.GetNode<Enemy>(".");
 			SpawnExplosion();
-			enemy.TakeDamage(DashDamage);
+			enemy.TakeDamage(Global.Instance.DashDamage);
 		}
 	}
 
 	public async void DashCooldown()
 	{
 		_canDash = false;
-		await ToSignal(GetTree().CreateTimer(DashCooldownTime + DashTime), SceneTreeTimer.SignalName.Timeout);
+		await ToSignal(GetTree().CreateTimer(Global.Instance.DashCooldown + Global.Instance.DashDistanceTime), SceneTreeTimer.SignalName.Timeout);
 		// Add a dash after cooldown happens
 		_dashCount += 1;
 

@@ -1,158 +1,203 @@
 using Godot;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 
-public partial class UpgradeMenu : CanvasLayer
+public partial class UpgradeMenu : Control
 {
-	private Label Title1;
-	private Label Description1;
-	private Label Title2;
-	private Label Description2;
-	private Label Title3;
-	private Label Description3;
-
-	private Button Upgrade1;
-	private Button Upgrade2;
-	private Button Upgrade3;
-	private Button ConfirmButton;
-
-	private Upgrade upgradeChoice1;
-	private Upgrade upgradeChoice2;
-	private Upgrade upgradeChoice3;
-
-	private Upgrade selectedUpgrade;
-
-
+	private string _upgradeTitle;
+	private string _upgradeText;
+	[Export] public Label Title1;
+	[Export] public Label Description1;
+	[Export] public Label Title2;
+	[Export] public Label Description2;
+	[Export] public Label Title3;
+	[Export] public Label Description3;
+	[Export] public Button _upgrade1;
+	[Export] public Button _upgrade2;
+	[Export] public Button _upgrade3;
+	[Export] Button focusButton {get; set;}
+	private int _num1;
+	private int _num2;
+	private int _num3;
+	private int _numSelected;
 	public override void _Ready()
 	{
-		GD.Print("===== UPGRADE MENU READY =====");
-		GD.Print("Tree paused state: " + GetTree().Paused);
-		GD.Print("Node path: " + GetPath());
-		GD.Print("Process mode: " + ProcessMode);
-		ProcessMode = Node.ProcessModeEnum.Always;
-		// LABELS
-		Title1 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1");
-		Description1 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Description1");
+		// grabbing focus for controller support
+		focusButton.GrabFocus();
 
-		Title2 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Title2");
-		Description2 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Description2");
+		// Pausing the game during upgrade menu
+		GetTree().Paused = true;
 
-		Title3 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Title3");
-		Description3 = GetNode<Label>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Description3");
+		// Random Number generator
+		Random rand = new Random();
 
-		// BUTTONS
-		Upgrade1 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection1/Upgrade1");
-		Upgrade2 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection2/Upgrade2");
-		Upgrade3 = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/UpgradeSection3/Upgrade3");
+		/*
+		Using the global list of upgrades, we need to pick 3 random upgrades.
+		If the list is shorter than 3, we give them a health boost or a passive
+		Ideally, the player will have a fighter upgrade at the very beginning, 
+		Upgrades[0] will always be the dash and Upgrade[1] will always be the fighter upgrade
 
-		ConfirmButton = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/Confirm");
+		*/
 
-		GD.Print("Nodes retrieved successfully");
-
-		List<Upgrade> upgrades = CreateUpgradePool();
-
-		Random rng = new Random();
-
-		upgradeChoice1 = upgrades[rng.Next(upgrades.Count)];
-		upgradeChoice2 = upgrades[rng.Next(upgrades.Count)];
-		upgradeChoice3 = upgrades[rng.Next(upgrades.Count)];
-
-		Title1.Text = upgradeChoice1.Title;
-		Description1.Text = upgradeChoice1.Description;
-
-		Title2.Text = upgradeChoice2.Title;
-		Description2.Text = upgradeChoice2.Description;
-
-		Title3.Text = upgradeChoice3.Title;
-		Description3.Text = upgradeChoice3.Description;
-
-		Upgrade1.Pressed += () => SelectUpgrade(upgradeChoice1);
-		Upgrade2.Pressed += () => SelectUpgrade(upgradeChoice2);
-		Upgrade3.Pressed += () => SelectUpgrade(upgradeChoice3);
-
-		ConfirmButton.Pressed += OnConfirmPressed;
-
-		ConfirmButton.GrabFocus();
-
-		GD.Print("UpgradeMenu _Ready END");
-	}
-
-	private List<Upgrade> CreateUpgradePool()
-	{
-		GD.Print("Creating upgrade pool");
-
-		List<Upgrade> upgrades = new List<Upgrade>();
-
-		upgrades.Add(new Upgrade(
-			"Auto Cannon Damage",
-			"Increase Auto Cannon damage +4",
-			() => Global.Instance.BulDmgAutoTower += 4
-		));
-
-		upgrades.Add(new Upgrade(
-			"Laser Damage",
-			"Increase Laser damage +4",
-			() => Global.Instance.BulDmgLaserTower += 4
-		));
-
-		upgrades.Add(new Upgrade(
-			"Machine Gun Damage",
-			"Increase Machine Gun damage +4",
-			() => Global.Instance.BulDmgMachineTower += 4
-		));
-
-		upgrades.Add(new Upgrade(
-			"Machine Gun Fire Rate",
-			"Increase Machine Gun fire rate",
-			() => Global.Instance.FireRateMachineTower += 0.2f
-		));
-
-		upgrades.Add(new Upgrade(
-			"Auto Cannon Fire Rate",
-			"Increase Auto Cannon fire rate",
-			() => Global.Instance.FireRateAutoTower += 0.2f
-		));
-
-		upgrades.Add(new Upgrade(
-			"Laser Fire Rate",
-			"Increase Laser fire rate",
-			() => Global.Instance.FireRateLaserTower += 0.2f
-		));
-
-		GD.Print($"Upgrade pool created: {upgrades.Count}");
-
-		return upgrades;
-	}
-
-	private void SelectUpgrade(Upgrade upgrade)
-	{
-		selectedUpgrade = upgrade;
-		GD.Print("Upgrade selected: " + upgrade.Title);
-	}
-
-	private void OnConfirmPressed()
-	{
-		if (selectedUpgrade != null)
+		// if the array is only 2 long (length before getting tower ship turret)
+		if (Global.Instance.Upgrades.Count == 2)
 		{
-					// Print weapon stats after upgrade
-		GD.Print("Auto Cannon Damage: ", Global.Instance.BulDmgAutoTower);
-		GD.Print("Machine Gun Damage: ", Global.Instance.BulDmgMachineTower);
-		GD.Print("Laser Damage: ", Global.Instance.BulDmgLaserTower);
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title1.Text = Global.Instance.Upgrades[0].Title;
+			Global.Instance.Upgrades[0].GetDescription(); // this line updates the decsription before getting it
+			Description1.Text = Global.Instance.Upgrades[0].Description;
 
-		GD.Print("Auto Cannon Fire Rate: ", Global.Instance.FireRateAutoTower);
-		GD.Print("Machine Gun Fire Rate: ", Global.Instance.FireRateMachineTower);
-		GD.Print("Laser Fire Rate: ", Global.Instance.FireRateLaserTower);
+			// This block does the same as the previous
+			Title2.Text = Global.Instance.Upgrades[1].Title;
+			Global.Instance.Upgrades[1].GetDescription();
+			Description2.Text = Global.Instance.Upgrades[1].Description;
 
-		GD.Print("=================================");
-			GD.Print("Applying upgrade: " + selectedUpgrade.Title);
-			selectedUpgrade.Apply.Invoke();
+			// Making a new health upgrade obj
+			HealthIncrease healthIncrease = new HealthIncrease();
+			Title3.Text = healthIncrease.Title;
+			Description3.Text = healthIncrease.Description;
+
+		}
+		else if (Global.Instance.Upgrades.Count > 2)
+		{
+			// Getting the # of upgrades
+			int UpgradeAmount = Global.Instance.Upgrades.Count;
+			_num1 = rand.Next(0, UpgradeAmount);
+			// do while loops to prevent duplicate responses
+			do
+			{
+				_num2 = rand.Next(0, UpgradeAmount);
+			}while (_num1 == _num2);
+			
+			do
+			{
+			_num3 = rand.Next(0, UpgradeAmount);
+			}while (_num3==_num1 || _num3 == _num2);
+
+			// Now that we have the random numbers, we can update the descriptions
+
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title1.Text = Global.Instance.Upgrades[_num1].Title;
+			Global.Instance.Upgrades[_num1].GetDescription(); // this line updates the decsription before getting it
+			Description1.Text = Global.Instance.Upgrades[_num1].Description;
+
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title2.Text = Global.Instance.Upgrades[_num2].Title;
+			Global.Instance.Upgrades[_num2].GetDescription(); // this line updates the decsription before getting it
+			Description2.Text = Global.Instance.Upgrades[_num2].Description;
+
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title3.Text = Global.Instance.Upgrades[_num3].Title;
+			Global.Instance.Upgrades[_num3].GetDescription(); // this line updates the decsription before getting it
+			Description3.Text = Global.Instance.Upgrades[_num3].Description;
+		}
+
+	}
+
+	public void OnUpgrade1Pressed()
+	{
+		_upgrade2.ButtonPressed = false;
+		_upgrade3.ButtonPressed = false;
+		_numSelected = 1;
+	}
+	public void OnUpgrade2Pressed()
+	{
+		_upgrade1.ButtonPressed = false;
+		_upgrade3.ButtonPressed = false;
+		_numSelected = 2;
+	
+	}
+	public void OnUpgrade3Pressed()
+	{
+		_upgrade2.ButtonPressed = false;
+		_upgrade1.ButtonPressed = false;
+		_numSelected = 3;
+	
+	}
+
+	public void OnConfirmPressed()
+	{
+		if (_numSelected == 1)
+		{
+			Global.Instance.Upgrades[_num1].ApplyUpgrade();
+			Global.Instance.Upgrades[_num1].Level += 1;
+		}
+		if (_numSelected == 2)
+		{
+			Global.Instance.Upgrades[_num2].ApplyUpgrade();
+			Global.Instance.Upgrades[_num2].Level += 1;
+		}
+		if (_numSelected == 3)
+		{
+			Global.Instance.Upgrades[_num3].ApplyUpgrade();
+			Global.Instance.Upgrades[_num3].Level += 1;
 		}
 
 		GetTree().Paused = false;
-
-		var ui = GetNode<BasicUi>("/root/main/BasicUI");
-		ui.MenuClosed();
-
 		QueueFree();
 	}
 }
+
+	/*
+
+	Pseudocode:
+	When menu opens, pause game
+	need to randomly select an upgrade to display on each button
+	if one button is selected, should show that it's toggled and should also deselect the other two buttons
+	when confirm is clicked, upgrade is applied and game resumes
+
+	functions:
+	list of upgrade methods and text to go with
+
+
+/*
+	/****************************************** UPGRADES PEOPLE, UPGRADES ******************************************
+	// Machine Gun Damage Upgrade
+	public void BulDmgUpgradeMachineGuns(Button button)
+	{
+		string Title = "Machine Gun Damage Increase";
+		string Description = $"Increases Machine Gun damage by {AllMachineUpgradeNum}";
+		if (button == _upgrade1)
+		{
+
+		}
+		else if (button == _upgrade2)
+		{
+			Title2.Text = Title;
+			Description2.Text = Description;
+		}
+		else if (button == _upgrade3)
+		{
+			Title3.Text = Title;
+			Description3.Text = Description;
+		}
+		Global.Instance.BulDmgMachineFighter += AllMachineUpgradeNum;
+		Global.Instance.BulDmgMachineTower += AllMachineUpgradeNum;
+	}
+
+	// AutoCannon damage upgrade
+		public void BulDmgUpgradeAutoCannons(Button button)
+	{
+		string Title = "Auto Cannon Damage Increase";
+		string Description = $"Increases Auto Cannon damage by {AllMachineUpgradeNum}";
+		if (button == _upgrade1)
+		{
+			Title1.Text = Title;
+			Description1.Text = Description;
+		}
+		else if (button == _upgrade2)
+		{
+			Title2.Text = Title;
+			Description2.Text = Description;
+		}
+		else if (button == _upgrade3)
+		{
+			Title3.Text = Title;
+			Description3.Text = Description;
+		}
+		Global.Instance.BulDmgAutoFighter += AllAutoUpgradeNum;
+		Global.Instance.BulDmgAutoTower += AllAutoUpgradeNum;
+	}
+}
+*/

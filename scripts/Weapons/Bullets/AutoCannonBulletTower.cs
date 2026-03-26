@@ -5,6 +5,7 @@ public partial class AutoCannonBulletTower : Bullet
 {
 	public override float _attackDamage {get; protected set;} = Global.Instance.BulDmgAutoTower;
 	//public Attack attack;
+	[Export] private PackedScene BulletExplosionScene;
 
 	public override void _Ready()
 	{
@@ -16,10 +17,56 @@ public partial class AutoCannonBulletTower : Bullet
 		// 	AttackPosition = GlobalPosition
 		// };
 	}
+		public void OnHitboxAreaEntered(Area2D area)
+	{
+		//only damage things that are enemy and don't use bullet explosion
+		if (area.IsInGroup("Enemies") && Global.Instance.AutoTowerBulletExplosion == false)
+		{
+			var enemy = area.GetNode<Enemy>(".");
+			//GD.Print("Health Before Damage: " + enemy._health);
+			enemy.TakeDamage(_attackDamage);
+			QueueFree();
+		}
+
+		// if you have the upgrade, do this
+		else if (area.IsInGroup("Enemies") && Global.Instance.AutoTowerBulletExplosionRadiusIncrease)
+		{
+			CallDeferred("SpawnExplosion");
+		}
+		else
+		{
+			CallDeferred("SpawnExplosion");
+		}
+	}
+
+	private void SpawnExplosion()
+	{
+
+		AutoTowerBulletExplosion explosion = BulletExplosionScene.Instantiate<AutoTowerBulletExplosion>();
+
+		// If we have the explosion radius upgrade, do it here
+		if (Global.Instance.AutoTowerBulletExplosionRadiusIncrease)
+		{
+			// Getting the nodes that change with the upgrade
+			CpuParticles2D particles = explosion.GetNode<CpuParticles2D>("CPUParticles2D");
+			Area2D hitbox = explosion.GetNode<Area2D>("Hitbox");
+
+			// Applying changes
+			CollisionShape2D radius = hitbox.GetNode<CollisionShape2D>("CollisionShape2D");
+			radius.Scale = radius.Scale + radius.Scale*0.5f;
+			particles.Lifetime += 0.13f;
+		}
+		explosion.Position = GlobalPosition;
+		GetTree().CurrentScene.AddChild(explosion);
+	}
 	
 	// We also specified this function name in PascalCase in the editor's connection window.
 	private void OnVisibleOnScreenNotifier2DScreenExited()
 	{
+		if (Global.Instance.AutoTowerBulletExplosion)
+		{
+			CallDeferred("SpawnExplosion");
+		}
 		QueueFree();
 	}
 }

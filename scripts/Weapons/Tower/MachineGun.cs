@@ -5,16 +5,17 @@ public partial class MachineGun : Turret
 {
 	[Export] public PackedScene ProjectileScene;
 	[Export] public float LaunchPower { get; set; } = 5000f;
-	[Export] public float FireRate { get; set; } = Global.Instance.FireRateMachineTower;
+	public float FireRate { get; set; } = Global.Instance.FireRateMachineTower;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 	
-	private Timer FireTimer;
+
 	private Node _projectilesParent;
 	
 	private Vector2 _aimDirection;
 	private Vector2 aimDirection1 ;
 	private Vector2 aimDirection2;
-	
+	private bool _isLeft = false;
+	private bool _canShoot = true;
 	public override void _Ready()
 	{
 		// Find the projectiles parent node
@@ -24,16 +25,7 @@ public partial class MachineGun : Turret
 		{
 			GD.PrintErr("ERROR: ProjectileScene is NOT assigned in the inspector!");
 		}
-		
-		// Setup firing timer
-		FireTimer = new Timer
-		{
-			WaitTime = FireRate,
-			OneShot = false,
-			Autostart = false
-		};
-		AddChild(FireTimer);
-		FireTimer.Timeout += OnFireTimerTimeout;
+
 	}
 		public override void _Process(double delta)
 	{
@@ -41,14 +33,13 @@ public partial class MachineGun : Turret
 
 		if (target == null)
 		{
-			StopFiring();
 			return;
 		}
 
 		_aimDirection = (target.GlobalPosition - GlobalPosition).Normalized();
 		Rotation = _aimDirection.Angle();
 
-		StartFiring();
+		Shoot();
 	}
 	private Node2D FindClosestEnemy()
 	{
@@ -75,74 +66,100 @@ public partial class MachineGun : Turret
 		}
 		//return closest because it is now the closest enemy node
 		return closest;
-	}
-	private void OnFireTimerTimeout()
-	{
-		Shoot();
-	}
+	}	
 	
-	public void StartFiring()
+	public new async void Shoot()
 	{
-		if (FireTimer != null && FireTimer.IsStopped())
+		if (_canShoot)
 		{
-			FireTimer.Start();
-		}
-	}
-	
-	public void StopFiring()
-	{
-		if (FireTimer != null && !FireTimer.IsStopped())
-		{
-			FireTimer.Stop();
-		}
-	}
-	
-	public new void Shoot()
-	{
-		if (ProjectileScene == null) return;
-		//set target to closest enemy
-		var target = FindClosestEnemy();
-		
-		//Set bullet spawn point to global position
-		var bulletSpawnPoint1 = GetNode<Marker2D>("BulletSpawnPoint1");
-		var bulletSpawnPoint1Position = bulletSpawnPoint1.GlobalPosition;
-		
-		//Set bullet spawn point to global position
-		var bulletSpawnPoint2 = GetNode<Marker2D>("BulletSpawnPoint2");
-		var bulletSpawnPoint2Position = bulletSpawnPoint2.GlobalPosition;
-						
-		//Instantiate both bullets
-		var bullet1 = ProjectileScene.Instantiate<Bullet>();
-		var bullet2 = ProjectileScene.Instantiate<Bullet>();
-		bullet1.Rotation = GlobalRotation;
-		bullet2.Rotation = GlobalRotation;
+			_canShoot = false;
+			if (Global.Instance.MachineTowerUpgrade)
+			{
+				if (ProjectileScene == null) return;
+				//set target to closest enemy
+				var target = FindClosestEnemy();
+				
+				//Set bullet spawn point to global position
+				var bulletSpawnPoint1 = GetNode<Marker2D>("BulletSpawnPoint1");
+				var bulletSpawnPoint1Position = bulletSpawnPoint1.GlobalPosition;
+				
+				//Set bullet spawn point to global position
+				var bulletSpawnPoint2 = GetNode<Marker2D>("BulletSpawnPoint2");
+				var bulletSpawnPoint2Position = bulletSpawnPoint2.GlobalPosition;
+								
+				//Instantiate both bullets
+				var bullet1 = ProjectileScene.Instantiate<Bullet>();
+				var bullet2 = ProjectileScene.Instantiate<Bullet>();
+				bullet1.Rotation = GlobalRotation;
+				bullet2.Rotation = GlobalRotation;
 
-		//Check if null before shooting
-		if (target == null) return;
+				//Check if null before shooting
+				if (target == null) return;
 
-		//set aim direction for both bullets
-		aimDirection1 = (target.GlobalPosition - bulletSpawnPoint1Position).Normalized();
-		aimDirection2 = (target.GlobalPosition - bulletSpawnPoint2Position).Normalized();
+				//set aim direction for both bullets
+				aimDirection1 = (target.GlobalPosition - bulletSpawnPoint1Position).Normalized();
+				aimDirection2 = (target.GlobalPosition - bulletSpawnPoint2Position).Normalized();
 
-		
-		//Position the bullets at the spawn points
-		bullet1.GlobalPosition = bulletSpawnPoint1Position;
-		bullet2.GlobalPosition = bulletSpawnPoint2Position;
-		
-		// Add to scene tree
-		if (_projectilesParent != null)
-		{
-			_projectilesParent.AddChild(bullet1);
-			_projectilesParent.AddChild(bullet2);
+				
+				//Position the bullets at the spawn points
+				bullet1.GlobalPosition = bulletSpawnPoint1Position;
+				bullet2.GlobalPosition = bulletSpawnPoint2Position;
+				
+				// Add to scene tree
+				if (_projectilesParent != null)
+				{
+					_projectilesParent.AddChild(bullet1);
+					_projectilesParent.AddChild(bullet2);
+				}
+				else
+				{
+					AddChild(bullet1);
+					AddChild(bullet2);
+				}
+				
+				// Apply force
+				bullet1.ApplyForce(aimDirection1 * LaunchPower);
+				bullet2.ApplyForce(aimDirection2 * LaunchPower);
+
+				await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateMachineTower), SceneTreeTimer.SignalName.Timeout);
+
+				_canShoot = true;
+			}
+
+			else if (!Global.Instance.MachineTowerUpgrade)
+			{
+				Bullet bullet = ProjectileScene.Instantiate<Bullet>();
+				bullet.Rotation = GlobalRotation;
+
+				//GetTree().Root.AddChild(bullet);
+
+				// alternating barrels before upgrade
+				if (_isLeft == true)
+				{
+					bullet.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
+					_isLeft = false;
+				}
+				else
+				{
+					bullet.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
+					_isLeft = true;
+				}
+				
+				// finding target
+				var target = FindClosestEnemy();
+				
+				if (target == null) return;
+				// We can use the bullet's global position here because it's at the same spot as the starting position
+				var aimDirection = (target.GlobalPosition - bullet.GlobalPosition).Normalized();
+
+				_projectilesParent.AddChild(bullet);
+				bullet.ApplyForce(aimDirection * LaunchPower);
+
+				await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateMachineTower), SceneTreeTimer.SignalName.Timeout);
+
+
+				_canShoot = true;
+			}
 		}
-		else
-		{
-			AddChild(bullet1);
-			AddChild(bullet2);
-		}
-		
-		// Apply force
-		bullet1.ApplyForce(aimDirection1 * LaunchPower);
-		bullet2.ApplyForce(aimDirection2 * LaunchPower);
 	}
 }

@@ -171,7 +171,7 @@ public partial class BossDrednaught : Enemy
 				ChangeState(BossState.firstCorner);
 				break;
 		}
-//Face next corner before moving
+		//Face next corner before moving
 		FaceTarget(nextTarget);
 	}
 
@@ -180,9 +180,7 @@ public partial class BossDrednaught : Enemy
 		_targetPosition = target;
 		_isMoving = true;
 		_spiderSpawnTimer.Start();
-
 	}
-
 
 	private void FacePlayer()
 	{
@@ -199,7 +197,6 @@ public partial class BossDrednaught : Enemy
 		_sprite.Rotation = direction.Angle() + Mathf.Pi / 2;
 	}
 
-
 	private void Shoot()
 	{
 		if (BulletScene == null || BulletSpawnPoint1 == null || BulletSpawnPoint2 == null)
@@ -215,31 +212,23 @@ public partial class BossDrednaught : Enemy
 		bullet3.GlobalPosition = BulletSpawnPoint3.GlobalPosition;
 		bullet4.GlobalPosition = BulletSpawnPoint4.GlobalPosition;
 		
-		//If we want the bullets to move toward the towership and intersect in the center of the screen
-		//uncomment out the following 3 lines and set up the variables for direction and rotation accordingly
-		//set direction towards towership
 		Vector2 dir1 = (_towership.GlobalPosition - bullet1.GlobalPosition).Normalized();
-		//Vector2 dir2 = (_towership.GlobalPosition - bullet2.GlobalPosition).Normalized();		
-		//Vector2 dir3 = (_towership.GlobalPosition - bullet3.GlobalPosition).Normalized();
-		//Vector2 dir4 = (_towership.GlobalPosition - bullet4.GlobalPosition).Normalized();
 		
 		bullet1.Direction = dir1;
 		bullet2.Direction = dir1;
 		bullet3.Direction = dir1;
 		bullet4.Direction = dir1;
 		
-		//rotate bullet to face towership
 		bullet1.Rotation = dir1.Angle();
 		bullet2.Rotation = dir1.Angle();     
 		bullet3.Rotation = dir1.Angle();
 		bullet4.Rotation = dir1.Angle();
 
-		//GetParent is necessary because the rotation of the bullet
 		GetParent().AddChild(bullet1);
 		GetParent().AddChild(bullet2);
 		GetParent().AddChild(bullet3);
 		GetParent().AddChild(bullet4);
-			}
+	}
 
 	private void OnBodyEntered(Node body)
 	{
@@ -249,27 +238,22 @@ public partial class BossDrednaught : Enemy
 			body.QueueFree();
 		}
 	}
+
 	private void OnSpiderSpawnTimerTimeout()
 	{
-		//check to only spawn spiders when moving
-		if (!_isMoving) return; 
-		//Randomly choose which spider to spawn
+		if (!_isMoving) return;
 		bool spawnPurple = GD.Randf() > 0.5f;
-		//Declare spider variable 
 		Node2D spider;
-		//Create instance based on random choice
 		if (spawnPurple)
-		{
 			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
-		}
 		else
-		{
 			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
-		}
-		var parent = GetParent();       
-		parent.AddChild(spider);        
-		spider.GlobalPosition = GlobalPosition; 
+
+		var parent = GetParent();
+		parent.AddChild(spider);
+		spider.GlobalPosition = GlobalPosition;
 	}
+
 	private void TakeDamage(int amount)
 	{
 		_currentHealth -= amount;

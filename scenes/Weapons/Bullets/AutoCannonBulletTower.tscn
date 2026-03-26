@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://vsu35op1ou5y"]
+[gd_scene load_steps=7 format=3 uid="uid://vsu35op1ou5y"]
 
 [ext_resource type="Script" uid="uid://b8bb66i0e262e" path="res://scripts/Weapons/Bullets/AutoCannonBulletTower.cs" id="1_vmukx"]
 [ext_resource type="Texture2D" uid="uid://by1tofl7vskc" path="res://assets/Weapons/AutoCannonBullet.png" id="2_6t1c8"]
+[ext_resource type="PackedScene" uid="uid://dn0p2rnr63qrd" path="res://scenes/Weapons/Bullets/AutoTowerBulletExplosion.tscn" id="2_xkrei"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lbutp"]
 size = Vector2(20, 12.299961)
@@ -22,6 +23,7 @@ collision_mask = 4
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_vmukx")
+BulletExplosionScene = ExtResource("2_xkrei")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-1.1368684e-13, 0)

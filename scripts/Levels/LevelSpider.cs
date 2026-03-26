@@ -166,7 +166,7 @@ public partial class LevelSpider : Node
 		//Randomly choose which spider to spawn
 		bool spawnPurple = GD.Randf() > 0.5f;
 		//Declare spider variable 
-		Node2D spider;
+		Enemy spider;
 		//Create instance based on random choice
 		if (spawnPurple)
 		{
