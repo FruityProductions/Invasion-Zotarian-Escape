@@ -1,6 +1,7 @@
-[gd_scene load_steps=67 format=3 uid="uid://cr5lk1qy8xg20"]
+[gd_scene load_steps=68 format=3 uid="uid://cr5lk1qy8xg20"]
 
 [ext_resource type="Texture2D" uid="uid://cdndhggrvr8e0" path="res://assets/Explosions/wills_pixel_explosions_sample/X_plosion/spritesheet/spritesheet.png" id="1_1vwv7"]
+[ext_resource type="Script" uid="uid://cj0njihbryoc4" path="res://scripts/Effects/Explosion.cs" id="1_pvdaw"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pvdaw"]
 atlas = ExtResource("1_1vwv7")
@@ -454,16 +455,16 @@ animations = [{
 "texture": SubResource("AtlasTexture_tec78")
 }],
 "loop": false,
-"name": &"default",
+"name": &"Explode",
 "speed": 50.0
 }]
 
 [node name="BossExplosion" type="Node2D"]
+script = ExtResource("1_pvdaw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(114.000015, 124.00001)
 scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_b2nca")
-autoplay = "default"
-frame = 63
-frame_progress = 1.0
+animation = &"Explode"
+autoplay = "Explode"

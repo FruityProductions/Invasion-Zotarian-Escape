@@ -20,6 +20,10 @@ public partial class BossDrednaught : Enemy
 
 	public int MaxHealth = 1000;
 	
+	private PackedScene SpiderScenePurple;
+	private PackedScene SpiderSceneOrange;
+	private Timer _spiderSpawnTimer;
+
 	//Towership is accessed so the boss can aim at it
 	private Node2D _towership;
 	//Using sprite for rotation instead of boss node to preserve smooth movement. 
@@ -37,18 +41,31 @@ public partial class BossDrednaught : Enemy
 	//How long the boss hangs out in the corner
 	private Timer _stateTimer;
 
-	private int _speed = 300;
+	private int _speed = 150;
 	private int _bulletSpeed = 600;
 
 	public override void _Ready()
 	{
+		SpiderScenePurple = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
+		SpiderSceneOrange = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderOrange.tscn");
+
+		//Get the sprite for rotation to preserve direction and position when moving. Children stay in place this way
 		_sprite = GetNode<Node2D>("Sprite2D");
+		
+		//Set up timer to spawn spiders when moving
+		_spiderSpawnTimer = GetNode<Timer>("SpiderSpawnTimer");
+		//repeat timer until stopped
+		_spiderSpawnTimer.OneShot = false;
+		//.5 seconds between each spawn
+		_spiderSpawnTimer.WaitTime = .75f;
+		_spiderSpawnTimer.Timeout += OnSpiderSpawnTimerTimeout;
 
 		//Get towership node
 		_towership = GetNodeOrNull<Node2D>("/root/main/TowerShip1");
 
 		//set up state timer
 		_stateTimer = new Timer();
+		//Only change states once, so oneshot = true
 		_stateTimer.OneShot = true;
 		AddChild(_stateTimer);
 		_stateTimer.Timeout += OnStateTimerTimeout;
@@ -61,22 +78,27 @@ public partial class BossDrednaught : Enemy
 		BulletSpawnPoint4 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint4");
 
 		_currentHealth = MaxHealth;
-
+		//Start boss flow by calling ChangeState for Intro
 		ChangeState(BossState.intro);
 	}
 
 	public override void _Process(double delta)
 	{
+		//return from process if the ship is not moving
 		if (!_isMoving) return;
-
+		
+		//Make vector pointing at the target position
 		Vector2 moveDirection = _targetPosition - GlobalPosition;
 		
 		//I cannot compare 2 float distances because too precise. Check if 5 pixels away instead
 		if (moveDirection.Length() < 5f)
 		{
+			//If close enough set position to _targetPosition
 			GlobalPosition = _targetPosition;
+			//Stop movement once at _targetPosition
 			_isMoving = false;
-
+			
+			//After movement, face the player
 			FacePlayer();
 			Shoot();
 
@@ -90,6 +112,7 @@ public partial class BossDrednaught : Enemy
 
 	private void ChangeState(BossState newState)
 	{
+		_spiderSpawnTimer.Stop();
 		_currentState = newState;
 
 		switch (_currentState)
@@ -156,6 +179,8 @@ public partial class BossDrednaught : Enemy
 	{
 		_targetPosition = target;
 		_isMoving = true;
+		_spiderSpawnTimer.Start();
+
 	}
 
 
@@ -184,11 +209,6 @@ public partial class BossDrednaught : Enemy
 		var bullet2 = BulletScene.Instantiate<BossBullet>();		
 		var bullet3 = BulletScene.Instantiate<BossBullet>();
 		var bullet4 = BulletScene.Instantiate<BossBullet>();
-		
-		bullet1.AddToGroup("PlayerBullets");
-		bullet2.AddToGroup("PlayerBullets");
-		bullet3.AddToGroup("PlayerBullets");
-		bullet4.AddToGroup("PlayerBullets");
 
 		bullet1.GlobalPosition = BulletSpawnPoint1.GlobalPosition;
 		bullet2.GlobalPosition = BulletSpawnPoint2.GlobalPosition;		
@@ -229,7 +249,27 @@ public partial class BossDrednaught : Enemy
 			body.QueueFree();
 		}
 	}
-
+	private void OnSpiderSpawnTimerTimeout()
+	{
+		//check to only spawn spiders when moving
+		if (!_isMoving) return; 
+		//Randomly choose which spider to spawn
+		bool spawnPurple = GD.Randf() > 0.5f;
+		//Declare spider variable 
+		Node2D spider;
+		//Create instance based on random choice
+		if (spawnPurple)
+		{
+			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
+		}
+		else
+		{
+			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
+		}
+		var parent = GetParent();       
+		parent.AddChild(spider);        
+		spider.GlobalPosition = GlobalPosition; 
+	}
 	private void TakeDamage(int amount)
 	{
 		_currentHealth -= amount;

@@ -21,7 +21,7 @@ public partial class TowerShip1 : StaticBody2D
 
 	public override void _Ready()
 	{
-		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/TowerExplosion.tscn");
+		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/TowershipExplosion.tscn");
 		//Instantiate weapon node
 		//Weapon = WeaponScene.Instantiate<Node2D>();
 		//AddChild(Weapon);
