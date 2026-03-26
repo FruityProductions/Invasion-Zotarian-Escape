@@ -8,6 +8,9 @@ public partial class Bullet : RigidBody2D
 	public override void _Ready()
 	{
 		AddToGroup("PlayerBullets");
+		GD.Print("PlayerBullet collision layer: ", CollisionLayer);
+		GD.Print("PlayerBullet collision mask: ", CollisionMask);
+		AddToGroup("PlayerBullets");
 
 	}
 

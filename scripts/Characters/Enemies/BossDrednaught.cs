@@ -33,7 +33,8 @@ public partial class BossDrednaught : Enemy
 	private Vector2 _targetPosition;
 	//Only do certain things in process while moving
 	private bool _isMoving = false;
-
+	
+	private ProgressBar _healthBar;
 	private int _currentHealth;
 	//Keep track of the state of the boss fight
 	private BossState _currentState;
@@ -46,9 +47,19 @@ public partial class BossDrednaught : Enemy
 
 	public override void _Ready()
 	{
+		GD.Print("Boss collision layer: ", CollisionLayer);
+		GD.Print("Boss collision mask: ", CollisionMask);
+		BodyEntered += OnBodyEntered;
+		//Get node HealthBar and start at max health
+		_healthBar = GetNode<ProgressBar>("HealthBar");
+		_health = MaxHealth; // use Enemy's _health
+		_healthBar.MaxValue = MaxHealth;
+		_healthBar.Value = MaxHealth;
 		SpiderScenePurple = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
 		SpiderSceneOrange = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderOrange.tscn");
 
+		var hitArea = GetNode<Area2D>("Sprite2D/HitArea");
+		hitArea.BodyEntered += OnBodyEntered;
 		//Get the sprite for rotation to preserve direction and position when moving. Children stay in place this way
 		_sprite = GetNode<Node2D>("Sprite2D");
 		
@@ -232,10 +243,16 @@ public partial class BossDrednaught : Enemy
 
 	private void OnBodyEntered(Node body)
 	{
-		if (body.IsInGroup("player_bullet"))
+		GD.Print("Boss body entered: ", body.Name, " groups: ", body.GetGroups());
+		if (body.IsInGroup("PlayerBullets"))
 		{
-			TakeDamage(10);
-			body.QueueFree();
+			if (body is Bullet bullet)
+			{
+
+				TakeDamage(bullet._attackDamage);
+				_healthBar.Value = _health;
+				body.QueueFree();
+			}
 		}
 	}
 
@@ -253,29 +270,22 @@ public partial class BossDrednaught : Enemy
 		parent.AddChild(spider);
 		spider.GlobalPosition = GlobalPosition;
 	}
-
-	private void TakeDamage(int amount)
+	public void UpdateHealthBar()
 	{
-		_currentHealth -= amount;
-
-		if (_currentHealth < MaxHealth / 2)
-			EnterPhase2();
-
-		if (_currentHealth <= 0)
-			Die();
+		if (_healthBar != null)
+			_healthBar.Value = _health;
 	}
-
 	private void EnterPhase2()
 	{
 		GD.Print("Phase 2!");
 	}
 
-	private void Die()
+	public override void Die()
 	{
 		GD.Print("Boss defeated");
 		var ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
 		var Explosion = ExplosionScene.Instantiate<Node2D>();
-		Explosion.GlobalPosition = GlobalPosition; 
+		Explosion.GlobalPosition = GlobalPosition;
 		GetParent().AddChild(Explosion);
 		QueueFree();
 	}

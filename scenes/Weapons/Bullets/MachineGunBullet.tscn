@@ -1,19 +1,17 @@
-[gd_scene load_steps=5 format=3 uid="uid://dltc1gwyvf4b8"]
+[gd_scene load_steps=4 format=3 uid="uid://dltc1gwyvf4b8"]
 
 [ext_resource type="Script" uid="uid://b2glsutpe5v3k" path="res://scripts/Weapons/Bullets/MachineGunBullet.cs" id="1_pg0od"]
-[ext_resource type="PackedScene" uid="uid://cingkadntikfd" path="res://scenes/Weapons/Bullets/MachineFighterBulletExplosion.tscn" id="2_3cgc6"]
 [ext_resource type="Texture2D" uid="uid://bxm454vawsxni" path="res://assets/Weapons/MachineGunBullet.png" id="2_5htea"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bjyyi"]
 size = Vector2(10, 3)
 
-[node name="MachineGunBullet" type="RigidBody2D"]
+[node name="MachineGunBullet" type="RigidBody2D" groups=["PlayerBullets"]]
 collision_layer = 8
 collision_mask = 4
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("1_pg0od")
-BulletExplosionScene = ExtResource("2_3cgc6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -0.5)

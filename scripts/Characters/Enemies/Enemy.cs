@@ -13,6 +13,11 @@ public partial class Enemy : Area2D
 	{
 		if(_isDead) return;
 		
+		if (this is BossDrednaught boss)
+		{
+			boss.UpdateHealthBar();
+		}
+
 		_health -= damage;
 		if (_health <= 0f)
 		{
