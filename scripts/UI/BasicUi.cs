@@ -132,7 +132,7 @@ public partial class BasicUi : CanvasLayer
 			}
 
 			//GD.Print("Doubling XP requirement");
-			Global.Instance.XPMaxForLevelUp *= 2;
+			Global.Instance.XPMaxForLevelUp *= 1.5f;
 		}
 	}
 	private void OnTutorialButtonPressed()

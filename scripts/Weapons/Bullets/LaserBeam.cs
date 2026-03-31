@@ -28,8 +28,8 @@ public partial class LaserBeam : Area2D
 			sprite.Position = new Vector2(0, -12);
 		}
 		// These are needed for Area2D collisions
-		Monitoring = true;
-		Monitorable = true;
+		//Monitoring = true;
+		//Monitorable = true;
 
 		AreaEntered += OnAreaEntered;
 		
@@ -37,23 +37,25 @@ public partial class LaserBeam : Area2D
 	//Every enemy is in area, so I need to return after one spider is hit
 	private void OnAreaEntered(Area2D area)
 	{
+		GD.Print("Laser hit area: ", area.Name, " groups: ", area.GetGroups());
+
 		//
 		if(_hasHit) return;
-		if (area.IsInGroup("Enemies"))
-		{
-			_hasHit = true;
-			GD.Print("_hasHit set to true?" + _hasHit);
-			SetDeferred("monitoring", false);
-			//The "." means current node(self) => This is so good to know!!!! TYSM - Laura
-			//Enemies inherit from Enemy, so use Enemy data type
-			var enemy = area as Enemy;
-			if(enemy != null)
-			{
-			//Call TakeDamage from Enemy script
-			//Enemy script calls Die()
-				enemy.TakeDamage(_attackDamage);
-			}
-		}
+if (area.IsInGroup("Enemies"))
+{
+	_hasHit = true;
+	SetDeferred("monitoring", false);
+	var enemy = area as Enemy;
+	if(enemy != null)
+	{
+		GD.Print("Dealing damage to: ", enemy.Name, " amount: ", _attackDamage);
+		enemy.TakeDamage(_attackDamage);
+	}
+	else
+	{
+		GD.Print("Cast to Enemy failed on: ", area.Name);
+	}
+}
 	}
 	
 }

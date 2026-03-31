@@ -10,7 +10,7 @@ public partial class MachineGunBullet : Bullet
 
 	public override void _Ready()
 	{
-		AddToGroup("PlayerBullets");
+		  base._Ready();
 
 		// attack = new Attack()
 		// {

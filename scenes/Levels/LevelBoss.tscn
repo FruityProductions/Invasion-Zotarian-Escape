@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://f7xasfeswgry"]
+
+[ext_resource type="Script" uid="uid://d0vr6xujahqt3" path="res://scripts/Levels/LevelBoss.cs" id="1_ee7l8"]
+
+[node name="LevelBoss" type="Node2D"]
+script = ExtResource("1_ee7l8")
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(57, 478)

@@ -1,14 +1,14 @@
 [gd_scene load_steps=3 format=3 uid="uid://dbbmyvhirg8eq"]
 
-[ext_resource type="Texture2D" uid="uid://1c5tgyfa126a" path="res://assets/tower_ship/Cruiser.png" id="1_ek36n"]
 [ext_resource type="Script" uid="uid://b73d3b2umacw7" path="res://scripts/Characters/Player/TowerShip1.cs" id="1_m0c8v"]
+[ext_resource type="Texture2D" uid="uid://cpdtwnqyuylux" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Ships/Big/body_03.png" id="2_yf6nk"]
 
 [node name="tower_ship_1" type="StaticBody2D" groups=["TowerShipGroup"]]
 collision_mask = 4
 script = ExtResource("1_m0c8v")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-texture = ExtResource("1_ek36n")
+texture = ExtResource("2_yf6nk")
 
 [node name="health_bar" type="ProgressBar" parent="."]
 offset_left = -271.0
@@ -16,14 +16,14 @@ offset_top = -132.0
 offset_right = -128.0
 offset_bottom = -103.0
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-152, -34, -152, -93, 0, -93, 66, -28, 134, -28, 151, -10, 151, 10, 134, 27, 66, 27, 1, 93, -152, 93, -152, 34, -53, 34, -53, -34)
-
 [node name="TurretSpawnPoint1" type="Marker2D" parent="."]
-position = Vector2(-19, 0)
+position = Vector2(-11, 0)
 
 [node name="TurretSpawnPoint2" type="Marker2D" parent="."]
-position = Vector2(42, 0)
+position = Vector2(38, 0)
 
 [node name="TurretSpawnPoint3" type="Marker2D" parent="."]
-position = Vector2(102, 0)
+position = Vector2(69, 0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-127, 21, -127, -20, -113, -34, -106, -34, -89, -51, -59, -51, -47, -44, -26, -44, -20, -47, 37, -47, 127, -18, 127, 17, 39, 47, -19, 48, -26, 44, -46, 44, -59, 50, -90, 50, -106, 35, -114, 35)

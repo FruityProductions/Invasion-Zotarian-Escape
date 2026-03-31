@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bxchhxpjh66vm"]
 
-[ext_resource type="Script" path="res://scripts/Weapons/Bullets/BossBullet.cs" id="1_wowf4"]
-[ext_resource type="Texture2D" path="res://assets/Enemies/BossBulletGreen.png" id="2_hox22"]
+[ext_resource type="Script" uid="uid://di6d15db4eaxb" path="res://scripts/Weapons/Bullets/BossBullet.cs" id="1_wowf4"]
+[ext_resource type="Texture2D" uid="uid://elvsmo6y3qja" path="res://assets/Enemies/BossBulletGreen.png" id="2_hox22"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipwxf"]
 atlas = ExtResource("2_hox22")
@@ -47,16 +47,21 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_berli"]
 size = Vector2(14, 14)
 
-[node name="BossBullet" type="Node2D"]
+[node name="BossBullet" type="Area2D" groups=["BossBullet"]]
+light_mask = 5
+visibility_layer = 8
+collision_layer = 5
+collision_mask = 9
 script = ExtResource("1_wowf4")
 
 [node name="BulletAnimation" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_26ra2")
 animation = &"fire"
 autoplay = "fire"
-frame_progress = 0.6359994
+frame_progress = 0.6489284
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(-3, 0)
 shape = SubResource("RectangleShape2D_berli")
-disabled = true
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
