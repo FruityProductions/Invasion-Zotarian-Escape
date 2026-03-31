@@ -1,9 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://tpir7xghgya4"]
+[gd_scene load_steps=4 format=3 uid="uid://tpir7xghgya4"]
 
 [ext_resource type="Script" uid="uid://d3et53fkg110p" path="res://scripts/Characters/Player/Fighter.cs" id="1_38ety"]
-[ext_resource type="Texture2D" uid="uid://djednwgf6cdvj" path="res://assets/GrayFighter/Up.png" id="1_a4q2m"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/Weapons/Fighter/AutoCannon.tscn" id="2_rsphg"]
-[ext_resource type="PackedScene" uid="uid://byrpix2ptfqw5" path="res://scenes/Effects/Explosion.tscn" id="3_w2163"]
+[ext_resource type="Texture2D" uid="uid://bcjiobs6phjwk" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Ships/Small/body_01.png" id="3_ktxso"]
 
 [node name="Fighter" type="CharacterBody2D"]
 position = Vector2(0, -5.684342e-14)
@@ -12,30 +11,26 @@ collision_layer = 130
 collision_mask = 5
 script = ExtResource("1_38ety")
 TurretScene = ExtResource("2_rsphg")
-ExplosionScene = ExtResource("3_w2163")
 metadata/_edit_group_ = true
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2(0, 3.2481952e-14)
-scale = Vector2(0.9999998, 0.9999998)
-polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.4285717, -7.4285717, -4.571429, -4.5714283, -7.4285717, -4.5714283, -16.57143, 1.7142859, -16.57143, 18.285715, -9.142858, 22.285717, 9.142858, 22.285717, 16.57143, 18.285715, 16.57143, 1.7142859, 7.4285717, -4.5714283, 4.571429, -4.5714283, 7.4285717, -7.4285717, 7.4285717, -14.285714, 3.4285717, -22.285717)
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.9999999, 0.9999999)
-texture = ExtResource("1_a4q2m")
+texture = ExtResource("3_ktxso")
 
 [node name="DashHitbox" type="Area2D" parent="."]
 scale = Vector2(0.99999994, 0.99999994)
 collision_layer = 8
 collision_mask = 4
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="DashHitbox"]
-scale = Vector2(0.99999976, 0.99999976)
-polygon = PackedVector2Array(-3.4285717, -22.285717, -7.4285717, -14.285714, -7.4285717, -7.4285717, -4.571429, -4.5714283, -7.4285717, -4.5714283, -16.57143, 1.7142859, -16.57143, 18.285715, -9.142858, 22.285717, 9.142858, 22.285717, 16.57143, 18.285715, 16.57143, 1.7142859, 7.4285717, -4.5714283, 4.571429, -4.5714283, 7.4285717, -7.4285717, 7.4285717, -14.285714, 3.4285717, -22.285717)
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="DashHitbox"]
+polygon = PackedVector2Array(-13.714285, 19.999998, -13.714285, 13.142857, -9.142857, 8.571428, -9.714285, -0.57142854, -13.714285, -9.142857, -13.714285, -16.571428, -5.7142854, -30.857141, 5.7142854, -31.42857, 13.142857, -18.285713, 13.142857, -10.285713, 9.714285, -0.57142854, 9.714285, 8.571428, 13.714285, 13.714285, 13.714285, 18.857141, 5.1428566, 28.571426, -4.5714283, 28.571426)
 
 [node name="AudioListener2D" type="AudioListener2D" parent="."]
 
 [node name="TurretSpawn" type="Marker2D" parent="."]
 position = Vector2(5.9604645e-08, 5.1428576)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-13.714285, 19.999998, -13.714285, 13.142857, -9.142857, 8.571428, -9.714285, -0.57142854, -13.714285, -9.142857, -13.714285, -16.571428, -5.7142854, -30.857141, 5.7142854, -31.42857, 13.142857, -18.285713, 13.142857, -10.285713, 9.714285, -0.57142854, 9.714285, 8.571428, 13.714285, 13.714285, 13.714285, 18.857141, 5.1428566, 28.571426, -4.5714283, 28.571426)
 
 [connection signal="area_entered" from="DashHitbox" to="." method="OnDashHitboxAreaEntered"]
