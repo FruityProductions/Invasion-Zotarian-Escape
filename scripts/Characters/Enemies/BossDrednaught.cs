@@ -255,7 +255,7 @@ public partial class BossDrednaught : Enemy
 			{
 
 				TakeDamage(bullet._attackDamage);
-				_healthBar.Value = _health;
+				UpdateHealthBar();
 				body.QueueFree();
 			}
 		}
@@ -267,16 +267,22 @@ public partial class BossDrednaught : Enemy
 		bool spawnPurple = GD.Randf() > 0.5f;
 		Node2D spider;
 		if (spawnPurple)
+		{
 			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
+		}
 		else
+		{
 			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
-
+		}
+		//I need to add to parent because I do not want spider movement tied to boss node. I add
+		//spider to the root
 		var parent = GetParent();
 		parent.AddChild(spider);
 		spider.GlobalPosition = GlobalPosition;
 	}
 	public void UpdateHealthBar()
 	{
+		//I made this a method so I can call it from enemy.TakeDamage() to update the health bar correctly.
 		if (_healthBar != null)
 			_healthBar.Value = _health;
 	}
