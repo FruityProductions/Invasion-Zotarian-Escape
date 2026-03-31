@@ -35,9 +35,11 @@ _levelDebug = 2
 
 [node name="TowerShip1" parent="." groups=["Tower"] instance=ExtResource("5_wp0k4")]
 position = Vector2(674, 385)
-scale = Vector2(1.039684, 1.0009035)
+scale = Vector2(1.5, 1.5)
 
 [node name="Fighter" parent="." groups=["PlayerBullets"] instance=ExtResource("6_bjd11")]
+position = Vector2(0, 0)
+scale = Vector2(1.5, 1.5)
 
 [node name="Projectiles" type="Node2D" parent="." groups=["PlayerBullets", "ProjectilesParent"]]
 
