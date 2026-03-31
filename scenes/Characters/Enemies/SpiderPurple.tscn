@@ -1,8 +1,6 @@
-[gd_scene load_steps=28 format=3 uid="uid://b476jvstp7rie"]
+[gd_scene load_steps=26 format=3 uid="uid://b476jvstp7rie"]
 
-[ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/Characters/Enemies/SpiderPurple.cs" id="1_t7dvt"]
-[ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/Effects/ScrapExplosion.tscn" id="2_at5ot"]
-[ext_resource type="AudioStream" uid="uid://ddbl2iq140lnr" path="res://assets/SoundEffects/asteroid_explosion.wav" id="3_g3wxo"]
+[ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/Characters/Enemies/SpiderPurple.cs" id="1_2uc7j"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/Enemies/spidrbot-sheet-alpha.png" id="4_2tg2s"]
 [ext_resource type="PackedScene" uid="uid://db11o8p8nmovi" path="res://scenes/UI/Components/Health.tscn" id="5_iqpud"]
 
@@ -160,10 +158,7 @@ radius = 17.029387
 [node name="spider_purple" type="Area2D" groups=["Enemies"]]
 collision_layer = 4
 collision_mask = 9
-script = ExtResource("1_t7dvt")
-ExplosionScene = ExtResource("2_at5ot")
-ExplosionSound = ExtResource("3_g3wxo")
-speed = 100.0
+script = ExtResource("1_2uc7j")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_2pdqk")

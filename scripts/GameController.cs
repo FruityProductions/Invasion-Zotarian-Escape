@@ -6,7 +6,7 @@ public partial class GameController : Node
 {
 	//Array holds levels. Order of levels is assigned in inspector
 	[Export] public PackedScene[] LevelScenes { get; set; }
-	[Export] private int _levelDebug;
+	[Export] private int _levelDebug = 0;
 
 	//Keep track of the index of the array
 	private int _currentLevelIndex;
