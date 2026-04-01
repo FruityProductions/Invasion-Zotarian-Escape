@@ -15,9 +15,12 @@ public partial class AutoCannonTowerShip : Turret
 	private Vector2 _aimDirection;
 	private bool _canBurst = true;
 	private bool _canShoot = true;
+	private Sprite2D _sprite;
 	
 	public override void _Ready()
 	{
+		_sprite = GetNode<Sprite2D>("Sprite2D");
+		_sprite.Scale = new Vector2(0.3f, 0.3f);
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 		

@@ -17,7 +17,7 @@ offset_right = -128.0
 offset_bottom = -103.0
 
 [node name="TurretSpawnPoint1" type="Marker2D" parent="."]
-position = Vector2(-11, 0)
+position = Vector2(-20, 0)
 
 [node name="TurretSpawnPoint2" type="Marker2D" parent="."]
 position = Vector2(38, 0)
