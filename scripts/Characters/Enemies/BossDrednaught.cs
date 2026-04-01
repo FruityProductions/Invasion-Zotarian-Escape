@@ -614,11 +614,11 @@ public partial class BossDrednaught : Enemy
 		Node2D spider;
 		if (spawnPurple)
 		{
-			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
+			spider = SpiderScenePurple.Instantiate<Enemy>();
 		}
 		else
 		{
-			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
+			spider = SpiderSceneOrange.Instantiate<Enemy>();
 		}
 		//I need to add to parent because I do not want spider movement tied to boss node. I add
 		//spider to the root
