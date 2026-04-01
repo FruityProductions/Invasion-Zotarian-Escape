@@ -2,22 +2,22 @@
 
 [ext_resource type="Script" uid="uid://c4ayiuyyx4ofg" path="res://scripts/Weapons/Fighter/MachineGunFighter.cs" id="1_h8gqi"]
 [ext_resource type="PackedScene" uid="uid://dltc1gwyvf4b8" path="res://scenes/Weapons/Bullets/MachineGunBullet.tscn" id="2_u8wry"]
-[ext_resource type="Texture2D" uid="uid://c3jarnaex35rr" path="res://assets/tower_ship/Turret01.png" id="3_kl22m"]
+[ext_resource type="Texture2D" uid="uid://85g5ddpxwsxu" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Small/Cannon/turret_01_mk3.png" id="3_cehd5"]
 
 [node name="MachineGunFighter" type="Node2D"]
 scale = Vector2(0.3, 0.3)
 script = ExtResource("1_h8gqi")
 ProjectileScene = ExtResource("2_u8wry")
 LaunchPower = 50000.0
-FireRate = 0.2
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(17, 0)
-texture = ExtResource("3_kl22m")
+rotation = 1.5707964
+scale = Vector2(2, 2)
+texture = ExtResource("3_cehd5")
 
 [node name="BulletSpawnPoint1" type="Marker2D" parent="."]
-position = Vector2(46, -5)
+position = Vector2(16, -3)
 
 [node name="BulletSpawnPoint2" type="Marker2D" parent="."]
-position = Vector2(46, 4)
+position = Vector2(16, 3)
