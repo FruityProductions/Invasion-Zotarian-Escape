@@ -9,7 +9,7 @@ public partial class Enemy : Area2D
 	
 	private bool _isDead = false;
 
-	public void TakeDamage(float damage)
+	public virtual void TakeDamage(float damage)
 	{
 		if(_isDead) return;
 		

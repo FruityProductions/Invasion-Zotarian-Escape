@@ -16,6 +16,7 @@ public partial class LevelAsteroid : Node
 	private AudioStreamPlayer _menuMusic;
 	public override void _Ready()
 	{
+
 		_fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
 		_menuMusic = GetNodeOrNull<AudioStreamPlayer>("/root/main/MenuMusic");
 		// Cache timers
