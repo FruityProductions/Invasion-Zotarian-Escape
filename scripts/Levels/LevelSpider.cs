@@ -170,11 +170,11 @@ public partial class LevelSpider : Node
 		//Create instance based on random choice
 		if (spawnPurple)
 		{
-			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
+			spider = SpiderScenePurple.Instantiate<Spider>();
 		}
 		else
 		{
-			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
+			spider = SpiderSceneOrange.Instantiate<Spider>();
 		}
 
 		// Choose a random location on Path2D.

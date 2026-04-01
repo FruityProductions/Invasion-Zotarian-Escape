@@ -7,6 +7,7 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wco3g"]
 
 [node name="Tutorial" type="Node2D"]
+process_mode = 3
 script = ExtResource("1_upcoe")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]

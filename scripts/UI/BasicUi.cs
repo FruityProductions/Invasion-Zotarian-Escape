@@ -113,19 +113,23 @@ public partial class BasicUi : CanvasLayer
 
 		if (current >= max)
 		{
+			GD.Print("OPENING UPGRADE MENU");
 			//GD.Print("XP reached max condition TRUE");
 
 			//GD.Print("Resetting XP to 0");
 			Global.Instance.XPCurrent = 0;
 
-			if (UpgradeMenu != null)
-			{
+		if (UpgradeMenu != null)
+		{
+			var upgrade = UpgradeMenu.Instantiate<Control>();
+			upgrade.Name = "UpgradeMenu";
+			AddChild(upgrade);
 
-				var upgrade = UpgradeMenu.Instantiate();
-
-				AddChild(upgrade);
-
-			}
+			GD.Print($"[BasicUI] Visible: {Visible}");
+			GD.Print($"[BasicUI] HUD visible: {GetNode<Control>("HUD").Visible}");
+			GD.Print($"[BasicUI] UpgradeMenu visible: {upgrade.Visible}");
+			GD.Print($"[BasicUI] Layer: {Layer}");
+		}
 			else
 			{
 				GD.PrintErr("UpgradeMenu PackedScene is NULL!");

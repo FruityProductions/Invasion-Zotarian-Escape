@@ -15,10 +15,15 @@ public partial class SpiderPurple : Enemy
 	public PackedScene ScrapScene {get; set;} = GD.Load<PackedScene>("res://scenes/Items/Scrap.tscn");
 	public override void _Ready()
 	{
-		//_health = Global.Instance.SpiderHealth; Double assigned. Does not need to be assigned here
+		ScrapScene = GD.Load<PackedScene>("res://scenes/Items/Scrap.tscn");
+		ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/spider_explosion.wav");
+		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/ScrapExplosion.tscn");
+
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
-		AddToGroup("Spiders");
+
 		AddToGroup("Enemies");
+
+		BodyEntered += OnBodyEntered;
 	}
 	
 	public override void _PhysicsProcess(double delta)
@@ -31,7 +36,7 @@ public partial class SpiderPurple : Enemy
 		GlobalPosition += direction * speed * (float)delta;
 	}
 	
-	private void _on_body_entered(Node body)
+	private void OnBodyEntered(Node body)
 	{
 		//If spider collides with TowerShip1 then spawn explosion and add damage to healthbar
 		if (body.Name == "TowerShip1")

@@ -17,6 +17,8 @@ public partial class Spider : Enemy
 		ExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/ScrapExplosion.tscn");
 		player = GetTree().CurrentScene.GetNode<Node2D>("TowerShip1");
 		AddToGroup("Enemies");
+		AddToGroup("Spiders");
+		BodyEntered += OnBodyEntered;
 	}
 	
 	public override void _PhysicsProcess(double delta)

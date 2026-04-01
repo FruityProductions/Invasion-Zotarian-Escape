@@ -1,9 +1,7 @@
-[gd_scene load_steps=27 format=3 uid="uid://pbn261flokgo"]
+[gd_scene load_steps=25 format=3 uid="uid://pbn261flokgo"]
 
-[ext_resource type="Script" uid="uid://dog8uruycg0c2" path="res://scripts/Characters/Enemies/SpiderOrange.cs" id="1_8ymtm"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/Enemies/spidrbot-sheet-alpha.png" id="1_upgf8"]
-[ext_resource type="PackedScene" uid="uid://djrkj5o5jy8au" path="res://scenes/Effects/ScrapExplosion.tscn" id="2_u2ewp"]
-[ext_resource type="AudioStream" uid="uid://ce6xomnptqcw8" path="res://assets/SoundEffects/explosion1.wav" id="3_u2ewp"]
+[ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/Characters/Enemies/Spider.cs" id="1_vg8fh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8ymtm"]
 atlas = ExtResource("1_upgf8")
@@ -159,10 +157,7 @@ radius = 18.027756
 [node name="spider_orange" type="Area2D" groups=["Enemies"]]
 collision_layer = 4
 collision_mask = 9
-script = ExtResource("1_8ymtm")
-ExplosionScene = ExtResource("2_u2ewp")
-ExplosionSound = ExtResource("3_u2ewp")
-speed = 100.0
+script = ExtResource("1_vg8fh")
 metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
@@ -174,4 +169,4 @@ frame_progress = 0.76053035
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_7hmfj")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
