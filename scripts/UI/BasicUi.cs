@@ -119,14 +119,17 @@ public partial class BasicUi : CanvasLayer
 			GD.Print($"Current XP Level: {Global.Instance.XPLevel}");
 			Global.Instance.XPCurrent = 0;
 
-			if (UpgradeMenu != null)
-			{
+		if (UpgradeMenu != null)
+		{
+			var upgrade = UpgradeMenu.Instantiate<Control>();
+			upgrade.Name = "UpgradeMenu";
+			AddChild(upgrade);
 
-				var upgrade = UpgradeMenu.Instantiate();
-
-				AddChild(upgrade);
-
-			}
+			GD.Print($"[BasicUI] Visible: {Visible}");
+			GD.Print($"[BasicUI] HUD visible: {GetNode<Control>("HUD").Visible}");
+			GD.Print($"[BasicUI] UpgradeMenu visible: {upgrade.Visible}");
+			GD.Print($"[BasicUI] Layer: {Layer}");
+		}
 			else
 			{
 				GD.PrintErr("UpgradeMenu PackedScene is NULL!");

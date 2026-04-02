@@ -172,7 +172,8 @@ public partial class GameController : Node
 	}
 	public void StartTutorial()
 	{
-		_ui.Visible = false;
-		LoadLevel(1); // assuming level 1 is tutorial
+		_ui.GetNode<MarginContainer>("StartMenu").Hide();
+		_ui.titleCard?.Hide();
+		LoadLevel(1);
 	}
 }

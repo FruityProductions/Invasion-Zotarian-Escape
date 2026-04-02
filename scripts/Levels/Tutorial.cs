@@ -26,7 +26,16 @@ public partial class Tutorial : Node
 	
 	public override void _Ready()
 	{
+		GD.Print($"[Tutorial] XPCurrent: {Global.Instance.XPCurrent}");
+GD.Print($"[Tutorial] XPMaxForLevelUp: {Global.Instance.XPMaxForLevelUp}");
+GD.Print($"[Tutorial] Upgrade count: {Global.Instance.Upgrades.Count}");
+GD.Print($"[Tutorial] ProcessMode: {ProcessMode}");
+		ProcessMode = ProcessModeEnum.Always;
 		_currentState = TutorialState.Movement;
+		while (Global.Instance.Upgrades.Count < 2)
+		{
+			Global.Instance.Upgrades.Add(new HealthIncrease());
+		}
 
 		_messageLabel = GetNode<RichTextLabel>("CanvasLayer/PanelContainer/MessageLabel");
 
@@ -60,6 +69,14 @@ public partial class Tutorial : Node
 	}
 	public override void _Process(double delta)
 	{
+		var upgradeMenuNode = GetNodeOrNull<UpgradeMenu>("/root/main/BasicUI/UpgradeMenu");
+GD.Print($"[Tutorial _Process] UpgradeMenu found: {upgradeMenuNode != null}");
+GD.Print($"[Tutorial _Process] Tree paused: {GetTree().Paused}");
+GD.Print($"[Tutorial _Process] XPCurrent: {Global.Instance.XPCurrent}");
+			// Check by type anywhere in the BasicUI subtree
+		var ui = GetNodeOrNull<BasicUi>("/root/main/BasicUI");
+		if (ui != null && ui.GetNodeOrNull<UpgradeMenu>("UpgradeMenu") != null)
+			return;
 		//Check to see if in bounds of text
 		if (_messageLabel.VisibleCharacters < _fullText.Length)
 		{

@@ -1,6 +1,6 @@
 [gd_scene load_steps=26 format=3 uid="uid://b476jvstp7rie"]
 
-[ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/Characters/Enemies/SpiderPurple.cs" id="1_2uc7j"]
+[ext_resource type="Script" uid="uid://bk72wxv2uy35v" path="res://scripts/Characters/Enemies/Spider.cs" id="1_2uc7j"]
 [ext_resource type="Texture2D" uid="uid://0iw0s76185vx" path="res://assets/Enemies/spidrbot-sheet-alpha.png" id="4_2tg2s"]
 [ext_resource type="PackedScene" uid="uid://db11o8p8nmovi" path="res://scenes/UI/Components/Health.tscn" id="5_iqpud"]
 
@@ -174,5 +174,5 @@ MaxHealth = 10.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." groups=["Enemies"]]
 shape = SubResource("CircleShape2D_upgf8")
 
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="OnVisibleOnScreenNotifier2DScreenExited"]
