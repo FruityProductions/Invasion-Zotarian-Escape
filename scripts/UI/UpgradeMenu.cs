@@ -7,6 +7,7 @@ public partial class UpgradeMenu : Control
 {
 	private string _upgradeTitle;
 	private string _upgradeText;
+	[Export] public Label MainTitle;
 	[Export] public Label Title1;
 	[Export] public Label Description1;
 	[Export] public Label Title2;
@@ -49,20 +50,21 @@ public partial class UpgradeMenu : Control
 		// If there is no tower turret, we will want to give the player to choose a weapon
 		if (Global.Instance.XPLevel == 1)
 		{
-			// here is where the turret selection logic will go
+			// Descriptions for Tower Turret selection
+			MainTitle.Text = "Select a turret for the colony ship.";
 			Title1.Text = "Auto Cannon";
-			Description1.Text = "Balanced fire rate\nMedium damage.";
+			Description1.Text = "Low fire rate. High damage.";
 			Title2.Text = "Machine Gun";
-			Description2.Text = "Very fast fire rate\nLow damage.";
+			Description2.Text = "High fire rate. Low damage.";
 			Title3.Text = "Laser Cannon";
-			Description3.Text = "Laser shoots in a line \naffecting all enemies\nLow Damage";
+			Description3.Text = "Fast Line attack. Low damage";
 		}
 
 
 
 
 		// if the array is only 2 long (length before getting tower ship turret)
-		if (Global.Instance.Upgrades.Count == 2)
+		else if (Global.Instance.Upgrades.Count == 2)
 		{
 			// Getting the title, setting the menu option 1's text equal to the description/title etc.
 			Title1.Text = Global.Instance.Upgrades[0].Title;

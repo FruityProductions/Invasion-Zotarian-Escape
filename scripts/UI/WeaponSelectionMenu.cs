@@ -87,11 +87,11 @@ public partial class WeaponSelectionMenu : Control
 		
 		//Text for buttons
 		_title1.Text = "Auto Cannon";
-		_description1.Text = "Balanced fire rate\nMedium damage.";
+		_description1.Text = "Balanced fire rate. High damage.";
 		_title2.Text = "Machine Gun";
-		_description2.Text = "Very fast fire rate\nLow damage.";
+		_description2.Text = "Fast fire rate. Low damage.";
 		_title3.Text = "Laser Cannon";
-		_description3.Text = "Laser shoots in a line \naffecting all enemies\nLow Damage";
+		_description3.Text = "Fast Line attack. Low damage";
 	}
 
 	public void Open()

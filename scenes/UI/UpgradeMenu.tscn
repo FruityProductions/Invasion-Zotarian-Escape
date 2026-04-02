@@ -25,7 +25,7 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="UpgradeMenu" type="Control" node_paths=PackedStringArray("Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton")]
+[node name="UpgradeMenu" type="Control" node_paths=PackedStringArray("MainTitle", "Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton")]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -34,6 +34,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_aeklq")
+MainTitle = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/Label")
 Title1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1")
 Description1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Description1")
 Title2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Title2")
