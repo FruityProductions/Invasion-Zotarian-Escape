@@ -125,10 +125,12 @@ public partial class BasicUi : CanvasLayer
 			upgrade.Name = "UpgradeMenu";
 			AddChild(upgrade);
 
+			/*
 			GD.Print($"[BasicUI] Visible: {Visible}");
 			GD.Print($"[BasicUI] HUD visible: {GetNode<Control>("HUD").Visible}");
 			GD.Print($"[BasicUI] UpgradeMenu visible: {upgrade.Visible}");
 			GD.Print($"[BasicUI] Layer: {Layer}");
+			*/
 		}
 			else
 			{
