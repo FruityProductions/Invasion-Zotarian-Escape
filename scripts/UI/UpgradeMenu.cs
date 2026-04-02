@@ -20,7 +20,6 @@ public partial class UpgradeMenu : Control
 	[Export] public PackedScene TowerWeapon1Scene;
 	[Export] public PackedScene TowerWeapon2Scene;
 	[Export] public PackedScene TowerWeapon3Scene;
-	[Signal] public delegate void WeaponConfirmedEventHandler(PackedScene weaponScene);
 	private int _num1;
 	private int _num2;
 	private int _num3;
@@ -28,8 +27,8 @@ public partial class UpgradeMenu : Control
 	private PackedScene _selectedWeaponScene;
 	public override void _Ready()
 	{
-		GD.Print("UPGRADE MENU READY");
-		GD.Print("Upgrade count: ", Global.Instance.Upgrades.Count);
+		//GD.Print("UPGRADE MENU READY");
+		//GD.Print("Upgrade count: ", Global.Instance.Upgrades.Count);
 		// grabbing focus for controller support
 		focusButton?.GrabFocus();
 
@@ -163,8 +162,8 @@ public partial class UpgradeMenu : Control
 				Global.Instance.Upgrades.Add(upgrade);
 				_selectedWeaponScene = TowerWeapon3Scene;
 			}
-
-			EmitSignal(SignalName.WeaponConfirmed, _selectedWeaponScene);
+			TowerShip1 tower = GetTree().CurrentScene.GetNode<TowerShip1>("TowerShip1");
+			tower.EquipWeapon(_selectedWeaponScene);
 
 		}
 		else
