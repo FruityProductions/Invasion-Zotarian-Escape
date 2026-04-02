@@ -52,7 +52,7 @@ public partial class UpgradeMenu : Control
 		{
 			// Descriptions for Tower Turret selection
 			MainTitle.Text = "Select a turret for the colony ship.";
-			Title1.Text = "Auto Cannon";
+			Title1.Text = "Missile Launcher";
 			Description1.Text = "Low fire rate. High damage.";
 			Title2.Text = "Machine Gun";
 			Description2.Text = "High fire rate. Low damage.";
