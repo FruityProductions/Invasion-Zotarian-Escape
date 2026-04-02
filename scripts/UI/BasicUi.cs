@@ -116,6 +116,7 @@ public partial class BasicUi : CanvasLayer
 
 			Global.Instance.XPLevel ++; // Add 1 to the level count
 
+			GD.Print($"Current XP Level: {Global.Instance.XPLevel}");
 			Global.Instance.XPCurrent = 0;
 
 			if (UpgradeMenu != null)

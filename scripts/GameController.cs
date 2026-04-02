@@ -54,8 +54,12 @@ public partial class GameController : Node
 		{
 			_ui.Visible = false;
 		} 
+
 		//First we open tower weapon selection menu
-		OpenTowerWeaponMenu();
+		//OpenTowerWeaponMenu();
+
+		// Now asks player to select a fighter type, then a colony ship weapon is given upon first XP level up
+		OpenFighterWeaponMenu();
 	}
 
 	private void OpenTowerWeaponMenu()
@@ -74,6 +78,7 @@ public partial class GameController : Node
 
 	private void OnTowerWeaponConfirmed(PackedScene weaponScene)
 	{
+		GD.Print("Tower Weapon confirmation hit");
 		var tower = GetTree().CurrentScene.GetNodeOrNull<TowerShip1>("TowerShip1");
 		if (tower == null)
 		{
@@ -87,6 +92,7 @@ public partial class GameController : Node
 		_towerMenuInstance?.QueueFree();
 		_towerMenuInstance = null;
 
+		
 		OpenFighterWeaponMenu();
 	}
 
@@ -128,7 +134,7 @@ public partial class GameController : Node
 		{
 			shockwave.ShockwaveTimer.Start();
 		}
-		LoadLevel(_levelDebug);
+		LoadLevel(4);
 	}
 
 	private void LoadLevel(int levelIndex)
