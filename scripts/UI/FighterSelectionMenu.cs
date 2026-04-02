@@ -122,24 +122,37 @@ public partial class FighterSelectionMenu : Control
 			return;
 		}
 		
+		// Grabbing fighter so we can change the sprite based on the selected input
+		Fighter fighter = GetTree().CurrentScene.GetNode<Fighter>("Fighter");
+		AnimatedSprite2D sprite = fighter.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+
+
+
+
 		// Upgrade that will be added to the Upgrades List based on which turret is added.
 		if (_num == 1)
 		{
 			AutoFighterUpgrade upgrade = new AutoFighterUpgrade();
 			upgrade.Level = 1;
 			Global.Instance.Upgrades.Add(upgrade);
+			sprite.Animation = "AutoCannon";
+
 		}
 		else if (_num == 2)
 		{
 			MachineFighterUpgrade upgrade = new MachineFighterUpgrade();
 			upgrade.Level = 1;
-			Global.Instance.Upgrades.Add(upgrade);		
+			Global.Instance.Upgrades.Add(upgrade);
+			sprite.Animation = "MachineGun";
+		
 			}
 		else if (_num == 3)
 		{
 			LaserFighterUpgrade upgrade = new LaserFighterUpgrade();
 			upgrade.Level = 1;
-			Global.Instance.Upgrades.Add(upgrade);		
+			Global.Instance.Upgrades.Add(upgrade);	
+			sprite.Animation = "Laser";
+	
 			}
 
 		// Hide menu 
