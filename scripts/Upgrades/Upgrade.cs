@@ -6,6 +6,7 @@ public interface Upgrade
 	public string Title {get; set;} // no more than 20 char
 	public string Description {get; set;} // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -75,6 +76,7 @@ public class MachineFighterUpgrade : Upgrade
 	public string Title {get; set;} = "Fighter Machine Gun"; // no more than 20 char
 	public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -147,6 +149,7 @@ public class MachineTowerUpgrade : Upgrade
 	public string Title {get; set;} = "Frigate Machine Gun"; // no more than 15 char
 	public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -219,6 +222,7 @@ public class AutoFighterUpgrade : Upgrade
 	public string Title {get; set;} = "Fighter Auto Cannon";// no more than 20 char
 	public string Description {get; set;} = "Low Fire Rate, High Damage"; // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -291,6 +295,7 @@ public class AutoTowerUpgrade : Upgrade
 	public string Title {get; set;} = "Frigate Auto Cannon";// no more than 20 char
 	public string Description {get; set;} = "Low Fire Rate, High Damage"; // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -363,6 +368,7 @@ public class LaserFighterUpgrade : Upgrade
 	public string Title {get; set;} = "Fighter Laser Beam"; // no more than 20 char
 	public string Description {get; set;} = "Beam weapon, hurts first enemy"; // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -437,6 +443,7 @@ public class LaserTowerUpgrade : Upgrade
 	public string Title {get; set;} = "Tower Laser Beam"; // no more than 20 char
 	public string Description {get; set;} = "Beam weapon, hurts first enemy"; // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -510,6 +517,7 @@ public class DashUpgrade : Upgrade
 	public string Title {get; set;} = "Fighter Dash";// no more than 20 char
 	public string Description {get; set;} = "Fighter can dash, deals damage"; // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -576,7 +584,9 @@ public class DashUpgrade : Upgrade
 	}
 
 }
+#endregion
 
+#region HealthUpgrade
 // Health increase needs tower ship health global var
 public class HealthIncrease : Upgrade
 {
@@ -584,6 +594,7 @@ public class HealthIncrease : Upgrade
 	public string Title {get; set;} = "Health Increase";// no more than 20 char
 	public string Description {get; set;} = "Heals 20% colony ship health"; // no more than 30 char
 	public TextureRect Icon {get; set;}
+	public string Slot {get; set;}
 	public void GetDescription()
 	{
 		Description = "Heals 20% colony ship health";

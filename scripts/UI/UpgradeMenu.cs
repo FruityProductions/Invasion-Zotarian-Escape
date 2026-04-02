@@ -17,10 +17,15 @@ public partial class UpgradeMenu : Control
 	[Export] public Button _upgrade2;
 	[Export] public Button _upgrade3;
 	[Export] Button focusButton {get; set;}
+	[Export] public PackedScene TowerWeapon1Scene;
+	[Export] public PackedScene TowerWeapon2Scene;
+	[Export] public PackedScene TowerWeapon3Scene;
+	[Signal] public delegate void WeaponConfirmedEventHandler(PackedScene weaponScene);
 	private int _num1;
 	private int _num2;
 	private int _num3;
 	private int _numSelected;
+	private PackedScene _selectedWeaponScene;
 	public override void _Ready()
 	{
 		// grabbing focus for controller support
@@ -39,6 +44,21 @@ public partial class UpgradeMenu : Control
 		Upgrades[0] will always be the dash and Upgrade[1] will always be the fighter upgrade
 
 		*/
+
+		// If there is no tower turret, we will want to give the player to choose a weapon
+		if (Global.Instance.XPLevel == 1)
+		{
+			// here is where the turret selection logic will go
+			Title1.Text = "Auto Cannon";
+			Description1.Text = "Balanced fire rate\nMedium damage.";
+			Title2.Text = "Machine Gun";
+			Description2.Text = "Very fast fire rate\nLow damage.";
+			Title3.Text = "Laser Cannon";
+			Description3.Text = "Laser shoots in a line \naffecting all enemies\nLow Damage";
+		}
+
+
+
 
 		// if the array is only 2 long (length before getting tower ship turret)
 		if (Global.Instance.Upgrades.Count == 2)
@@ -118,20 +138,51 @@ public partial class UpgradeMenu : Control
 
 	public void OnConfirmPressed()
 	{
+		if (Global.Instance.XPLevel == 1)
+		{
+			if (_numSelected == 1)
+			{
+				AutoTowerUpgrade upgrade = new AutoTowerUpgrade();
+				upgrade.Level = 1;
+				Global.Instance.Upgrades.Add(upgrade);
+				_selectedWeaponScene = TowerWeapon1Scene;
+			}
+			else if (_numSelected == 2)
+			{
+				MachineTowerUpgrade upgrade = new MachineTowerUpgrade();
+				upgrade.Level = 1;
+				Global.Instance.Upgrades.Add(upgrade);	
+				_selectedWeaponScene = TowerWeapon2Scene;	
+				}
+			else if (_numSelected == 3)
+			{
+				LaserTowerUpgrade upgrade = new LaserTowerUpgrade();
+				upgrade.Level = 1;
+				Global.Instance.Upgrades.Add(upgrade);
+				_selectedWeaponScene = TowerWeapon3Scene;
+			}
+
+			EmitSignal(SignalName.WeaponConfirmed, _selectedWeaponScene);
+
+		}
+		else
+		{
+
 		if (_numSelected == 1)
-		{
-			Global.Instance.Upgrades[_num1].ApplyUpgrade();
-			Global.Instance.Upgrades[_num1].Level += 1;
-		}
-		if (_numSelected == 2)
-		{
-			Global.Instance.Upgrades[_num2].ApplyUpgrade();
-			Global.Instance.Upgrades[_num2].Level += 1;
-		}
-		if (_numSelected == 3)
-		{
-			Global.Instance.Upgrades[_num3].ApplyUpgrade();
-			Global.Instance.Upgrades[_num3].Level += 1;
+			{
+				Global.Instance.Upgrades[_num1].ApplyUpgrade();
+				Global.Instance.Upgrades[_num1].Level += 1;
+			}
+			if (_numSelected == 2)
+			{
+				Global.Instance.Upgrades[_num2].ApplyUpgrade();
+				Global.Instance.Upgrades[_num2].Level += 1;
+			}
+			if (_numSelected == 3)
+			{
+				Global.Instance.Upgrades[_num3].ApplyUpgrade();
+				Global.Instance.Upgrades[_num3].Level += 1;
+			}
 		}
 
 		GetTree().Paused = false;

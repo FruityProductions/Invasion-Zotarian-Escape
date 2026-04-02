@@ -1,8 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://elcbugk1148a"]
+[gd_scene load_steps=11 format=3 uid="uid://elcbugk1148a"]
 
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="1_5v8xb"]
 [ext_resource type="Script" uid="uid://qbcsavnrd1fd" path="res://scripts/UI/UpgradeMenu.cs" id="1_aeklq"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="1_rtfka"]
+[ext_resource type="PackedScene" uid="uid://c6comllf1hbq7" path="res://scenes/Weapons/Tower/AutoCannonTowerShip.tscn" id="2_07rkg"]
+[ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/Weapons/Tower/MachineGun.tscn" id="3_xxgs0"]
+[ext_resource type="PackedScene" uid="uid://cx6m40k3vpu8v" path="res://scenes/Weapons/Tower/LaserCannon.tscn" id="4_moe6d"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_xb4jl"]
 [ext_resource type="Texture2D" uid="uid://bc2468hlav2xs" path="res://assets/icon.svg" id="5_220im"]
 
@@ -41,6 +44,9 @@ _upgrade1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContai
 _upgrade2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2")
 _upgrade3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3")
 focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1")
+TowerWeapon1Scene = ExtResource("2_07rkg")
+TowerWeapon2Scene = ExtResource("3_xxgs0")
+TowerWeapon3Scene = ExtResource("4_moe6d")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
