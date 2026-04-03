@@ -17,7 +17,10 @@ public partial class Enemy : Area2D
 		{
 			boss.UpdateHealthBar();
 		}
-
+		if (this is MiniBossDrednaught miniBoss)
+		{
+			miniBoss.UpdateHealthBar();
+		}
 		_health -= damage;
 		if (_health <= 0f)
 		{
