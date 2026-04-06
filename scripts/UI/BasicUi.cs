@@ -29,10 +29,6 @@ public partial class BasicUi : CanvasLayer
 		GetNode<Control>("HUD").Hide();
 		Layer = 10;
 		_xpBar = GetNode<ProgressBar>("HUD/XPBar");
-		
-		GD.Print($"settingsMenu: {settingsMenu}");
-		GD.Print($"controlsMenu: {controlsMenu}");
-		GD.Print($"pause: {pause}");
 		// Connect to XP signal
 		ConnectXPSignal();
 		
@@ -100,23 +96,12 @@ public partial class BasicUi : CanvasLayer
 
 	private void OnXPChanged(float current, float max)
 	{
-		/*
-		GD.Print("=== XP SIGNAL RECEIVED ===");
-		GD.Print($"Current XP: {current}");
-		GD.Print($"Max XP: {max}");
-		GD.Print($"UpgradeMenuOpen flag: {_upgradeMenuOpen}");
-		*/
-
 		// Set xp bar max value to max
 		_xpBar.MaxValue = max;
 		_xpBar.Value = current;
 
 		if (current >= max)
 		{
-			GD.Print("OPENING UPGRADE MENU");
-			//GD.Print("XP reached max condition TRUE");
-
-			//GD.Print("Resetting XP to 0");
 			Global.Instance.XPCurrent = 0;
 
 		if (UpgradeMenu != null)
@@ -124,11 +109,6 @@ public partial class BasicUi : CanvasLayer
 			var upgrade = UpgradeMenu.Instantiate<Control>();
 			upgrade.Name = "UpgradeMenu";
 			AddChild(upgrade);
-
-			GD.Print($"[BasicUI] Visible: {Visible}");
-			GD.Print($"[BasicUI] HUD visible: {GetNode<Control>("HUD").Visible}");
-			GD.Print($"[BasicUI] UpgradeMenu visible: {upgrade.Visible}");
-			GD.Print($"[BasicUI] Layer: {Layer}");
 		}
 			else
 			{

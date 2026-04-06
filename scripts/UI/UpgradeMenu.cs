@@ -23,8 +23,6 @@ public partial class UpgradeMenu : Control
 	private int _numSelected;
 	public override void _Ready()
 	{
-		GD.Print("UPGRADE MENU READY");
-		GD.Print("Upgrade count: ", Global.Instance.Upgrades.Count);
 		// grabbing focus for controller support
 		focusButton?.GrabFocus();
 

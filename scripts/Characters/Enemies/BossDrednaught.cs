@@ -271,7 +271,6 @@ public partial class BossDrednaught : Enemy
 
 	private void OnBodyEntered(Node body)
 	{
-		GD.Print("Boss body entered: ", body.Name, " groups: ", body.GetGroups());
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			if (body is Bullet bullet)
@@ -305,7 +304,7 @@ public partial class BossDrednaught : Enemy
 
 	public void UpdateHealthBar()
 	{
-		//I made this a method so I can call it from enemy.TakeDamage() to update the health bar correctly.
+		//call from enemy.TakeDamage() to update the health bar correctly.
 		if (_healthBar != null)
 			_healthBar.Value = _health;
 	}
@@ -378,7 +377,6 @@ public partial class BossDrednaught : Enemy
 
 		if (allDead)
 		{
-			GD.Print("All mini bosses defeated — main boss defeated!");
 			_phase2ShootTimer.Stop();
 			//Trigger the main boss death sequence
 			Die();
@@ -401,9 +399,6 @@ public partial class BossDrednaught : Enemy
 			EnterPhase2();
 			return;
 		}
-
-		GD.Print("Boss defeated");
-
 		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
 		var explosion = explosionScene.Instantiate<Node2D>();
 		explosion.GlobalPosition = GlobalPosition;

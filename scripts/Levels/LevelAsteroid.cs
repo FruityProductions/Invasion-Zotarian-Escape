@@ -97,24 +97,18 @@ public partial class LevelAsteroid : Node
 
 		_waveTimer.WaitTime = _waveSpawnDuration;
 		_waveTimer.Start();
-
-		GD.Print("Starting wave: " + waveNumber);
 	}
 	private void OnWaveTimerTimeout()
 	{
-		GD.Print("WaveTimer triggered. Current wave: " + _currentWave);
 		_asteroidTimer.Stop();
 		_difficultyTimer.Stop();
 
 		if (_currentWave < 3)
 		{
-			GD.Print("Next wave...");
 			StartWave(_currentWave + 1);
 		}
 		else
 		{
-			GD.Print("Victory reached");
-
 			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			gameController.LoadNextLevel();

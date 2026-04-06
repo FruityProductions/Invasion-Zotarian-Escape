@@ -61,11 +61,14 @@ public partial class MiniBossDrednaught : Enemy
 			}
 		}
 	}
-	
-	public override void Die()
+	public void UpdateHealthBar()
 	{
-		GD.Print("Mini boss defeated");
-		
+		if (_healthBar != null)
+			_healthBar.Value = _health;
+	}
+
+	public override void Die()
+	{		
 		//Spawn explosion at this position
 		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
 		if (explosionScene != null)
