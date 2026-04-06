@@ -7,6 +7,8 @@ public interface Upgrade
 	public string Description {get; set;} // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString();
+
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -77,8 +79,11 @@ public class MachineFighterUpgrade : Upgrade
 	public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
+
 	public void GetDescription()
 	{
+		
 		if (Level == 1)
 		{
 			Description = "20% Damage increase";
@@ -150,6 +155,8 @@ public class MachineTowerUpgrade : Upgrade
 	public string Description {get; set;} = "High Fire Rate, Low Damage"; // no more than 20 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
+
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -223,8 +230,13 @@ public class AutoFighterUpgrade : Upgrade
 	public string Description {get; set;} = "Low Fire Rate, High Damage"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString()
+	{
+		return "res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Small/Missile/turret_03_mk1.png";
+	}
 	public void GetDescription()
 	{
+
 		if (Level == 1)
 		{
 			Description = "20% Damage increase";
@@ -296,6 +308,7 @@ public class AutoTowerUpgrade : Upgrade
 	public string Description {get; set;} = "Low Fire Rate, High Damage"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -369,6 +382,7 @@ public class LaserFighterUpgrade : Upgrade
 	public string Description {get; set;} = "Beam weapon, hurts first enemy"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -444,6 +458,7 @@ public class LaserTowerUpgrade : Upgrade
 	public string Description {get; set;} = "Beam weapon, hurts first enemy"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -518,6 +533,7 @@ public class DashUpgrade : Upgrade
 	public string Description {get; set;} = "Fighter can dash, deals damage"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
 	public void GetDescription()
 	{
 		if (Level == 1)
@@ -595,6 +611,7 @@ public class HealthIncrease : Upgrade
 	public string Description {get; set;} = "Heals 20% colony ship health"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
+	public string GetIconLocationString(){return "";}
 	public void GetDescription()
 	{
 		Description = "Heals 20% colony ship health";

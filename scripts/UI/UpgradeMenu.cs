@@ -21,6 +21,9 @@ public partial class UpgradeMenu : Control
 	[Export] public PackedScene TowerWeapon1Scene;
 	[Export] public PackedScene TowerWeapon2Scene;
 	[Export] public PackedScene TowerWeapon3Scene;
+	[Export] public TextureRect Icon1;
+	[Export] public TextureRect Icon2;
+	[Export] public TextureRect Icon3;
 	private int _num1;
 	private int _num2;
 	private int _num3;
@@ -70,16 +73,19 @@ public partial class UpgradeMenu : Control
 			Title1.Text = Global.Instance.Upgrades[0].Title;
 			Global.Instance.Upgrades[0].GetDescription(); // this line updates the decsription before getting it
 			Description1.Text = Global.Instance.Upgrades[0].Description;
+			Icon1 = Global.Instance.Upgrades[0].Icon;
 
 			// This block does the same as the previous
 			Title2.Text = Global.Instance.Upgrades[1].Title;
 			Global.Instance.Upgrades[1].GetDescription();
 			Description2.Text = Global.Instance.Upgrades[1].Description;
+			Icon2 = Global.Instance.Upgrades[1].Icon;
 
 			// Making a new health upgrade obj
 			HealthIncrease healthIncrease = new HealthIncrease();
 			Title3.Text = healthIncrease.Title;
 			Description3.Text = healthIncrease.Description;
+			Icon3 = Global.Instance.Upgrades[2].Icon;
 
 		}
 		else if (Global.Instance.Upgrades.Count > 2)
@@ -104,16 +110,21 @@ public partial class UpgradeMenu : Control
 			Title1.Text = Global.Instance.Upgrades[_num1].Title;
 			Global.Instance.Upgrades[_num1].GetDescription(); // this line updates the decsription before getting it
 			Description1.Text = Global.Instance.Upgrades[_num1].Description;
+			Icon1.Texture = GD.Load<Texture2D>(Global.Instance.Upgrades[_num1].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
+
 
 			// Getting the title, setting the menu option 1's text equal to the description/title etc.
 			Title2.Text = Global.Instance.Upgrades[_num2].Title;
 			Global.Instance.Upgrades[_num2].GetDescription(); // this line updates the decsription before getting it
 			Description2.Text = Global.Instance.Upgrades[_num2].Description;
+			Icon2.Texture = GD.Load<Texture2D>(Global.Instance.Upgrades[_num2].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
 
 			// Getting the title, setting the menu option 1's text equal to the description/title etc.
 			Title3.Text = Global.Instance.Upgrades[_num3].Title;
 			Global.Instance.Upgrades[_num3].GetDescription(); // this line updates the decsription before getting it
 			Description3.Text = Global.Instance.Upgrades[_num3].Description;
+			Icon3.Texture = GD.Load<Texture2D>(Global.Instance.Upgrades[_num1].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
+
 		}
 
 	}
