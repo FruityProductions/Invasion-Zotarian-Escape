@@ -123,7 +123,7 @@ public partial class UpgradeMenu : Control
 			Title3.Text = Global.Instance.Upgrades[_num3].Title;
 			Global.Instance.Upgrades[_num3].GetDescription(); // this line updates the decsription before getting it
 			Description3.Text = Global.Instance.Upgrades[_num3].Description;
-			Icon3.Texture = GD.Load<Texture2D>(Global.Instance.Upgrades[_num1].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
+			Icon3.Texture = GD.Load<Texture2D>(Global.Instance.Upgrades[_num3].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
 
 		}
 

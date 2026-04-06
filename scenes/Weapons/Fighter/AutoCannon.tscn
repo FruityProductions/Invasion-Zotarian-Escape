@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://8i0ddlyxd80w"]
 
 [ext_resource type="Script" uid="uid://kovth3gwetdl" path="res://scripts/Weapons/Fighter/AutoCannon.cs" id="1_yjd1d"]
-[ext_resource type="Texture2D" uid="uid://cnsyoissccnij" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Small/Missile/turret_03_mk1.png" id="2_yjd1d"]
+[ext_resource type="Texture2D" uid="uid://bl2jwvjkc2bag" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Small/Missile/turret_03_mk3.png" id="2_yjd1d"]
 
 [node name="AutoCannon" type="Node2D"]
 script = ExtResource("1_yjd1d")
