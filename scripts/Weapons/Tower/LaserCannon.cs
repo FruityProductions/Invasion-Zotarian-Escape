@@ -167,8 +167,8 @@ public partial class LaserCannon : Turret
 			laser.GlobalPosition = muzzlePos;
 			laser.GlobalRotation = angle;
 
-			// match cannon size (since cannon scale is 0.2)
-			laser.Scale = new Vector2(0.2f, 0.2f);
+			// match cannon size (since cannon scale is 0.2) - We don't need to do this. I changed it to 0.5 because I  was fighting the scaling
+			laser.Scale = new Vector2(0.5f, 0.5f);
 
 			_laserDurationTimer.Stop();
 			_laserDurationTimer.Start(LaserDuration);
