@@ -110,6 +110,7 @@ public partial class SpiderPurple : Enemy
 		Scrap scrap = ScrapScene.Instantiate<Scrap>();
 		GetTree().Root.AddChild(scrap);
 		scrap.GlobalPosition = Position;
+		//GD.Print("Spawn XP method hit");
 	}
 	
 	public override void Die()
