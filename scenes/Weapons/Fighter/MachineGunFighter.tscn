@@ -7,7 +7,6 @@
 [node name="MachineGunFighter" type="Node2D"]
 script = ExtResource("1_h8gqi")
 ProjectileScene = ExtResource("2_u8wry")
-LaunchPower = 5000.0
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 rotation = 1.5707964
