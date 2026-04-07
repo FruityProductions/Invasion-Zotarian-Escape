@@ -1,18 +1,17 @@
 [gd_scene load_steps=3 format=3 uid="uid://c6comllf1hbq7"]
 
 [ext_resource type="Script" uid="uid://darlawwrnmyf5" path="res://scripts/Weapons/Tower/AutoCannonTowerShip.cs" id="1_aljpy"]
-[ext_resource type="Texture2D" uid="uid://b6t0mg0upj23" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Missile/turret_03_mk2.png" id="2_2imao"]
+[ext_resource type="Texture2D" uid="uid://c6hs1mmwxn57r" path="res://assets/tower_ship/space_breaker_asset/Weapons/Medium/Missile/turret_03_mk3.png" id="2_2imao"]
 
 [node name="AutoCannonTowerShip" type="Node2D"]
-rotation = 1.5707964
-scale = Vector2(0.3, 0.3)
 script = ExtResource("1_aljpy")
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 rotation = 1.5707964
-scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_2imao")
 
 [node name="BulletSpawnPoint" type="Marker2D" parent="."]
-position = Vector2(6, 0)
+position = Vector2(18, 17)
+
+[node name="BulletSpawnPoint2" type="Marker2D" parent="."]
+position = Vector2(18, -17)

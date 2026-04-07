@@ -20,7 +20,6 @@ public partial class AutoCannonTowerShip : Turret
 	public override void _Ready()
 	{
 		_sprite = GetNode<Sprite2D>("Sprite2D");
-		_sprite.Scale = new Vector2(0.3f, 0.3f);
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 		
@@ -39,8 +38,6 @@ public partial class AutoCannonTowerShip : Turret
 		// AddChild(FireTimer);
 		// FireTimer.Timeout += OnFireTimerTimeout;
 		
-		Sprite2D sprite = GetNode<Sprite2D>("Sprite2D"); 
-		sprite.Scale = new Vector2(2,2);
 	}
 	
 	public override void _Process(double delta)

@@ -8,14 +8,13 @@
 script = ExtResource("1_lnehh")
 ProjectileScene = ExtResource("2_4bsfa")
 LaunchPower = 40000.0
-metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 rotation = 1.5707964
 texture = ExtResource("3_xldgf")
 
 [node name="BulletSpawnPoint1" type="Marker2D" parent="."]
-position = Vector2(7, -33)
+position = Vector2(34, -7)
 
 [node name="BulletSpawnPoint2" type="Marker2D" parent="."]
-position = Vector2(33, -7)
+position = Vector2(34, 7)
