@@ -24,7 +24,6 @@ public partial class Main : Node
 
 		if (fightMusic.Playing) fightMusic.Stop();
 		if (!menuMusic.Playing) menuMusic.Play();
-		menuMusic.Finished += OnMenuMusicFinished();
 
 		// Show Game Over overlay
 		var ui = GetNode<BasicUi>("BasicUI");
@@ -47,8 +46,5 @@ public partial class Main : Node
 		
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.currentHealth = tower.MaxHealth;
-	}
-	OnMenuMusicFinished(){
-		menuMusic.Play();
 	}
 }

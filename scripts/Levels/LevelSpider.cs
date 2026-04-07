@@ -188,8 +188,5 @@ public partial class LevelSpider : Node
 		// Spawn the spider by adding it to the Main scene.
 		AddChild(spider);
 	}
-	private void OnFightMusicFinished()
-	{
-		_fightMusic.Play();
-	}
+
 }
