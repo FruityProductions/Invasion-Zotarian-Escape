@@ -10,7 +10,7 @@ script = ExtResource("1_aljpy")
 rotation = 1.5707964
 texture = ExtResource("2_2imao")
 
-[node name="BulletSpawnPoint" type="Marker2D" parent="."]
+[node name="BulletSpawnPoint1" type="Marker2D" parent="."]
 position = Vector2(18, 17)
 
 [node name="BulletSpawnPoint2" type="Marker2D" parent="."]

@@ -9,7 +9,7 @@ public partial class AutoCannonTowerShip : Turret
 	public float LaunchPower { get; set; } = 40000f;
 	
 	public PackedScene ProjectileScene { get; set; } = GD.Load<PackedScene>("res://scenes/Weapons/Bullets/AutoCannonBulletTower.tscn");
-	
+	private bool _isLeft = false;
 	private Timer FireTimer;
 	private Node _projectilesParent;
 	private Vector2 _aimDirection;
@@ -62,15 +62,23 @@ public partial class AutoCannonTowerShip : Turret
 			var target = FindClosestEnemy();
 			if (target == null) return;
 			
-			var bulletSpawnPoint = GetNode<Marker2D>("BulletSpawnPoint");
-			var bulletSpawnPointPosition = bulletSpawnPoint.GlobalPosition;
-			
 			var bullet = ProjectileScene.Instantiate<AutoCannonBulletTower>();
+
 			bullet.Rotation = GlobalRotation;
-			
-			_aimDirection = (target.GlobalPosition - bulletSpawnPointPosition).Normalized();
-			bullet.GlobalPosition = bulletSpawnPointPosition;
-			
+
+			if (_isLeft == true)
+			{
+				bullet.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
+				_isLeft = false;
+			}
+			else
+			{
+				bullet.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
+				_isLeft = true;
+			}				
+			_aimDirection = (target.GlobalPosition - bullet.GlobalPosition).Normalized();
+			// alternating barrels before upgrade
+		
 			if (_projectilesParent != null)
 				_projectilesParent.AddChild(bullet);
 			else
