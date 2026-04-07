@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://rgy0l772y3kr"]
+[gd_scene load_steps=9 format=3 uid="uid://rgy0l772y3kr"]
 
 [ext_resource type="Script" uid="uid://bfkqh0lus6pp7" path="res://scripts/Levels/LevelComplete.cs" id="1_0jukm"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="2_tb4o7"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="3_i4vv3"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_0tyj1"]
 [ext_resource type="Texture2D" uid="uid://bc2468hlav2xs" path="res://assets/icon.svg" id="5_r5vi5"]
+[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="6_i4vv3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ntbqo"]
 texture = ExtResource("4_0tyj1")
@@ -24,6 +25,10 @@ region_rect = Rect2(11, 139, 50, 18)
 
 [node name="NextLevelScene" type="CanvasLayer"]
 script = ExtResource("1_0jukm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(669, 376)
+texture = ExtResource("6_i4vv3")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 anchors_preset = 15
