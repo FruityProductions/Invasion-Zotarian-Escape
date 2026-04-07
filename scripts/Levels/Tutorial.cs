@@ -26,10 +26,7 @@ public partial class Tutorial : Node
 	
 	public override void _Ready()
 	{
-		GD.Print($"[Tutorial] XPCurrent: {Global.Instance.XPCurrent}");
-GD.Print($"[Tutorial] XPMaxForLevelUp: {Global.Instance.XPMaxForLevelUp}");
-GD.Print($"[Tutorial] Upgrade count: {Global.Instance.Upgrades.Count}");
-GD.Print($"[Tutorial] ProcessMode: {ProcessMode}");
+
 		ProcessMode = ProcessModeEnum.Always;
 		_currentState = TutorialState.Movement;
 		while (Global.Instance.Upgrades.Count < 2)
@@ -44,6 +41,7 @@ GD.Print($"[Tutorial] ProcessMode: {ProcessMode}");
 		menuMusic?.Stop();
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 		fightMusic.Play();
+		fightMusic.Finished += OnFightMusicFinished;
 		//GameController gameController = GetNode<GameController>("/root/main/GameController");
 		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 		tower.Show();
@@ -70,9 +68,7 @@ GD.Print($"[Tutorial] ProcessMode: {ProcessMode}");
 	public override void _Process(double delta)
 	{
 		var upgradeMenuNode = GetNodeOrNull<UpgradeMenu>("/root/main/BasicUI/UpgradeMenu");
-GD.Print($"[Tutorial _Process] UpgradeMenu found: {upgradeMenuNode != null}");
-GD.Print($"[Tutorial _Process] Tree paused: {GetTree().Paused}");
-GD.Print($"[Tutorial _Process] XPCurrent: {Global.Instance.XPCurrent}");
+
 			// Check by type anywhere in the BasicUI subtree
 		var ui = GetNodeOrNull<BasicUi>("/root/main/BasicUI");
 		if (ui != null && ui.GetNodeOrNull<UpgradeMenu>("UpgradeMenu") != null)
@@ -147,6 +143,11 @@ GD.Print($"[Tutorial _Process] XPCurrent: {Global.Instance.XPCurrent}");
 			GetTree().CurrentScene.AddChild(enemyInstance);
 		}
 	}
+	private void OnFightMusicFinished()
+	{
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		fightMusic.Play();
+	}
 	private void ShowTypingText(string text)
 	{
 		_fullText = text;
@@ -154,4 +155,5 @@ GD.Print($"[Tutorial _Process] XPCurrent: {Global.Instance.XPCurrent}");
 		_messageLabel.VisibleCharacters = 0;
 		_typeTimer = 0f;
 	}
+	
 }

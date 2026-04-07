@@ -15,4 +15,4 @@ scale = Vector2(0.5, 0.5)
 texture = ExtResource("2_2imao")
 
 [node name="BulletSpawnPoint" type="Marker2D" parent="."]
-position = Vector2(6, 0)
+position = Vector2(9, 0)

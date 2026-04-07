@@ -9,7 +9,7 @@ public partial class Enemy : Area2D
 	
 	private bool _isDead = false;
 
-	public void TakeDamage(float damage)
+	public virtual void TakeDamage(float damage)
 	{
 		if(_isDead) return;
 		
@@ -17,7 +17,10 @@ public partial class Enemy : Area2D
 		{
 			boss.UpdateHealthBar();
 		}
-
+		if (this is MiniBossDrednaught miniBoss)
+		{
+			miniBoss.UpdateHealthBar();
+		}
 		_health -= damage;
 		if (_health <= 0f)
 		{
@@ -28,8 +31,5 @@ public partial class Enemy : Area2D
 
 	public virtual void Die()
 	{
-		// print statement for debugging purposes
-		GD.Print("Parent Method Hit! Die() called. Not overwritten");
-		// Create a new version of these in each enemy
 	} 
 }

@@ -9,7 +9,6 @@ public partial class MachineFighterBulletExplosion : Node2D
 	public float _attackDamage {get; set;} = Global.Instance.BulDmgMachineFighter;
 	public override void _Ready()
 	{
-		//GD.Print("Explosion Instantiated!");
 		AddToGroup("PlayerBullets");
 		CpuParticles2D explosion = GetNode<CpuParticles2D>("CPUParticles2D");
 		explosion.Emitting = true;
@@ -17,9 +16,7 @@ public partial class MachineFighterBulletExplosion : Node2D
 
 	private void OnHitboxAreaEntered(Area2D area)
 	{
-		//GD.Print("Bul explosion method hit!");
 		//only damage things that are enemy
-		GD.Print(area.GetType());
 		if (area.IsInGroup("Enemies"))
 		{
 			var enemy = area.GetNode<Enemy>(".");

@@ -9,7 +9,6 @@ public partial class BossBullet : Area2D
 	
 public override void _Ready()
 {
-	GD.Print("PlayerBullet groups: ", GetGroups()); 
 	if (IsInGroup("PlayerBullets"))
 	{
 		GD.Print("REMOVING WRONG GROUP FROM BOSS BULLET");
@@ -42,7 +41,7 @@ public override void _Ready()
 		// TowerShip hit
 		if (body.IsInGroup("TowerShipGroup"))
 		{
-			body.Call("TakeDamage", 10);
+			body.Call("TakeDamage", 2.5);
 			QueueFree();
 			return;
 		}

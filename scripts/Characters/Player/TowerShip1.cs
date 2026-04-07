@@ -115,7 +115,6 @@ public partial class TowerShip1 : StaticBody2D
 		else
 		{
 			UpdateHealthBar();
-			GD.Print("Tower hit: Current health: " + currentHealth);
 		}
 	}
 
@@ -125,7 +124,6 @@ private void UpdateHealthBar()
 	{
 		healthBar.MaxValue = MaxHealth;
 		healthBar.Value = currentHealth;
-		GD.Print($"Health Bar Updated - Max: {MaxHealth}, Current: {currentHealth}, Bar Value: {healthBar.Value}");
 	}
 	else
 	{
