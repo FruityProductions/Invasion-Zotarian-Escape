@@ -22,7 +22,8 @@ public partial class Asteroid : Enemy
 public override void _Ready()
 {
 	player = GetNodeOrNull<Node2D>("/root/main/TowerShip1");
-
+	BodyEntered += OnBodyEntered;
+	AddToGroup("Spiders");
 	AddToGroup("Enemies");
 	
 	// Get direction toward tower

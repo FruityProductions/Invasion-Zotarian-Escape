@@ -23,7 +23,6 @@ public partial class MachineGunBulletTower : Bullet
 		if (area.IsInGroup("Enemies") && Global.Instance.MachineTowerBulletExplosion == false)
 		{
 			var enemy = area.GetNode<Enemy>(".");
-			//GD.Print("Health Before Damage: " + enemy._health);
 			enemy.TakeDamage(_attackDamage);
 			QueueFree();
 		}

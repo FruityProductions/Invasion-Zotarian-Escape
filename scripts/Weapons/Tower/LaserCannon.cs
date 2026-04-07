@@ -22,6 +22,7 @@ public partial class LaserCannon : Turret
 	
 	//amount of laser flash
 	private Timer _laserDurationTimer;
+	private Timer _fireRateTimer;
 	
 	private Vector2 _aimDirection;
 	private bool _canShoot = true;
@@ -29,7 +30,11 @@ public partial class LaserCannon : Turret
 	//************************************************************** Ready **********************************************************/
 	public override void _Ready(){
 		// Setup firing timer
-
+		_fireRateTimer = new Timer();
+		_fireRateTimer.OneShot = true;
+		_fireRateTimer.Autostart = false;
+		AddChild(_fireRateTimer);
+		_fireRateTimer.Timeout += () => _canShoot = true;
 		_laserDurationTimer = new Timer
 		{
 			//oneshot because we only want one shot
@@ -105,28 +110,25 @@ public partial class LaserCannon : Turret
 	}
 	private Node2D FindClosestEnemy()
 	{
-		//closest will loop through every spider and end with the closest
 		Node2D closest = null;
 		float minDist = 999999999;
 
-		// Loop through all nodes in the "Spiders" group
-		foreach (Node node in GetTree().GetNodesInGroup("Spiders"))
+		var enemies = GetTree().GetNodesInGroup("Enemies");
+
+		foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
 		{
-			
 			if (node is Node2D enemy)
 			{
 				float dist = enemy.GlobalPosition.DistanceTo(GlobalPosition);
-				//if new spider distance is less than current spider distance than switch them
 				if (dist < minDist)
 				{
-					//set minDist to dist if dist is smaller
 					minDist = dist;
-					//closest = the enemy Node
 					closest = enemy;
 				}
 			}
 		}
-		//return closest because it is now the closest enemy node
+
+		GD.Print($"[LaserCannon] Closest: {(closest != null ? closest.Name : "NULL")}");
 		return closest;
 	}
 
@@ -180,8 +182,8 @@ public partial class LaserCannon : Turret
 
 	private void OnLaserDurationTimeout()
 	{
-		
-		_activeLaser.QueueFree();
+		if (_activeLaser != null && IsInstanceValid(_activeLaser))
+			_activeLaser.QueueFree();
+		_activeLaser = null;
 	}
-
 }
