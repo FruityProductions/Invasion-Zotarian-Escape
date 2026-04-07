@@ -1,327 +1,3 @@
-//using Godot;
-//using System;
-//
-//THIS VERSION OF THE BOSS WORKS SAVING FOR JUST IN CASE
-//public partial class BossDrednaught : Enemy
-//{
-	//public enum BossState
-	//{
-		//intro,
-		//firstCorner,
-		//secondCorner,
-		//thirdCorner,
-		//lastCorner	
-	//}
-	//
-	//public PackedScene BulletScene;
-	//public Marker2D BulletSpawnPoint1;
-	//public Marker2D BulletSpawnPoint2;
-	//public Marker2D BulletSpawnPoint3;
-	//public Marker2D BulletSpawnPoint4;
-	//
-	//private PackedScene SpiderScenePurple;
-	//private PackedScene SpiderSceneOrange;
-	//private Timer _spiderSpawnTimer;
-//
-	////Towership is accessed so the boss can aim at it
-	//private Node2D _towership;
-	//
-	////Using sprite for rotation instead of boss node to preserve smooth movement. 
-	//private Node2D _sprite;
-//
-	////Corners the boss will move to
-	//private Vector2 _targetPosition;
-	//
-	////Only do certain things in process while moving
-	//private bool _isMoving = false;
-	//
-	//public int MaxHealth = 1000;
-	//private ProgressBar _healthBar;
-	//
-	////Keep track of the state of the boss fight
-	//private BossState _currentState;
-//
-	////How long the boss hangs out in the corner
-	//private Timer _stateTimer;
-//
-	//private int _speed = 150;
-	//private int _bulletSpeed = 300;
-//
-	//public override void _Ready()
-	//{
-		//BodyEntered += OnBodyEntered;
-		//
-		////Get node HealthBar and start at max health
-		//_healthBar = GetNode<ProgressBar>("HealthBar");
-		//_health = MaxHealth; // use Enemy's _health (Parent Class)
-		//_healthBar.MaxValue = MaxHealth;
-		//_healthBar.Value = MaxHealth;
-//
-		//SpiderScenePurple = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
-		//SpiderSceneOrange = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderOrange.tscn");
-//
-		//var hitArea = GetNode<Area2D>("Sprite2D/HitArea");
-		//hitArea.BodyEntered += OnBodyEntered;
-		//
-		////Get the sprite for rotation to preserve direction and position when moving. Children stay in place this way
-		//_sprite = GetNode<Node2D>("Sprite2D");
-		//
-		////Set up timer to spawn spiders when moving
-		//_spiderSpawnTimer = GetNode<Timer>("SpiderSpawnTimer");
-		////repeat timer until stopped
-		//_spiderSpawnTimer.OneShot = false;
-		////1 seconds between each spawn
-		//_spiderSpawnTimer.WaitTime = 1f;
-		//_spiderSpawnTimer.Timeout += OnSpiderSpawnTimerTimeout;
-//
-		////Get towership node
-		//_towership = GetNodeOrNull<Node2D>("/root/main/TowerShip1");
-//
-		////set up state timer
-		//_stateTimer = new Timer();
-		////Only change states once, so oneshot = true
-		//_stateTimer.OneShot = true;
-		//AddChild(_stateTimer);
-		//_stateTimer.Timeout += OnStateTimerTimeout;
-//
-		////Load bullet and spawn points
-		//BulletScene = GD.Load<PackedScene>("res://scenes/Weapons/Bullets/BossBullet.tscn");
-		//BulletSpawnPoint1 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint1");
-		//BulletSpawnPoint2 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint2");
-		//BulletSpawnPoint3 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint3");
-		//BulletSpawnPoint4 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint4");
-//
-		////Start boss flow by calling ChangeState for Intro
-		//ChangeState(BossState.intro);
-	//}
-//
-	//public override void _Process(double delta)
-	//{
-		////return from process if the ship is not moving
-		//if (!_isMoving) return;
-		//
-		////Make vector pointing at the target position
-		//Vector2 moveDirection = _targetPosition - GlobalPosition;
-		//
-		////I cannot compare 2 float distances because too precise. Check if 5 pixels away instead
-		//if (moveDirection.Length() < 5f)
-		//{
-			////If close enough set position to _targetPosition
-			//GlobalPosition = _targetPosition;
-			////Stop movement once at _targetPosition
-			//_isMoving = false;
-			//
-			////After movement, face the player
-			//FacePlayer();
-			//Shoot();
-//
-			//_stateTimer.Start(2f);
-			//return;
-		//}
-		////Normalize movement
-		//moveDirection = moveDirection.Normalized();
-		////Add movement by multiplying direction by speed
-		//GlobalPosition += moveDirection * _speed * (float)delta;
-	//}
-//
-	//private void ChangeState(BossState newState)
-	//{
-		////Only spawn spiders when moving
-		//_spiderSpawnTimer.Stop();
-		////Change to the new state passed in and use switch to perform specified actions
-		//_currentState = newState;
-//
-		//switch (_currentState)
-		//{
-			//case BossState.intro:
-				//GlobalPosition = new Vector2(-50, -400);//Off screen above top left corner
-				////Move to top left corner
-				//Move(new Vector2(-50, -40));
-				//break;
-//
-			//case BossState.firstCorner:
-				//Move(new Vector2(-50, -40));//Top left corner
-				//break;
-//
-			//case BossState.secondCorner:
-				//Move(new Vector2(1050, -40));//Top right corner
-				//break;
-//
-			//case BossState.thirdCorner:
-				//Move(new Vector2(1050, 470));//Bottom right corner
-				//break;
-//
-			//case BossState.lastCorner:
-				//Move(new Vector2(-50, 470));//Bottom left corner
-				//break;
-		//}
-	//}
-//
-	//private void OnStateTimerTimeout()
-	//{
-		//Vector2 nextTarget = Vector2.Zero;
-//
-		//switch (_currentState)
-		//{
-			//case BossState.intro:
-				//nextTarget = new Vector2(-50, -40);
-				//ChangeState(BossState.firstCorner);
-				//break;
-//
-			//case BossState.firstCorner:
-				//nextTarget = new Vector2(1050, -40);
-				//ChangeState(BossState.secondCorner);
-				//break;
-//
-			//case BossState.secondCorner:
-				//nextTarget = new Vector2(1050, 470);
-				//ChangeState(BossState.thirdCorner);
-				//break;
-//
-			//case BossState.thirdCorner:
-				//nextTarget = new Vector2(-50, 470);
-				//ChangeState(BossState.lastCorner);
-				//break;
-//
-			//case BossState.lastCorner:
-				//nextTarget = new Vector2(-50, -40);
-				//ChangeState(BossState.firstCorner);
-				//break;
-		//}
-		////Face next corner before moving
-		//FaceTarget(nextTarget);
-	//}
-//
-	//private void Move(Vector2 target)
-	//{
-		//_targetPosition = target;
-		//_isMoving = true;
-		//_spiderSpawnTimer.Start();
-	//}
-//
-	//private void FacePlayer()
-	//{
-		//if (_towership == null) return;
-//
-		//Vector2 direction = (_towership.GlobalPosition - GlobalPosition).Normalized();
-		//_sprite.Rotation = direction.Angle() + Mathf.Pi / 2;
-	//}
-//
-	//private void FaceTarget(Vector2 target)
-	//{
-		////Create a vector pointing to the target(next corner) and rotate sprite to that vector
-		//Vector2 direction = (target - GlobalPosition).Normalized();
-		//_sprite.Rotation = direction.Angle() + Mathf.Pi / 2;
-	//}
-//
-	//private void Shoot()
-	//{
-		//if (BulletScene == null || BulletSpawnPoint1 == null || BulletSpawnPoint2 == null)
-			//return;
-//
-		//var bullet1 = BulletScene.Instantiate<BossBullet>();
-		//var bullet2 = BulletScene.Instantiate<BossBullet>();		
-		//var bullet3 = BulletScene.Instantiate<BossBullet>();
-		//var bullet4 = BulletScene.Instantiate<BossBullet>();
-//
-		//bullet1.GlobalPosition = BulletSpawnPoint1.GlobalPosition;
-		//bullet2.GlobalPosition = BulletSpawnPoint2.GlobalPosition;		
-		//bullet3.GlobalPosition = BulletSpawnPoint3.GlobalPosition;
-		//bullet4.GlobalPosition = BulletSpawnPoint4.GlobalPosition;
-		//
-		//Vector2 dir1 = (_towership.GlobalPosition - bullet1.GlobalPosition).Normalized();
-		//
-		//bullet1.Direction = dir1;
-		//bullet2.Direction = dir1;
-		//bullet3.Direction = dir1;
-		//bullet4.Direction = dir1;
-		//
-		//bullet1.Rotation = dir1.Angle();
-		//bullet2.Rotation = dir1.Angle();     
-		//bullet3.Rotation = dir1.Angle();
-		//bullet4.Rotation = dir1.Angle();
-//
-		//GetParent().AddChild(bullet1);
-		//GetParent().AddChild(bullet2);
-		//GetParent().AddChild(bullet3);
-		//GetParent().AddChild(bullet4);
-	//}
-//
-	//private void OnBodyEntered(Node body)
-	//{
-		//GD.Print("Boss body entered: ", body.Name, " groups: ", body.GetGroups());
-		//if (body.IsInGroup("PlayerBullets"))
-		//{
-			//if (body is Bullet bullet)
-			//{
-//
-				//TakeDamage(bullet._attackDamage);
-				//UpdateHealthBar();
-				//body.QueueFree();
-			//}
-		//}
-	//}
-//
-	//private void OnSpiderSpawnTimerTimeout()
-	//{
-		//if (!_isMoving) return;
-		//bool spawnPurple = GD.Randf() > 0.5f;
-		//Node2D spider;
-		//if (spawnPurple)
-		//{
-			//spider = SpiderScenePurple.Instantiate<SpiderPurple>();
-		//}
-		//else
-		//{
-			//spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
-		//}
-		////I need to add to parent because I do not want spider movement tied to boss node. I add
-		////spider to the root
-		//var parent = GetParent();
-		//parent.AddChild(spider);
-		//spider.GlobalPosition = GlobalPosition;
-	//}
-	//public void UpdateHealthBar()
-	//{
-		////I made this a method so I can call it from enemy.TakeDamage() to update the health bar correctly.
-		//if (_healthBar != null)
-			//_healthBar.Value = _health;
-	//}
-	//private void EnterPhase2()
-	//{
-		//GD.Print("Phase 2!");
-	//}
-//
-	//public override async void Die()
-	//{
-		//GD.Print("Boss defeated");
-//
-		//var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-		//var explosion = explosionScene.Instantiate<Node2D>();
-		//explosion.GlobalPosition = GlobalPosition;
-		//GetParent().AddChild(explosion);
-//
-		////Make boss disappear during explosion
-		//Visible = false;
-		//SetProcess(false);
-		//SetPhysicsProcess(false);
-//
-		//await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
-//
-		//var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
-		//if (gameController != null)
-		//{
-			//gameController.ReturnToMenu();
-		//}
-		//else
-		//{
-			//GD.Print("GameController not found");
-		//}
-//
-		//QueueFree();
-	//}
-	//
-//}
 using Godot;
 using System;
 using System.Collections.Generic;
@@ -359,7 +35,7 @@ public partial class BossDrednaught : Enemy
 	//Only do certain things in process while moving
 	private bool _isMoving = false;
 	
-	public int MaxHealth = 1000;
+	public int MaxHealth = 750;
 	private ProgressBar _healthBar;
 	
 	//Keep track of the state of the boss fight
@@ -595,7 +271,6 @@ public partial class BossDrednaught : Enemy
 
 	private void OnBodyEntered(Node body)
 	{
-		GD.Print("Boss body entered: ", body.Name, " groups: ", body.GetGroups());
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			if (body is Bullet bullet)
@@ -614,11 +289,11 @@ public partial class BossDrednaught : Enemy
 		Node2D spider;
 		if (spawnPurple)
 		{
-			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
+			spider = SpiderScenePurple.Instantiate<Enemy>();
 		}
 		else
 		{
-			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
+			spider = SpiderSceneOrange.Instantiate<Enemy>();
 		}
 		//I need to add to parent because I do not want spider movement tied to boss node. I add
 		//spider to the root
@@ -629,50 +304,71 @@ public partial class BossDrednaught : Enemy
 
 	public void UpdateHealthBar()
 	{
-		//I made this a method so I can call it from enemy.TakeDamage() to update the health bar correctly.
+		//call from enemy.TakeDamage() to update the health bar correctly.
 		if (_healthBar != null)
 			_healthBar.Value = _health;
 	}
 
-	private void EnterPhase2()
+	private async void EnterPhase2()
 	{
 		GD.Print("Phase 2!");
 		_isPhase2 = true;
 
+		_spiderSpawnTimer.Stop();
+		_stateTimer.Stop();
+		_isMoving = false;
+
+		Visible = false;
+		SetProcess(false);
+		SetPhysicsProcess(false);
+
+		RemoveFromGroup("Enemies");
+		RemoveFromGroup("Spiders");
+		
 		//Stop phase 1 activity
 		_spiderSpawnTimer.Stop();
 		_stateTimer.Stop();
 		_isMoving = false;
 
-		//Hide the main boss during phase 2
-		Visible = false;
-		SetProcess(false);
-
-		//Spawn 4 mini bosses, one in each corner
-		Vector2[] corners = new Vector2[]
+		Vector2[] spawnCorners = new Vector2[]
 		{
-			new Vector2(-50, -40),   //Top left
-			new Vector2(1050, -40),  //Top right
-			new Vector2(1050, 470),  //Bottom right
-			new Vector2(-50, 470)    //Bottom left
+			new Vector2(-150, -150),   // top left offscreen
+			new Vector2(1430, -150),   // top right offscreen
+			new Vector2(1430, 870),    // bottom right offscreen
+			new Vector2(-150, 870)     // bottom left offscreen
 		};
 
-		_miniBosses.Clear();
-		foreach (Vector2 corner in corners)
+		//Get corners to put the bosses in
+		Vector2[] corners = new Vector2[]
+		{
+			new Vector2(120, 120),    // top left
+			new Vector2(1160, 120),   // top right
+			new Vector2(1160, 600),   // bottom right
+			new Vector2(120, 600)     // bottom left
+		};
+		
+		for (int i = 0; i < corners.Length; i++)
 		{
 			var miniBoss = _miniBossScene.Instantiate<MiniBossDrednaught>();
-			miniBoss.GlobalPosition = corner;
-			//Pass towership reference and bullet scene so mini boss can shoot
+
+			// start offscreen
+			miniBoss.GlobalPosition = spawnCorners[i];
+
+			// tell it which visible corner to fly toward
+			miniBoss.TargetCorner = corners[i];
+
 			miniBoss.Towership = _towership;
 			miniBoss.BulletScene = BulletScene;
-			//When a mini boss dies, check if all are dead
 			miniBoss.Died += OnMiniBossDied;
+
 			GetParent().AddChild(miniBoss);
 			_miniBosses.Add(miniBoss);
 		}
-
+		//Wait two seconds to let enemies get into the corner from offscreen
+		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
 		//Start the phase 2 shoot timer so mini bosses shoot together
 		_phase2ShootTimer.Start();
+		
 	}
 
 	private void OnPhase2ShootTimerTimeout()
@@ -702,9 +398,8 @@ public partial class BossDrednaught : Enemy
 
 		if (allDead)
 		{
-			GD.Print("All mini bosses defeated — main boss defeated!");
 			_phase2ShootTimer.Stop();
-			//Trigger the main boss death sequence
+			//Trigger the main boss death method
 			Die();
 		}
 	}
@@ -719,21 +414,34 @@ public partial class BossDrednaught : Enemy
 
 	public override async void Die()
 	{
-		//If phase 2 hasn't started yet, trigger it at half health instead of dying
+		//At half health, play explosion first, then enter phase 2
 		if (!_isPhase2 && _health <= MaxHealth / 2f)
 		{
+			var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+			var explosion = explosionScene.Instantiate<Node2D>();
+			explosion.GlobalPosition = GlobalPosition;
+			GetParent().AddChild(explosion);
+
+			//Hide and stop the main boss while explosion plays
+			Visible = false;
+			SetProcess(false);
+			SetPhysicsProcess(false);
+			_spiderSpawnTimer.Stop();
+			_stateTimer.Stop();
+			_isMoving = false;
+
+			await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
+
 			EnterPhase2();
 			return;
 		}
 
-		GD.Print("Boss defeated");
+		//Final death after mini bosses are all dead
+		var finalExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+		var finalExplosion = finalExplosionScene.Instantiate<Node2D>();
+		finalExplosion.GlobalPosition = GlobalPosition;
+		GetParent().AddChild(finalExplosion);
 
-		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-		var explosion = explosionScene.Instantiate<Node2D>();
-		explosion.GlobalPosition = GlobalPosition;
-		GetParent().AddChild(explosion);
-
-		//Make boss disappear during explosion
 		Visible = false;
 		SetProcess(false);
 		SetPhysicsProcess(false);

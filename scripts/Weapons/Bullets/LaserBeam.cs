@@ -37,9 +37,6 @@ public partial class LaserBeam : Area2D
 	//Every enemy is in area, so I need to return after one spider is hit
 	private void OnAreaEntered(Area2D area)
 	{
-		GD.Print("Laser hit area: ", area.Name, " groups: ", area.GetGroups());
-
-		//
 		if(_hasHit) return;
 if (area.IsInGroup("Enemies"))
 {

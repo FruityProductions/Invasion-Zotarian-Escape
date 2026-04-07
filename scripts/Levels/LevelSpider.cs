@@ -39,6 +39,7 @@ public partial class LevelSpider : Node
 
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 		fightMusic.Play();
+		
 
 		//get towership node and display on screen 
 		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
@@ -66,7 +67,7 @@ public partial class LevelSpider : Node
 		_currentWave = waveNumber;
 		if (_currentWave == 1)
 		{
-			_startingSpeed = 1.5f;//1.5 seconds between enemy spawns
+			_startingSpeed = .9f;//1.5 seconds between enemy spawns
 		}
 
 		// Reset spawn timer to starting speed for this wave. Spider timer is time between spawns. This should increase every wave
@@ -152,11 +153,11 @@ public partial class LevelSpider : Node
 		//Get timer node that triggers spiders to spawn on timeout
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
 		//decrease timer to create more timeout for more spawning (slower ramp-up)
-		spiderTimer.WaitTime -= 0.05f;
+		spiderTimer.WaitTime -= 0.03f;
 
-		if (spiderTimer.WaitTime <= 0.8f)//Maximum .8 seconds between spawns
+		if (spiderTimer.WaitTime <= 0.4f)//Maximum .8 seconds between spawns
 		{
-			spiderTimer.WaitTime = 0.8f;
+			spiderTimer.WaitTime = 0.4f;
 		}
 	}
 
@@ -186,5 +187,9 @@ public partial class LevelSpider : Node
 
 		// Spawn the spider by adding it to the Main scene.
 		AddChild(spider);
+	}
+	private void OnFightMusicFinished()
+	{
+		_fightMusic.Play();
 	}
 }

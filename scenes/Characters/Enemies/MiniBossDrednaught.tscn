@@ -1,52 +1,40 @@
 [gd_scene load_steps=3 format=3 uid="uid://10x31v4k5xdl"]
 
 [ext_resource type="Script" uid="uid://dkdaqbt2vsxg8" path="res://scripts/Characters/Enemies/MiniBossDrednaught.cs" id="1_00yby"]
-[ext_resource type="Texture2D" uid="uid://bktqmgfxyedy2" path="res://assets/Enemies/boss_spider.png" id="2_0118c"]
+[ext_resource type="Texture2D" uid="uid://b7m1tyngei27l" path="res://assets/Enemies/boss_smaller_scissors.png" id="2_00yby"]
 
-[node name="MiniBossDrednaught" type="Area2D" groups=["Enemies"]]
+[node name="MiniBossDrednaught" type="Area2D" groups=["Enemies", "Spiders"]]
 collision_layer = 255
 collision_mask = 255
 script = ExtResource("1_00yby")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(134, 141)
 scale = Vector2(0.4, 0.4)
-texture = ExtResource("2_0118c")
-
-[node name="BulletSpawnPoint3" type="Marker2D" parent="Sprite2D"]
-position = Vector2(112.5, -189.99997)
-scale = Vector2(0.9999998, 0.9999998)
-
-[node name="BulletSpawnPoint4" type="Marker2D" parent="Sprite2D"]
-position = Vector2(159.99994, -164.99997)
-scale = Vector2(0.9999998, 0.9999998)
-
-[node name="BulletSpawnPoint1" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-147.49998, -162.49997)
-scale = Vector2(2.499999, 2.499999)
-
-[node name="BulletSpawnPoint2" type="Marker2D" parent="Sprite2D"]
-position = Vector2(-99.999985, -187.49997)
-scale = Vector2(2.4999993, 2.4999993)
+texture = ExtResource("2_00yby")
 
 [node name="HitArea" type="Area2D" parent="Sprite2D" groups=["Enemies"]]
 collision_layer = 0
 collision_mask = 255
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sprite2D/HitArea"]
-position = Vector2(-448.66742, -350.95786)
-scale = Vector2(2.6217935, 2.4677875)
-polygon = PackedVector2Array(152.34222, 85.39502, 152.34222, 125.39502, 159.34222, 106.39502, 171.34222, 94.39502, 184.34222, 108.39502, 190.34222, 125.39502, 190.34222, 85.39502, 210.34222, 98.39502, 239.34222, 108.39502, 247.34224, 132.39502, 273.34222, 170.39502, 286.34222, 183.39502, 299.34222, 216.39502, 266.34222, 194.39502, 247.34224, 162.39502, 250.34221, 170.39502, 249.34224, 174.39502, 254.34222, 188.39502, 254.34222, 219.39502, 236.34222, 191.39502, 232.34222, 161.39502, 231.34222, 173.39502, 230.34222, 189.39502, 223.34222, 214.39502, 218.34222, 199.39502, 216.34222, 206.39502, 206.34222, 223.39502, 197.34222, 202.39502, 197.34222, 181.39502, 191.34222, 185.39502, 185.34222, 201.39502, 172.34222, 203.39502, 156.34222, 200.39502, 152.34222, 185.39502, 145.34222, 182.39502, 145.34222, 203.39502, 137.34222, 222.39502, 125.342224, 202.39502, 121.342224, 214.39502, 113.342224, 190.39502, 111.342224, 161.39502, 108.342224, 191.39502, 88.342224, 219.39502, 89.342224, 189.39502, 93.342224, 167.39502, 78.342224, 193.39502, 43.342224, 217.39502, 56.342224, 184.39502, 70.342224, 166.39502, 96.342224, 129.39502, 103.342224, 107.39502, 133.34222, 97.39502)
+position = Vector2(5.0000005, 7.5)
+scale = Vector2(1.0441433, 1.0226771)
+polygon = PackedVector2Array(-40, -147.49998, -40, -124.999985, -50, -100, -27.5, -82.5, -7.500001, -112.5, 15, -85, 37.5, -102.5, 30, -142.49998, 90, -122.499985, 132.5, -40, 125, -32.5, 162.49997, 60, 174.99997, 134.99997, 70, -32.5, 67.5, 5.000001, 50, 20, 40, 35, 50, 77.5, 32.5, 82.5, 27.5, 97.5, -4.999999, 115, -45, 97.5, -60, 77.5, -52.5, 32.5, -62.5, 17.5, -80, 5.000001, -82.5, -27.5, -182.49998, 134.99997, -174.99998, 60, -137.49998, -30, -144.99998, -37.5, -112.499985, -110)
+
+[node name="BulletSpawnPoint" type="Marker2D" parent="Sprite2D"]
+position = Vector2(-2.5000305, -117.50003)
 
 [node name="AttackTimer" type="Timer" parent="."]
 
 [node name="SpiderSpawnTimer" type="Timer" parent="."]
 
 [node name="HealthBar" type="ProgressBar" parent="."]
-offset_right = 261.0
-offset_bottom = 27.0
+offset_left = -2.0
+offset_top = -110.0
+offset_right = 259.0
+offset_bottom = -83.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2(-1.9999998, -0.9999999)
-scale = Vector2(0.99999994, 0.99999994)
-polygon = PackedVector2Array(116, 81, 116, 121, 123, 102, 135, 90, 148, 104, 154, 121, 154, 81, 174, 94, 203, 104, 211, 128, 237, 166, 250, 179, 263, 212, 230, 190, 211, 158, 214, 166, 213, 170, 218, 184, 218, 215, 200, 187, 196, 157, 195, 169, 194, 185, 187, 210, 182, 195, 180, 202, 170, 219, 161, 198, 161, 177, 155, 181, 149, 197, 136, 199, 120, 196, 116, 181, 109, 178, 109, 199, 101, 218, 89, 198, 85, 210, 77, 186, 75, 157, 72, 187, 52, 215, 53, 185, 57, 163, 42, 189, 7, 213, 20, 180, 34, 162, 60, 125, 67, 103, 97, 93)
+position = Vector2(133, 148)
+scale = Vector2(0.4014922, 0.42290142)
+polygon = PackedVector2Array(-371.14648, -487.70306, -371.14648, -465.20306, -381.14648, -440.20306, -358.6465, -422.70306, -338.6465, -452.70306, -316.1465, -425.20306, -293.6465, -442.70306, -301.1465, -482.70306, -241.14651, -462.70306, -198.64651, -380.20306, -206.14651, -372.70313, -159.40535, -286.1187, -151.93323, -215.18019, -261.1465, -372.70313, -263.6465, -335.2031, -281.1465, -320.2031, -291.1465, -305.2031, -281.1465, -262.7031, -298.6465, -257.7031, -303.6465, -242.7031, -336.1465, -225.2031, -376.14648, -242.7031, -391.14655, -262.7031, -383.64648, -307.7031, -393.64655, -322.7031, -411.14648, -335.2031, -413.64648, -367.70313, -513.6465, -205.20313, -506.14648, -280.2031, -468.64648, -370.20313, -476.14648, -377.70306, -443.64648, -450.20306)

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dtwmqibejqdri" path="res://scripts/Characters/Enemies/BossDrednaught.cs" id="1_j8rmv"]
 [ext_resource type="Texture2D" uid="uid://bktqmgfxyedy2" path="res://assets/Enemies/boss_spider.png" id="2_j8rmv"]
 
-[node name="BossDrednaught" type="Area2D" groups=["Enemies"]]
+[node name="BossDrednaught" type="Area2D" groups=["Enemies", "Spiders"]]
 collision_layer = 255
 collision_mask = 255
 script = ExtResource("1_j8rmv")
@@ -43,8 +43,10 @@ polygon = PackedVector2Array(152.34222, 85.39502, 152.34222, 125.39502, 159.3422
 [node name="SpiderSpawnTimer" type="Timer" parent="."]
 
 [node name="HealthBar" type="ProgressBar" parent="."]
-offset_right = 261.0
-offset_bottom = 27.0
+offset_left = 234.0
+offset_top = 123.0
+offset_right = 495.0
+offset_bottom = 150.0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
 position = Vector2(-1.9999998, -0.9999999)

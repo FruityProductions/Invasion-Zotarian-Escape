@@ -25,7 +25,6 @@ public partial class MachineGunBullet : Bullet
 		if (area.IsInGroup("Enemies") && Global.Instance.MachineFighterBulletExplosion == false)
 		{
 			var enemy = area.GetNode<Enemy>(".");
-			//GD.Print("Health Before Damage: " + enemy._health);
 			enemy.TakeDamage(_attackDamage);
 			QueueFree();
 		}
@@ -35,10 +34,7 @@ public partial class MachineGunBullet : Bullet
 		{
 			MachineFighterBulletExplosion explosion = BulletExplosionScene.Instantiate<MachineFighterBulletExplosion>();
 			CallDeferred("SpawnExplosion");
-		}
-		else
-		{
-			CallDeferred("SpawnExplosion");
+			return;
 		}
 	}
 
