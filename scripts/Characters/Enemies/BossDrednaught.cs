@@ -1,6 +1,5 @@
 using Godot;
 using System;
-using System.Collections.Generic;
 
 public partial class BossDrednaught : Enemy
 {
@@ -35,7 +34,7 @@ public partial class BossDrednaught : Enemy
 	//Only do certain things in process while moving
 	private bool _isMoving = false;
 	
-	public int MaxHealth = 750;
+	public int MaxHealth = 1000;
 	private ProgressBar _healthBar;
 	
 	//Keep track of the state of the boss fight
@@ -46,18 +45,6 @@ public partial class BossDrednaught : Enemy
 
 	private int _speed = 150;
 	private int _bulletSpeed = 300;
-
-	//Phase 2 tracking
-	private bool _isPhase2 = false;
-
-	//Keep references to mini-bosses so we can check when they're all dead
-	private List<MiniBossDrednaught> _miniBosses = new List<MiniBossDrednaught>();
-
-	//Mini boss scene
-	private PackedScene _miniBossScene;
-
-	//Phase 2 shoot timer — mini bosses shoot on an interval
-	private Timer _phase2ShootTimer;
 
 	public override void _Ready()
 	{
@@ -102,16 +89,6 @@ public partial class BossDrednaught : Enemy
 		BulletSpawnPoint2 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint2");
 		BulletSpawnPoint3 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint3");
 		BulletSpawnPoint4 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint4");
-
-		//Load mini boss scene — you'll need to create this scene in Godot
-		_miniBossScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/MiniBossDrednaught.tscn");
-
-		//Set up phase 2 shoot timer — fires every 2 seconds
-		_phase2ShootTimer = new Timer();
-		_phase2ShootTimer.OneShot = false;
-		_phase2ShootTimer.WaitTime = 2f;
-		AddChild(_phase2ShootTimer);
-		_phase2ShootTimer.Timeout += OnPhase2ShootTimerTimeout;
 
 		//Start boss flow by calling ChangeState for Intro
 		ChangeState(BossState.intro);
@@ -271,10 +248,12 @@ public partial class BossDrednaught : Enemy
 
 	private void OnBodyEntered(Node body)
 	{
+		GD.Print("Boss body entered: ", body.Name, " groups: ", body.GetGroups());
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			if (body is Bullet bullet)
 			{
+
 				TakeDamage(bullet._attackDamage);
 				UpdateHealthBar();
 				body.QueueFree();
@@ -289,11 +268,11 @@ public partial class BossDrednaught : Enemy
 		Node2D spider;
 		if (spawnPurple)
 		{
-			spider = SpiderScenePurple.Instantiate<Enemy>();
+			spider = SpiderScenePurple.Instantiate<SpiderPurple>();
 		}
 		else
 		{
-			spider = SpiderSceneOrange.Instantiate<Enemy>();
+			spider = SpiderSceneOrange.Instantiate<SpiderOrange>();
 		}
 		//I need to add to parent because I do not want spider movement tied to boss node. I add
 		//spider to the root
@@ -301,147 +280,27 @@ public partial class BossDrednaught : Enemy
 		parent.AddChild(spider);
 		spider.GlobalPosition = GlobalPosition;
 	}
-
 	public void UpdateHealthBar()
 	{
-		//call from enemy.TakeDamage() to update the health bar correctly.
+		//I made this a method so I can call it from enemy.TakeDamage() to update the health bar correctly.
 		if (_healthBar != null)
 			_healthBar.Value = _health;
 	}
-
-	private async void EnterPhase2()
+	private void EnterPhase2()
 	{
 		GD.Print("Phase 2!");
-		_isPhase2 = true;
-
-		_spiderSpawnTimer.Stop();
-		_stateTimer.Stop();
-		_isMoving = false;
-
-		Visible = false;
-		SetProcess(false);
-		SetPhysicsProcess(false);
-
-		RemoveFromGroup("Enemies");
-		RemoveFromGroup("Spiders");
-		
-		//Stop phase 1 activity
-		_spiderSpawnTimer.Stop();
-		_stateTimer.Stop();
-		_isMoving = false;
-
-		Vector2[] spawnCorners = new Vector2[]
-		{
-			new Vector2(-150, -150),   // top left offscreen
-			new Vector2(1430, -150),   // top right offscreen
-			new Vector2(1430, 870),    // bottom right offscreen
-			new Vector2(-150, 870)     // bottom left offscreen
-		};
-
-		//Get corners to put the bosses in
-		Vector2[] corners = new Vector2[]
-		{
-			new Vector2(120, 120),    // top left
-			new Vector2(1160, 120),   // top right
-			new Vector2(1160, 600),   // bottom right
-			new Vector2(120, 600)     // bottom left
-		};
-		
-		for (int i = 0; i < corners.Length; i++)
-		{
-			var miniBoss = _miniBossScene.Instantiate<MiniBossDrednaught>();
-
-			// start offscreen
-			miniBoss.GlobalPosition = spawnCorners[i];
-
-			// tell it which visible corner to fly toward
-			miniBoss.TargetCorner = corners[i];
-
-			miniBoss.Towership = _towership;
-			miniBoss.BulletScene = BulletScene;
-			miniBoss.Died += OnMiniBossDied;
-
-			GetParent().AddChild(miniBoss);
-			_miniBosses.Add(miniBoss);
-		}
-		//Wait two seconds to let enemies get into the corner from offscreen
-		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
-		//Start the phase 2 shoot timer so mini bosses shoot together
-		_phase2ShootTimer.Start();
-		
-	}
-
-	private void OnPhase2ShootTimerTimeout()
-	{
-		//Tell each living mini boss to shoot at the tower
-		foreach (var miniBoss in _miniBosses)
-		{
-			if (IsInstanceValid(miniBoss) && !miniBoss.IsQueuedForDeletion())
-			{
-				miniBoss.Shoot();
-			}
-		}
-	}
-
-	private void OnMiniBossDied()
-	{
-		//Check if all mini bosses are gone
-		bool allDead = true;
-		foreach (var miniBoss in _miniBosses)
-		{
-			if (IsInstanceValid(miniBoss) && !miniBoss.IsQueuedForDeletion())
-			{
-				allDead = false;
-				break;
-			}
-		}
-
-		if (allDead)
-		{
-			_phase2ShootTimer.Stop();
-			//Trigger the main boss death method
-			Die();
-		}
-	}
-
-	public override void TakeDamage(float damage)
-	{
-		//During phase 2 the main boss is hidden and invulnerable
-		//Damage is handled by mini bosses instead
-		if (_isPhase2) return;
-		base.TakeDamage(damage);
 	}
 
 	public override async void Die()
 	{
-		//At half health, play explosion first, then enter phase 2
-		if (!_isPhase2 && _health <= MaxHealth / 2f)
-		{
-			var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-			var explosion = explosionScene.Instantiate<Node2D>();
-			explosion.GlobalPosition = GlobalPosition;
-			GetParent().AddChild(explosion);
+		GD.Print("Boss defeated");
 
-			//Hide and stop the main boss while explosion plays
-			Visible = false;
-			SetProcess(false);
-			SetPhysicsProcess(false);
-			_spiderSpawnTimer.Stop();
-			_stateTimer.Stop();
-			_isMoving = false;
+		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+		var explosion = explosionScene.Instantiate<Node2D>();
+		explosion.GlobalPosition = GlobalPosition;
+		GetParent().AddChild(explosion);
 
-			await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
-
-			EnterPhase2();
-			return;
-		}
-
-		//Final death after mini bosses are all dead
-		var finalExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-		var finalExplosion = finalExplosionScene.Instantiate<Node2D>();
-		finalExplosion.GlobalPosition = GlobalPosition;
-		GetParent().AddChild(finalExplosion);
-
+		//Make boss disappear during explosion
 		Visible = false;
 		SetProcess(false);
 		SetPhysicsProcess(false);
@@ -460,4 +319,5 @@ public partial class BossDrednaught : Enemy
 
 		QueueFree();
 	}
+	
 }

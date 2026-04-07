@@ -16,12 +16,8 @@ public partial class LevelAsteroid : Node
 	private AudioStreamPlayer _menuMusic;
 	public override void _Ready()
 	{
-
 		_fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
 		_menuMusic = GetNodeOrNull<AudioStreamPlayer>("/root/main/MenuMusic");
-				// Play fight music safely
-		_fightMusic?.Play();
-		_fightMusic.Finished += OnFightMusicFinished;
 		// Cache timers
 		_asteroidTimer = GetNode<Timer>("AsteroidTimer");
 		_waveTimer = GetNode<Timer>("WaveTimer");
@@ -38,7 +34,9 @@ public partial class LevelAsteroid : Node
 		// Load asteroid scene
 		AsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/Asteroid.tscn");
 
-
+		// Play fight music safely
+		var fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
+		fightMusic?.Play();
 
 		// Clear any leftover enemies
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
@@ -90,7 +88,7 @@ public partial class LevelAsteroid : Node
 	{
 		_currentWave = waveNumber;
 
-		_asteroidTimer.WaitTime = 2.0f;
+		_asteroidTimer.WaitTime = 1.0f;
 		_asteroidTimer.Start();
 
 		_difficultyTimer.Stop();   
@@ -98,18 +96,24 @@ public partial class LevelAsteroid : Node
 
 		_waveTimer.WaitTime = _waveSpawnDuration;
 		_waveTimer.Start();
+
+		GD.Print("Starting wave: " + waveNumber);
 	}
 	private void OnWaveTimerTimeout()
 	{
+		GD.Print("WaveTimer triggered. Current wave: " + _currentWave);
 		_asteroidTimer.Stop();
 		_difficultyTimer.Stop();
 
 		if (_currentWave < 3)
 		{
+			GD.Print("Next wave...");
 			StartWave(_currentWave + 1);
 		}
 		else
 		{
+			GD.Print("Victory reached");
+
 			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			gameController.LoadNextLevel();
@@ -141,9 +145,5 @@ public partial class LevelAsteroid : Node
 		asteroid.Position = asteroidSpawnLocation.Position;
 		//Add child to tree
 		AddChild(asteroid);
-	}
-	private void OnFightMusicFinished()
-	{
-		_fightMusic.Play();
 	}
 }

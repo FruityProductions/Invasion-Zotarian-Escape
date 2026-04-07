@@ -29,6 +29,10 @@ public partial class BasicUi : CanvasLayer
 		GetNode<Control>("HUD").Hide();
 		Layer = 10;
 		_xpBar = GetNode<ProgressBar>("HUD/XPBar");
+		
+		GD.Print($"settingsMenu: {settingsMenu}");
+		GD.Print($"controlsMenu: {controlsMenu}");
+		GD.Print($"pause: {pause}");
 		// Connect to XP signal
 		ConnectXPSignal();
 		
@@ -96,20 +100,38 @@ public partial class BasicUi : CanvasLayer
 
 	private void OnXPChanged(float current, float max)
 	{
+		/*
+		GD.Print("=== XP SIGNAL RECEIVED ===");
+		GD.Print($"Current XP: {current}");
+		GD.Print($"Max XP: {max}");
+		GD.Print($"UpgradeMenuOpen flag: {_upgradeMenuOpen}");
+		*/
+
 		// Set xp bar max value to max
 		_xpBar.MaxValue = max;
 		_xpBar.Value = current;
 
 		if (current >= max)
 		{
+
+			Global.Instance.XPLevel ++; // Add 1 to the level count
+
+			GD.Print($"Current XP Level: {Global.Instance.XPLevel}");
 			Global.Instance.XPCurrent = 0;
 
-			if (UpgradeMenu != null)
-			{
-				var upgrade = UpgradeMenu.Instantiate<Control>();
-				upgrade.Name = "UpgradeMenu";
-				AddChild(upgrade);
-			}
+		if (UpgradeMenu != null)
+		{
+			var upgrade = UpgradeMenu.Instantiate<Control>();
+			upgrade.Name = "UpgradeMenu";
+			AddChild(upgrade);
+
+			/*
+			GD.Print($"[BasicUI] Visible: {Visible}");
+			GD.Print($"[BasicUI] HUD visible: {GetNode<Control>("HUD").Visible}");
+			GD.Print($"[BasicUI] UpgradeMenu visible: {upgrade.Visible}");
+			GD.Print($"[BasicUI] Layer: {Layer}");
+			*/
+		}
 			else
 			{
 				GD.PrintErr("UpgradeMenu PackedScene is NULL!");
@@ -146,6 +168,7 @@ public partial class BasicUi : CanvasLayer
 		titleCard.Hide();
 
 		await ToSignal(GetTree().CreateTimer(2.5), SceneTreeTimer.SignalName.Timeout);
+		//if (!IsInsideTree()) return;
 
 		ShowMessage("So close...");
 
@@ -176,6 +199,7 @@ public partial class BasicUi : CanvasLayer
 		GetNode<MarginContainer>("StartMenu").Hide();
 		titleCard.Hide();	
 		
+
 		//GameController has Method StartGame which is called here
 		EmitSignal(SignalName.StartGame);
 	}
@@ -189,6 +213,8 @@ public partial class BasicUi : CanvasLayer
 /*********************** Focus Functions For Controller Menu Navigation *****************************/
 	public void OnSettingsButtonPressed()
 	{	
+		//Load the scene here with filepath instead of in the inspector
+		//I don't know why the inspector doesn't work, but this does. ???
 		settingsMenu = GD.Load<PackedScene>("res://scenes/UI/Settings.tscn");
 	
 		Settings settings = settingsMenu.Instantiate<Settings>();
@@ -198,6 +224,7 @@ public partial class BasicUi : CanvasLayer
 
 	public void OnControlsButtonPressed()
 	{
+		//Load the scene here with filepath instead of in the inspector
 		controlsMenu = GD.Load<PackedScene>("res://scenes/UI/Controls.tscn");
 
 		Controls control = controlsMenu.Instantiate<Controls>();
@@ -233,6 +260,8 @@ public partial class BasicUi : CanvasLayer
 	}
 	private void OnShockwaveCooldownChanged(float value, float max, int count)
 	{
+
+		//set current value of progressbar to visual representation of that number
 		_shockwaveProgressBar.MaxValue = max;
 		_shockwaveProgressBar.Value = value;
 		

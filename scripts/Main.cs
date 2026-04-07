@@ -41,6 +41,9 @@ public partial class Main : Node
 	
 	public void NewGame()
 	{
+		//var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
+		//menuMusic.Stop();
+		GD.Print("NewGame() called");
 		// Reset XP
 		_XP = 0;
 		

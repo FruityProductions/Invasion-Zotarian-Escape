@@ -18,6 +18,7 @@ public partial class Shockwave : Node2D
 	{
 		foreach (Node child in GetChildren())
 		{
+			GD.Print("Child: " + child.Name);
 		}
 		//get timer and set a method to be called every timeout
 		ShockwaveTimer = GetNode<Timer>("ShockwaveTimer");
@@ -52,7 +53,11 @@ public partial class Shockwave : Node2D
 	public void OnShockwaveTimerTimeout()
 	{
 		ShockwaveCount += 1;
+
 		_shockwaveSounds.Play(); // play sound
+
+		GD.Print($"Shockwave Count: {ShockwaveCount}");
+
 		ShockwaveTimer.Start(); // restart timer so it keeps filling again
 	}
 		
@@ -68,27 +73,21 @@ public partial class Shockwave : Node2D
 	private void TriggerShockwave()
 	{
 		_shockwaveFired.Play();
+		//restart particle effect so it shows on screen
 		_shockwaveParticles.Restart();
 
-		float damage = 250f;
+//Damage is currently 250. This will destroy everything on screen
+		float damage = 250f; // adjust as needed
 
-		// Damage enemies
+//Everything in group Enemies is affected by this
 		var enemies = GetTree().GetNodesInGroup("Enemies");
+
 		foreach (Node node in enemies)
 		{
 			if (node is Enemy enemy)
 			{
+				//call TakeDamage() from Enemy superclass
 				enemy.TakeDamage(damage);
-			}
-		}
-
-		// Destroy all boss bullets
-		var bullets = GetTree().GetNodesInGroup("BossBullet");
-		foreach (Node node in bullets)
-		{
-			if (IsInstanceValid(node))
-			{
-				node.QueueFree();
 			}
 		}
 	}

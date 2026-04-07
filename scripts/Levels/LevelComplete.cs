@@ -11,12 +11,6 @@ public partial class LevelComplete : CanvasLayer
 	{
 		_nextLevelButton = GetNode<Button>("NextLevelButton");
 		_gameController = GetNode<GameController>("/root/main/GameController");
-		var shockwave = GetNodeOrNull<Node>("/root/main/Shockwave");
-		if (shockwave != null)
-		{
-			var shockwaveTimer = shockwave.GetNodeOrNull<Timer>("ShockwaveTimer");
-			shockwaveTimer?.Stop();
-		}
 		_nextLevelButton.Pressed += OnNextLevelButtonPressed;
 	}
 	public void OnNextLevelButtonPressed()
