@@ -56,11 +56,19 @@ public partial class UpgradeMenu : Control
 			// Descriptions for Tower Turret selection
 			MainTitle.Text = "Select a turret for the colony ship.";
 			Title1.Text = "Missile Launcher";
+			Icon1.Texture = GD.Load<Texture2D>("res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Missile/turret_03_mk3.png");
+
+
 			Description1.Text = "Low fire rate. High damage.";
 			Title2.Text = "Machine Gun";
 			Description2.Text = "High fire rate. Low damage.";
+			Icon2.Texture = GD.Load<Texture2D>("res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Cannon/turret_01_mk3.png");
+
+
 			Title3.Text = "Laser Cannon";
 			Description3.Text = "Fast Line attack. Low damage";
+			Icon3.Texture = GD.Load<Texture2D>("res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Laser/turret_02_mk3.png");
+
 		}
 
 
