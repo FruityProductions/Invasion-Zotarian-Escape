@@ -190,6 +190,7 @@ public partial class LevelSpider : Node
 	}
 	private void OnFightMusicFinished()
 	{
-		_fightMusic.Play();
+		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
+		fightMusic.Play();
 	}
 }
