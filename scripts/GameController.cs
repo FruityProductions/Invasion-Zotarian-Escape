@@ -7,6 +7,7 @@ public partial class GameController : Node
 	//Array holds levels. Order of levels is assigned in inspector
 	[Export] public PackedScene[] LevelScenes { get; set; }
 	[Export] private int _levelDebug = 0;
+	[Export] private bool startWithTowerTurret;
 
 	//Keep track of the index of the array
 	private int _currentLevelIndex;
@@ -134,7 +135,12 @@ public partial class GameController : Node
 		{
 			shockwave.ShockwaveTimer.Start();
 		}
-		LoadLevel(4);
+		LoadLevel(2);
+		
+		if (startWithTowerTurret == true)
+		{
+			Global.Instance.AddXP(100);
+		}
 	}
 
 	private void LoadLevel(int levelIndex)
