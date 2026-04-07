@@ -15,6 +15,7 @@ public partial class Global : Node
 	/*************************** XP variables ********************************************/
 	public float XPCurrent = 0; 
 	public float XPMaxForLevelUp = 100;
+	public float XPLevel = 0;
 
 
 	[Export]

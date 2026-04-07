@@ -113,10 +113,10 @@ public partial class BasicUi : CanvasLayer
 
 		if (current >= max)
 		{
-			GD.Print("OPENING UPGRADE MENU");
-			//GD.Print("XP reached max condition TRUE");
 
-			//GD.Print("Resetting XP to 0");
+			Global.Instance.XPLevel ++; // Add 1 to the level count
+
+			GD.Print($"Current XP Level: {Global.Instance.XPLevel}");
 			Global.Instance.XPCurrent = 0;
 
 		if (UpgradeMenu != null)
@@ -125,17 +125,19 @@ public partial class BasicUi : CanvasLayer
 			upgrade.Name = "UpgradeMenu";
 			AddChild(upgrade);
 
+			/*
 			GD.Print($"[BasicUI] Visible: {Visible}");
 			GD.Print($"[BasicUI] HUD visible: {GetNode<Control>("HUD").Visible}");
 			GD.Print($"[BasicUI] UpgradeMenu visible: {upgrade.Visible}");
 			GD.Print($"[BasicUI] Layer: {Layer}");
+			*/
 		}
 			else
 			{
 				GD.PrintErr("UpgradeMenu PackedScene is NULL!");
 			}
 
-			//GD.Print("Doubling XP requirement");
+			//GD.Print("Increasing XP requirement by 50%");
 			Global.Instance.XPMaxForLevelUp *= 1.5f;
 		}
 	}

@@ -26,10 +26,10 @@ public partial class FighterSelectionMenu : Control
 	private Label _description3;
 	
 	//Buttons for weapon selection and confirmation
-	private Button _weapon1Btn;
-	private Button _weapon2Btn;
-	private Button _weapon3Btn;
-	private Button _confirmBtn;
+	[Export] private Button _weapon1Btn;
+	[Export] private Button _weapon2Btn;
+	[Export] private Button _weapon3Btn;
+	[Export] private Button _confirmBtn;
 
 	// Number to decide which type of upgrade is added to Global Upgrades list
 	private int _num;
@@ -42,10 +42,10 @@ public partial class FighterSelectionMenu : Control
 	{
 		focusButton.GrabFocus();
 
-		_weapon1Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSelection1/Weapon1Button");
-		_weapon2Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button");
-		_weapon3Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button");
-		_confirmBtn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton");
+		//_weapon1Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSelection1/Weapon1Button");
+		//_weapon2Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection2/Weapon2Button");
+		//_weapon3Btn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/WeaponSection3/Weapon3Button");
+		//_confirmBtn = GetNode<Button>("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/ConfirmButton");
 		
 		_weapon1Btn.Pressed += () => 
 		{
@@ -86,12 +86,12 @@ public partial class FighterSelectionMenu : Control
 		_confirmBtn.Pressed += ConfirmSelection;
 		
 		//Text for buttons
-		_title1.Text = "Auto Cannon";
-		_description1.Text = "Balanced fire rate\nMedium damage.";
+		_title1.Text = "Missile Launcher";
+		_description1.Text = "Low fire rate. High damage.";
 		_title2.Text = "Machine Gun";
-		_description2.Text = "Very fast fire rate\nLow damage.";
+		_description2.Text = "High fire rate. Low damage.";
 		_title3.Text = "Laser Cannon";
-		_description3.Text = "Laser shoots in a line \naffecting all enemies\nLow Damage";
+		_description3.Text = "Fast Line attack. Low damage";
 	}
 
 	public void Open()
@@ -122,24 +122,37 @@ public partial class FighterSelectionMenu : Control
 			return;
 		}
 		
+		// Grabbing fighter so we can change the sprite based on the selected input
+		Fighter fighter = GetTree().CurrentScene.GetNode<Fighter>("Fighter");
+		AnimatedSprite2D sprite = fighter.GetNode<AnimatedSprite2D>("AnimatedSprite2D");
+
+
+
+
 		// Upgrade that will be added to the Upgrades List based on which turret is added.
 		if (_num == 1)
 		{
 			AutoFighterUpgrade upgrade = new AutoFighterUpgrade();
 			upgrade.Level = 1;
 			Global.Instance.Upgrades.Add(upgrade);
+			sprite.Animation = "AutoCannon";
+
 		}
 		else if (_num == 2)
 		{
 			MachineFighterUpgrade upgrade = new MachineFighterUpgrade();
 			upgrade.Level = 1;
-			Global.Instance.Upgrades.Add(upgrade);		
+			Global.Instance.Upgrades.Add(upgrade);
+			sprite.Animation = "MachineGun";
+		
 			}
 		else if (_num == 3)
 		{
 			LaserFighterUpgrade upgrade = new LaserFighterUpgrade();
 			upgrade.Level = 1;
-			Global.Instance.Upgrades.Add(upgrade);		
+			Global.Instance.Upgrades.Add(upgrade);	
+			sprite.Animation = "Laser";
+	
 			}
 
 		// Hide menu 
