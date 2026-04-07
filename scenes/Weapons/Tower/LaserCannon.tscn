@@ -48,5 +48,5 @@ animation = &"idle"
 volume_db = -5.5
 
 [node name="Muzzle" type="Marker2D" parent="."]
-position = Vector2(25, 0)
+position = Vector2(23, 0)
 scale = Vector2(0.25, 0.25)
