@@ -41,6 +41,7 @@ public partial class Tutorial : Node
 		menuMusic?.Stop();
 		var fightMusic = GetNode<AudioStreamPlayer2D>("/root/main/FightMusic");
 		fightMusic.Play();
+		_fightMusic.Finished += OnFightMusicFinished;
 		//GameController gameController = GetNode<GameController>("/root/main/GameController");
 		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 		tower.Show();
@@ -142,6 +143,10 @@ public partial class Tutorial : Node
 			GetTree().CurrentScene.AddChild(enemyInstance);
 		}
 	}
+	private void OnFightMusicFinished()
+	{
+		_fightMusic.Play();
+	}
 	private void ShowTypingText(string text)
 	{
 		_fullText = text;
@@ -149,4 +154,5 @@ public partial class Tutorial : Node
 		_messageLabel.VisibleCharacters = 0;
 		_typeTimer = 0f;
 	}
+	
 }

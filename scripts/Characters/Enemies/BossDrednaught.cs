@@ -35,7 +35,7 @@ public partial class BossDrednaught : Enemy
 	//Only do certain things in process while moving
 	private bool _isMoving = false;
 	
-	public int MaxHealth = 1000;
+	public int MaxHealth = 750;
 	private ProgressBar _healthBar;
 	
 	//Keep track of the state of the boss fight
@@ -309,45 +309,66 @@ public partial class BossDrednaught : Enemy
 			_healthBar.Value = _health;
 	}
 
-	private void EnterPhase2()
+	private async void EnterPhase2()
 	{
 		GD.Print("Phase 2!");
 		_isPhase2 = true;
 
+		_spiderSpawnTimer.Stop();
+		_stateTimer.Stop();
+		_isMoving = false;
+
+		Visible = false;
+		SetProcess(false);
+		SetPhysicsProcess(false);
+
+		RemoveFromGroup("Enemies");
+		RemoveFromGroup("Spiders");
+		
 		//Stop phase 1 activity
 		_spiderSpawnTimer.Stop();
 		_stateTimer.Stop();
 		_isMoving = false;
 
-		//Hide the main boss during phase 2
-		Visible = false;
-		SetProcess(false);
-
-		//Spawn 4 mini bosses, one in each corner
-		Vector2[] corners = new Vector2[]
+		Vector2[] spawnCorners = new Vector2[]
 		{
-			new Vector2(-50, -40),   //Top left
-			new Vector2(1050, -40),  //Top right
-			new Vector2(1050, 470),  //Bottom right
-			new Vector2(-50, 470)    //Bottom left
+			new Vector2(-150, -150),   // top left offscreen
+			new Vector2(1430, -150),   // top right offscreen
+			new Vector2(1430, 870),    // bottom right offscreen
+			new Vector2(-150, 870)     // bottom left offscreen
 		};
 
-		_miniBosses.Clear();
-		foreach (Vector2 corner in corners)
+		//Get corners to put the bosses in
+		Vector2[] corners = new Vector2[]
+		{
+			new Vector2(120, 120),    // top left
+			new Vector2(1160, 120),   // top right
+			new Vector2(1160, 600),   // bottom right
+			new Vector2(120, 600)     // bottom left
+		};
+		
+		for (int i = 0; i < corners.Length; i++)
 		{
 			var miniBoss = _miniBossScene.Instantiate<MiniBossDrednaught>();
-			miniBoss.GlobalPosition = corner;
-			//Pass towership reference and bullet scene so mini boss can shoot
+
+			// start offscreen
+			miniBoss.GlobalPosition = spawnCorners[i];
+
+			// tell it which visible corner to fly toward
+			miniBoss.TargetCorner = corners[i];
+
 			miniBoss.Towership = _towership;
 			miniBoss.BulletScene = BulletScene;
-			//When a mini boss dies, check if all are dead
 			miniBoss.Died += OnMiniBossDied;
+
 			GetParent().AddChild(miniBoss);
 			_miniBosses.Add(miniBoss);
 		}
-
+		//Wait two seconds to let enemies get into the corner from offscreen
+		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
 		//Start the phase 2 shoot timer so mini bosses shoot together
 		_phase2ShootTimer.Start();
+		
 	}
 
 	private void OnPhase2ShootTimerTimeout()
@@ -378,7 +399,7 @@ public partial class BossDrednaught : Enemy
 		if (allDead)
 		{
 			_phase2ShootTimer.Stop();
-			//Trigger the main boss death sequence
+			//Trigger the main boss death method
 			Die();
 		}
 	}
@@ -393,18 +414,34 @@ public partial class BossDrednaught : Enemy
 
 	public override async void Die()
 	{
-		//If phase 2 hasn't started yet, trigger it at half health instead of dying
+		//At half health, play explosion first, then enter phase 2
 		if (!_isPhase2 && _health <= MaxHealth / 2f)
 		{
+			var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+			var explosion = explosionScene.Instantiate<Node2D>();
+			explosion.GlobalPosition = GlobalPosition;
+			GetParent().AddChild(explosion);
+
+			//Hide and stop the main boss while explosion plays
+			Visible = false;
+			SetProcess(false);
+			SetPhysicsProcess(false);
+			_spiderSpawnTimer.Stop();
+			_stateTimer.Stop();
+			_isMoving = false;
+
+			await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
+
 			EnterPhase2();
 			return;
 		}
-		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-		var explosion = explosionScene.Instantiate<Node2D>();
-		explosion.GlobalPosition = GlobalPosition;
-		GetParent().AddChild(explosion);
 
-		//Make boss disappear during explosion
+		//Final death after mini bosses are all dead
+		var finalExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
+		var finalExplosion = finalExplosionScene.Instantiate<Node2D>();
+		finalExplosion.GlobalPosition = GlobalPosition;
+		GetParent().AddChild(finalExplosion);
+
 		Visible = false;
 		SetProcess(false);
 		SetPhysicsProcess(false);

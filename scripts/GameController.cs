@@ -133,6 +133,15 @@ public partial class GameController : Node
 
 	private void LoadLevel(int levelIndex)
 	{
+		var shockwave = GetNodeOrNull<Node>("/root/main/Shockwave");
+		if (shockwave != null)
+		{
+			var shockwaveTimer = shockwave.GetNodeOrNull<Timer>("ShockwaveTimer");
+			if (shockwaveTimer != null && shockwaveTimer.IsStopped())
+			{
+				shockwaveTimer.Start();
+			}
+		}
 		int idx = levelIndex - 1;
 		if (idx < 0 || idx >= LevelScenes.Length)
 		{

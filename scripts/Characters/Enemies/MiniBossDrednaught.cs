@@ -9,13 +9,18 @@ public partial class MiniBossDrednaught : Enemy
 	//Set by BossDrednaught when spawning
 	public Node2D Towership;
 	public PackedScene BulletScene;
+	public Vector2 TargetCorner;
 	
+	private bool _isMovingIn = true;
+	private float _moveSpeed = 500f;
 	private ProgressBar _healthBar;
 	private Marker2D _bulletSpawnPoint;
 	private Node2D _sprite;
 	
 	public override void _Ready()
 	{
+		AddToGroup("Spiders");
+		AddToGroup("Enemies");
 		_health = 250f;
 		_healthBar = GetNode<ProgressBar>("HealthBar");
 		_healthBar.MaxValue = 250f;
@@ -30,6 +35,22 @@ public partial class MiniBossDrednaught : Enemy
 		//Face the tower on spawn
 		FacePlayer();
 	}
+	public override void _Process(double delta)
+	{
+		if (!_isMovingIn) return;
+
+		Vector2 dir = TargetCorner - GlobalPosition;
+
+		if (dir.Length() < 5f)
+		{
+			GlobalPosition = TargetCorner;
+			_isMovingIn = false;
+			FacePlayer();
+			return;
+		}
+
+		GlobalPosition += dir.Normalized() * _moveSpeed * (float)delta;
+	}	
 	
 	private void FacePlayer()
 	{

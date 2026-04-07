@@ -68,21 +68,27 @@ public partial class Shockwave : Node2D
 	private void TriggerShockwave()
 	{
 		_shockwaveFired.Play();
-		//restart particle effect so it shows on screen
 		_shockwaveParticles.Restart();
 
-//Damage is currently 250. This will destroy everything on screen
-		float damage = 250f; // adjust as needed
+		float damage = 250f;
 
-//Everything in group Enemies is affected by this
+		// Damage enemies
 		var enemies = GetTree().GetNodesInGroup("Enemies");
-
 		foreach (Node node in enemies)
 		{
 			if (node is Enemy enemy)
 			{
-				//call TakeDamage() from Enemy superclass
 				enemy.TakeDamage(damage);
+			}
+		}
+
+		// Destroy all boss bullets
+		var bullets = GetTree().GetNodesInGroup("BossBullet");
+		foreach (Node node in bullets)
+		{
+			if (IsInstanceValid(node))
+			{
+				node.QueueFree();
 			}
 		}
 	}

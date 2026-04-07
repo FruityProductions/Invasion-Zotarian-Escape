@@ -114,11 +114,6 @@ public partial class LaserCannon : Turret
 		float minDist = 999999999;
 
 		var enemies = GetTree().GetNodesInGroup("Enemies");
-		GD.Print($"[LaserCannon] Enemies in group: {enemies.Count}");
-		foreach (Node node in enemies)
-		{
-			GD.Print($"[LaserCannon] Found: {node.Name} type: {node.GetType()}");
-		}
 
 		foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
 		{

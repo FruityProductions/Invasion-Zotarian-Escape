@@ -38,6 +38,7 @@ anim_speed_max = 15.25
 script = ExtResource("1_q1gun")
 
 [node name="ShockwaveTimer" type="Timer" parent="."]
+wait_time = 45.0
 
 [node name="ShockwaveParticles" type="GPUParticles2D" parent="."]
 emitting = false
