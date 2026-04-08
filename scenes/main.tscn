@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=15 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_eb6dy"]
@@ -14,7 +14,6 @@
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://f7xasfeswgry" path="res://scenes/Levels/LevelBoss.tscn" id="9_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/UI/BasicUI.tscn" id="12_eb6dy"]
-[ext_resource type="PackedScene" uid="uid://df2xxa6itcnto" path="res://scenes/Effects/Shockwave.tscn" id="14_a8y0u"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
@@ -51,8 +50,5 @@ volume_db = 1.0
 stream = ExtResource("8_tipki")
 volume_db = 12.0
 autoplay = true
-
-[node name="Shockwave" parent="." instance=ExtResource("14_a8y0u")]
-position = Vector2(693, 387)
 
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]

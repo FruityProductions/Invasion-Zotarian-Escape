@@ -608,13 +608,13 @@ public class HealthIncrease : Upgrade
 {
 	public int Level {get; set;}
 	public string Title {get; set;} = "Health Increase";// no more than 20 char
-	public string Description {get; set;} = "Heals 20% colony ship health"; // no more than 30 char
+	public string Description {get; set;} = "Heals 40% colony ship health"; // no more than 30 char
 	public TextureRect Icon {get; set;}
 	public string Slot {get; set;}
-	public string GetIconLocationString(){return "";}
+	public string GetIconLocationString(){return "res://assets/Icons/HealthUpgrade.png";}
 	public void GetDescription()
 	{
-		Description = "Heals 20% colony ship health";
+		Description = "Heals 40% colony ship health";
 	}
 	public void ApplyUpgrade()
 	{

@@ -23,7 +23,7 @@ public partial class Global : Node
 	/****************************** Upgrade slots to keep persistant *******************/
 	
 	public List<Upgrade> Upgrades;
-
+	public bool ShockwaveUpgrade = false;
 
 	/*********************** Dash Variables ************************************/
 	[Export] public float DashDamage {get; set;} = 10f;

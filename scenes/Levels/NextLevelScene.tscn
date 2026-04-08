@@ -1,12 +1,17 @@
-[gd_scene load_steps=8 format=3 uid="uid://rgy0l772y3kr"]
+[gd_scene load_steps=13 format=3 uid="uid://rgy0l772y3kr"]
 
 [ext_resource type="Script" uid="uid://bfkqh0lus6pp7" path="res://scripts/Levels/LevelComplete.cs" id="1_0jukm"]
+[ext_resource type="PackedScene" uid="uid://c6comllf1hbq7" path="res://scenes/Weapons/Tower/AutoCannonTowerShip.tscn" id="2_ntbqo"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="2_tb4o7"]
+[ext_resource type="PackedScene" uid="uid://bt4df48jx6f5v" path="res://scenes/Weapons/Tower/MachineGun.tscn" id="3_6hgh3"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="3_i4vv3"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_0tyj1"]
+[ext_resource type="PackedScene" uid="uid://cx6m40k3vpu8v" path="res://scenes/Weapons/Tower/LaserCannon.tscn" id="4_rpkad"]
+[ext_resource type="PackedScene" uid="uid://df2xxa6itcnto" path="res://scenes/Effects/Shockwave.tscn" id="5_6hgh3"]
 [ext_resource type="Texture2D" uid="uid://bc2468hlav2xs" path="res://assets/icon.svg" id="5_r5vi5"]
+[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="6_i4vv3"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ntbqo"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2sblh"]
 texture = ExtResource("4_0tyj1")
 texture_margin_left = 9.0
 texture_margin_top = 4.0
@@ -14,7 +19,7 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 159, 50, 18)
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6hgh3"]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5xvdv"]
 texture = ExtResource("4_0tyj1")
 texture_margin_left = 9.0
 texture_margin_top = 4.0
@@ -22,8 +27,34 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="NextLevelScene" type="CanvasLayer"]
+[node name="NextLevelScene" type="CanvasLayer" node_paths=PackedStringArray("MainTitle", "Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton", "Icon1", "Icon2", "Icon3", "UpgradeSection1", "UpgradeSection2", "UpgradeSection3")]
+process_mode = 3
 script = ExtResource("1_0jukm")
+MainTitle = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/Label")
+Title1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1")
+Description1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Description1")
+Title2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Title2")
+Description2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/Description2")
+Title3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Title3")
+Description3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/Description3")
+_upgrade1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1")
+_upgrade2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2")
+_upgrade3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3")
+focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1")
+AutoTowerScene = ExtResource("2_ntbqo")
+MachineTowerScene = ExtResource("3_6hgh3")
+LaserTowerScene = ExtResource("4_rpkad")
+ShockwaveScene = ExtResource("5_6hgh3")
+Icon1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/MarginContainer/Icon1")
+Icon2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/MarginContainer/Icon2")
+Icon3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/MarginContainer/Icon3")
+UpgradeSection1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1")
+UpgradeSection2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2")
+UpgradeSection3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(669, 376)
+texture = ExtResource("6_i4vv3")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 anchors_preset = 15
@@ -60,7 +91,9 @@ layout_mode = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("3_i4vv3")
 theme_override_font_sizes/font_size = 24
-text = "Level Complete. Choose an Upgrade"
+text = "Level Complete!
+Choose an Item below:"
+horizontal_alignment = 1
 
 [node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
@@ -83,9 +116,9 @@ custom_minimum_size = Vector2(250, 250)
 layout_mode = 2
 focus_neighbor_right = NodePath("../../UpgradeSection2/Upgrade2")
 focus_neighbor_bottom = NodePath("../../../Confirm")
-theme_override_styles/normal = SubResource("StyleBoxTexture_ntbqo")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_6hgh3")
-theme_override_styles/hover = SubResource("StyleBoxTexture_6hgh3")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2sblh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5xvdv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5xvdv")
 toggle_mode = true
 action_mode = 0
 
@@ -110,17 +143,23 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 9
 
-[node name="Icon1" type="TextureRect" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("5_r5vi5")
-
 [node name="Title1" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_i4vv3")
 text = "Title"
 horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Icon1" type="TextureRect" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("5_r5vi5")
 
 [node name="Description1" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(200, 0)
@@ -146,9 +185,9 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../../UpgradeSection1/Upgrade1")
 focus_neighbor_right = NodePath("../../UpgradeSection3/Upgrade3")
 focus_neighbor_bottom = NodePath("../../../Confirm")
-theme_override_styles/normal = SubResource("StyleBoxTexture_ntbqo")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_6hgh3")
-theme_override_styles/hover = SubResource("StyleBoxTexture_6hgh3")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2sblh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5xvdv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5xvdv")
 toggle_mode = true
 action_mode = 0
 
@@ -173,17 +212,23 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 9
 
-[node name="Icon2" type="TextureRect" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("5_r5vi5")
-
 [node name="Title2" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_i4vv3")
 text = "Title"
 horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Icon2" type="TextureRect" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("5_r5vi5")
 
 [node name="Description2" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(200, 0)
@@ -208,9 +253,9 @@ custom_minimum_size = Vector2(250, 250)
 layout_mode = 2
 focus_neighbor_left = NodePath("../../UpgradeSection2/Upgrade2")
 focus_neighbor_bottom = NodePath("../../../Confirm")
-theme_override_styles/normal = SubResource("StyleBoxTexture_ntbqo")
-theme_override_styles/pressed = SubResource("StyleBoxTexture_6hgh3")
-theme_override_styles/hover = SubResource("StyleBoxTexture_6hgh3")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2sblh")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5xvdv")
+theme_override_styles/hover = SubResource("StyleBoxTexture_5xvdv")
 toggle_mode = true
 action_mode = 0
 
@@ -235,17 +280,23 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 9
 
-[node name="Icon3" type="TextureRect" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-texture = ExtResource("5_r5vi5")
-
 [node name="Title3" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("3_i4vv3")
 text = "Title"
 horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Icon3" type="TextureRect" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+texture = ExtResource("5_r5vi5")
 
 [node name="Description3" type="Label" parent="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(200, 0)
@@ -262,4 +313,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_i4vv3")
 theme_override_font_sizes/font_size = 16
-text = "Confirm"
+text = "Continue"
+
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1" to="." method="OnUpgrade1Pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2" to="." method="OnUpgrade2Pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3" to="." method="OnUpgrade3Pressed"]
+[connection signal="pressed" from="MarginContainer/MarginContainer/MarginContainer/VBoxContainer/Confirm" to="." method="OnConfirmPressed"]

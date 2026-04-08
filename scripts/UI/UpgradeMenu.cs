@@ -36,7 +36,16 @@ public partial class UpgradeMenu : Control
 		GetTree().Paused = true;
 		Random rand = new Random();
 
-		if (Global.Instance.XPLevel == 1)
+		/*
+		Using the global list of upgrades, we need to pick 3 random upgrades.
+		If the list is shorter than 3, we give them a health boost or a passive
+		Ideally, the player will have a fighter upgrade at the very beginning, 
+		Upgrades[0] will always be the dash and Upgrade[1] will always be the fighter upgrade
+
+		*/
+
+		// If there is no tower turret, we will want to give the player to choose a weapon
+		if (Global.Instance.XPLevel == 1) //*********************************************** CHANGE HERE TO ADD MULTIPLE TOWER TURRETS, should be checking if equal to 1 in prod
 		{
 			MainTitle.Text = "Select a turret for the colony ship.";
 			Title1.Text = "Missile Launcher";
@@ -123,7 +132,7 @@ public partial class UpgradeMenu : Control
 
 	public void OnConfirmPressed()
 	{
-		if (Global.Instance.XPLevel == 1)
+		if (Global.Instance.XPLevel == 1) //*********************************************** CHANGE HERE TO ADD MULTIPLE TOWER TURRETS, should be checking if equal to level 1 in prod
 		{
 			if (_numSelected == 1)
 			{

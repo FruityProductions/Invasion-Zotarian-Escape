@@ -23,8 +23,8 @@ public partial class Shockwave : Node2D
 		//get timer and set a method to be called every timeout
 		ShockwaveTimer = GetNode<Timer>("ShockwaveTimer");
 		ShockwaveTimer.Timeout += OnShockwaveTimerTimeout;
-		//stop timer until game strats
-		ShockwaveTimer.Stop();
+		// Shockwave timer starts when it is created
+		ShockwaveTimer.Start();
 		_shockwaveSounds = GetNode<AudioStreamPlayer2D>("ShockwaveAddedSound");
 		_shockwaveFired = GetNode<AudioStreamPlayer2D>("ShockwaveFiredSound");
 		//Get shockwaveparticles to display particle effect
