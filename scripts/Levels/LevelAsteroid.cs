@@ -93,7 +93,7 @@ public partial class LevelAsteroid : Node
 	{
 		_currentWave = waveNumber;
 
-		_asteroidTimer.WaitTime = 1.0f;
+		_asteroidTimer.WaitTime = 1.6f;
 		_asteroidTimer.Start();
 
 		_difficultyTimer.Stop();   
@@ -129,10 +129,10 @@ public partial class LevelAsteroid : Node
 	//*******************************************OnDifficultyTimerTimeout****************************************************************/
 	private void OnDifficultyTimerTimerout()
 	{
-		_asteroidTimer.WaitTime -= 0.025f;
+		_asteroidTimer.WaitTime -= 0.0125f;
 
-		if (_asteroidTimer.WaitTime <= 0.6f)
-			_asteroidTimer.WaitTime = 0.6f;
+		if (_asteroidTimer.WaitTime <= 0.9f)
+			_asteroidTimer.WaitTime = 0.9f;
 	}
 
 

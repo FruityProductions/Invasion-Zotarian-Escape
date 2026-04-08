@@ -1,0 +1,44 @@
+[gd_scene load_steps=2 format=3 uid="uid://w2qaxqgye38y"]
+
+[ext_resource type="Script" uid="uid://d3omowyhybngj" path="res://scenes/UI/IntroCutscene.cs" id="1_e2wxn"]
+
+[node name="IntroCutscene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_e2wxn")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+bbcode_enabled = true
+text = "A long time ago in a galaxy far, far away...
+
+The Zotarian fleet has returned.
+
+Only one towership remains.
+
+Commander Eli must survive the invasion."
+scroll_active = false
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 10.0

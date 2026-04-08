@@ -207,13 +207,15 @@ public partial class BasicUi : CanvasLayer
 
 	private void OnStartButtonPressed()
 	{
-		//show nodes in HUD for gameplay
 		GetNode<MarginContainer>("StartMenu").Hide();
-		titleCard.Hide();	
-		
+		titleCard.Hide();
 
-		//GameController has Method StartGame which is called here
-		EmitSignal(SignalName.StartGame);
+		var cutsceneScene = GD.Load<PackedScene>("res://scenes/UI/IntroCutscene.tscn");
+		var cutscene = cutsceneScene.Instantiate<IntroCutscene>();
+
+		cutscene.CutsceneFinished += OnCutsceneFinished;
+
+		AddChild(cutscene);
 	}
 
 	private void OnMessageTimerTimeout()
@@ -278,5 +280,9 @@ public partial class BasicUi : CanvasLayer
 		_shockwaveProgressBar.Value = value;
 		
 		_shockwaveCountLabel.Text = $"x{count}";
+	}
+	private void OnCutsceneFinished()
+	{
+		EmitSignal(SignalName.StartGame);
 	}
 }
