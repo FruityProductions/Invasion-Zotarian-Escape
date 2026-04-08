@@ -43,7 +43,24 @@ public partial class IntroCutscene : Control
 
 	public override void _Process(double delta)
 	{
-		//Only move text forward if there are more characters to display
+		if (Input.IsActionJustPressed("Dash"))
+		{
+			//Finish the text display. Press again to skip to next image and text block
+			if (_messageLabel.VisibleCharacters < _fullText.Length)
+			{
+				// Finish typing instantly
+				_messageLabel.VisibleCharacters = _fullText.Length;
+				_typeTimer = _fullText.Length;
+			}
+			else
+			{
+				// Skip to next slide
+				_timer.Stop();
+				NextSlide();
+			}
+			return;
+		}
+
 		if (_messageLabel.VisibleCharacters < _fullText.Length)
 		{
 			_typeTimer += delta * _textSpeed;
