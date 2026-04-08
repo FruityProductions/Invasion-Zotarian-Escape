@@ -27,7 +27,7 @@ texture_margin_right = 9.0
 texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
-[node name="NextLevelScene" type="CanvasLayer" node_paths=PackedStringArray("MainTitle", "Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton", "Icon1", "Icon2", "Icon3")]
+[node name="NextLevelScene" type="CanvasLayer" node_paths=PackedStringArray("MainTitle", "Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton", "Icon1", "Icon2", "Icon3", "UpgradeSection1", "UpgradeSection2", "UpgradeSection3")]
 process_mode = 3
 script = ExtResource("1_0jukm")
 MainTitle = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/Label")
@@ -48,6 +48,9 @@ ShockwaveScene = ExtResource("5_6hgh3")
 Icon1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/MarginContainer/Icon1")
 Icon2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/MarginContainer/Icon2")
 Icon3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/MarginContainer/Icon3")
+UpgradeSection1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1")
+UpgradeSection2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2")
+UpgradeSection3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 position = Vector2(669, 376)

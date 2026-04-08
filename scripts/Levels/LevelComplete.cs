@@ -22,6 +22,9 @@ public partial class LevelComplete : CanvasLayer
 	[Export] public TextureRect Icon1;
 	[Export] public TextureRect Icon2;
 	[Export] public TextureRect Icon3;
+	[Export] public MarginContainer UpgradeSection1;
+	[Export] public MarginContainer UpgradeSection2;
+	[Export] public MarginContainer UpgradeSection3;
 	private GameController _gameController;
 	private int _numSelected = 0;
 	private bool _towerSlotUpgradePicked = false;
@@ -62,10 +65,22 @@ public partial class LevelComplete : CanvasLayer
 		}
 	}
 
+public void DeleteChildren(Node node)
+	{
+		if (node.GetChildCount() > 0)
+		{
+			var children = node.GetChildren();
+			foreach (var child in children)
+			{
+				DeleteChildren(child);
+			}
+		}
+		node.QueueFree();
+	}
 
 
-
-	public void OnTowerSlotIncrease()
+#region OnTowerSlotIncrease
+public void OnTowerSlotIncrease()
 	{
 		// List of all possible tower upgrades
 		List<Upgrade> possibleTowerSlots = new List<Upgrade>();
@@ -77,16 +92,41 @@ public partial class LevelComplete : CanvasLayer
 		// Checking the upgrades in global. If one matches the possible slot upgrades, we remove it from the possible tower upgrades
 		foreach (Upgrade equippedUpgrade in Global.Instance.Upgrades)
 		{
-			foreach (Upgrade possibleUpgrade in possibleTowerSlots)
+			for(int i = 0; i < possibleTowerSlots.Count; i++)
 			{
-				if (equippedUpgrade == possibleUpgrade)
+				if (equippedUpgrade.Title == possibleTowerSlots[i].Title)
 				{
-					possibleTowerSlots.Remove(possibleUpgrade);
+					possibleTowerSlots.Remove(possibleTowerSlots[i]);
 				}
 			}
 		}
 
 		// Here, we should now have a list of upgrades that we don't already have.
+		foreach (var upgrade in possibleTowerSlots)
+		{
+			GD.Print(upgrade.Title);
+		}
+
+
+		// Remove the options that we already have on the tower
+		if (possibleTowerSlots.Count == 1)
+		{
+			// Grab all children of upgrade sections 2 and 3 and remove them
+			DeleteChildren(UpgradeSection2);
+			DeleteChildren(UpgradeSection3);
+
+		}
+		else if (possibleTowerSlots.Count == 2)
+		{
+			DeleteChildren(UpgradeSection3);
+			// Grab all children of upgrade section 3 and remove them
+		}
+
+
+
+		// Remove extra tower slots as needed. 
+
+
 
 
 		// Descriptions for Tower Turret selection
@@ -125,6 +165,7 @@ public partial class LevelComplete : CanvasLayer
 			towerSlot3 = possibleTowerSlots[2];
 		}
 	}
+#endregion
 
 	public void OnUpgrade1Pressed()
 	{
