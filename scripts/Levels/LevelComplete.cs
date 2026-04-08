@@ -228,6 +228,8 @@ public partial class LevelComplete : CanvasLayer
 				{
 					tower.currentHealth = tower.MaxHealth;
 				}
+				
+				tower.UpdateHealthBar();
 
 				_gameController.LoadNextLevel();
 				QueueFree();

@@ -136,7 +136,7 @@ public partial class TowerShip1 : StaticBody2D
 		}
 	}
 
-private void UpdateHealthBar()
+public void UpdateHealthBar()
 {
 	if(healthBar != null)
 	{

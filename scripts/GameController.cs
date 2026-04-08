@@ -130,7 +130,7 @@ public partial class GameController : Node
 		_ui.Visible = true;     // re-show BasicUI if you hid it
 		_ui.ShowHUD();
 		
-		LoadLevel(3); //********************************************************************** CHANGE STARTING LEVEL HERE ************************************************************/
+		LoadLevel(2); //********************************************************************** CHANGE STARTING LEVEL HERE ************************************************************/
 		
 		if (startWithTowerTurret == true)
 		{
