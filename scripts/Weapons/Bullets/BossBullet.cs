@@ -37,7 +37,6 @@ public override void _Ready()
 	}
 	private void OnBodyEntered(Node body)
 	{
-		GD.Print("HIT BODY: ", body.Name, " groups: ", body.GetGroups());
 		
 		// TowerShip hit
 		if (body.IsInGroup("TowerShipGroup"))
