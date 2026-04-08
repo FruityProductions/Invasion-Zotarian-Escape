@@ -135,7 +135,7 @@ public partial class GameController : Node
 		{
 			shockwave.ShockwaveTimer.Start();
 		}
-		LoadLevel(2);
+		LoadLevel(_levelDebug);
 		
 		if (startWithTowerTurret == true)
 		{
