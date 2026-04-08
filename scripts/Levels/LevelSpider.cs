@@ -190,6 +190,6 @@ public partial class LevelSpider : Node
 	}
 	private void OnFightMusicFinished()
 	{
-		_fightMusic.Play();
+		//_fightMusic.Play();
 	}
 }
