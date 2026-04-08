@@ -5,7 +5,7 @@ public partial class SpiderPurple : Enemy
 {
 	[Export] public PackedScene ExplosionScene;
 	[Export] public AudioStream ExplosionSound;
-	[Export] public float speed = 150f;	
+	public float speed = Global.Instance.SpiderEnemySpeed;	
 	[Signal] public delegate void SpiderDeathPointEventHandler();
 
 	public override float _health {get; protected set;} = Global.Instance.SpiderHealth;

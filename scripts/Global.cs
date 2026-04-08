@@ -108,9 +108,9 @@ public partial class Global : Node
 	public float SpaceshipEnemyHealth {get; set; } = 25f;
 	
 	/****************************************** Enemy Speed ******************************************************************/
-	[Export] public float SpaceshipEnemySpeed {get; set;} = 200f;
-	[Export] public float SpiderEnemySpeed {get; set;} = 150f;
-	[Export] public float AsteroidEnemySpeed {get; set;} = 150f;
+	[Export] public float SpaceshipEnemySpeed {get; set;} = 100f;
+	[Export] public float SpiderEnemySpeed {get; set;} = 5f;
+	[Export] public float AsteroidEnemySpeed {get; set;} = 75f;
 
 	/*************************************** Controller settings *******************************/
 	// This is to determine if the player is using controller or mouse/keyboard. True = controller, flase = mouse/keyboard

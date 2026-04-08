@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://cssoncpq058q7"]
+
+[ext_resource type="Script" uid="uid://ctkuqyf1ytvju" path="res://scripts/Items/Scrap.cs" id="1_7aadv"]
+[ext_resource type="Texture2D" uid="uid://40auhbjnikwj" path="res://assets/Scrap/asteroid_scrap.png" id="2_7aadv"]
+[ext_resource type="AudioStream" uid="uid://pacwdqqhqjow" path="res://assets/SoundEffects/scrap_pickup.wav" id="3_ta6j7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ohg6k"]
+radius = 17.0
+
+[node name="AsteroidScrap" type="Area2D"]
+z_index = -1
+collision_layer = 0
+collision_mask = 131
+script = ExtResource("1_7aadv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ohg6k")
+
+[node name="ScrapSprite" type="Sprite2D" parent="."]
+position = Vector2(1, 1)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_7aadv")
+
+[node name="ScrapPickupSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_ta6j7")
+
+[connection signal="body_entered" from="." to="." method="OnBodyEntered"]

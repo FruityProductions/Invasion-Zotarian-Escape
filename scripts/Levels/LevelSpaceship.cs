@@ -51,8 +51,6 @@ public partial class LevelSpaceship : Node
 	{
 		_currentWave = waveNumber;
 
-		GetNode<BasicUi>("/root/main/BasicUI").ShowMessage($"Wave {waveNumber}!");
-
 		float startingSpeed = 2.5f - (waveNumber - 1) * 0.4f;
 		if (startingSpeed < 0.8f) startingSpeed = 0.8f;
 

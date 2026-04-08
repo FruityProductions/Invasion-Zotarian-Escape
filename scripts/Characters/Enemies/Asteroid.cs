@@ -18,9 +18,11 @@ public partial class Asteroid : Enemy
 	private Node2D player;
 	//Set direction of asteroid
 	private Vector2 _direction;
+	private PackedScene _asteroidScrapScene;
 
 public override void _Ready()
 {
+	_asteroidScrapScene = GD.Load<PackedScene>("res://scenes/Items/AsteroidScrap.tscn");
 	player = GetNodeOrNull<Node2D>("/root/main/TowerShip1");
 
 	AddToGroup("Enemies");
@@ -118,6 +120,12 @@ public override void _Ready()
 				//Add to scene
 				GetTree().CurrentScene.AddChild(smallAsteroid);
 			}
+		}
+		if (_asteroidScrapScene != null)
+		{
+			var scrap = _asteroidScrapScene.Instantiate<Node2D>();
+			scrap.GlobalPosition = GlobalPosition;
+			GetTree().CurrentScene.AddChild(scrap);
 		}
 		QueueFree();
 	}

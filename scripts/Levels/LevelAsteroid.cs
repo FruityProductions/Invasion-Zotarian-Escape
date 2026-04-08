@@ -70,9 +70,14 @@ public partial class LevelAsteroid : Node
 		_fightMusic.Stop();
 		_menuMusic.Play();
 
-		_asteroidTimer.Stop();
-		_difficultyTimer.Stop();
-		_waveTimer.Stop();
+		if (GodotObject.IsInstanceValid(_asteroidTimer))
+			_asteroidTimer.Stop();
+
+		if (GodotObject.IsInstanceValid(_difficultyTimer))
+			_difficultyTimer.Stop();
+
+		if (GodotObject.IsInstanceValid(_waveTimer))
+			_waveTimer.Stop();
 		_currentWave = 0;
 
 		var fighter = GetNode<Fighter>("/root/main/Fighter");
@@ -124,10 +129,10 @@ public partial class LevelAsteroid : Node
 	//*******************************************OnDifficultyTimerTimeout****************************************************************/
 	private void OnDifficultyTimerTimerout()
 	{
-		_asteroidTimer.WaitTime -= 0.05f;
+		_asteroidTimer.WaitTime -= 0.025f;
 
-		if (_asteroidTimer.WaitTime <= 0.4f)
-			_asteroidTimer.WaitTime = 0.4f;
+		if (_asteroidTimer.WaitTime <= 0.6f)
+			_asteroidTimer.WaitTime = 0.6f;
 	}
 
 

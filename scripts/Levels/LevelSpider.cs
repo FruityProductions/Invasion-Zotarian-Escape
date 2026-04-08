@@ -149,15 +149,12 @@ public partial class LevelSpider : Node
 	//*******************************************OnDifficultyTimerTimeout****************************************************************/
 	private void OnDifficultyTimerTimeout()
 	{
-		//Get timer node that triggers spiders to spawn on timeout
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
-		//decrease timer to create more timeout for more spawning (slower ramp-up)
-		spiderTimer.WaitTime -= 0.05f;
 
-		if (spiderTimer.WaitTime <= 0.8f)//Maximum .8 seconds between spawns
-		{
-			spiderTimer.WaitTime = 0.8f;
-		}
+		spiderTimer.WaitTime = Mathf.Max(
+			0.8f,
+			(float)spiderTimer.WaitTime - 0.05f
+		);
 	}
 
 	//*/*******************************************OnSpiderTimerTimeout****************************************************************/

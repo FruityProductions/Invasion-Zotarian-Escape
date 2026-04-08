@@ -6,7 +6,7 @@ public partial class Spider : Enemy
 	public PackedScene ExplosionScene;
 	public AudioStream ExplosionSound;
 	public PackedScene ScrapScene;
-	public float speed = 150f;	
+	public float speed = 50f;	
 	public override float _health {get; protected set;} = Global.Instance.SpiderHealth;
 	private Node2D player;
 	private bool _isDead = false;
