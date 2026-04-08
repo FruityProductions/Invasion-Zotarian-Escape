@@ -39,11 +39,18 @@ public partial class LevelComplete : CanvasLayer
 	{
 		GetTree().Paused = true;
 		_gameController = GetNode<GameController>("/root/main/GameController");
+		TowerShip1 tower = GetTree().CurrentScene.GetNode<TowerShip1>("TowerShip1");
 
-		
-		Title1.Text = "Colony Ship Turret Slot";
-		Icon1.Texture = GD.Load<Texture2D>("res://assets/Icons/SlotUpgrade.png");
-		Description1.Text = "Adds another turret type to the Colony Ship.";
+		if (tower.turretCount > 3)
+		{
+			DeleteChildren(UpgradeSection1);
+		}
+		else
+		{
+			Title1.Text = "Colony Ship Turret Slot";
+			Icon1.Texture = GD.Load<Texture2D>("res://assets/Icons/SlotUpgrade.png");
+			Description1.Text = "Adds another turret type to the Colony Ship.";
+		}
 
 
 		Title2.Text = "Health Increase";
@@ -65,6 +72,7 @@ public partial class LevelComplete : CanvasLayer
 		}
 	}
 
+// Recursive function to delete all children of a node. Very easy, very beautiful.
 public void DeleteChildren(Node node)
 	{
 		if (node.GetChildCount() > 0)
@@ -169,21 +177,21 @@ public void OnTowerSlotIncrease()
 
 	public void OnUpgrade1Pressed()
 	{
-		_upgrade2.ButtonPressed = false;
-		_upgrade3.ButtonPressed = false;
+		if (IsInstanceValid(_upgrade2)) _upgrade2.ButtonPressed = false;
+		if (IsInstanceValid(_upgrade3)) _upgrade3.ButtonPressed = false;
 		_numSelected = 1;
 	}
 	public void OnUpgrade2Pressed()
 	{
-		_upgrade1.ButtonPressed = false;
-		_upgrade3.ButtonPressed = false;
+		if (IsInstanceValid(_upgrade1)) _upgrade1.ButtonPressed = false;
+		if (IsInstanceValid(_upgrade3)) _upgrade3.ButtonPressed = false;
 		_numSelected = 2;
 	
 	}
 	public void OnUpgrade3Pressed()
 	{
-		_upgrade2.ButtonPressed = false;
-		_upgrade1.ButtonPressed = false;
+		if (IsInstanceValid(_upgrade2)) _upgrade2.ButtonPressed = false;
+		if (IsInstanceValid(_upgrade1)) _upgrade1.ButtonPressed = false;
 		_numSelected = 3;
 	
 	}

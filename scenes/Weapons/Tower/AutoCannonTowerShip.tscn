@@ -11,7 +11,7 @@ rotation = 1.5707964
 texture = ExtResource("2_2imao")
 
 [node name="BulletSpawnPoint1" type="Marker2D" parent="."]
-position = Vector2(18, 17)
+position = Vector2(19, 17)
 
 [node name="BulletSpawnPoint2" type="Marker2D" parent="."]
-position = Vector2(18, -17)
+position = Vector2(19, -17)

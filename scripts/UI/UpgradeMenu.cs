@@ -51,7 +51,7 @@ public partial class UpgradeMenu : Control
 		*/
 
 		// If there is no tower turret, we will want to give the player to choose a weapon
-		if (Global.Instance.XPLevel == 1)
+		if (Global.Instance.XPLevel == 1) //*********************************************** CHANGE HERE TO ADD MULTIPLE TOWER TURRETS, should be checking if equal to 1 in prod
 		{
 			// Descriptions for Tower Turret selection
 			MainTitle.Text = "Select a turret for the colony ship.";
@@ -160,7 +160,7 @@ public partial class UpgradeMenu : Control
 
 	public void OnConfirmPressed()
 	{
-		if (Global.Instance.XPLevel == 1)
+		if (Global.Instance.XPLevel == 1) //*********************************************** CHANGE HERE TO ADD MULTIPLE TOWER TURRETS, should be checking if equal to level 1 in prod
 		{
 			if (_numSelected == 1)
 			{

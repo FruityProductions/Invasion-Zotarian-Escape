@@ -12,7 +12,7 @@ public partial class TowerShip1 : StaticBody2D
 	private Node2D _turretSpawnPoint3;
 	public float currentHealth;
 	private bool _isDead = false;
-	private int turretCount = 0;
+	public int turretCount = 0;
 	
 	[Signal] 
 	public delegate void GameOverEventHandler();
