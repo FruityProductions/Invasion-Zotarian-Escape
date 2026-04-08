@@ -218,6 +218,7 @@ public class MachineTowerUpgrade : Upgrade
 		}
 
 		// Here is where we will do the thing
+		//???^^^^??? What thing?  LOL -Eli
 	}
 }
 #endregion

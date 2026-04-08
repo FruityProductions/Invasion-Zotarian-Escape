@@ -5,6 +5,9 @@ using System.Diagnostics;
 public partial class Tutorial : Node
 {
 	public PackedScene EnemyScene { get; set; }
+	public PackedScene ShockwaveScene;
+	public PackedScene Scrap;
+	public PackedScene AsteroidScrap;
 	
 	private enum TutorialState
 	{
@@ -26,6 +29,9 @@ public partial class Tutorial : Node
 	
 	public override void _Ready()
 	{
+		Scrap = GD.Load<PackedScene>("res://scenes/Items/Scrap.tscn");
+		AsteroidScrap = GD.Load<PackedScene>("res://scenes/Items/AsteroidScrap.tscn");
+		ShockwaveScene = GD.Load<PackedScene>("res://scenes/Effects/Shockwave.tscn");
 		var ui = GetNode<BasicUi>("/root/main/BasicUI");
 		ui.GetNode<Button>("TutorialButton").Hide();
 
@@ -48,9 +54,6 @@ public partial class Tutorial : Node
 
 		TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
 		tower.Show();
-
-		var machineGunScene = GD.Load<PackedScene>("res://scenes/Weapons/Tower/MachineGun.tscn");
-		tower.EquipWeapon(machineGunScene);
 		
 		//First message shows automatically when the level starts.
 		GetTree().CreateTimer(.2).Timeout += () =>
@@ -99,12 +102,14 @@ public partial class Tutorial : Node
 					break;
 
 				case TutorialState.Dashing:
-					ShowTypingText("Nice! Finally, let's learn about upgrades. \n\nAfter enemies are destroyed they will drop scrap. \nCollect enough scrap and you'll be able to choose an upgrade for your tower and fighter. \nProgress toward upgrades is displayed as the blue bar at the top of the screen. \n\nPress START or \"C\"  to continue...");
+					ShowTypingText("Nice! Let's learn about upgrades. \n\nAfter enemies are destroyed they will drop scrap. \nCollect enough scrap and you'll be able to choose an upgrade for your tower and fighter. \nProgress toward upgrades is displayed as the blue bar at the top of the screen. \n\nPress START or \"C\"  to continue...");
 					DashingExample();
 					_currentState = TutorialState.Upgrades;
 					break;
 
 				case TutorialState.Upgrades:
+					ShowTypingText("Finally, when you have a shockwave equipped, press 'Q' or 'Y' to trigger a powerful shockwave that can clear the screen.");
+					ShockwaveExample();
 					_currentState = TutorialState.Shockwave;
 					break;
 
@@ -127,26 +132,46 @@ public partial class Tutorial : Node
 		tower.currentHealth = tower.MaxHealth;
 		return;
 	}
-
 	private void ShootingExample()
 	{
 		EnemyScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
+		
 		for (int i = 0; i < 2; i++)
 		{
 			var enemyInstance = EnemyScene.Instantiate<Enemy>();
 			enemyInstance.Position = new Vector2(200 + i * 100, 50);
+			if (enemyInstance is Spider spider)
+			{
+				spider.speed = 0;
+			}
 			GetTree().CurrentScene.AddChild(enemyInstance);
 		}
 	}
 
 	private void DashingExample()
 	{
-		EnemyScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/SpiderPurple.tscn");
 		for (int i = 0; i < 5; i++)
 		{
-			var enemyInstance = EnemyScene.Instantiate<Enemy>();
-			enemyInstance.Position = new Vector2(200 + i * 100, 50);
-			GetTree().CurrentScene.AddChild(enemyInstance);
+			var scrap = Scrap.Instantiate<Scrap>();
+			scrap.Position = new Vector2(200 + i * 100, 50);
+			GetTree().CurrentScene.AddChild(scrap);
+		}
+	}
+	public void ShockwaveExample()
+	{
+		if (!Global.Instance.ShockwaveUpgrade)
+		{
+			TowerShip1 tower = GetNode<TowerShip1>("/root/main/TowerShip1");
+			Global.Instance.ShockwaveUpgrade = true;
+
+			Shockwave shockwave = ShockwaveScene.Instantiate<Shockwave>();
+			shockwave.ShockwaveCount = 1;
+
+			GetTree().CurrentScene.AddChild(shockwave);
+			shockwave.GlobalPosition = tower.GlobalPosition;
+
+			BasicUi ui = GetNode<BasicUi>("/root/main/BasicUI");
+			ui.AddShockwave();
 		}
 	}
 
