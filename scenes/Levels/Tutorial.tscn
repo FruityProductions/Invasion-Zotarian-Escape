@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drvqwgnuf6ykc" path="res://scripts/Levels/Tutorial.cs" id="1_upcoe"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_wco3g"]
-[ext_resource type="Texture2D" uid="uid://r3qamhihbl12" path="res://assets/Enemies/blue_bright_star_pretty.png" id="3_wco3g"]
+[ext_resource type="Texture2D" uid="uid://cbbddxdpy0lti" path="res://assets/Backgrounds/pretty_blue_x2.png" id="3_wco3g"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wco3g"]
 

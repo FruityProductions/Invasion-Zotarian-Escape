@@ -26,10 +26,9 @@ public partial class Tutorial : Node
 	
 	public override void _Ready()
 	{
-		GD.Print($"[Tutorial] XPCurrent: {Global.Instance.XPCurrent}");
-		GD.Print($"[Tutorial] XPMaxForLevelUp: {Global.Instance.XPMaxForLevelUp}");
-		GD.Print($"[Tutorial] Upgrade count: {Global.Instance.Upgrades.Count}");
-		GD.Print($"[Tutorial] ProcessMode: {ProcessMode}");
+		var ui = GetNode<BasicUi>("/root/main/BasicUI");
+		ui.GetNode<Button>("TutorialButton").Hide();
+
 
 		ProcessMode = ProcessModeEnum.Always;
 		_currentState = TutorialState.Movement;
