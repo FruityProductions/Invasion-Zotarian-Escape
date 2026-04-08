@@ -178,7 +178,7 @@ public partial class LevelComplete : CanvasLayer
 	{
 		if (_numSelected != 0)
 		{
-			// Tower slot add selection logic
+			// ****************************** Tower slot add selection logic ******************************
 			if (_towerSlotUpgradePicked)
 			{
 				GD.Print("Slot upgrade hit");
@@ -215,7 +215,7 @@ public partial class LevelComplete : CanvasLayer
 				OnTowerSlotIncrease();
 			}
 
-			// Health upgrade selected
+			// ****************************** Health upgrade selected ******************************
 			else if (_numSelected == 2 && !_towerSlotUpgradePicked)
 			{
 				// grabbing the tower ship and adding the health to  it. Super simple
@@ -234,7 +234,7 @@ public partial class LevelComplete : CanvasLayer
 				GetTree().Paused = false;
 			}
 
-			// Shockwave add selected
+			// ****************************** Shockwave add selected ******************************
 			else if (_numSelected == 3 && !_towerSlotUpgradePicked)
 			{
 				// If they don't have a shockwave upgrade, add it
@@ -242,7 +242,9 @@ public partial class LevelComplete : CanvasLayer
 				{
 					Global.Instance.ShockwaveUpgrade = true;
 					Shockwave shockwave = ShockwaveScene.Instantiate<Shockwave>();
-					AddChild(shockwave);					
+					GetTree().CurrentScene.AddChild(shockwave);
+					BasicUi ui = GetTree().CurrentScene.GetNode<BasicUi>("BasicUI");
+					ui.AddShockwave();			
 				}
 
 				// If the player has the upgrade, give them 3 extra charges

@@ -44,8 +44,12 @@ public partial class BasicUi : CanvasLayer
 		_shockwaveCountLabel = GetNode<Label>("HUD/ShockwaveCountLabel");
 		//Get progress bar node for shockwave
 		_shockwaveProgressBar = GetNode<ProgressBar>("HUD/ShockwaveProgressBar");
-		_shockwave = GetNode<Shockwave>("/root/main/Shockwave");
-		_shockwave.ShockwaveCooldownChanged += OnShockwaveCooldownChanged;
+
+		// Hiding these UI elements until the shockwave is added
+		_shockwaveCountLabel.Hide();
+		_shockwaveProgressBar.Hide();
+
+
 
 	}
 
@@ -67,6 +71,14 @@ public partial class BasicUi : CanvasLayer
 		}
 	}
 
+	public void AddShockwave()
+	{
+		// Showing the shockwave UI & hooking up appropriate methods.
+		_shockwaveCountLabel.Show();
+		_shockwaveProgressBar.Show();
+		_shockwave = GetNode<Shockwave>("/root/main/Shockwave");
+		_shockwave.ShockwaveCooldownChanged += OnShockwaveCooldownChanged;
+	}
 
 	private void ConnectXPSignal()
 	{

@@ -130,11 +130,6 @@ public partial class GameController : Node
 		_ui.Visible = true;     // re-show BasicUI if you hid it
 		_ui.ShowHUD();
 		
-		var shockwave = GetTree().CurrentScene.GetNodeOrNull<Shockwave>("Shockwave");
-		if (shockwave?.ShockwaveTimer != null)
-		{
-			shockwave.ShockwaveTimer.Start();
-		}
 		LoadLevel(3); //********************************************************************** CHANGE STARTING LEVEL HERE ************************************************************/
 		
 		if (startWithTowerTurret == true)
