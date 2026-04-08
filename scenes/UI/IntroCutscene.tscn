@@ -46,3 +46,11 @@ tab_size = 1
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 10.0
+
+[node name="SkipTrigger" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 675.0
+offset_right = 740.0
+offset_bottom = 705.0
+text = "Press \"Spacebar\" to skip."
