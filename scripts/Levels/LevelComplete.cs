@@ -291,9 +291,11 @@ public void OnTowerSlotIncrease()
 				// If they don't have a shockwave upgrade, add it
 				if (!Global.Instance.ShockwaveUpgrade)
 				{
+					TowerShip1 tower = GetTree().CurrentScene.GetNode<TowerShip1>("TowerShip1");
 					Global.Instance.ShockwaveUpgrade = true;
 					Shockwave shockwave = ShockwaveScene.Instantiate<Shockwave>();
 					GetTree().CurrentScene.AddChild(shockwave);
+					shockwave.GlobalPosition = tower.GlobalPosition;
 					BasicUi ui = GetTree().CurrentScene.GetNode<BasicUi>("BasicUI");
 					ui.AddShockwave();			
 				}
