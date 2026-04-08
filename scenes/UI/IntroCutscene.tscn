@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://w2qaxqgye38y"]
+[gd_scene load_steps=3 format=3 uid="uid://w2qaxqgye38y"]
 
 [ext_resource type="Script" uid="uid://d3omowyhybngj" path="res://scenes/UI/IntroCutscene.cs" id="1_e2wxn"]
+[ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_weh3j"]
 
 [node name="IntroCutscene" type="Control"]
 layout_mode = 3
@@ -28,6 +29,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("2_weh3j")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "A long time ago in a galaxy far, far away...
 
@@ -37,8 +40,8 @@ Only one towership remains.
 
 Commander Eli must survive the invasion."
 scroll_active = false
+tab_size = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 10.0

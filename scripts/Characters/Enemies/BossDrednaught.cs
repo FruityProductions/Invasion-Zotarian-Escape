@@ -19,6 +19,7 @@ public partial class BossDrednaught : Enemy
 	public Marker2D BulletSpawnPoint3;
 	public Marker2D BulletSpawnPoint4;
 	
+	private int _miniBossesAlive = 0;
 	private PackedScene SpiderScenePurple;
 	private PackedScene SpiderSceneOrange;
 	private Timer _spiderSpawnTimer;
@@ -366,6 +367,7 @@ public partial class BossDrednaught : Enemy
 			GetParent().AddChild(miniBoss);
 			_miniBosses.Add(miniBoss);
 		}
+		_miniBossesAlive = _miniBosses.Count;
 		//Wait two seconds to let enemies get into the corner from offscreen
 		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
 		//Start the phase 2 shoot timer so mini bosses shoot together
@@ -385,24 +387,29 @@ public partial class BossDrednaught : Enemy
 		}
 	}
 
-	private void OnMiniBossDied()
+	private async void OnMiniBossDied()
 	{
-		//Check if all mini bosses are gone
-		bool allDead = true;
-		foreach (var miniBoss in _miniBosses)
-		{
-			if (IsInstanceValid(miniBoss) && !miniBoss.IsQueuedForDeletion())
-			{
-				allDead = false;
-				break;
-			}
-		}
+		_miniBossesAlive--;
+		GD.Print($"Mini boss died, {_miniBossesAlive} remaining");
 
-		if (allDead)
+		if (_miniBossesAlive <= 0)
 		{
 			_phase2ShootTimer.Stop();
-			//Trigger the main boss death method
-			Die();
+			_isDead = true;
+
+			var basicUI = GetNodeOrNull<BasicUi>("/root/main/BasicUI");
+			basicUI?.ShowMessage("Victory! You have escaped the solar system!");
+			basicUI.GetNode<Timer>("MessageTimer").Stop();
+
+			
+
+			var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
+			GD.Print("GameController found: " + (gameController != null));
+			if (gameController != null)
+			{
+				await ToSignal(GetTree().CreateTimer(7.5f), SceneTreeTimer.SignalName.Timeout);
+				gameController.ReturnToMenu();
+			}
 		}
 	}
 
@@ -457,7 +464,14 @@ public partial class BossDrednaught : Enemy
 		await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
 
 		var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
-		gameController?.ReturnToMenu();
+		if (gameController == null)
+		{
+			GD.PrintErr("GameController not found at /root/main/GameController");
+		}
+		else
+		{
+			gameController.ReturnToMenu();
+		}
 
 		QueueFree();
 	}

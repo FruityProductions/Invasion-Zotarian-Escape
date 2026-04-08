@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=16 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_eb6dy"]
@@ -14,6 +14,7 @@
 [ext_resource type="AudioStream" uid="uid://dxfyehpqlfqd0" path="res://assets/SoundTrack/PauseMenu.wav" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://f7xasfeswgry" path="res://scenes/Levels/LevelBoss.tscn" id="9_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/UI/BasicUI.tscn" id="12_eb6dy"]
+[ext_resource type="PackedScene" uid="uid://df2xxa6itcnto" path="res://scenes/Effects/Shockwave.tscn" id="15_jkv2x"]
 
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
@@ -28,7 +29,7 @@ texture = ExtResource("2_eb6dy")
 [node name="GameController" type="Node" parent="."]
 script = ExtResource("4_eb6dy")
 LevelScenes = Array[PackedScene]([ExtResource("4_jkv2x"), ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy"), ExtResource("4_trceg"), ExtResource("9_jkv2x")])
-_levelDebug = 2
+_levelDebug = 8
 startWithTowerTurret = true
 
 [node name="BasicUI" parent="." instance=ExtResource("12_eb6dy")]
@@ -51,5 +52,8 @@ volume_db = 1.0
 stream = ExtResource("8_tipki")
 volume_db = 12.0
 autoplay = true
+
+[node name="Shockwave" parent="." instance=ExtResource("15_jkv2x")]
+position = Vector2(649, 310)
 
 [connection signal="finished" from="FightMusic" to="." method="OnFightMusicFinished"]

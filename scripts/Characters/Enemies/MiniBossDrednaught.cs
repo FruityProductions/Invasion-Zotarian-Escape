@@ -11,6 +11,7 @@ public partial class MiniBossDrednaught : Enemy
 	public PackedScene BulletScene;
 	public Vector2 TargetCorner;
 	
+	private bool _isDead = false;
 	private bool _isMovingIn = true;
 	private float _moveSpeed = 500f;
 	private ProgressBar _healthBar;
@@ -78,6 +79,7 @@ public partial class MiniBossDrednaught : Enemy
 			if (body is Bullet bullet)
 			{
 				TakeDamage(bullet._attackDamage);
+				UpdateHealthBar();
 				body.QueueFree();
 			}
 		}
@@ -90,6 +92,7 @@ public partial class MiniBossDrednaught : Enemy
 
 	public override void Die()
 	{		
+		if (_isDead) return; 
 		//Spawn explosion at this position
 		var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
 		if (explosionScene != null)
