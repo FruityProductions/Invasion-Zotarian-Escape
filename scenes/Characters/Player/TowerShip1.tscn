@@ -20,10 +20,10 @@ offset_bottom = -103.0
 position = Vector2(-20, 0)
 
 [node name="TurretSpawnPoint2" type="Marker2D" parent="."]
-position = Vector2(38, 0)
+position = Vector2(20, 0)
 
 [node name="TurretSpawnPoint3" type="Marker2D" parent="."]
-position = Vector2(69, 0)
+position = Vector2(60, 0)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-polygon = PackedVector2Array(-128, 21, -128, -21, -114, -35, -106, -35, -90, -51, -58, -51, -46, -45, -46, -44, -26, -44, -26, -45, -20, -48, 37, -48, 127, -18, 128, -17, 128, 17, 127, 18, 37, 48, -19, 48, -26, 45, -26, 44, -46, 44, -46, 45, -58, 51, -90, 51, -106, 35, -114, 35)
+polygon = PackedVector2Array(-128, 21, -128, -21, -114, -35, -106, -35, -90, -51, -58, -51, -44, -44, -28, -44, -20, -48, 37, -48, 127, -18, 128, -17, 128, 17, 127, 18, 37, 48, -20, 48, -28, 44, -44, 44, -58, 51, -90, 51, -106, 35, -114, 35)

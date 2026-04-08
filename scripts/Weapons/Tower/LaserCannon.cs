@@ -22,7 +22,6 @@ public partial class LaserCannon : Turret
 	
 	//amount of laser flash
 	private Timer _laserDurationTimer;
-	private Timer _fireRateTimer;
 	
 	private Vector2 _aimDirection;
 	private bool _canShoot = true;
@@ -30,11 +29,7 @@ public partial class LaserCannon : Turret
 	//************************************************************** Ready **********************************************************/
 	public override void _Ready(){
 		// Setup firing timer
-		_fireRateTimer = new Timer();
-		_fireRateTimer.OneShot = true;
-		_fireRateTimer.Autostart = false;
-		AddChild(_fireRateTimer);
-		_fireRateTimer.Timeout += () => _canShoot = true;
+
 		_laserDurationTimer = new Timer
 		{
 			//oneshot because we only want one shot
@@ -110,76 +105,83 @@ public partial class LaserCannon : Turret
 	}
 	private Node2D FindClosestEnemy()
 	{
+		//closest will loop through every spider and end with the closest
 		Node2D closest = null;
 		float minDist = 999999999;
 
-		var enemies = GetTree().GetNodesInGroup("Enemies");
-
-		foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
+		// Loop through all nodes in the "Spiders" group
+		foreach (Node node in GetTree().GetNodesInGroup("Spiders"))
 		{
+			
 			if (node is Node2D enemy)
 			{
 				float dist = enemy.GlobalPosition.DistanceTo(GlobalPosition);
+				//if new spider distance is less than current spider distance than switch them
 				if (dist < minDist)
 				{
+					//set minDist to dist if dist is smaller
 					minDist = dist;
+					//closest = the enemy Node
 					closest = enemy;
 				}
 			}
 		}
-
-		GD.Print($"[LaserCannon] Closest: {(closest != null ? closest.Name : "NULL")}");
+		//return closest because it is now the closest enemy node
 		return closest;
 	}
 
-	public void Shoot()
-	{
-		if (!_canShoot) return;
-
-		_canShoot = false;
-
-		var laserFire = GetNode<AnimatedSprite2D>("LaserSprite");
-		laserFire.Play("fire");
-
-		if (_laserSoundPlayer != null)
+	public async void Shoot()
+{
+	if (_canShoot)
 		{
-			_laserSoundPlayer.Stop();
-			_laserSoundPlayer.Play();
+			_canShoot = false;
+			var laserFire = GetNode<AnimatedSprite2D>("LaserSprite");
+			laserFire.Play("fire");
+			if (_laserSoundPlayer != null)
+			{
+				_laserSoundPlayer.Stop(); // ensures retrigger even if rapidly firing
+				_laserSoundPlayer.Play();
+			}
+			// delete previous
+			if (_activeLaser != null && IsInstanceValid(_activeLaser))
+				_activeLaser.QueueFree();
+			_activeLaser = null;
+
+			var target = FindClosestEnemy();
+			if (target == null) { StopFiring(); return; }
+
+			var muzzle = GetNode<Marker2D>("Muzzle");
+			var muzzlePos = muzzle.GlobalPosition;
+
+			_aimDirection = (target.GlobalPosition - muzzlePos).Normalized();
+			float angle = _aimDirection.Angle();
+
+			var laser = LaserScene.Instantiate<LaserBeamTower>();
+			_activeLaser = laser;
+
+			laser.TopLevel = true;
+
+			// IMPORTANT: add to world parent ONCE
+			GetTree().CurrentScene.AddChild(laser);
+
+			laser.GlobalPosition = muzzlePos;
+			laser.GlobalRotation = angle;
+
+			// match cannon size (since cannon scale is 0.2) - We don't need to do this. I changed it to 0.5 because I  was fighting the scaling
+			laser.Scale = new Vector2(0.5f, 0.5f);
+
+			_laserDurationTimer.Stop();
+			_laserDurationTimer.Start(LaserDuration);
+
+			await ToSignal(GetTree().CreateTimer(Global.Instance.FireRateLaserTower), SceneTreeTimer.SignalName.Timeout);
+			_canShoot = true;
 		}
-		
-		// delete previous laser
-		if (_activeLaser != null && IsInstanceValid(_activeLaser))
-			_activeLaser.QueueFree();
-		_activeLaser = null;
-		
-		var target = FindClosestEnemy();
-		if (target == null) { _canShoot = true; return; }
-		
-		var muzzle = GetNode<Marker2D>("Muzzle");
-		var muzzlePos = muzzle.GlobalPosition;
-		
-		_aimDirection = (target.GlobalPosition - muzzlePos).Normalized();
-		float angle = _aimDirection.Angle();
-		
-		var laser = LaserScene.Instantiate<LaserBeamTower>();
-		_activeLaser = laser;
-		laser.TopLevel = true;
-		GetTree().CurrentScene.AddChild(laser);
-		laser.GlobalPosition = muzzlePos;
-		laser.GlobalRotation = angle;
-		laser.Scale = new Vector2(0.2f, 0.2f);
-		
-		_laserDurationTimer.Stop();
-		_laserDurationTimer.Start(LaserDuration);
-		
-		// Start the fire rate cooldown via timer instead of await
-		_fireRateTimer.Start(Global.Instance.FireRateLaserTower);
-	}
-	
+}
+
 	private void OnLaserDurationTimeout()
 	{
-		if (_activeLaser != null && IsInstanceValid(_activeLaser))
-			_activeLaser.QueueFree();
-		_activeLaser = null;
+		
+		_activeLaser.QueueFree();
 	}
+
 }

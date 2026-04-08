@@ -5,12 +5,12 @@ public partial class Main : Node
 {
 	
 	private int _XP;
+
 	public override void _Ready()
 	{
 		var tower = GetNode<TowerShip1>("TowerShip1");
 		tower.GameOver += GameOver;
 	}
-
 
 	/* Player dies
 	Gameover UI is displayed
@@ -24,7 +24,6 @@ public partial class Main : Node
 
 		if (fightMusic.Playing) fightMusic.Stop();
 		if (!menuMusic.Playing) menuMusic.Play();
-		menuMusic.Finished += OnMenuMusicFinished;
 
 		// Show Game Over overlay
 		var ui = GetNode<BasicUi>("BasicUI");
@@ -39,18 +38,16 @@ public partial class Main : Node
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
 	}
 
-	
 	public void NewGame()
 	{
+		//var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
+		//menuMusic.Stop();
+		GD.Print("NewGame() called");
+
 		// Reset XP
 		_XP = 0;
 		
 		TowerShip1 tower = GetNode<TowerShip1>("TowerShip1");
 		tower.currentHealth = tower.MaxHealth;
 	}
-	private void OnMenuMusicFinished(){
-		var menuMusic = GetNode<AudioStreamPlayer>("MenuMusic");
-		menuMusic.Play();
-	}
-	
 }

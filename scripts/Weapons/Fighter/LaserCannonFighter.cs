@@ -122,7 +122,7 @@ public partial class LaserCannonFighter : Turret
 
 			_activeLaser.GlobalPosition = muzzlePos;
 			_activeLaser.GlobalRotation = angle;
-			_activeLaser.Scale = new Vector2(0.2f, 0.2f);
+			_activeLaser.Scale = new Vector2(0.5f, 0.5f);
 
 			GetNodeOrNull<AnimatedSprite2D>("LaserSprite")?.Play("fire");
 

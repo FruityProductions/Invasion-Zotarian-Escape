@@ -50,14 +50,17 @@ public partial class WeaponSelectionMenu : Control
 		_weapon1Btn.Pressed += () => 
 		{
 			_num = 1;
+			GD.Print($"Weapon {_num} pressed");
 		};
 		_weapon2Btn.Pressed += () =>
 		{
 			_num = 2;
+			GD.Print($"Weapon {_num} pressed");
 		} ;
 		_weapon3Btn.Pressed += () => 
 		{
 			_num = 3;
+			GD.Print($"Weapon {_num} pressed");
 		};
 		//set labels and descriptions to variables to assign values later
 		_title1 = _weapon1Btn.GetNode<Label>("MarginContainer/VBoxContainer/Title1");
@@ -115,6 +118,7 @@ public partial class WeaponSelectionMenu : Control
 		//If no weapon is selected, do not continue with gameplay
 		if (_selectedWeaponScene == null)
 		{
+			GD.Print("No weapon selected");
 			return;
 		}
 		

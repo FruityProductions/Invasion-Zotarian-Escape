@@ -32,23 +32,10 @@ public partial class UpgradeMenu : Control
 
 	public override void _Ready()
 	{
-		// grabbing focus for controller support
 		focusButton?.GrabFocus();
-
-		// Pausing the game during upgrade menu
 		GetTree().Paused = true;
-
-		// Random Number generator
 		Random rand = new Random();
 
-		/*
-		Using the global list of upgrades, we need to pick 3 random upgrades.
-		If the list is shorter than 3, we give them a health boost or a passive
-		Ideally, the player will have a fighter upgrade at the very beginning, 
-		Upgrades[0] will always be the dash and Upgrade[1] will always be the fighter upgrade
-		*/
-
-		// If there is no tower turret, we will want to give the player to choose a weapon
 		if (Global.Instance.XPLevel == 1)
 		{
 			MainTitle.Text = "Select a turret for the colony ship.";
@@ -186,3 +173,66 @@ public partial class UpgradeMenu : Control
 		QueueFree();
 	}
 }
+
+/*
+
+Pseudocode:
+	When menu opens, pause game
+	need to randomly select an upgrade to display on each button
+	if one button is selected, should show that it's toggled and should also deselect the other two buttons
+	when confirm is clicked, upgrade is applied and game resumes
+
+	functions:
+	list of upgrade methods and text to go with
+
+
+/*
+	/****************************************** UPGRADES PEOPLE, UPGRADES ******************************************
+	// Machine Gun Damage Upgrade
+	public void BulDmgUpgradeMachineGuns(Button button)
+	{
+		string Title = "Machine Gun Damage Increase";
+		string Description = $"Increases Machine Gun damage by {AllMachineUpgradeNum}";
+		if (button == _upgrade1)
+		{
+
+		}
+		else if (button == _upgrade2)
+		{
+			Title2.Text = Title;
+			Description2.Text = Description;
+		}
+		else if (button == _upgrade3)
+		{
+			Title3.Text = Title;
+			Description3.Text = Description;
+		}
+		Global.Instance.BulDmgMachineFighter += AllMachineUpgradeNum;
+		Global.Instance.BulDmgMachineTower += AllMachineUpgradeNum;
+	}
+
+	// AutoCannon damage upgrade
+	public void BulDmgUpgradeAutoCannons(Button button)
+	{
+		string Title = "Auto Cannon Damage Increase";
+		string Description = $"Increases Auto Cannon damage by {AllMachineUpgradeNum}";
+		if (button == _upgrade1)
+		{
+			Title1.Text = Title;
+			Description1.Text = Description;
+		}
+		else if (button == _upgrade2)
+		{
+			Title2.Text = Title;
+			Description2.Text = Description;
+		}
+		else if (button == _upgrade3)
+		{
+			Title3.Text = Title;
+			Description3.Text = Description;
+		}
+		Global.Instance.BulDmgAutoFighter += AllAutoUpgradeNum;
+		Global.Instance.BulDmgAutoTower += AllAutoUpgradeNum;
+	}
+}
+*/

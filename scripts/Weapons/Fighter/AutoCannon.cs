@@ -29,6 +29,8 @@ public partial class AutoCannon : Turret
 	// private variable to prevent multiple shots while awaiting fireRateTimer
 	private bool _canShoot = true;
 	private bool _canBurst = true;
+	private bool _isLeft = true;
+
 	private double deadzone = 0.2;
 	private double rotationSpeed = 5.0;
 	private double targetAngle;
@@ -65,8 +67,18 @@ public partial class AutoCannon : Turret
 				// Adding the projectile to shoot to the parent group of projecetiles
 				GetTree().Root.AddChild(projectileInstance);
 
-				// Projectile Starts at the global position of the bullet spawn point
-				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
+
+				/**************************************** Left/Right Shoot Action ****************************************/
+				if (_isLeft == true)
+				{
+					projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
+					_isLeft = false;
+				}
+				else
+				{
+					projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
+					_isLeft = true;
+				}
 
 				// ****************************Mouse/Keyboard aiming*******************************
 				// Getting the global mouse position for use in bullet Direction calculation
@@ -126,8 +138,17 @@ public partial class AutoCannon : Turret
 				// Adding the projectile to shoot to the parent group of projecetiles
 				GetTree().Root.AddChild(projectileInstance);
 
-				// Projectile Starts at the global position of the bullet spawn point
-				projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint").GlobalPosition;
+				/**************************************** Left/Right Shoot Action ****************************************/
+				if (_isLeft == true)
+				{
+					projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint1").GlobalPosition;
+					_isLeft = false;
+				}
+				else
+				{
+					projectileInstance.GlobalPosition = GetNode<Marker2D>("BulletSpawnPoint2").GlobalPosition;
+					_isLeft = true;
+				}
 
 				// ****************************Mouse/Keyboard aiming*******************************
 				// Getting the global mouse position for use in bullet Direction calculation

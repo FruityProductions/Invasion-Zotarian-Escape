@@ -4,7 +4,7 @@ using System;
 public partial class MachineGunFighter : Turret
 {
 	[Export] public PackedScene ProjectileScene;
-	[Export] public float LaunchPower { get; set; } = 5000f;
+	[Export] public float LaunchPower { get; set; } = 50000f;
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 
 	private Node _projectilesParent;

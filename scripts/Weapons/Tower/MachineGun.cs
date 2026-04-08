@@ -47,8 +47,8 @@ public partial class MachineGun : Turret
 		Node2D closest = null; 
 		float minDist = 999999999;
 
-		// Loop through all nodes in the "Spiders" group
-		foreach (Node node in GetTree().GetNodesInGroup("Spiders"))
+		// Loop through all nodes in the "Enemies" group
+		foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
 		{
 			
 			if (node is Node2D enemy)

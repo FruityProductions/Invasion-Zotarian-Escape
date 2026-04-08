@@ -7,6 +7,7 @@
 size = Vector2(7680, 6)
 
 [node name="LaserBeam" type="Area2D" groups=["PlayerBullets", "PlayerLasers", "ProjectilesParent"]]
+scale = Vector2(2, 1)
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("1_tuomb")
