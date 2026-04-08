@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Collections.Generic;
 
 public partial class LevelComplete : CanvasLayer
 {
@@ -14,9 +15,10 @@ public partial class LevelComplete : CanvasLayer
 	[Export] public Button _upgrade2;
 	[Export] public Button _upgrade3;
 	[Export] Button focusButton {get; set;}
-	[Export] public PackedScene TowerWeapon1Scene;
-	[Export] public PackedScene TowerWeapon2Scene;
-	[Export] public PackedScene TowerWeapon3Scene;
+	[Export] public PackedScene AutoTowerScene;
+	[Export] public PackedScene MachineTowerScene;
+	[Export] public PackedScene LaserTowerScene;
+	[Export] public PackedScene ShockwaveScene;
 	[Export] public TextureRect Icon1;
 	[Export] public TextureRect Icon2;
 	[Export] public TextureRect Icon3;
@@ -24,21 +26,21 @@ public partial class LevelComplete : CanvasLayer
 	private int _numSelected = 0;
 	private bool _towerSlotUpgradePicked = false;
 	private PackedScene _selectedWeaponScene;
+	private Upgrade towerSlot1;
+	private Upgrade towerSlot2;
+	private Upgrade towerSlot3;
 
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
 	{
-		
+		GetTree().Paused = true;
 		_gameController = GetNode<GameController>("/root/main/GameController");
-
-
-
 
 		
 		Title1.Text = "Colony Ship Turret Slot";
 		Icon1.Texture = GD.Load<Texture2D>("res://assets/Icons/SlotUpgrade.png");
-		Description1.Text = "Adds another turret to the Colony Ship.";
+		Description1.Text = "Adds another turret type to the Colony Ship.";
 
 
 		Title2.Text = "Health Increase";
@@ -58,44 +60,70 @@ public partial class LevelComplete : CanvasLayer
 			Icon3.Texture = GD.Load<Texture2D>("res://assets/Icons/Shockwave.png");
 
 		}
-		
-
-
-		
-
-
-
-
-
-
-
-
-
-
-
-
-
 	}
+
+
 
 
 	public void OnTowerSlotIncrease()
 	{
+		// List of all possible tower upgrades
+		List<Upgrade> possibleTowerSlots = new List<Upgrade>();
+		possibleTowerSlots.Add(new AutoTowerUpgrade());
+		possibleTowerSlots.Add(new MachineTowerUpgrade());
+		possibleTowerSlots.Add(new LaserTowerUpgrade());
+		
+
+		// Checking the upgrades in global. If one matches the possible slot upgrades, we remove it from the possible tower upgrades
+		foreach (Upgrade equippedUpgrade in Global.Instance.Upgrades)
+		{
+			foreach (Upgrade possibleUpgrade in possibleTowerSlots)
+			{
+				if (equippedUpgrade == possibleUpgrade)
+				{
+					possibleTowerSlots.Remove(possibleUpgrade);
+				}
+			}
+		}
+
+		// Here, we should now have a list of upgrades that we don't already have.
+
+
 		// Descriptions for Tower Turret selection
 		MainTitle.Text = "Select a turret for the colony ship.";
 
-		Title1.Text = "Missile Launcher";
-		Icon1.Texture = GD.Load<Texture2D>("res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Missile/turret_03_mk3.png");
-		Description1.Text = "Low fire rate. High damage.";
+		// if we have 1 or more possible upgrades, we set the first section's descriptions to the first upgrade in the list
+		if (possibleTowerSlots.Count >= 1)
+		{
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title1.Text = possibleTowerSlots[0].Title;
+			possibleTowerSlots[0].GetDescription(); // this line updates the decsription before getting it
+			Description1.Text = possibleTowerSlots[0].Description;
+			Icon1.Texture = GD.Load<Texture2D>(possibleTowerSlots[0].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
+			towerSlot1 = possibleTowerSlots[0];
+		}
 
+		// if we have 2 or more, we set the second upgrade menu item's text to equal the second upgrade in the list
+		if (possibleTowerSlots.Count >= 2)
+		{
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title2.Text = possibleTowerSlots[1].Title;
+			possibleTowerSlots[1].GetDescription(); // this line updates the decsription before getting it
+			Description2.Text = possibleTowerSlots[1].Description;
+			Icon2.Texture = GD.Load<Texture2D>(possibleTowerSlots[1].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
+			towerSlot2 = possibleTowerSlots[1];
+		}
 
-		Title2.Text = "Machine Gun";
-		Description2.Text = "High fire rate. Low damage.";
-		Icon2.Texture = GD.Load<Texture2D>("res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Cannon/turret_01_mk3.png");
-
-
-		Title3.Text = "Laser Cannon";
-		Description3.Text = "Fast Line attack. Low damage";
-		Icon3.Texture = GD.Load<Texture2D>("res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Medium/Laser/turret_02_mk3.png");
+		// Same thing as the previous two
+		if (possibleTowerSlots.Count == 3)
+		{
+			// Getting the title, setting the menu option 1's text equal to the description/title etc.
+			Title3.Text = possibleTowerSlots[2].Title;
+			possibleTowerSlots[2].GetDescription(); // this line updates the decsription before getting it
+			Description3.Text = possibleTowerSlots[2].Description;
+			Icon3.Texture = GD.Load<Texture2D>(possibleTowerSlots[2].GetIconLocationString()); // Setting the icon texture to equal the location string in the upgrade
+			towerSlot3 = possibleTowerSlots[2];
+		}
 	}
 
 	public void OnUpgrade1Pressed()
@@ -119,39 +147,64 @@ public partial class LevelComplete : CanvasLayer
 	
 	}
 	
+	public PackedScene GetTurretSceneFromUpgrade(Upgrade upgrade)
+	{
+		// if the upgrade is a missile launcher, return the missle launcher scene
+		if (upgrade.Title == "Colony Ship Missile Launcher")
+		{
+			return AutoTowerScene;
+		}
+
+		// if the upgrade is a machine gun, return the machine gun scene
+		else if (upgrade.Title == "Colony Ship Machine Gun")
+		{
+			return MachineTowerScene;
+		}
+
+		// same song and dance but for laser
+		else if (upgrade.Title == "Colony Ship Laser Beam")
+		{
+			return LaserTowerScene;
+		}
+
+		else
+		{
+			GD.PrintErr("TOWER WEAPON NOT ADDED CORRECTLY");
+			return AutoTowerScene;
+		}
+	}
+
 	public void OnConfirmPressed()
 	{
 		if (_numSelected != 0)
 		{
-			// Tower slot upgrade selection logic
+			// Tower slot add selection logic
 			if (_towerSlotUpgradePicked)
 			{
 				GD.Print("Slot upgrade hit");
 				if (_numSelected == 1)
 				{
-					AutoTowerUpgrade upgrade = new AutoTowerUpgrade();
-					upgrade.Level = 1;
-					Global.Instance.Upgrades.Add(upgrade);
-					_selectedWeaponScene = TowerWeapon1Scene;
+					towerSlot1.Level = 1;
+					Global.Instance.Upgrades.Add(towerSlot1);
+					_selectedWeaponScene = GetTurretSceneFromUpgrade(towerSlot1);
 				}
 				else if (_numSelected == 2)
 				{
-					MachineTowerUpgrade upgrade = new MachineTowerUpgrade();
-					upgrade.Level = 1;
-					Global.Instance.Upgrades.Add(upgrade);	
-					_selectedWeaponScene = TowerWeapon2Scene;	
-					}
+					towerSlot2.Level = 1;
+					Global.Instance.Upgrades.Add(towerSlot2);
+					_selectedWeaponScene = GetTurretSceneFromUpgrade(towerSlot2);	
+				}
 				else if (_numSelected == 3)
 				{
-					LaserTowerUpgrade upgrade = new LaserTowerUpgrade();
-					upgrade.Level = 1;
-					Global.Instance.Upgrades.Add(upgrade);
-					_selectedWeaponScene = TowerWeapon3Scene;
+					towerSlot3.Level = 1;
+					Global.Instance.Upgrades.Add(towerSlot3);
+					_selectedWeaponScene = GetTurretSceneFromUpgrade(towerSlot3);
 				}
 				TowerShip1 tower = GetTree().CurrentScene.GetNode<TowerShip1>("TowerShip1");
 				tower.EquipWeapon(_selectedWeaponScene);
 				_gameController.LoadNextLevel();
 				QueueFree();
+				GetTree().Paused = false;
 			}
 
 			// if we selected 1 and we haven't started the tower slot upgrade process we will change the menu and make sure we don't come back to it
@@ -165,16 +218,43 @@ public partial class LevelComplete : CanvasLayer
 			// Health upgrade selected
 			else if (_numSelected == 2 && !_towerSlotUpgradePicked)
 			{
+				// grabbing the tower ship and adding the health to  it. Super simple
+				TowerShip1 tower = GetTree().CurrentScene.GetNode<TowerShip1>("TowerShip1");
+				float maxHealth = tower.MaxHealth;
+				tower.currentHealth += maxHealth*0.4f;
 				
+				// If we go over the max health, we will set the current health to be the max health
+				if (tower.currentHealth > tower.MaxHealth)
+				{
+					tower.currentHealth = tower.MaxHealth;
+				}
+
 				_gameController.LoadNextLevel();
 				QueueFree();
+				GetTree().Paused = false;
 			}
+
 			// Shockwave add selected
 			else if (_numSelected == 3 && !_towerSlotUpgradePicked)
 			{
-				
+				// If they don't have a shockwave upgrade, add it
+				if (!Global.Instance.ShockwaveUpgrade)
+				{
+					Global.Instance.ShockwaveUpgrade = true;
+					Shockwave shockwave = ShockwaveScene.Instantiate<Shockwave>();
+					AddChild(shockwave);					
+				}
+
+				// If the player has the upgrade, give them 3 extra charges
+				else
+				{
+					Shockwave shockwave = GetTree().CurrentScene.GetNode<Shockwave>("Shockwave");
+					shockwave.ShockwaveCount += 3;
+				}
+
 				_gameController.LoadNextLevel();
 				QueueFree();
+				GetTree().Paused = false;
 			}
 		}
 	}

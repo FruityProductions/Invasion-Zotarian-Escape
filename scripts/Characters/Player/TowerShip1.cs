@@ -3,13 +3,16 @@ using System;
 
 public partial class TowerShip1 : StaticBody2D
 { 
-	public int MaxHealth = 500; 
+	public float MaxHealth = 500; 
 	public int SpiderDamage = 15;
 	public PackedScene ExplosionScene;
 	public Node2D Weapon;
 	private Node2D _turretSpawnPoint1;
-	public int currentHealth;
+	private Node2D _turretSpawnPoint2;
+	private Node2D _turretSpawnPoint3;
+	public float currentHealth;
 	private bool _isDead = false;
+	private int turretCount = 0;
 	
 	[Signal] 
 	public delegate void GameOverEventHandler();
@@ -88,19 +91,33 @@ public partial class TowerShip1 : StaticBody2D
 			return;
 		}
 
-		// Remove old weapon
-		if (Weapon != null && IsInstanceValid(Weapon))
-		{
-			//clear weapon from scene
-			Weapon.QueueFree();
-			//make weapon completely empty
-			Weapon = null;
-		}
-	
+
+
+		// Keeping track of number of turrets
+		turretCount += 1;
+
 		// Add new weapon
 		Weapon = weaponScene.Instantiate<Node2D>();
-		_turretSpawnPoint1 = GetNode<Marker2D>("TurretSpawnPoint1");
-		_turretSpawnPoint1.AddChild(Weapon);
+
+		if (turretCount == 1)
+		{
+			_turretSpawnPoint1 = GetNode<Marker2D>("TurretSpawnPoint1");
+			_turretSpawnPoint1.AddChild(Weapon);
+		}
+		else if (turretCount == 2)
+		{
+			_turretSpawnPoint2 = GetNode<Marker2D>("TurretSpawnPoint2");
+			_turretSpawnPoint2.AddChild(Weapon);
+		}
+		else if (turretCount == 3)
+		{
+			_turretSpawnPoint3 = GetNode<Marker2D>("TurretSpawnPoint3");
+			_turretSpawnPoint3.AddChild(Weapon);
+		}
+		else
+		{
+			GD.PrintErr("ERROR, COULD NOT EQUIP TOWER WEAPON");
+		}
 	}
 
 	public void TakeDamage(int amount)

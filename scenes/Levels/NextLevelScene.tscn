@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://rgy0l772y3kr"]
+[gd_scene load_steps=13 format=3 uid="uid://rgy0l772y3kr"]
 
 [ext_resource type="Script" uid="uid://bfkqh0lus6pp7" path="res://scripts/Levels/LevelComplete.cs" id="1_0jukm"]
 [ext_resource type="PackedScene" uid="uid://c6comllf1hbq7" path="res://scenes/Weapons/Tower/AutoCannonTowerShip.tscn" id="2_ntbqo"]
@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="3_i4vv3"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="4_0tyj1"]
 [ext_resource type="PackedScene" uid="uid://cx6m40k3vpu8v" path="res://scenes/Weapons/Tower/LaserCannon.tscn" id="4_rpkad"]
+[ext_resource type="PackedScene" uid="uid://df2xxa6itcnto" path="res://scenes/Effects/Shockwave.tscn" id="5_6hgh3"]
 [ext_resource type="Texture2D" uid="uid://bc2468hlav2xs" path="res://assets/icon.svg" id="5_r5vi5"]
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="6_i4vv3"]
 
@@ -27,6 +28,7 @@ texture_margin_bottom = 4.0
 region_rect = Rect2(11, 139, 50, 18)
 
 [node name="NextLevelScene" type="CanvasLayer" node_paths=PackedStringArray("MainTitle", "Title1", "Description1", "Title2", "Description2", "Title3", "Description3", "_upgrade1", "_upgrade2", "_upgrade3", "focusButton", "Icon1", "Icon2", "Icon3")]
+process_mode = 3
 script = ExtResource("1_0jukm")
 MainTitle = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/Label")
 Title1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/Title1")
@@ -39,9 +41,10 @@ _upgrade1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContai
 _upgrade2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2")
 _upgrade3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3")
 focusButton = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1")
-TowerWeapon1Scene = ExtResource("2_ntbqo")
-TowerWeapon2Scene = ExtResource("3_6hgh3")
-TowerWeapon3Scene = ExtResource("4_rpkad")
+AutoTowerScene = ExtResource("2_ntbqo")
+MachineTowerScene = ExtResource("3_6hgh3")
+LaserTowerScene = ExtResource("4_rpkad")
+ShockwaveScene = ExtResource("5_6hgh3")
 Icon1 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection1/Upgrade1/MarginContainer/VBoxContainer/MarginContainer/Icon1")
 Icon2 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2/MarginContainer/VBoxContainer/MarginContainer/Icon2")
 Icon3 = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3/MarginContainer/VBoxContainer/MarginContainer/Icon3")
