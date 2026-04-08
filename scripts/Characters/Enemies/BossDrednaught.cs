@@ -26,6 +26,8 @@ public partial class BossDrednaught : Enemy
 	//Towership is accessed so the boss can aim at it
 	private Node2D _towership;
 	
+	//Check to see if Boss AND Minibosses are dead
+	private bool _isDead = false;
 	//Using sprite for rotation instead of boss node to preserve smooth movement. 
 	private Node2D _sprite;
 
@@ -414,7 +416,9 @@ public partial class BossDrednaught : Enemy
 
 	public override async void Die()
 	{
-		//At half health, play explosion first, then enter phase 2
+		if (_isDead) return;
+
+		// HALF HEALTH -> ENTER PHASE 2
 		if (!_isPhase2 && _health <= MaxHealth / 2f)
 		{
 			var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
@@ -422,7 +426,6 @@ public partial class BossDrednaught : Enemy
 			explosion.GlobalPosition = GlobalPosition;
 			GetParent().AddChild(explosion);
 
-			//Hide and stop the main boss while explosion plays
 			Visible = false;
 			SetProcess(false);
 			SetPhysicsProcess(false);
@@ -436,7 +439,9 @@ public partial class BossDrednaught : Enemy
 			return;
 		}
 
-		//Final death after mini bosses are all dead
+		// FINAL DEATH
+		_isDead = true;
+
 		var finalExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
 		var finalExplosion = finalExplosionScene.Instantiate<Node2D>();
 		finalExplosion.GlobalPosition = GlobalPosition;
@@ -445,18 +450,14 @@ public partial class BossDrednaught : Enemy
 		Visible = false;
 		SetProcess(false);
 		SetPhysicsProcess(false);
+		_spiderSpawnTimer.Stop();
+		_stateTimer.Stop();
+		_isMoving = false;
 
 		await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
 
 		var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
-		if (gameController != null)
-		{
-			gameController.ReturnToMenu();
-		}
-		else
-		{
-			GD.Print("GameController not found");
-		}
+		gameController?.ReturnToMenu();
 
 		QueueFree();
 	}

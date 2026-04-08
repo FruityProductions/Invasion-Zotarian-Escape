@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dmutxdp1wbamq"]
 
-[ext_resource type="Texture2D" uid="uid://cowy5yvmyxisb" path="res://assets/Backgrounds/blue-preview.png" id="2_5u3kk"]
+[ext_resource type="Texture2D" uid="uid://dpoxt54oq0cv1" path="res://assets/Backgrounds/earth_background_x2.png" id="2_d12mh"]
 [ext_resource type="Script" uid="uid://dn0gawacgsob3" path="res://scripts/Levels/LevelAsteroid.cs" id="2_wmr07"]
 [ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Characters/Enemies/Asteroid.cs" id="4_hhuns"]
 
@@ -16,8 +16,8 @@ script = ExtResource("2_wmr07")
 [node name="background_temporary" type="Sprite2D" parent="."]
 z_index = -5
 position = Vector2(640, 360)
-scale = Vector2(1.6, 1.6)
-texture = ExtResource("2_5u3kk")
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_d12mh")
 
 [node name="WaveTimer" type="Timer" parent="."]
 wait_time = 30.0

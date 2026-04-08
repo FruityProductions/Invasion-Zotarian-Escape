@@ -16,18 +16,20 @@ public partial class Shockwave : Node2D
 	
 	public override void _Ready()
 	{
+		ProcessMode = ProcessModeEnum.Always;
+		SetProcess(true);
+
 		foreach (Node child in GetChildren())
 		{
 			GD.Print("Child: " + child.Name);
 		}
-		//get timer and set a method to be called every timeout
+
 		ShockwaveTimer = GetNode<Timer>("ShockwaveTimer");
 		ShockwaveTimer.Timeout += OnShockwaveTimerTimeout;
-		// Shockwave timer starts when it is created
 		ShockwaveTimer.Start();
+
 		_shockwaveSounds = GetNode<AudioStreamPlayer2D>("ShockwaveAddedSound");
 		_shockwaveFired = GetNode<AudioStreamPlayer2D>("ShockwaveFiredSound");
-		//Get shockwaveparticles to display particle effect
 		_shockwaveParticles = GetNode<GpuParticles2D>("ShockwaveParticles");
 	}
 
@@ -36,6 +38,7 @@ public partial class Shockwave : Node2D
 		// "Q" is shockwave. Whenever "Q" is pressed a shockwave will trigger if available
 		if (Input.IsActionJustPressed("Shockwave"))
 		{
+			GD.Print("Shockwave used");
 			UseShockwave();
 		}
 

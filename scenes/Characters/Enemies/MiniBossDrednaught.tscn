@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://10x31v4k5xdl"]
 
-[ext_resource type="Script" path="res://scripts/Characters/Enemies/MiniBossDrednaught.cs" id="1_00yby"]
-[ext_resource type="Texture2D" uid="uid://b7m1tyngei27l" path="res://assets/Enemies/boss_smaller_scissors.png" id="2_00yby"]
+[ext_resource type="Script" uid="uid://dpvmi72na0km" path="res://scripts/Characters/Enemies/MiniBossDrednaught.cs" id="1_00yby"]
+[ext_resource type="Texture2D" uid="uid://n1ld2a7ilbfo" path="res://assets/Enemies/scissor_boss.png" id="2_00yby"]
 
 [node name="MiniBossDrednaught" type="Area2D" groups=["Enemies", "Spiders"]]
 collision_layer = 255

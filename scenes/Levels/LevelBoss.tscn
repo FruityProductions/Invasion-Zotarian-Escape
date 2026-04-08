@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://f7xasfeswgry"]
 
 [ext_resource type="Script" uid="uid://lit2arpe74uy" path="res://scripts/Levels/LevelBoss.cs" id="1_ee7l8"]
-[ext_resource type="Texture2D" uid="uid://u8ofrh2u3ofv" path="res://assets/Backgrounds/yellow_galaxy_background.png" id="2_x35iw"]
+[ext_resource type="Texture2D" uid="uid://bjq5ou7wmqxpk" path="res://assets/Backgrounds/green_galaxy_x2.png" id="2_x35iw"]
 
 [node name="LevelBoss" type="Node2D"]
 script = ExtResource("1_ee7l8")

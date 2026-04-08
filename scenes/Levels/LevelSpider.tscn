@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://derwuy410gbx4"]
 
 [ext_resource type="Script" uid="uid://c3xovgq7dol6s" path="res://scripts/Levels/LevelSpider.cs" id="1_03g3t"]
-[ext_resource type="Texture2D" uid="uid://i1dc1r1cd6n2" path="res://assets/Backgrounds/image (1).png" id="2_upyyq"]
+[ext_resource type="Texture2D" uid="uid://knfw6ygil38q" path="res://assets/Backgrounds/red_planet_x2.png" id="2_upyyq"]
 
 [sub_resource type="Curve2D" id="Curve2D_q4usi"]
 _data = {

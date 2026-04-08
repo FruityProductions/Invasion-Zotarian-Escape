@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://0l5b61mojrt4"]
 
 [ext_resource type="Script" uid="uid://dtwmqibejqdri" path="res://scripts/Characters/Enemies/BossDrednaught.cs" id="1_j8rmv"]
-[ext_resource type="Texture2D" uid="uid://bqcgosvn6anjo" path="res://assets/Enemies/more_pixelated_boss.png" id="2_j8rmv"]
+[ext_resource type="Texture2D" uid="uid://w8yyevvfqe8i" path="res://assets/Enemies/boss_pix_2.png" id="2_j8rmv"]
 
 [node name="BossDrednaught" type="Area2D" groups=["Enemies"]]
 collision_layer = 255
