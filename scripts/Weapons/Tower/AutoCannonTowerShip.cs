@@ -51,7 +51,7 @@ public partial class AutoCannonTowerShip : Turret
 			_canShoot = false;
 			_fireSound.Play();			
 			if (ProjectileScene == null) return;
-			
+			 
 			var target = FindClosestEnemy();
 			if (target == null) return;
 			
