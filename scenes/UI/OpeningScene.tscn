@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://baupktsss6wtx"]
+
+[ext_resource type="Script" uid="uid://wq1qoiywmcxo" path="res://scripts/UI/OpeningScene.cs" id="1_djia0"]
+[ext_resource type="VideoStream" uid="uid://cl3arbsolujb7" path="res://assets/Cutscene/Game Intro.ogv" id="1_hdnt7"]
+
+[node name="OpeningScene" type="Node"]
+script = ExtResource("1_djia0")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("1_hdnt7")
+autoplay = true
+expand = true

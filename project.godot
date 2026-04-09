@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Zotarian Escape"
-run/main_scene="uid://cgup4m7vpnf2"
+run/main_scene="uid://baupktsss6wtx"
 config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
 config/icon="res://assets/icon.svg"
 
