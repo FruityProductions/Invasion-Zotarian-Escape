@@ -1,10 +1,26 @@
-[gd_scene load_steps=5 format=3 uid="uid://ltpfpt4rmbph"]
+[gd_scene load_steps=8 format=3 uid="uid://ltpfpt4rmbph"]
 
 [ext_resource type="Script" uid="uid://drvqwgnuf6ykc" path="res://scripts/Levels/Tutorial.cs" id="1_upcoe"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_wco3g"]
-[ext_resource type="Texture2D" uid="uid://cbbddxdpy0lti" path="res://assets/Backgrounds/pretty_blue_x2.png" id="3_wco3g"]
+[ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="3_v54kn"]
+[ext_resource type="Texture2D" uid="uid://m8c1leqdowoy" path="res://assets/Planets/Moon.png" id="4_pt3nr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wco3g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v54kn"]
+atlas = ExtResource("4_pt3nr")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v1s4q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v54kn")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
 
 [node name="Tutorial" type="Node2D"]
 process_mode = 3
@@ -36,10 +52,16 @@ position = Vector2(306, 395)
 
 [node name="background_temporary" type="Sprite2D" parent="."]
 z_index = -5
-position = Vector2(631.9892, 365.00003)
-scale = Vector2(0.9, 0.9)
-texture = ExtResource("3_wco3g")
+position = Vector2(641, 363.00003)
+scale = Vector2(0.19123779, 0.19123779)
+texture = ExtResource("3_v54kn")
 
 [node name="StartTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
+
+[node name="Moon" type="AnimatedSprite2D" parent="."]
+position = Vector2(1118.0001, 35.000004)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_v1s4q")
+animation = &"new_animation"
