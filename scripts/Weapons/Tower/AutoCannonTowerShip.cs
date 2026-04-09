@@ -16,9 +16,12 @@ public partial class AutoCannonTowerShip : Turret
 	private bool _canBurst = true;
 	private bool _canShoot = true;
 	private Sprite2D _sprite;
+	private AudioStreamPlayer2D _fireSound;
+
 	
 	public override void _Ready()
 	{
+		_fireSound = GetNode<AudioStreamPlayer2D>("FireSound");
 		_sprite = GetNode<Sprite2D>("Sprite2D");
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
@@ -27,17 +30,6 @@ public partial class AutoCannonTowerShip : Turret
 		{
 			GD.PrintErr("ERROR: ProjectileScene is NOT assigned!");
 		}
-		
-		// Setup firing timer
-		// FireTimer = new Timer
-		// {
-		// 	WaitTime = Global.Instance.FireRateAutoTower,
-		// 	OneShot = false,
-		// 	Autostart = false
-		// };
-		// AddChild(FireTimer);
-		// FireTimer.Timeout += OnFireTimerTimeout;
-		
 	}
 	
 	public override void _Process(double delta)
@@ -57,6 +49,7 @@ public partial class AutoCannonTowerShip : Turret
 		if (_canShoot)
 		{
 			_canShoot = false;
+			_fireSound.Play();			
 			if (ProjectileScene == null) return;
 			
 			var target = FindClosestEnemy();

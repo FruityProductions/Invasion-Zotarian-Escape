@@ -25,6 +25,8 @@ public partial class AutoCannon : Turret
 	// Private fields have _ leading their name GDScript naming convention
 	private Vector2 _aimDirection;
 	private Node _projectilesParent;
+	private AudioStreamPlayer2D _fireSound;
+
 
 	// private variable to prevent multiple shots while awaiting fireRateTimer
 	private bool _canShoot = true;
@@ -38,6 +40,8 @@ public partial class AutoCannon : Turret
 	/*************************************************** Ready ***********************************************/
 	public override void _Ready()
 	{
+		_fireSound = GetNode<AudioStreamPlayer2D>("FireSound");
+		_fireSound.PitchScale = 2.0f;
 		// Assigning the first node in the tree that matches the group name to a variable
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 
@@ -56,6 +60,8 @@ public partial class AutoCannon : Turret
 		{
 			if (_canShoot == true)
 			{
+				_fireSound.Play();
+
 				_canShoot = false;
 				// This instantiate creates an instance of a bullet object that is defined as it's created
 				Bullet projectileInstance = ProjectileScene.Instantiate<Bullet>();

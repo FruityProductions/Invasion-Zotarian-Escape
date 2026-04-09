@@ -16,8 +16,10 @@ public partial class MachineGun : Turret
 	private Vector2 aimDirection2;
 	private bool _isLeft = false;
 	private bool _canShoot = true;
+	private AudioStreamPlayer2D _fireSound;
 	public override void _Ready()
 	{
+		_fireSound = GetNode<AudioStreamPlayer2D>("FireSound");
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 		
@@ -73,6 +75,7 @@ public partial class MachineGun : Turret
 		if (_canShoot)
 		{
 			_canShoot = false;
+			_fireSound.Play();
 			if (Global.Instance.MachineTowerUpgrade)
 			{
 				if (ProjectileScene == null) return;

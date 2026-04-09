@@ -8,7 +8,7 @@ public partial class MachineGunFighter : Turret
 	[Export] public StringName ProjectilesParentGroup { get; set; } = "ProjectilesParent";
 
 	private Node _projectilesParent;
-
+	private AudioStreamPlayer2D _fireSound;
 	private Vector2 _aimDirection;
 	private bool _canShoot = true;
 	private bool _isLeft = true;
@@ -21,6 +21,8 @@ public partial class MachineGunFighter : Turret
 
 	public override void _Ready()
 	{
+		_fireSound = GetNode<AudioStreamPlayer2D>("FireSound");
+		_fireSound.PitchScale = 2.0f;
 		// Find the projectiles parent node
 		_projectilesParent = GetTree().GetFirstNodeInGroup(ProjectilesParentGroup);
 
@@ -35,6 +37,7 @@ public partial class MachineGunFighter : Turret
 	{
 		if (_canShoot == true)
 		{
+			_fireSound.Play();
 			// Double Shoot upgrade logic
 			if (Global.Instance.MachineFighterUpgrade)
 			{

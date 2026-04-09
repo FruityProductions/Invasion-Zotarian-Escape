@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://y458m0ir8qde"]
+[gd_scene load_steps=5 format=3 uid="uid://y458m0ir8qde"]
 
 [ext_resource type="Script" uid="uid://c4ayiuyyx4ofg" path="res://scripts/Weapons/Fighter/MachineGunFighter.cs" id="1_h8gqi"]
 [ext_resource type="PackedScene" uid="uid://dltc1gwyvf4b8" path="res://scenes/Weapons/Bullets/MachineGunBullet.tscn" id="2_u8wry"]
 [ext_resource type="Texture2D" uid="uid://85g5ddpxwsxu" path="res://assets/RedShipsAndWeapons/space_breaker_asset/Weapons/Small/Cannon/turret_01_mk3.png" id="3_cehd5"]
+[ext_resource type="AudioStream" uid="uid://o3ek23l5nylp" path="res://assets/SoundEffects/machinegun_shot.mp3" id="4_thbpq"]
 
 [node name="MachineGunFighter" type="Node2D"]
 script = ExtResource("1_h8gqi")
@@ -17,3 +18,7 @@ position = Vector2(17, -3)
 
 [node name="BulletSpawnPoint2" type="Marker2D" parent="."]
 position = Vector2(17, 3)
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_thbpq")
+volume_db = -15.0

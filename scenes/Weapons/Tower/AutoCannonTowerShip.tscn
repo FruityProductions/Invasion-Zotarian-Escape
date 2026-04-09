@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c6comllf1hbq7"]
+[gd_scene load_steps=4 format=3 uid="uid://c6comllf1hbq7"]
 
 [ext_resource type="Script" uid="uid://darlawwrnmyf5" path="res://scripts/Weapons/Tower/AutoCannonTowerShip.cs" id="1_aljpy"]
 [ext_resource type="Texture2D" uid="uid://c6hs1mmwxn57r" path="res://assets/tower_ship/space_breaker_asset/Weapons/Medium/Missile/turret_03_mk3.png" id="2_2imao"]
+[ext_resource type="AudioStream" uid="uid://dga64v5dpsrtw" path="res://assets/SoundEffects/autocannon_shot.mp3" id="3_xmtjn"]
 
 [node name="AutoCannonTowerShip" type="Node2D"]
 script = ExtResource("1_aljpy")
@@ -15,3 +16,6 @@ position = Vector2(19, 17)
 
 [node name="BulletSpawnPoint2" type="Marker2D" parent="."]
 position = Vector2(19, -17)
+
+[node name="FireSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_xmtjn")
