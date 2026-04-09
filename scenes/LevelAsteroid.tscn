@@ -1,0 +1,173 @@
+[gd_scene load_steps=16 format=3 uid="uid://e2t6r0get487"]
+
+[ext_resource type="Script" uid="uid://dn0gawacgsob3" path="res://scripts/Levels/LevelAsteroid.cs" id="2_wmr07"]
+[ext_resource type="Texture2D" uid="uid://b00x3m7mw06lg" path="res://assets/Planets/Moon-Distressed.png" id="3_8s037"]
+[ext_resource type="Script" uid="uid://da4as1yhqsvk5" path="res://scripts/Characters/Enemies/Asteroid.cs" id="4_hhuns"]
+[ext_resource type="Texture2D" uid="uid://b7ldkv8kxx1m5" path="res://assets/Planets/MoonChunks/moonCHunk1.png" id="4_qs8db"]
+[ext_resource type="Texture2D" uid="uid://crmxnmygi7fm2" path="res://assets/Planets/MoonChunks/moonChunk2.png" id="5_k8ccq"]
+[ext_resource type="Texture2D" uid="uid://c3f4r1hvnnpxg" path="res://assets/Planets/MoonChunks/chunk5.png" id="6_bu4dd"]
+[ext_resource type="Texture2D" uid="uid://315r7j04lmcp" path="res://assets/Planets/MoonChunks/moonChunk3.png" id="7_ar6nj"]
+[ext_resource type="Texture2D" uid="uid://cdjmjxrkoia0j" path="res://assets/Planets/MoonChunks/chunk4.png" id="8_mqnhq"]
+[ext_resource type="Texture2D" uid="uid://crl2skfylgwc5" path="res://assets/Planets/MoonChunks/chunk6.png" id="9_cqi0r"]
+[ext_resource type="Texture2D" uid="uid://cgm6kj0d8g2cy" path="res://assets/Planets/MoonChunks/chunk7.png" id="10_hw8nl"]
+[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="11_26d6s"]
+[ext_resource type="Texture2D" uid="uid://cnd3eub17sqbn" path="res://assets/Planets/MoonChunks/chunk8.png" id="11_qs8db"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ev44c"]
+atlas = ExtResource("3_8s037")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7df73"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ev44c")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="Curve2D" id="Curve2D_hhuns"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1280, 0, 0, 0, 0, 0, 1280, 720, 0, 0, 0, 0, 0, 720, 0, 0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="LevelAsteroid" type="Node"]
+script = ExtResource("2_wmr07")
+
+[node name="background_temporary" type="Sprite2D" parent="."]
+z_index = -5
+position = Vector2(646, 363)
+texture = ExtResource("11_26d6s")
+
+[node name="Moon" type="AnimatedSprite2D" parent="."]
+z_index = -4
+position = Vector2(1051, 222)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_7df73")
+animation = &"new_animation"
+
+[node name="moonChunk" type="Sprite2D" parent="Moon"]
+position = Vector2(-6.5, 37.75)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_qs8db")
+
+[node name="moonChunk3" type="Sprite2D" parent="Moon"]
+position = Vector2(-24.25, 34.5)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_ar6nj")
+
+[node name="moonChunk9" type="Sprite2D" parent="Moon"]
+position = Vector2(-26.5, -3.25)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("4_qs8db")
+
+[node name="moonChunk10" type="Sprite2D" parent="Moon"]
+position = Vector2(-160.25, -18.5)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_k8ccq")
+
+[node name="moonChunk2" type="Sprite2D" parent="Moon"]
+position = Vector2(-47.75, 23.5)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("5_k8ccq")
+
+[node name="moonChunk6" type="Sprite2D" parent="Moon"]
+position = Vector2(-19.75, 16.75)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_bu4dd")
+
+[node name="moonChunk17" type="Sprite2D" parent="Moon"]
+position = Vector2(-92, -24.75)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("7_ar6nj")
+
+[node name="moonChunk4" type="Sprite2D" parent="Moon"]
+position = Vector2(34, 26.75)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_mqnhq")
+
+[node name="moonChunk5" type="Sprite2D" parent="Moon"]
+position = Vector2(34, 26.75)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_mqnhq")
+
+[node name="moonChunk18" type="Sprite2D" parent="Moon"]
+position = Vector2(-19.5, 73)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("8_mqnhq")
+
+[node name="moonChunk7" type="Sprite2D" parent="Moon"]
+position = Vector2(6.25, 42.25)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_cqi0r")
+
+[node name="moonChunk16" type="Sprite2D" parent="Moon"]
+position = Vector2(6.25, 42.25)
+rotation = -1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_cqi0r")
+
+[node name="moonChunk8" type="Sprite2D" parent="Moon"]
+position = Vector2(-62.25, 75.75)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("10_hw8nl")
+
+[node name="moonChunk11" type="Sprite2D" parent="Moon"]
+position = Vector2(-97.25, 70.75)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("11_qs8db")
+
+[node name="moonChunk15" type="Sprite2D" parent="Moon"]
+position = Vector2(-61.5, -12.5)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("9_cqi0r")
+
+[node name="moonChunk13" type="Sprite2D" parent="Moon"]
+position = Vector2(-135.25, 92.5)
+rotation = 3.1415927
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_bu4dd")
+
+[node name="moonChunk14" type="Sprite2D" parent="Moon"]
+position = Vector2(-106, 3)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("6_bu4dd")
+
+[node name="WaveTimer" type="Timer" parent="."]
+wait_time = 30.0
+
+[node name="StartTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="AsteroidTimer" type="Timer" parent="."]
+wait_time = 0.2
+
+[node name="DifficultyTimer" type="Timer" parent="."]
+wait_time = 1.412
+
+[node name="StartPosition" type="Marker2D" parent="."]
+position = Vector2(306, 395)
+
+[node name="Asteroids" type="Area2D" parent="." groups=["Enemies"]]
+script = ExtResource("4_hhuns")
+
+[node name="AsteroidPath" type="Path2D" parent="."]
+curve = SubResource("Curve2D_hhuns")
+
+[node name="AsteroidSpawnLocation" type="PathFollow2D" parent="AsteroidPath"]

@@ -1,7 +1,23 @@
-[gd_scene load_steps=4 format=3 uid="uid://jcrj0sao3wqv"]
+[gd_scene load_steps=7 format=3 uid="uid://jcrj0sao3wqv"]
 
 [ext_resource type="Script" uid="uid://doxol3wtpn3kf" path="res://scripts/Levels/LevelSpaceship.cs" id="1_7wl2k"]
-[ext_resource type="Texture2D" uid="uid://dh6kfhydrw0ds" path="res://assets/Backgrounds/blue_planet_x2.png" id="2_7wl2k"]
+[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="2_t0454"]
+[ext_resource type="Texture2D" uid="uid://c0r5hwg1m6hfm" path="res://assets/Planets/Venus.png" id="3_h1pjv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e6dmy"]
+atlas = ExtResource("3_h1pjv")
+region = Rect2(1800, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8d4i7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e6dmy")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
 
 [sub_resource type="Curve2D" id="Curve2D_q4usi"]
 _data = {
@@ -15,7 +31,14 @@ script = ExtResource("1_7wl2k")
 [node name="background_temporary" type="Sprite2D" parent="."]
 z_index = -5
 position = Vector2(620, 260)
-texture = ExtResource("2_7wl2k")
+texture = ExtResource("2_t0454")
+
+[node name="Venus" type="AnimatedSprite2D" parent="."]
+z_index = -5
+position = Vector2(370.00006, 360)
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_8d4i7")
+animation = &"new_animation"
 
 [node name="SpiderPath" type="Path2D" parent="."]
 curve = SubResource("Curve2D_q4usi")

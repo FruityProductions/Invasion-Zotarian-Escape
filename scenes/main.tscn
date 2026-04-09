@@ -1,8 +1,9 @@
-[gd_scene load_steps=15 format=3 uid="uid://cgup4m7vpnf2"]
+[gd_scene load_steps=18 format=3 uid="uid://cgup4m7vpnf2"]
 
 [ext_resource type="Script" uid="uid://cwjykxjf35ax6" path="res://scripts/Main.cs" id="1_jlsqs"]
 [ext_resource type="Texture2D" uid="uid://b27xr0fq4t02b" path="res://assets/LevelArt/Pixelated Main.png" id="2_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://derwuy410gbx4" path="res://scenes/Levels/LevelSpider.tscn" id="3_choun"]
+[ext_resource type="Texture2D" uid="uid://m8c1leqdowoy" path="res://assets/Planets/Moon.png" id="3_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://dmutxdp1wbamq" path="res://scenes/Levels/LevelAsteroid.tscn" id="4_a8y0u"]
 [ext_resource type="Script" uid="uid://d3hq44axfa07x" path="res://scripts/GameController.cs" id="4_eb6dy"]
 [ext_resource type="PackedScene" uid="uid://ltpfpt4rmbph" path="res://scenes/Levels/Tutorial.tscn" id="4_jkv2x"]
@@ -15,6 +16,21 @@
 [ext_resource type="PackedScene" uid="uid://f7xasfeswgry" path="res://scenes/Levels/LevelBoss.tscn" id="9_jkv2x"]
 [ext_resource type="PackedScene" uid="uid://xkguhpba8chr" path="res://scenes/UI/BasicUI.tscn" id="12_eb6dy"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_v54kn"]
+atlas = ExtResource("3_jkv2x")
+region = Rect2(0, 0, 100, 100)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jbj1t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v54kn")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
 [node name="main" type="Node"]
 script = ExtResource("1_jlsqs")
 
@@ -25,10 +41,16 @@ position = Vector2(642, 388)
 scale = Vector2(0.19179413, 0.19107431)
 texture = ExtResource("2_eb6dy")
 
+[node name="Moon" type="AnimatedSprite2D" parent="LevelRoot"]
+position = Vector2(1123, 64)
+scale = Vector2(3.5, 3.5)
+sprite_frames = SubResource("SpriteFrames_jbj1t")
+animation = &"new_animation"
+
 [node name="GameController" type="Node" parent="."]
 script = ExtResource("4_eb6dy")
 LevelScenes = Array[PackedScene]([ExtResource("4_jkv2x"), ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy"), ExtResource("4_trceg"), ExtResource("9_jkv2x")])
-_levelDebug = 2
+_levelDebug = 4
 startWithTowerTurret = true
 
 [node name="BasicUI" parent="." instance=ExtResource("12_eb6dy")]

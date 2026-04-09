@@ -11,7 +11,7 @@
 atlas = ExtResource("4_pt3nr")
 region = Rect2(0, 0, 100, 100)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_v1s4q"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_v54kn"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -50,18 +50,19 @@ horizontal_alignment = 1
 [node name="StartPosition" type="Marker2D" parent="."]
 position = Vector2(306, 395)
 
-[node name="background_temporary" type="Sprite2D" parent="."]
-z_index = -5
-position = Vector2(641, 363.00003)
-scale = Vector2(0.19123779, 0.19123779)
-texture = ExtResource("3_v54kn")
-
 [node name="StartTimer" type="Timer" parent="."]
 wait_time = 2.0
 one_shot = true
 
+[node name="Sprite2D" type="Sprite2D" parent="."]
+z_index = -4
+position = Vector2(642, 388)
+scale = Vector2(0.19179413, 0.19107431)
+texture = ExtResource("3_v54kn")
+
 [node name="Moon" type="AnimatedSprite2D" parent="."]
-position = Vector2(1118.0001, 35.000004)
+z_index = -4
+position = Vector2(1123, 64)
 scale = Vector2(3.5, 3.5)
-sprite_frames = SubResource("SpriteFrames_v1s4q")
+sprite_frames = SubResource("SpriteFrames_v54kn")
 animation = &"new_animation"
