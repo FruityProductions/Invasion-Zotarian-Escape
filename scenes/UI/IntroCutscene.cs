@@ -11,16 +11,16 @@ public partial class IntroCutscene : Control
 
 	private string[] _images =
 	{
-		"res://assets/Cutscene/orbital_ring.webp",
+		"res://assets/LevelArt/Pixelated Main.png",
 		"res://assets/Cutscene/MoonExplode.jpg",
 		"res://assets/Cutscene/spaceFleet.jpg",
 	};
 
 	private string[] _texts =
 	{
-		"A long time ago in a galaxy far far away...",
-		"The Zotarian fleet approaches Earth.",
-		"Only one towership remains online.",
+		"It's a peaceful day on Elysium. A fresh, warm breeze flows through the space station. The crew of the Asfalia gather around, making final preparations for their 200 year journey to Wolf 1069 b, a known habitable planet 31 light years away from Terra.",
+		"As they prepare the massive colony ship for the arrival of colonists in the coming weeks, an announcement comes over the Station's P.A. System. WARNING: BRACE FOR IMPACT.",
+		"An asteroid the size of a dwarf planet impacts Luna, set in motion by alien invaders. The station, battered with debris, begins falling to Terra. With no colonists on board, and a fully prepared ship, the crew is left with one option:\n\nEscape",
 	};
 
 	private int _currentSlide = 0;

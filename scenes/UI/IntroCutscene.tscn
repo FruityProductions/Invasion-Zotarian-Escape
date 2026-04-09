@@ -27,6 +27,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 44.0
+offset_top = 37.0
+offset_right = 44.0
+offset_bottom = 37.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_fonts/normal_font = ExtResource("2_weh3j")
@@ -38,19 +42,20 @@ The Zotarian fleet has returned.
 
 Only one towership remains.
 
-Commander Eli must survive the invasion."
+"
 scroll_active = false
 tab_size = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 10.0
+wait_time = 40.0
 
 [node name="SkipTrigger" type="RichTextLabel" parent="."]
 layout_mode = 0
-offset_left = 521.0
-offset_top = 675.0
-offset_right = 740.0
-offset_bottom = 705.0
-text = "Press \"Spacebar\" to skip."
+offset_left = 509.0
+offset_top = 669.0
+offset_right = 833.0
+offset_bottom = 699.0
+theme_override_fonts/normal_font = ExtResource("2_weh3j")
+text = "Press \"Spacebar\" to continue."

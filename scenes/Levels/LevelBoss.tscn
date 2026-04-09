@@ -359,7 +359,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"new_animation",
-"speed": 2.0
+"speed": 0.0
 }]
 
 [node name="LevelBoss" type="Node2D"]
@@ -380,4 +380,3 @@ scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_oeatn")
 animation = &"new_animation"
 autoplay = "new_animation"
-frame_progress = 0.1846229
