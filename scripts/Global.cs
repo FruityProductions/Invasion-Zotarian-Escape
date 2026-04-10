@@ -60,7 +60,7 @@ public partial class Global : Node
 	[Export] public float BulDmgLaserFighter {get; set;} = 10f;
 
 	// Fire Rates
-	[Export] public float FireRateLaserFighter {get; set;} = 0.7f;
+	[Export] public float FireRateLaserFighter {get; set;} = 1f;
 	// Extra Vars
 	[Export] public float LaserDurationFighter {get; set;} = 0.15f;
 	[Export] public float LaserPitchFighter {get; set;} = 2.0f;
@@ -71,7 +71,7 @@ public partial class Global : Node
 	/*********************** Laser Tower Variables ***********************************/
 
 	[Export] public float BulDmgLaserTower {get; set;} = 10f;
-	[Export] public float FireRateLaserTower {get; set;} = 0.7f;
+	[Export] public float FireRateLaserTower {get; set;} = 1f;
 	[Export] public bool LaserTowerSizeUp1 {get; set;} = false;
 	[Export] public bool LaserTowerSizeUp2 {get; set;} = false;
 
@@ -80,16 +80,16 @@ public partial class Global : Node
 	/*********************** Machine Gun Fighter Variables ******************************/
 
 	// Bullet damage for the machine gun
-	[Export] public float BulDmgMachineFighter {get; set;} = 2.5f;
-	[Export] public float FireRateMachineFighter {get; set;} = 0.2f;
+	[Export] public float BulDmgMachineFighter {get; set;} = 2f;
+	[Export] public float FireRateMachineFighter {get; set;} = 0.4f;
 	// Extra Vars
 	[Export] public bool MachineFighterUpgrade = false;
 	[Export] public bool MachineFighterBulletExplosion = false;
 	[Export] public bool MachineFighterBulletExplosionRadiusIncrease = false;
 
 	/*********************** Machine Gun Tower Variables ******************************/
-	[Export] public float BulDmgMachineTower {get; set;} = 2.5f;
-	[Export] public float FireRateMachineTower {get; set;} = 0.2f;
+	[Export] public float BulDmgMachineTower {get; set;} = 2f;
+	[Export] public float FireRateMachineTower {get; set;} = 0.4f;
 	// Double fire upgrade
 	[Export] public bool MachineTowerUpgrade = false;
 
@@ -108,7 +108,7 @@ public partial class Global : Node
 	public float SpaceshipEnemyHealth {get; set; } = 25f;
 	
 	/****************************************** Enemy Speed ******************************************************************/
-	[Export] public float SpaceshipEnemySpeed {get; set;} = 100f;
+	[Export] public float SpaceshipEnemySpeed {get; set;} = 75f;
 	[Export] public float SpiderEnemySpeed {get; set;} = 50f;
 	[Export] public float AsteroidEnemySpeed {get; set;} = 75f;
 
