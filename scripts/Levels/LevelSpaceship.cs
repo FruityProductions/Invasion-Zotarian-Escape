@@ -65,7 +65,7 @@ public partial class LevelSpaceship : Node
 		waveTimer.Start();
 	}
 
-	private void OnWaveTimerTimeout()
+	private async void OnWaveTimerTimeout()
 	{
 		GetNode<Timer>("SpiderTimer").Stop();
 		GetNode<Timer>("DifficultyTimer").Stop();
@@ -82,6 +82,8 @@ public partial class LevelSpaceship : Node
 		else
 		{
 			GetNode<BasicUi>("/root/main/BasicUI").ShowMessage("Victory!");
+			// Wait 5 seconds before next level
+			await ToSignal(GetTree().CreateTimer(5.0), SceneTreeTimer.SignalName.Timeout);
 
 			var gameController = GetNode<GameController>("/root/main/GameController");
 			gameController.LoadNextLevel();
