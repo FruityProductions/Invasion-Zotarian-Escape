@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Threading.Tasks;
 
 public partial class LevelBoss : Node
 {
@@ -7,10 +8,28 @@ public partial class LevelBoss : Node
 
 	private BossDrednaught _boss;
 
-	private AudioStreamPlayer2D _bossMusic;
+	private AudioStreamPlayer2D _phase1Intro;
+	private AudioStreamPlayer2D _phase1Loop;
+	private AudioStreamPlayer2D _phase1WindDown;
+	private AudioStreamPlayer2D _phase2Loop;
+	private AudioStreamPlayer2D _phase2WindDown;
 
 	public override async void _Ready()
 	{
+		var menuMusic = GetNodeOrNull<AudioStreamPlayer>("/root/main/MenuMusic");
+		var fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
+
+		menuMusic?.Stop();
+		fightMusic?.Stop();
+		//Set up nodes to play boss music 
+		_phase1Intro = GetNode<AudioStreamPlayer2D>("Phase1Intro");
+		_phase1Loop = GetNode<AudioStreamPlayer2D>("Phase1Loop");
+		_phase1WindDown = GetNode<AudioStreamPlayer2D>("Phase1WindDown");
+		_phase2Loop = GetNode<AudioStreamPlayer2D>("Phase2Loop");
+		_phase2WindDown = GetNode<AudioStreamPlayer2D>("Phase2WindDown");
+		//Switch to loop when into is finished
+		_phase1Intro.Finished += OnPhase1IntroFinished;
+		_phase1Intro.Play();
 		//spawn fighter and tower. 
 		var fighter = GetNode<Fighter>("/root/main/Fighter");
 		var startPosition = GetNode<Marker2D>("StartPosition");
@@ -42,4 +61,31 @@ public partial class LevelBoss : Node
 	public override void _Process(double delta)
 	{
 	}
+	private void OnPhase1IntroFinished()
+	{
+		_phase1Loop.Play();
+	}
+	
+	public async void EnterPhase2()
+	{
+		_phase1Intro.Stop();
+		_phase1Loop.Stop();
+
+		if (!_phase1WindDown.Playing)
+			_phase1WindDown.Play();
+
+		await ToSignal(GetTree().CreateTimer(5.0f), "timeout");
+
+		_phase2Loop.Play();
+	}
+	public async Task EnterPhase3()
+	{
+		_phase2Loop.Stop();
+
+		if (!_phase2WindDown.Playing)
+			_phase2WindDown.Play();
+
+		await ToSignal(GetTree().CreateTimer(5f), "timeout");
+	}
+	
 }

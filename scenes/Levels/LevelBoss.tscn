@@ -1,8 +1,13 @@
-[gd_scene load_steps=55 format=3 uid="uid://f7xasfeswgry"]
+[gd_scene load_steps=60 format=3 uid="uid://f7xasfeswgry"]
 
 [ext_resource type="Script" uid="uid://lit2arpe74uy" path="res://scripts/Levels/LevelBoss.cs" id="1_ee7l8"]
 [ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="2_7jc7e"]
 [ext_resource type="Texture2D" uid="uid://divvks0qx3vt8" path="res://assets/Planets/Saturn.png" id="3_wm4cl"]
+[ext_resource type="AudioStream" uid="uid://cx38vtq21mf6c" path="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase One - Intro Included1.1.wav" id="4_ycq7q"]
+[ext_resource type="AudioStream" uid="uid://bu6fke6be4vam" path="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase One - Loop.wav" id="5_yo1mc"]
+[ext_resource type="AudioStream" uid="uid://cbdu8rjy8wquo" path="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase One - Just Wind Down.wav" id="6_yo1mc"]
+[ext_resource type="AudioStream" uid="uid://c087g8tccdi0k" path="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase Two - Loop.wav" id="7_5wmpj"]
+[ext_resource type="AudioStream" uid="uid://c22ic5e15112j" path="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase Two - Just Wind Down.wav" id="8_gvaxg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ycq7q"]
 atlas = ExtResource("3_wm4cl")
@@ -380,3 +385,18 @@ scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_oeatn")
 animation = &"new_animation"
 autoplay = "new_animation"
+
+[node name="Phase1Intro" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_ycq7q")
+
+[node name="Phase1Loop" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_yo1mc")
+
+[node name="Phase1WindDown" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("6_yo1mc")
+
+[node name="Phase2Loop" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_5wmpj")
+
+[node name="Phase2WindDown" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_gvaxg")

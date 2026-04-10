@@ -19,6 +19,8 @@ public partial class BossDrednaught : Enemy
 	public Marker2D BulletSpawnPoint3;
 	public Marker2D BulletSpawnPoint4;
 	
+	private AudioStreamPlayer2D _phase1Intro;
+	private AudioStreamPlayer2D _phase1Loop;
 	private int _miniBossesAlive = 0;
 	private PackedScene SpiderScenePurple;
 	private PackedScene SpiderSceneOrange;
@@ -314,9 +316,12 @@ public partial class BossDrednaught : Enemy
 
 	private async void EnterPhase2()
 	{
+
+
 		GD.Print("Phase 2!");
 		_isPhase2 = true;
-
+		//Call music change from LevelBoss
+		GetParent<LevelBoss>().EnterPhase2();
 		_spiderSpawnTimer.Stop();
 		_stateTimer.Stop();
 		_isMoving = false;
@@ -349,7 +354,8 @@ public partial class BossDrednaught : Enemy
 			new Vector2(1160, 600),   // bottom right
 			new Vector2(120, 600)     // bottom left
 		};
-		
+		//5 second timer to let cooldown track play
+		await ToSignal(GetTree().CreateTimer(5.0f), "timeout");
 		for (int i = 0; i < corners.Length; i++)
 		{
 			var miniBoss = _miniBossScene.Instantiate<MiniBossDrednaught>();
@@ -394,6 +400,8 @@ public partial class BossDrednaught : Enemy
 
 		if (_miniBossesAlive <= 0)
 		{
+			//Trigger phase2cooldown track
+			await GetParent<LevelBoss>().EnterPhase3();
 			_phase2ShootTimer.Stop();
 			_isDead = true;
 
@@ -475,5 +483,6 @@ public partial class BossDrednaught : Enemy
 
 		QueueFree();
 	}
+
 }
  
