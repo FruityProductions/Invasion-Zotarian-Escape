@@ -41,7 +41,7 @@ public override void _Ready()
 		// TowerShip hit
 		if (body.IsInGroup("TowerShipGroup"))
 		{
-			body.Call("TakeDamage", 10);
+			body.Call("TakeDamage", 7);
 			QueueFree();
 			return;
 		}

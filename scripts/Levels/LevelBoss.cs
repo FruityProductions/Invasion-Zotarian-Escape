@@ -16,6 +16,7 @@ public partial class LevelBoss : Node
 
 	public override async void _Ready()
 	{
+
 		var menuMusic = GetNodeOrNull<AudioStreamPlayer>("/root/main/MenuMusic");
 		var fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
 
@@ -27,6 +28,11 @@ public partial class LevelBoss : Node
 		_phase1WindDown = GetNode<AudioStreamPlayer2D>("Phase1WindDown");
 		_phase2Loop = GetNode<AudioStreamPlayer2D>("Phase2Loop");
 		_phase2WindDown = GetNode<AudioStreamPlayer2D>("Phase2WindDown");
+		_phase1Intro.AddToGroup("BossMusic");
+		_phase1Loop.AddToGroup("BossMusic");
+		_phase1WindDown.AddToGroup("BossMusic");
+		_phase2Loop.AddToGroup("BossMusic");
+		_phase2WindDown.AddToGroup("BossMusic");
 		//Switch to loop when into is finished
 		_phase1Intro.Finished += OnPhase1IntroFinished;
 		_phase1Intro.Play();
@@ -54,7 +60,6 @@ public partial class LevelBoss : Node
 		_boss.GlobalPosition = new Vector2(400, -200);
 
 		AddChild(_boss);
-
 
 	}
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -86,6 +91,14 @@ public partial class LevelBoss : Node
 			_phase2WindDown.Play();
 
 		await ToSignal(GetTree().CreateTimer(5f), "timeout");
+	}
+	public void StopAllBossMusic()
+	{
+		_phase1Intro?.Stop();
+		_phase1Loop?.Stop();
+		_phase1WindDown?.Stop();
+		_phase2Loop?.Stop();
+		_phase2WindDown?.Stop();
 	}
 	
 }
