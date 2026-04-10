@@ -124,7 +124,7 @@ public class MachineFighterUpgrade : Upgrade
 		else if (Level == 3)
 		{
 			// Fire Rate increase
-			Global.Instance.FireRateMachineFighter = 0.1f;
+			Global.Instance.FireRateMachineFighter = 0.2f;
 		}        
 		else if (Level == 4)
 		{
@@ -199,7 +199,7 @@ public class MachineTowerUpgrade : Upgrade
 		else if (Level == 3)
 		{
 			// FireRateIncrease
-			Global.Instance.FireRateMachineTower*= 0.8f;
+			Global.Instance.FireRateMachineTower = 0.2f;
 		}        
 		else if (Level == 4)
 		{
