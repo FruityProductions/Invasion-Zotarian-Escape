@@ -154,8 +154,8 @@ public partial class LevelSpider : Node
 		var spiderTimer = GetNode<Timer>("SpiderTimer");
 
 		spiderTimer.WaitTime = Mathf.Max(
-			0.35f,
-			(float)spiderTimer.WaitTime - 0.2f
+			0.40f,
+			(float)spiderTimer.WaitTime - 0.15f
 		);
 	}
 
