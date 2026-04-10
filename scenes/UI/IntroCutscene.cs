@@ -13,9 +13,9 @@ public partial class IntroCutscene : Control
 
 	private string[] _images =
 	{
-		"res://assets/LevelArt/Pixelated Main.png",
+		"res://assets/Cutscene/Picture1.png",
 		"res://assets/Cutscene/MoonExplode.jpg",
-		"res://assets/Cutscene/spaceFleet.jpg",
+		"res://assets/Cutscene/Asteroid Field.png",
 	};
 
 	private string[] _texts =

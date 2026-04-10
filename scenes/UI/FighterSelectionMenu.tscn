@@ -1,9 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://ys280yc4sthj"]
+[gd_scene load_steps=14 format=3 uid="uid://ys280yc4sthj"]
 
 [ext_resource type="Script" uid="uid://bg1pbaw0i6a2m" path="res://scripts/UI/FighterSelectionMenu.cs" id="1_1a0ni"]
 [ext_resource type="PackedScene" uid="uid://8i0ddlyxd80w" path="res://scenes/Weapons/Fighter/AutoCannon.tscn" id="2_5swqm"]
 [ext_resource type="PackedScene" uid="uid://y458m0ir8qde" path="res://scenes/Weapons/Fighter/MachineGunFighter.tscn" id="3_sf3pc"]
 [ext_resource type="PackedScene" uid="uid://rjdcq73318hq" path="res://scenes/Weapons/Fighter/LaserCannonFighter.tscn" id="4_bopeg"]
+[ext_resource type="Texture2D" uid="uid://cp78u700juwey" path="res://assets/tower_ship/starfield.png" id="5_dghf0"]
 [ext_resource type="Texture2D" uid="uid://bhmykjfsjjo2" path="res://assets/Ui/menumaybe.png" id="5_vg7xr"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="6_dghf0"]
 [ext_resource type="Texture2D" uid="uid://k4y8n2qsm5on" path="res://assets/Ui/buttons.png" id="7_7kg8o"]
@@ -47,6 +48,10 @@ _weapon1Btn = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxCont
 _weapon2Btn = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection2/Upgrade2")
 _weapon3Btn = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/HBoxContainer/UpgradeSection3/Upgrade3")
 _confirmBtn = NodePath("MarginContainer/MarginContainer/MarginContainer/VBoxContainer/Confirm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(689, 398)
+texture = ExtResource("5_dghf0")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
