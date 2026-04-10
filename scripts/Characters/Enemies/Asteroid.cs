@@ -7,7 +7,7 @@ public partial class Asteroid : Enemy
 	private  PackedScene ExplosionParticles = GD.Load<PackedScene>("res://scenes/Effects/ExplosionAsteroid.tscn");
 	private  PackedScene SmallerAsteroidScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/AsteroidSmall.tscn");
 	private  AudioStream ExplosionSound = GD.Load<AudioStream>("res://assets/SoundEffects/asteroid_explosion.wav");
-	private int _damage = 5;
+	private int _damage = 3;
 	public float Speed { get; set; } = 100f;
 	public override float _health {get; protected set;} = Global.Instance.AsteroidHealth;
 
