@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c087g8tccdi0k"
+path="res://.godot/imported/gameEvil - Phase Two - Loop.wav-aa3e3ab0bb211f3b5da9babc116133c5.sample"
+
+[deps]
+
+source_file="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase Two - Loop.wav"
+dest_files=["res://.godot/imported/gameEvil - Phase Two - Loop.wav-aa3e3ab0bb211f3b5da9babc116133c5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

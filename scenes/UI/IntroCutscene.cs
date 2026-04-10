@@ -5,6 +5,8 @@ public partial class IntroCutscene : Control
 {
 	[Signal]
 	public delegate void CutsceneFinishedEventHandler();
+	
+	private AudioStreamPlayer2D _introTrack;
 	private TextureRect _background;
 	private RichTextLabel _messageLabel;
 	private Timer _timer;
@@ -25,18 +27,20 @@ public partial class IntroCutscene : Control
 
 	private int _currentSlide = 0;
 
-	private double _textSpeed = 30f;
+	private double _textSpeed = 15f;
 	private double _typeTimer;
 	private string _fullText = "";
 
 	public override void _Ready()
 	{
+		_introTrack = GetNode<AudioStreamPlayer2D>("IntroTrack");
 		_background = GetNode<TextureRect>("TextureRect");
 		_messageLabel = GetNode<RichTextLabel>("RichTextLabel");
 		_timer = GetNode<Timer>("Timer");
 
 		_timer.Timeout += NextSlide;
 
+		_introTrack.Play();
 		ShowSlide();
 		_timer.Start();
 	}
@@ -90,11 +94,11 @@ public partial class IntroCutscene : Control
 
 		if (_currentSlide >= _images.Length)
 		{
+			SetProcess(false);
 			EmitSignal(SignalName.CutsceneFinished);
 			QueueFree();
 			return;
 		}
-
 		ShowSlide();
 		_timer.Start();
 	}

@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://w2qaxqgye38y"]
+[gd_scene load_steps=4 format=3 uid="uid://w2qaxqgye38y"]
 
 [ext_resource type="Script" uid="uid://d3omowyhybngj" path="res://scenes/UI/IntroCutscene.cs" id="1_e2wxn"]
 [ext_resource type="FontFile" uid="uid://ftjar13slqc0" path="res://assets/Fonts/Pixel12x10-v1.1.0.ttf" id="2_weh3j"]
+[ext_resource type="AudioStream" uid="uid://y2kaqfxrghkt" path="res://assets/SoundTrack/INTRO WHOLE.wav" id="3_4u8ov"]
 
 [node name="IntroCutscene" type="Control"]
 layout_mode = 3
@@ -49,7 +50,7 @@ tab_size = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 
 [node name="Timer" type="Timer" parent="."]
-wait_time = 40.0
+wait_time = 25.0
 
 [node name="SkipTrigger" type="RichTextLabel" parent="."]
 layout_mode = 0
@@ -59,3 +60,6 @@ offset_right = 833.0
 offset_bottom = 699.0
 theme_override_fonts/normal_font = ExtResource("2_weh3j")
 text = "Press \"Spacebar\" to continue."
+
+[node name="IntroTrack" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_4u8ov")

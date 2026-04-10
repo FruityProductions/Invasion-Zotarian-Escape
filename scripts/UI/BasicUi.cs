@@ -204,6 +204,9 @@ public partial class BasicUi : CanvasLayer
 		GetNode<MarginContainer>("StartMenu").Hide();
 		titleCard.Hide();
 
+		var menuMusic = GetNode<AudioStreamPlayer>("/root/main/MenuMusic");
+		menuMusic.StreamPaused = true;
+
 		var cutsceneScene = GD.Load<PackedScene>("res://scenes/UI/IntroCutscene.tscn");
 		var cutscene = cutsceneScene.Instantiate<IntroCutscene>();
 

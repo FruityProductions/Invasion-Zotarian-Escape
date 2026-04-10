@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c22ic5e15112j"
+path="res://.godot/imported/gameEvil - Phase Two - Just Wind Down.wav-aa373c5f7dd9f7dcb793fa8f68b86520.sample"
+
+[deps]
+
+source_file="res://assets/SoundTrack/Boss Music form Ethen/gameEvil - Phase Two - Just Wind Down.wav"
+dest_files=["res://.godot/imported/gameEvil - Phase Two - Just Wind Down.wav-aa373c5f7dd9f7dcb793fa8f68b86520.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

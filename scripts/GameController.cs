@@ -101,13 +101,15 @@ public partial class GameController : Node
 	{
 		_fighterMenuInstance?.QueueFree();
 
-
 		_fighterMenuInstance = _fighterMenuScene.Instantiate<FighterSelectionMenu>();
 		GetTree().CurrentScene.AddChild(_fighterMenuInstance);
 
+		var fightMusic = GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer2D>("FightMusic");
+		if (fightMusic != null && !fightMusic.Playing)
+			fightMusic.Play();
+
 		_fighterMenuInstance.WeaponConfirmed += OnFighterWeaponConfirmed;
 		_fighterMenuInstance.Open();
-
 	}
 
 	private void OnFighterWeaponConfirmed(PackedScene weaponScene)
@@ -124,7 +126,6 @@ public partial class GameController : Node
 		_fighterMenuInstance = null;
 
 		// Music swap
-		GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer>("MenuMusic")?.Stop();
 		var fightMusic = GetTree().CurrentScene.GetNodeOrNull<AudioStreamPlayer2D>("FightMusic");
 		if (fightMusic != null && !fightMusic.Playing) fightMusic.Play();
 		_ui.Visible = true;     // re-show BasicUI if you hid it
