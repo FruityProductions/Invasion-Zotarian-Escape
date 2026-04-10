@@ -131,8 +131,8 @@ public partial class LevelAsteroid : Node
 	{
 		_asteroidTimer.WaitTime -= 0.0125f;
 
-		if (_asteroidTimer.WaitTime <= 0.9f)
-			_asteroidTimer.WaitTime = 0.9f;
+		if (_asteroidTimer.WaitTime <= 0.8f)
+			_asteroidTimer.WaitTime = 0.8f;
 	}
 
 

@@ -108,7 +108,7 @@ public partial class Global : Node
 	public float SpaceshipEnemyHealth {get; set; } = 25f;
 	
 	/****************************************** Enemy Speed ******************************************************************/
-	[Export] public float SpaceshipEnemySpeed {get; set;} = 75f;
+	[Export] public float SpaceshipEnemySpeed {get; set;} = 100f;
 	[Export] public float SpiderEnemySpeed {get; set;} = 50f;
 	[Export] public float AsteroidEnemySpeed {get; set;} = 75f;
 

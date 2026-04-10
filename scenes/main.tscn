@@ -50,8 +50,7 @@ animation = &"new_animation"
 [node name="GameController" type="Node" parent="."]
 script = ExtResource("4_eb6dy")
 LevelScenes = Array[PackedScene]([ExtResource("4_jkv2x"), ExtResource("4_a8y0u"), ExtResource("4_trceg"), ExtResource("3_choun"), ExtResource("4_trceg"), ExtResource("6_eb6dy"), ExtResource("4_trceg"), ExtResource("9_jkv2x")])
-_levelDebug = 2
-startWithTowerTurret = true
+_levelDebug = 7
 
 [node name="BasicUI" parent="." instance=ExtResource("12_eb6dy")]
 

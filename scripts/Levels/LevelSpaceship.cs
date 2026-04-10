@@ -121,10 +121,10 @@ public partial class LevelSpaceship : Node
 	private void OnDifficultyTimerTimeout()
 	{
 		var enemyTimer = GetNode<Timer>("SpiderTimer");
-		enemyTimer.WaitTime -= 0.05f;
+		enemyTimer.WaitTime -= 0.18f;
 
-		if (enemyTimer.WaitTime <= 0.6f)
-			enemyTimer.WaitTime = 0.6f;
+		if (enemyTimer.WaitTime <= 0.3f)
+			enemyTimer.WaitTime = 0.3f;
 	}
 
 	private void OnEnemyTimerTimeout()
