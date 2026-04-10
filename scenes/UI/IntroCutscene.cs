@@ -14,7 +14,7 @@ public partial class IntroCutscene : Control
 	private string[] _images =
 	{
 		"res://assets/Cutscene/Picture1.png",
-		"res://assets/Cutscene/MoonExplode.jpg",
+		"res://assets/Cutscene/picture2.png",
 		"res://assets/Cutscene/Asteroid Field.png",
 	};
 
