@@ -12,6 +12,7 @@ public partial class BossDrednaught : Enemy
 		thirdCorner,
 		lastCorner	
 	}
+	public int MaxHealth = 5;
 	
 	public PackedScene BulletScene;
 	public Marker2D BulletSpawnPoint1;
@@ -37,10 +38,9 @@ public partial class BossDrednaught : Enemy
 	//Corners the boss will move to
 	private Vector2 _targetPosition;
 	
-	//Only do certain things in process while moving
+	//Track movement so process is only called when moving is supossed to happen
 	private bool _isMoving = false;
 	
-	public int MaxHealth = 750;
 	private ProgressBar _healthBar;
 	
 	//Keep track of the state of the boss fight
@@ -108,7 +108,7 @@ public partial class BossDrednaught : Enemy
 		BulletSpawnPoint3 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint3");
 		BulletSpawnPoint4 = GetNode<Marker2D>("Sprite2D/BulletSpawnPoint4");
 
-		//Load mini boss scene — you'll need to create this scene in Godot
+		//Load mini boss scene 
 		_miniBossScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/MiniBossDrednaught.tscn");
 
 		//Set up phase 2 shoot timer — fires every 2 seconds
@@ -155,7 +155,7 @@ public partial class BossDrednaught : Enemy
 	{
 		//Only spawn spiders when moving
 		_spiderSpawnTimer.Stop();
-		//Change to the new state passed in and use switch to perform specified actions
+		//Change to the new state passed inas parameter and use switch to perform specified actions for each state
 		_currentState = newState;
 
 		switch (_currentState)
@@ -184,6 +184,8 @@ public partial class BossDrednaught : Enemy
 		}
 	}
 
+	//Each state, the boss will fire two shots at the player, and then move to the next state
+	//Each corner is a different state. 
 	private void OnStateTimerTimeout()
 	{
 		Vector2 nextTarget = Vector2.Zero;
@@ -218,7 +220,7 @@ public partial class BossDrednaught : Enemy
 		//Face next corner before moving
 		FaceTarget(nextTarget);
 	}
-
+	//Target is the next state corner. set _tartetPosition to next corner. set moving to true and start spawning spiders while moving. 
 	private void Move(Vector2 target)
 	{
 		_targetPosition = target;
@@ -276,6 +278,7 @@ public partial class BossDrednaught : Enemy
 
 	private void OnBodyEntered(Node body)
 	{
+		//body must be in group playerBullets and also be a bullet
 		if (body.IsInGroup("PlayerBullets"))
 		{
 			if (body is Bullet bullet)
@@ -433,9 +436,8 @@ public partial class BossDrednaught : Enemy
 	{
 		if (_isDead) return;
 
-		// HALF HEALTH -> ENTER PHASE 2
-		if (!_isPhase2 && _health <= MaxHealth / 2f)
-		{
+		//if (!_isPhase2 && _health <= MaxHealth / 2f)
+		//{
 			var explosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
 			var explosion = explosionScene.Instantiate<Node2D>();
 			explosion.GlobalPosition = GlobalPosition;
@@ -452,24 +454,10 @@ public partial class BossDrednaught : Enemy
 
 			EnterPhase2();
 			return;
-		}
+		//}
 
 		// FINAL DEATH
 		_isDead = true;
-
-		var finalExplosionScene = GD.Load<PackedScene>("res://scenes/Effects/BossExplosion.tscn");
-		var finalExplosion = finalExplosionScene.Instantiate<Node2D>();
-		finalExplosion.GlobalPosition = GlobalPosition;
-		GetParent().AddChild(finalExplosion);
-
-		Visible = false;
-		SetProcess(false);
-		SetPhysicsProcess(false);
-		_spiderSpawnTimer.Stop();
-		_stateTimer.Stop();
-		_isMoving = false;
-
-		await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
 
 		var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
 		if (gameController == null)
