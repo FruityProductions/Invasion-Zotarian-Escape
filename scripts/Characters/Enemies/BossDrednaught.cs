@@ -13,12 +13,14 @@ public partial class BossDrednaught : Enemy
 		lastCorner	
 	}
 	public int MaxHealth = 5;
-	
+	//Just to check to make sure QueueFree worked for boss before minibosses spawn. 
+	private string BossName = "BossDBaby!";
 	public PackedScene BulletScene;
 	public Marker2D BulletSpawnPoint1;
 	public Marker2D BulletSpawnPoint2;
 	public Marker2D BulletSpawnPoint3;
 	public Marker2D BulletSpawnPoint4;
+
 	
 	private AudioStreamPlayer2D _phase1Intro;
 	private AudioStreamPlayer2D _phase1Loop;
@@ -116,7 +118,7 @@ public partial class BossDrednaught : Enemy
 		_phase2ShootTimer.OneShot = false;
 		_phase2ShootTimer.WaitTime = 2f;
 		AddChild(_phase2ShootTimer);
-		_phase2ShootTimer.Timeout += OnPhase2ShootTimerTimeout;
+		//_phase2ShootTimer.Timeout += OnPhase2ShootTimerTimeout;
 
 		//Start boss flow by calling ChangeState for Intro
 		ChangeState(BossState.intro);
@@ -319,111 +321,20 @@ public partial class BossDrednaught : Enemy
 
 	private async void EnterPhase2()
 	{
-
-
-		GD.Print("Phase 2!");
-		_isPhase2 = true;
-		//Call music change from LevelBoss
-		GetParent<LevelBoss>().EnterPhase2();
-		_spiderSpawnTimer.Stop();
-		_stateTimer.Stop();
-		_isMoving = false;
-
-		Visible = false;
-		SetProcess(false);
-		SetPhysicsProcess(false);
-
-		RemoveFromGroup("Enemies");
-		RemoveFromGroup("Spiders");
-		
-		//Stop phase 1 activity
-		_spiderSpawnTimer.Stop();
-		_stateTimer.Stop();
-		_isMoving = false;
-
-		Vector2[] spawnCorners = new Vector2[]
+		GD.Print("BossDrednaught EnterPhase2() method hit!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
+		var levelBoss = GetNodeOrNull<LevelBoss>("/root/main/LevelRoot/LevelBoss");
+		if (levelBoss == null)
 		{
-			new Vector2(-150, -150),   // top left offscreen
-			new Vector2(1430, -150),   // top right offscreen
-			new Vector2(1430, 870),    // bottom right offscreen
-			new Vector2(-150, 870)     // bottom left offscreen
-		};
-
-		//Get corners to put the bosses in
-		Vector2[] corners = new Vector2[]
-		{
-			new Vector2(120, 120),    // top left
-			new Vector2(1160, 120),   // top right
-			new Vector2(1160, 600),   // bottom right
-			new Vector2(120, 600)     // bottom left
-		};
-		//5 second timer to let cooldown track play
-		await ToSignal(GetTree().CreateTimer(5.0f), "timeout");
-		for (int i = 0; i < corners.Length; i++)
-		{
-			var miniBoss = _miniBossScene.Instantiate<MiniBossDrednaught>();
-
-			// start offscreen
-			miniBoss.GlobalPosition = spawnCorners[i];
-
-			// tell it which visible corner to fly toward
-			miniBoss.TargetCorner = corners[i];
-
-			miniBoss.Towership = _towership;
-			miniBoss.BulletScene = BulletScene;
-			miniBoss.Died += OnMiniBossDied;
-
-			GetParent().AddChild(miniBoss);
-			_miniBosses.Add(miniBoss);
+			GD.PrintErr("levelBoss not found at /root/main/LevelRoot/LevelBoss");
 		}
-		_miniBossesAlive = _miniBosses.Count;
-		//Wait two seconds to let enemies get into the corner from offscreen
-		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
-		//Start the phase 2 shoot timer so mini bosses shoot together
-		_phase2ShootTimer.Start();
-		
+
+		GD.Print("level Boss: " +        levelBoss);
+		levelBoss.EnterPhase2();
+		Die();
 	}
+	/*
 
-	private void OnPhase2ShootTimerTimeout()
-	{
-		//Tell each living mini boss to shoot at the tower
-		foreach (var miniBoss in _miniBosses)
-		{
-			if (IsInstanceValid(miniBoss) && !miniBoss.IsQueuedForDeletion())
-			{
-				miniBoss.Shoot();
-			}
-		}
-	}
-
-	private async void OnMiniBossDied()
-	{
-		_miniBossesAlive--;
-		GD.Print($"Mini boss died, {_miniBossesAlive} remaining");
-
-		if (_miniBossesAlive <= 0)
-		{
-			//Trigger phase2cooldown track
-			await GetParent<LevelBoss>().EnterPhase3();
-			_phase2ShootTimer.Stop();
-			_isDead = true;
-
-			var basicUI = GetNodeOrNull<BasicUi>("/root/main/BasicUI");
-			basicUI?.ShowMessage("Victory! You have escaped the solar system!");
-			basicUI.GetNode<Timer>("MessageTimer").Stop();
-
-			
-
-			var gameController = GetNodeOrNull<GameController>("/root/main/GameController");
-			GD.Print("GameController found: " + (gameController != null));
-			if (gameController != null)
-			{
-				await ToSignal(GetTree().CreateTimer(7.5f), SceneTreeTimer.SignalName.Timeout);
-				gameController.ReturnToMenu();
-			}
-		}
-	}
-
+*/
 	public void TakeDamage(float damage)
 	{
 		//During phase 2 the main boss is hidden and invulnerable
@@ -451,9 +362,19 @@ public partial class BossDrednaught : Enemy
 			_isMoving = false;
 
 			await ToSignal(GetTree().CreateTimer(1.0f), SceneTreeTimer.SignalName.Timeout);
-
-			EnterPhase2();
-			return;
+			QueueFree();
+			foreach (Node node in GetTree().GetNodesInGroup("Enemies"))
+			{
+				
+				if (node is BossDrednaught enemy)
+				{
+					//clear boss from screen
+					enemy.QueueFree();
+					GD.Print("Enemy: " + enemy.BossName);
+					EnterPhase2();
+				}
+			}
+				return;
 		//}
 
 		// FINAL DEATH
@@ -468,8 +389,9 @@ public partial class BossDrednaught : Enemy
 		{
 			gameController.ReturnToMenu();
 		}
-
+		//clear boss dreadnaught from scene a second time for safety
 		QueueFree();
+
 	}
 
 }

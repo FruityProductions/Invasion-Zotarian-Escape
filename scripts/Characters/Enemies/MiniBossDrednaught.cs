@@ -40,31 +40,23 @@ public partial class MiniBossDrednaught : Enemy
 	{
 		if (!_isMovingIn) return;
 
-		//set direction to the corner
 		Vector2 dir = TargetCorner - GlobalPosition;
-		
-		//use less than 5 because float is too precisw to fall on the exact spot
+
 		if (dir.Length() < 5f)
 		{
-			//put miniboss in correct corner
 			GlobalPosition = TargetCorner;
 			_isMovingIn = false;
-			//Boss must face player to shoot at it
 			FacePlayer();
 			return;
 		}
 
-		//Movement added here at speed of _moveSpeed
 		GlobalPosition += dir.Normalized() * _moveSpeed * (float)delta;
 	}	
 	
 	private void FacePlayer()
 	{
-		//Check to see if towership or miniboss sprite are null. If so do not do this
 		if (Towership == null || _sprite == null) return;
-		//set vector2 to face player
 		Vector2 direction = (Towership.GlobalPosition - GlobalPosition).Normalized();
-		//rotate sprite 90 degrees using Mathf.Pi / 2
 		_sprite.Rotation = direction.Angle() + Mathf.Pi / 2;
 	}
 	
