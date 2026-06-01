@@ -18,6 +18,7 @@ public partial class LevelAsteroid : Node
 	{
 		_fightMusic = GetNodeOrNull<AudioStreamPlayer2D>("/root/main/FightMusic");
 		_menuMusic = GetNodeOrNull<AudioStreamPlayer>("/root/main/MenuMusic");
+		
 		// Cache timers
 		_asteroidTimer = GetNode<Timer>("AsteroidTimer");
 		_waveTimer = GetNode<Timer>("WaveTimer");
@@ -87,7 +88,7 @@ public partial class LevelAsteroid : Node
 
 		GetTree().CallGroup("Enemies", Node.MethodName.QueueFree);
 	}
-
+	
 		//**/*******************************************Start Wave****************************************************************/
 	private void StartWave(int waveNumber)
 	{
