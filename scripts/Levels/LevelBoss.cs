@@ -73,7 +73,6 @@ public partial class LevelBoss : Node
 	
 	public async void EnterPhase2()
 	{
-		GD.Print("_______________________ENTER PHASE 2 BOSS FIGHT CALLED__________________________________");
 		_phase1Intro.Stop();
 		_phase1Loop.Stop();
 
