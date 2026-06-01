@@ -172,6 +172,22 @@ public partial class Tutorial : Node
 
 			BasicUi ui = GetNode<BasicUi>("/root/main/BasicUI");
 			ui.AddShockwave();
+			//Use nested for loop to make a grid of enemies to demonstrate how the shockwave will destroy many enemies at once. 
+			for (int row = 0; row < 10; row++)
+			{
+				for(int col = 0; col < 10; col++)
+				{
+					var enemyInstance = EnemyScene.Instantiate<Enemy>();
+					//200 pixels + column * 100 for X-Coordinate. 50 pixels * row * 100 for Y-Coordinate
+					enemyInstance.Position = new Vector2(200 + col * 100, 50 + row * 100);
+					if (enemyInstance is Spider spider)
+					{
+						spider.speed = 0;
+					}
+					GetTree().CurrentScene.AddChild(enemyInstance);
+				}
+
+			}
 		}
 	}
 
