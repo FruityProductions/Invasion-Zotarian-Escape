@@ -1,12 +1,15 @@
 using Godot;
 using System;
 using System.Threading.Tasks;
+using System.Collections.Generic;
+
 
 public partial class LevelBoss : Node
 {
 	public PackedScene BossScene;
 	public PackedScene MiniBossDrednaught;
-
+	public List<MiniBossDrednaught> _miniBosses = new List<MiniBossDrednaught>();
+	
 	private BossDrednaught _boss;
 
 	private AudioStreamPlayer2D _phase1Intro;
@@ -14,6 +17,7 @@ public partial class LevelBoss : Node
 	private AudioStreamPlayer2D _phase1WindDown;
 	private AudioStreamPlayer2D _phase2Loop;
 	private AudioStreamPlayer2D _phase2WindDown;
+	private int _miniBossesAlive = 0;
 
 	public override async void _Ready()
 	{
@@ -119,7 +123,7 @@ public partial class LevelBoss : Node
 		//Wait two seconds to let enemies get into the corner from offscreen
 		await ToSignal(GetTree().CreateTimer(2.0f), SceneTreeTimer.SignalName.Timeout);
 		//Start the phase 2 shoot timer so mini bosses shoot together
-		_phase2ShootTimer.Start();
+		//_phase2ShootTimer.Start();
 		
 	}
 

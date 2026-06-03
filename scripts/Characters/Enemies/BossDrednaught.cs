@@ -21,7 +21,11 @@ public partial class BossDrednaught : Enemy
 	public Marker2D BulletSpawnPoint3;
 	public Marker2D BulletSpawnPoint4;
 
-	
+	//Keep references to mini-bosses so we can check when they're all dead
+	private List<MiniBossDrednaught> _miniBosses = new List<MiniBossDrednaught>();
+	//Mini boss scene
+	private PackedScene _miniBossScene;
+
 	private AudioStreamPlayer2D _phase1Intro;
 	private AudioStreamPlayer2D _phase1Loop;
 	private int _miniBossesAlive = 0;
@@ -58,10 +62,10 @@ public partial class BossDrednaught : Enemy
 	private bool _isPhase2 = false;
 
 	//Keep references to mini-bosses so we can check when they're all dead
-	private List<MiniBossDrednaught> _miniBosses = new List<MiniBossDrednaught>();
+	//private List<MiniBossDrednaught> _miniBosses = new List<MiniBossDrednaught>();
 
 	//Mini boss scene
-	private PackedScene _miniBossScene;
+	//private PackedScene _miniBossScene;
 
 	//Phase 2 shoot timer — mini bosses shoot on an interval
 	private Timer _phase2ShootTimer;
@@ -69,6 +73,8 @@ public partial class BossDrednaught : Enemy
 	public override void _Ready()
 	{
 		BodyEntered += OnBodyEntered;
+		
+		_miniBossScene = GD.Load<PackedScene>("res://scenes/Characters/Enemies/MiniBossDrednaught.tscn");
 		
 		//Get node HealthBar and start at max health
 		_healthBar = GetNode<ProgressBar>("HealthBar");
